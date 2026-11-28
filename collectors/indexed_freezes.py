@@ -1,0 +1,107 @@
+"""Indexed log collection, separate from RPC archive balances."""
+import argparse, csv, json, os, time
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlencode
+from urllib.error import HTTPError
+from stablecoin_freezes import CONTRACTS, SIGS, stamp, iso, topic, decode, dump, http
+
+SCOUT='https://eth.blockscout.com/api'
+TRON='https://api.trongrid.io/v1/contracts/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t/events'
+FIELDS=['chain','token','contract','timestamp_utc','block_number','transaction_hash','log_index','index_scope','event','wallet_hex','destroyed_units_raw','source']
+def integer(x):
+    return int(x,16) if isinstance(x,str) and x.startswith('0x') else int(x)
+def get(base,params,headers=None):
+    for attempt in range(4):
+        try:
+            data=http(base+'?'+urlencode(params),headers=headers)
+            time.sleep(.35)
+            return data
+        except HTTPError as exc:
+            if exc.code not in (429,500,502,503,504) or attempt==3: raise
+            time.sleep(2**attempt)
+def scout(params):
+    response=get(SCOUT,params)
+    if str(response.get('status'))=='1': return response
+    if isinstance(response.get('result'),list) and not response['result'] and 'no' in str(response.get('message','')).lower(): return response
+    raise RuntimeError('Blockscout response: '+str(response)[:350])
+def block_at(t,direction):
+    result=scout(dict(module='block',action='getblocknobytime',timestamp=t,closest=direction))['result']
+    return integer(result['blockNumber'] if isinstance(result,dict) else result)
+def eth_events(token,address,start,end,out):
+    lo,hi=block_at(start,'before'),block_at(end,'after')
+    rows=[]
+    for sig in SIGS[token]:
+        h=topic(sig)
+        def collect(a,b):
+            params=dict(module='logs',action='getLogs',fromBlock=a,toBlock=b,address=address,topic0=h)
+            response=scout(params); logs=response['result']
+            if not isinstance(logs,list): raise ValueError('unexpected log schema')
+            dump(out/f'{sig.split("(")[0]}_{a}_{b}.json',{'query':params,'retrieved_at':iso(time.time()),'response':response})
+            if len(logs)>=1000:
+                if a==b: raise ValueError('single block at result limit')
+                mid=(a+b)//2; return collect(a,mid)+collect(mid+1,b)
+            return logs
+        for a in range(lo,hi+1,25000):
+            for l in collect(a,min(hi,a+24999)):
+                if l['address'].lower()!=address or l['topics'][0].lower()!=h: raise ValueError('filter mismatch')
+                ts=integer(l['timeStamp'])
+                if not start<=ts<end: continue
+                clean=dict(l,topics=[x for x in l['topics'] if x])
+                wallet,destroyed=decode(clean,sig)
+                rows.append(dict(zip(FIELDS,['ethereum',token,address,iso(ts),integer(l['blockNumber']),l['transactionHash'],integer(l['logIndex']),'block',sig,wallet,destroyed,'blockscout'])))
+    return rows
+def tron_wallet(x):
+    x=str(x).lower()
+    if x.startswith('0x'): x=x[2:]
+    if len(x)==42 and x.startswith('41'): x=x[2:]
+    if len(x)==40 and all(c in '0123456789abcdef' for c in x): return '0x'+x
+    # TRON base58check address: preserve case from original input.
+    raise ValueError('unexpected TRON address encoding')
+def tron_events(address,start,end,out):
+    rows=[]
+    headers={'TRON-PRO-API-KEY':os.environ['TRONGRID_API_KEY']} if os.getenv('TRONGRID_API_KEY') else {}
+    for sig in SIGS['USDT']:
+        name=sig.split('(')[0]
+        params=dict(event_name=name,only_confirmed='true',min_timestamp=start*1000,max_timestamp=end*1000-1,order_by='block_timestamp,asc',limit=200)
+        seen=set();page=0
+        while True:
+            response=get(TRON,params,headers)
+            if response.get('success') is not True or not isinstance(response.get('data'),list): raise ValueError('unexpected TronGrid schema')
+            page+=1;dump(out/f'{name}_{page:04}.json',{'query':params,'retrieved_at':iso(time.time()),'response':response})
+            for l in response['data']:
+                if l['event_name']!=name or l['contract_address'] not in ('TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t','41'+address[2:],address): raise ValueError('TRON filter mismatch')
+                ts=integer(l['block_timestamp'])/1000
+                if not start<=ts<end: raise ValueError('TRON timestamp outside query')
+                result=l['result']; wallet=tron_wallet(result['0']); destroyed=integer(result['1']) if name=='DestroyedBlackFunds' else None
+                rows.append(dict(zip(FIELDS,['tron','USDT',address,iso(ts),integer(l['block_number']),l['transaction_id'],integer(l['event_index']),'transaction',sig,wallet,destroyed,'trongrid'])))
+            fp=response.get('meta',{}).get('fingerprint')
+            if not fp:
+                if len(response['data'])>=200: raise ValueError('full page without cursor')
+                break
+            if fp in seen or page>=500: raise ValueError('pagination incomplete')
+            seen.add(fp);params['fingerprint']=fp
+    return rows
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--start',required=True);p.add_argument('--end',required=True);a=p.parse_args()
+    start,end=stamp(a.start),stamp(a.end);out=Path('output')/f'{a.start}_{a.end}'/'indexed';out.mkdir(parents=True,exist_ok=True)
+    manifest={};rows=[];failed=False
+    for chain,token,address in CONTRACTS:
+        key=f'{chain}_{token}'
+        try:
+            batch=eth_events(token,address,start,end,out/'raw'/key) if chain=='ethereum' else tron_events(address,start,end,out/'raw'/key)
+            ids={}
+            for r in batch:
+                k=(r['transaction_hash'].removeprefix('0x').lower(),r['log_index'])
+                if k in ids and r!=ids[k]: raise ValueError('conflicting duplicate')
+                ids[k]=r
+            batch=list(ids.values());rows+=batch
+            counts={sig:sum(r['event']==sig for r in batch) for sig in SIGS[token]}
+            manifest[key]={'status':'indexed_logs_collected_not_independently_verified','counts':counts,'total':len(batch)}
+        except Exception as e:
+            manifest[key]={'status':'failed','error':str(e)[:400]};failed=True
+        dump(out/'manifest.json',manifest)
+        with (out/'events.csv').open('w',newline='') as f:
+            w=csv.DictWriter(f,fieldnames=FIELDS);w.writeheader();w.writerows(rows)
+    print(json.dumps(manifest,indent=2));return int(failed)
+if __name__=='__main__': raise SystemExit(main())
