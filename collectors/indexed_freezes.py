@@ -12,19 +12,20 @@ FIELDS=['chain','token','contract','timestamp_utc','block_number','transaction_h
 def integer(x):
     return int(x,16) if isinstance(x,str) and x.startswith('0x') else int(x)
 def get(base,params,headers=None):
-    for attempt in range(4):
+    for attempt in range(5):
         try:
             data=http(base+'?'+urlencode(params),headers=headers)
-            time.sleep(.35)
+            time.sleep(1.1)
             return data
         except HTTPError as exc:
-            if exc.code not in (429,500,502,503,504) or attempt==3: raise
-            time.sleep(2**attempt)
+            if exc.code not in (429,500,502,503,504) or attempt==4: raise
+            retry=exc.headers.get('Retry-After','')
+            time.sleep(min(90,max(20 if exc.code==429 else 2, int(retry) if retry.isdigit() else 5*(2**attempt))))
         except (TimeoutError, URLError) as exc:
-            if attempt==3: raise
-            time.sleep(2**attempt)
+            if attempt==4: raise
+            time.sleep(5*(2**attempt))
 def scout(params):
-    response=get(SCOUT,params)
+    response=get(SCOUT,{**params,**({'apikey':os.environ['BLOCKSCOUT_API_KEY']} if os.getenv('BLOCKSCOUT_API_KEY') else {})})
     if str(response.get('status'))=='1': return response
     if isinstance(response.get('result'),list) and not response['result'] and 'no' in str(response.get('message','')).lower(): return response
     raise RuntimeError('Blockscout response: '+str(response)[:350])
@@ -45,15 +46,20 @@ def eth_events(token,address,start,end,out):
         h=topic(sig)
         def collect(a,b):
             params=dict(module='logs',action='getLogs',fromBlock=a,toBlock=b,address=address,topic0=h)
-            response=scout(params); logs=response['result']
+            try:
+                response=scout(params)
+            except (TimeoutError, URLError) as exc:
+                if a==b or (isinstance(exc,HTTPError) and exc.code in (401,403,429)): raise
+                mid=(a+b)//2; return collect(a,mid)+collect(mid+1,b)
+            logs=response['result']
             if not isinstance(logs,list): raise ValueError('unexpected log schema')
             dump(out/f'{sig.split("(")[0]}_{a}_{b}.json',{'query':params,'retrieved_at':iso(time.time()),'response':response})
             if len(logs)>=1000:
                 if a==b: raise ValueError('single block at result limit')
                 mid=(a+b)//2; return collect(a,mid)+collect(mid+1,b)
             return logs
-        for a in range(lo,hi+1,2000):
-            for l in collect(a,min(hi,a+1999)):
+        for a in range(lo,hi+1,20000):
+            for l in collect(a,min(hi,a+19999)):
                 if l['address'].lower()!=address or l['topics'][0].lower()!=h: raise ValueError('filter mismatch')
                 ts=integer(l['timeStamp'])
                 if not start<=ts<end: continue
