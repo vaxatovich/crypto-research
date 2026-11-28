@@ -1,5 +1,5 @@
 """Indexed log collection, separate from RPC archive balances."""
-import argparse, csv, json, os, time
+import argparse, csv, json, os, time, hashlib
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -52,11 +52,18 @@ def eth_events(token,address,start,end,out):
                 rows.append(dict(zip(FIELDS,['ethereum',token,address,iso(ts),integer(l['blockNumber']),l['transactionHash'],integer(l['logIndex']),'block',sig,wallet,destroyed,'blockscout'])))
     return rows
 def tron_wallet(x):
-    x=str(x).lower()
+    original=str(x)
+    x=original.lower()
     if x.startswith('0x'): x=x[2:]
     if len(x)==42 and x.startswith('41'): x=x[2:]
     if len(x)==40 and all(c in '0123456789abcdef' for c in x): return '0x'+x
-    # TRON base58check address: preserve case from original input.
+    alphabet='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'
+    if original.startswith('T') and len(original)==34 and all(c in alphabet for c in original):
+        n=0
+        for c in original: n=n*58+alphabet.index(c)
+        raw=n.to_bytes((n.bit_length()+7)//8,'big')
+        if len(raw)==25 and raw[0]==65 and hashlib.sha256(hashlib.sha256(raw[:-4]).digest()).digest()[:4]==raw[-4:]:
+            return '0x'+raw[1:21].hex()
     raise ValueError('unexpected TRON address encoding')
 def tron_events(address,start,end,out):
     rows=[]
