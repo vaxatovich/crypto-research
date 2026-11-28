@@ -67,6 +67,27 @@ def eth_events(token,address,start,end,out):
                 wallet,destroyed=decode(clean,sig)
                 rows.append(dict(zip(FIELDS,['ethereum',token,address,iso(ts),integer(l['blockNumber']),l['transactionHash'],integer(l['logIndex']),'block',sig,wallet,destroyed,'blockscout'])))
     return rows
+def eth_rpc_events(token,address,start,end,out):
+    rpc=RPC('ethereum')
+    lo=max(0,integer(http(f'https://coins.llama.fi/block/ethereum/{start}')['height'])-128)
+    hi=integer(http(f'https://coins.llama.fi/block/ethereum/{end}')['height'])+128
+    hashes={topic(sig):sig for sig in SIGS[token]}
+    logs=gather(rpc,address,hashes,lo,hi,out/'rpc_raw',5000)
+    blocks={};rows=[]
+    for l in logs:
+        b=integer(l['blockNumber'])
+        if b not in blocks:
+            blocks[b]=rpc.block(b)
+            dump(out/'blocks'/f'{b}.json',blocks[b])
+        block=blocks[b]
+        if block['hash'].lower()!=l['blockHash'].lower(): raise ValueError('block hash mismatch')
+        ts=integer(block['timestamp'])
+        if not start<=ts<end: continue
+        sig=hashes[l['topics'][0].lower()]
+        wallet,destroyed=decode(l,sig)
+        rows.append(dict(zip(FIELDS,['ethereum',token,address,iso(ts),b,l['transactionHash'],integer(l['logIndex']),'block',sig,wallet,destroyed,'ethereum_rpc'])))
+    return rows
+
 def tron_wallet(x):
     original=str(x)
     x=original.lower()
@@ -113,7 +134,12 @@ def main():
         key=f'{chain}_{token}'
         if a.chain and chain!=a.chain: continue
         try:
-            batch=eth_events(token,address,start,end,out/'raw'/key) if chain=='ethereum' else tron_events(address,start,end,out/'raw'/key)
+            if chain=='ethereum':
+                try: batch=eth_rpc_events(token,address,start,end,out/'raw'/key)
+                except Exception as e:
+                    print('RPC fallback to Blockscout',key,str(e)[:250],flush=True)
+                    batch=eth_events(token,address,start,end,out/'raw'/key)
+            else: batch=tron_events(address,start,end,out/'raw'/key)
             ids={}
             for r in batch:
                 k=(r['transaction_hash'].removeprefix('0x').lower(),r['log_index'])
