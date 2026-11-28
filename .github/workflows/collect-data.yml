@@ -1,5 +1,7 @@
 name: Stablecoin freeze pilot
 on:
+  pull_request:
+    branches: [main]
   push:
     paths:
       - '.github/workflows/collect-data.yml'
