@@ -1,4 +1,4 @@
-name: Ethereum indexed-first pilot
+name: Ethereum provider diagnostic
 on:
   pull_request:
     branches: [main]
@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 1
       matrix:
         token: [USDT, USDC]
     steps:
@@ -25,11 +25,12 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python collectors/indexed_freezes.py --start 2026-10-01 --end 2026-11-01 --chain ethereum --token ${{ matrix.token }}
         env:
-          BLOCKSCOUT_API_KEY: ${{ secrets.BLOCKSCOUT_API_KEY }}
+          ETH_INDEX_PROVIDER: ${{ secrets.ETHERSCAN_API_KEY != '' && 'etherscan' || 'routescan' }}
+          ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ethereum-indexed-${{ matrix.token }}
+          name: ethereum-provider-${{ matrix.token }}
           path: output/
           if-no-files-found: warn
           retention-days: 30
