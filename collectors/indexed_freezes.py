@@ -6,7 +6,8 @@ from urllib.parse import urlencode
 from urllib.error import HTTPError, URLError
 from stablecoin_freezes import CONTRACTS, SIGS, stamp, iso, topic, decode, dump, http, RPC, gather
 
-SCOUT='https://eth.blockscout.com/api'
+PROVIDER=os.getenv('ETH_INDEX_PROVIDER','routescan')
+SCOUT={'routescan':'https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api','etherscan':'https://api.etherscan.io/v2/api'}[PROVIDER]
 TRON='https://api.trongrid.io/v1/contracts/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t/events'
 FIELDS=['chain','token','contract','timestamp_utc','block_number','transaction_hash','log_index','index_scope','event','wallet_hex','destroyed_units_raw','source']
 def integer(x):
@@ -25,10 +26,16 @@ def get(base,params,headers=None):
             if attempt==4: raise
             time.sleep(5*(2**attempt))
 def scout(params):
-    response=get(SCOUT,{**params,**({'apikey':os.environ['BLOCKSCOUT_API_KEY']} if os.getenv('BLOCKSCOUT_API_KEY') else {})})
+    auth={}
+    if PROVIDER=='etherscan':
+        if not os.getenv('ETHERSCAN_API_KEY'): raise ValueError('ETHERSCAN_API_KEY is required')
+        auth={'chainid':1,'apikey':os.environ['ETHERSCAN_API_KEY']}
+    response=get(SCOUT,{**params,**auth})
+    if str(response.get('status'))=='0' and 'rate limit' in str(response.get('result','')).lower():
+        raise RuntimeError('Provider reports rate limit in response body')
     if str(response.get('status'))=='1': return response
     if isinstance(response.get('result'),list) and not response['result'] and 'no' in str(response.get('message','')).lower(): return response
-    raise RuntimeError('Blockscout response: '+str(response)[:350])
+    raise RuntimeError(PROVIDER+' response status='+str(response.get('status'))+' message='+str(response.get('message'))[:100])
 def block_at(t,direction):
     result=scout(dict(module='block',action='getblocknobytime',timestamp=t,closest=direction))['result']
     return integer(result['blockNumber'] if isinstance(result,dict) else result)
@@ -45,28 +52,28 @@ def eth_events(token,address,start,end,out):
     for sig in SIGS[token]:
         h=topic(sig)
         def collect(a,b):
-            params=dict(module='logs',action='getLogs',fromBlock=a,toBlock=b,address=address,topic0=h)
+            params=dict(module='logs',action='getLogs',fromBlock=a,toBlock=b,address=address,topic0=h,page=1,offset=1000)
             try:
                 response=scout(params)
             except (TimeoutError, URLError) as exc:
                 if a==b or (isinstance(exc,HTTPError) and exc.code in (401,403,429)): raise
                 mid=(a+b)//2; return collect(a,mid)+collect(mid+1,b)
             logs=response['result']
-            print('INDEX_RANGE',token,sig,a,b,len(logs),flush=True)
             if not isinstance(logs,list): raise ValueError('unexpected log schema')
+            print('INDEX_RANGE',PROVIDER,token,sig,a,b,len(logs),flush=True)
             dump(out/f'{sig.split("(")[0]}_{a}_{b}.json',{'query':params,'retrieved_at':iso(time.time()),'response':response})
             if len(logs)>=1000:
                 if a==b: raise ValueError('single block at result limit')
                 mid=(a+b)//2; return collect(a,mid)+collect(mid+1,b)
             return logs
-        for a in range(lo,hi+1,200000):
-            for l in collect(a,min(hi,a+199999)):
+        for a in range(lo,hi+1,50000):
+            for l in collect(a,min(hi,a+49999)):
                 if l['address'].lower()!=address or l['topics'][0].lower()!=h: raise ValueError('filter mismatch')
                 ts=integer(l['timeStamp'])
                 if not start<=ts<end: continue
                 clean=dict(l,topics=[x for x in l['topics'] if x])
                 wallet,destroyed=decode(clean,sig)
-                rows.append(dict(zip(FIELDS,['ethereum',token,address,iso(ts),integer(l['blockNumber']),l['transactionHash'],integer(l['logIndex']),'block',sig,wallet,destroyed,'blockscout'])))
+                rows.append(dict(zip(FIELDS,['ethereum',token,address,iso(ts),integer(l['blockNumber']),l['transactionHash'],integer(l['logIndex']),'block',sig,wallet,destroyed,PROVIDER])))
     return rows
 def eth_rpc_events(token,address,start,end,out):
     rpc=RPC('ethereum')
