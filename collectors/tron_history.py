@@ -1,6 +1,6 @@
 """Historical TRON log collection and deterministic receipt checks."""
 import csv, json, os, random, time
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from indexed_freezes import tron_events,FIELDS
 from stablecoin_freezes import stamp,topic,decode,dump,http,iso
@@ -15,7 +15,7 @@ def check(rows,out):
     sample=rng.sample(rows,min(30,len(rows)))
     burns=sorted((x for x in rows if x['destroyed_units_raw'] is not None),key=lambda r:r['destroyed_units_raw'],reverse=True)[:10]
     sample=list({(r['transaction_hash'],r['log_index']):r for r in sample+burns}.values())
-    headers={'TRON-PRO--API-KEY':os.environ['TRONGRID_API_KEY']} if os.getenv('TRONGRID_API_KEY') else {}
+    headers={'TRON-PRO-API-KEY':os.environ['TRONGRID_API_KEY']} if os.getenv('TRONGRID_API_KEY') else {}
     checks=[]
     for row in sample:
         tx=row['transaction_hash'];i=row['log_index'];result={'transaction_hash':tx,'index':i,'status':'failed','detail':''}
@@ -23,7 +23,7 @@ def check(rows,out):
             r=http('https://api.trongrid.io/walletsolidity/gettransactioninfobyid',{'value':tx},headers)
             dump(out/'receipts'/f'{tx}.json',r)
             if norm(r.get('id',''))!=norm(tx) or r.get('blockNumber')!=row['block_number']: raise ValueError('receipt identity mismatch')
-            if abs(int(r['blockTimeStamp'])/1000-__import__('datetime').datetime.fromisoformat(row['timestamp_utc']).timestamp())>.001: raise ValueError('timestamp mismatch')
+            if abs(int(r['blockTimeStamp'])/1000-datetime.fromisoformat(row['timestamp_utc']).timestamp())>.001: raise ValueError('timestamp mismatch')
             matches=[]
             for j,l in enumerate(r.get('log',[])):
                 if (norm(l['address'])[2:] if len(norm(l['address']))==42 and norm(l['address']).startswith('41') else norm(l['address']))!=norm(ADDR) or not l['topics'] or norm(l['topics'][0])!=norm(topic(row['event'])): continue
