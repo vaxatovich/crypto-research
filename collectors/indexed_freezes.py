@@ -1,10 +1,10 @@
 """Indexed log collection, separate from RPC archive balances."""
-import argparse, csv, json, os, time, hashlib
+import argparse, csv, json, os, time, hashlib, socket
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
-from urllib.error import HTTPError
-from stablecoin_freezes import CONTRACTS, SIGS, stamp, iso, topic, decode, dump, http
+from urllib.error import HTTPError, URLError
+from stablecoin_freezes import CONTRACTS, SIGS, stamp, iso, topic, decode, dump, http, RPC, gather
 
 SCOUT='https://eth.blockscout.com/api'
 TRON='https://api.trongrid.io/v1/contracts/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t/events'
@@ -20,6 +20,9 @@ def get(base,params,headers=None):
         except HTTPError as exc:
             if exc.code not in (429,500,502,503,504) or attempt==3: raise
             time.sleep(2**attempt)
+        except (TimeoutError, URLError) as exc:
+            if attempt==3: raise
+            time.sleep(2**attempt)
 def scout(params):
     response=get(SCOUT,params)
     if str(response.get('status'))=='1': return response
@@ -29,7 +32,14 @@ def block_at(t,direction):
     result=scout(dict(module='block',action='getblocknobytime',timestamp=t,closest=direction))['result']
     return integer(result['blockNumber'] if isinstance(result,dict) else result)
 def eth_events(token,address,start,end,out):
-    lo,hi=block_at(start,'before'),block_at(end,'after')
+    # Use the time-to-block index first, avoiding a binary search over pruned blocks.
+    try:
+        lo=integer(http(f'https://coins.llama.fi/block/ethereum/{start}')['height'])-128
+        hi=integer(http(f'https://coins.llama.fi/block/ethereum/{end}')['height'])+128
+        print('ETH bounds from DefiLlama',lo,hi,flush=True)
+    except Exception as e:
+        print('DefiLlama block lookup failed',type(e).__name__,flush=True)
+        lo,hi=block_at(start,'before'),block_at(end,'after')
     rows=[]
     for sig in SIGS[token]:
         h=topic(sig)
@@ -42,8 +52,8 @@ def eth_events(token,address,start,end,out):
                 if a==b: raise ValueError('single block at result limit')
                 mid=(a+b)//2; return collect(a,mid)+collect(mid+1,b)
             return logs
-        for a in range(lo,hi+1,25000):
-            for l in collect(a,min(hi,a+24999)):
+        for a in range(lo,hi+1,2000):
+            for l in collect(a,min(hi,a+1999)):
                 if l['address'].lower()!=address or l['topics'][0].lower()!=h: raise ValueError('filter mismatch')
                 ts=integer(l['timeStamp'])
                 if not start<=ts<end: continue
@@ -90,11 +100,12 @@ def tron_events(address,start,end,out):
             seen.add(fp);params['fingerprint']=fp
     return rows
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--start',required=True);p.add_argument('--end',required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--start',required=True);p.add_argument('--end',required=True);p.add_argument('--chain',choices=['ethereum','tron']);a=p.parse_args()
     start,end=stamp(a.start),stamp(a.end);out=Path('output')/f'{a.start}_{a.end}'/'indexed';out.mkdir(parents=True,exist_ok=True)
     manifest={};rows=[];failed=False
     for chain,token,address in CONTRACTS:
         key=f'{chain}_{token}'
+        if a.chain and chain!=a.chain: continue
         try:
             batch=eth_events(token,address,start,end,out/'raw'/key) if chain=='ethereum' else tron_events(address,start,end,out/'raw'/key)
             ids={}
