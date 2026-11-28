@@ -2,8 +2,21 @@
 import csv,json,random,sys
 from pathlib import Path
 from stablecoin_freezes import RPC,CONTRACTS,SIGS,topic,decode,dump,number,iso
+import urllib.request,time,json
+class IndependentRPC:
+ def call(self,method,params):
+  errors=[]
+  for url in ('https://ethereum-rpc.publicnode.com','https://eth.drpc.org','https://rpc.flashbots.net','https://1rpc.io/eth'):
+   try:
+    req=urllib.request.Request(url,data=json.dumps({'jsonrpc':'2.0','id':1,'method':method,'params':params}).encode(),headers={'Content-Type':'application/json','User-Agent':'crypto-research/1.0'})
+    with urllib.request.urlopen(req,timeout=12) as res: data=json.load(res)
+    if not isinstance(data.get('result'),dict):raise ValueError(str(data.get('error','null result'))[:160])
+    return data['result']
+   except Exception as e:errors.append(url+': '+str(e)[:100])
+  raise RuntimeError('; '.join(errors))
+ def block(self,b):return self.call('eth_getBlockByNumber',[hex(b),False])
 def main():
- rpc=RPC('ethereum');out=Path('output/receipt_audit');results=[]
+ rpc=IndependentRPC();out=Path('output/receipt_audit');results=[]
  for token in ('USDT','USDC'):
   address=next(a for c,t,a in CONTRACTS if c=='ethereum' and t==token)
   paths=list(Path('input',token).rglob('events.csv'))
