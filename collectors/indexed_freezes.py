@@ -49,6 +49,7 @@ def eth_events(token,address,start,end,out):
         print('DefiLlama block lookup failed',type(e).__name__,flush=True)
         lo,hi=block_at(start,'before'),block_at(end,'after')
     rows=[]
+    rpc=RPC('ethereum'); receipts={}
     span=int(os.getenv('ETH_BLOCK_SPAN','50000'))
     if not 1<=span<=1000000: raise ValueError('invalid block span')
     for sig in SIGS[token]:
@@ -74,8 +75,26 @@ def eth_events(token,address,start,end,out):
                 ts=integer(l['timeStamp'])
                 if not start<=ts<end: continue
                 clean=dict(l,topics=[x for x in l['topics'] if x])
-                wallet,destroyed=decode(clean,sig)
-                rows.append(dict(zip(FIELDS,['ethereum',token,address,iso(ts),integer(l['blockNumber']),l['transactionHash'],integer('0x0' if PROVIDER=='routescan' and l['logIndex']=='0x' else l['logIndex']),'block',sig,wallet,destroyed,PROVIDER])))
+                # Resolve malformed index or ABI from canonical receipt, not guessed values.
+                try:
+                    wallet,destroyed=decode(clean,sig)
+                    idx=integer(l['logIndex'])
+                except (ValueError,KeyError,TypeError):
+                    tx=l['transactionHash'].lower()
+                    if tx not in receipts:
+                        receipt=rpc.call('eth_getTransactionReceipt',[tx])
+                        dump(out/'receipt_recovery'/f'{tx}.json',receipt)
+                        if receipt['transactionHash'].lower()!=tx or integer(receipt['blockNumber'])!=integer(l['blockNumber']) or integer(receipt['status'])!=1:
+                            raise ValueError('receipt identity mismatch')
+                        receipts[tx]=receipt
+                    # Recover all matching canonical logs in this transaction; dedup later.
+                    matches=[v for v in receipts[tx]['logs'] if v['address'].lower()==address and v['topics'][0].lower()==h and not v.get('removed')]
+                    if not matches: raise ValueError('no canonical receipt match')
+                    for v in matches:
+                        wallet,destroyed=decode(v,sig)
+                        rows.append(dict(zip(FIELDS,['ethereum',token,address,iso(ts),integer(v['blockNumber']),tx,integer(v['logIndex']),'block',sig,wallet,destroyed,PROVIDER])))
+                    continue
+                rows.append(dict(zip(FIELDS,['ethereum',token,address,iso(ts),integer(l['blockNumber']),l['transactionHash'].lower(),idx,'block',sig,wallet,destroyed,PROVIDER])))
     return rows
 def eth_rpc_events(token,address,start,end,out):
     rpc=RPC('ethereum')
