@@ -1,8 +1,8 @@
 name: Ethereum gap recovery
 on:
   pull_request:
-    branches: [main]
-    paths: ['.github/workflows/ethereum-gap-recovery.yml','collectors/ethereum_gap_recovery.py']
+    branches: [research/ethereum-gap-recovery]
+    paths: ['.github/workflows/ethereum-gap-recovery.yml','collectors/ethereum_gap_recovery.py','collectors/indexed_freezes.py']
 permissions:
   contents: read
   actions: read
@@ -14,8 +14,8 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        token: [USDT, USDC]
-        year: [2020, 2021, 2022, 2023, 2024, 2025, 2026]
+        token: [USDT]
+        year: [2023, 2024, 2025, 2026]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,6 +35,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ethereum-recovered-${{ matrix.token }}-${{ matrix.year }}
+          name: ethereum-receipt-recovered-${{ matrix.token }}-${{ matrix.year }}
           path: output/
           retention-days: 30
