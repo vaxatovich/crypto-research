@@ -1,0 +1,42 @@
+name: Ethereum historical collection
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'collectors/ethereum_history.py'
+      - '.github/workflows/ethereum-history.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ethereum-history-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        token: [USDT, USDC]
+        year: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python collectors/ethereum_history.py --year ${{ matrix.year }} --token ${{ matrix.token }}
+        env:
+          ETH_INDEX_PROVIDER: ${{ secrets.ETHERSCAN_API_KEY != '' && 'etherscan' || 'routescan' }}
+          ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
+          ETH_BLOCK_SPAN: '250000'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ethereum-history-${{ matrix.token }}-${{ matrix.year }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 30
