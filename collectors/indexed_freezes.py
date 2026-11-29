@@ -49,7 +49,7 @@ def eth_events(token,address,start,end,out):
         print('DefiLlama block lookup failed',type(e).__name__,flush=True)
         lo,hi=block_at(start,'before'),block_at(end,'after')
     rows=[]
-    rpc=RPC('ethereum'); receipts={}
+    rpc=RPC('ethereum'); receipts={}; indexed=[]
     span=int(os.getenv('ETH_BLOCK_SPAN','50000'))
     if not 1<=span<=1000000: raise ValueError('invalid block span')
     for sig in SIGS[token]:
@@ -74,27 +74,57 @@ def eth_events(token,address,start,end,out):
                 if l['address'].lower()!=address or l['topics'][0].lower()!=h or not lo<=integer(l['blockNumber'])<=hi: raise ValueError('filter mismatch')
                 ts=integer(l['timeStamp'])
                 if not start<=ts<end: continue
-                clean=dict(l,topics=[x for x in l['topics'] if x])
-                # Resolve malformed index or ABI from canonical receipt, not guessed values.
-                try:
-                    wallet,destroyed=decode(clean,sig)
-                    idx=integer(l['logIndex'])
-                except (ValueError,KeyError,TypeError):
-                    tx=l['transactionHash'].lower()
-                    if tx not in receipts:
-                        receipt=rpc.call('eth_getTransactionReceipt',[tx])
-                        dump(out/'receipt_recovery'/f'{tx}.json',receipt)
-                        if receipt['transactionHash'].lower()!=tx or integer(receipt['blockNumber'])!=integer(l['blockNumber']) or integer(receipt['status'])!=1:
-                            raise ValueError('receipt identity mismatch')
-                        receipts[tx]=receipt
-                    # Recover all matching canonical logs in this transaction; dedup later.
-                    matches=[v for v in receipts[tx]['logs'] if v['address'].lower()==address and v['topics'][0].lower()==h and not v.get('removed')]
-                    if not matches: raise ValueError('no canonical receipt match')
-                    for v in matches:
-                        wallet,destroyed=decode(v,sig)
-                        rows.append(dict(zip(FIELDS,['ethereum',token,address,iso(ts),integer(v['blockNumber']),tx,integer(v['logIndex']),'block',sig,wallet,destroyed,PROVIDER])))
-                    continue
-                rows.append(dict(zip(FIELDS,['ethereum',token,address,iso(ts),integer(l['blockNumber']),l['transactionHash'].lower(),idx,'block',sig,wallet,destroyed,PROVIDER])))
+                indexed.append((l,sig,ts))
+    # Group by transaction: malformed, missing or conflicting indices must use
+    # the canonical receipt, including all relevant events in that receipt.
+    groups={}
+    for l,sig,ts in indexed:
+        groups.setdefault(l['transactionHash'].lower(),[]).append((l,sig,ts))
+    topic_map={topic(sig):sig for sig in SIGS[token]}
+    unresolved=[]
+    for tx,entries in groups.items():
+        local={};needs_receipt=False
+        for l,sig,ts in entries:
+            try:
+                clean=dict(l,topics=[x for x in l['topics'] if x and x!='0x'])
+                wallet,destroyed=decode(clean,sig)
+                idx=integer(l['logIndex'])
+                row=dict(zip(FIELDS,['ethereum',token,address,iso(ts),integer(l['blockNumber']),tx,idx,'block',sig,wallet,destroyed,PROVIDER]))
+                if idx in local and local[idx]!=row: needs_receipt=True
+                local[idx]=row
+            except (ValueError,KeyError,TypeError,IndexError):
+                needs_receipt=True
+        if not needs_receipt:
+            rows.extend(local.values());continue
+        try:
+            rec=rpc.call('eth_getTransactionReceipt',[tx])
+            dump(out/'receipt_recovery'/f'{tx}.json',rec)
+            b=integer(rec['blockNumber'])
+            if rec['transactionHash'].lower()!=tx or integer(rec['status'])!=1 or any(integer(l['blockNumber'])!=b for l,_,_ in entries):
+                raise ValueError('receipt identity mismatch')
+            block=rpc.block(b)
+            if block['hash'].lower()!=rec['blockHash'].lower(): raise ValueError('receipt block hash mismatch')
+            ts=integer(block['timestamp'])
+            if not start<=ts<end: raise ValueError('receipt block outside month')
+            canonical={}
+            for v in rec['logs']:
+                if v['address'].lower()!=address or not v.get('topics') or v['topics'][0].lower() not in topic_map or v.get('removed'): continue
+                sig=topic_map[v['topics'][0].lower()]
+                wallet,destroyed=decode(v,sig);idx=integer(v['logIndex'])
+                if idx in canonical: raise ValueError('duplicate canonical index')
+                canonical[idx]=dict(zip(FIELDS,['ethereum',token,address,iso(ts),b,tx,idx,'block',sig,wallet,destroyed,PROVIDER]))
+            if not canonical or not {sig for _,sig,_ in entries}.issubset({r['event'] for r in canonical.values()}): raise ValueError('receipt missing indexed event type')
+            rows.extend(canonical.values())
+            print('CANONICAL_RECOVERY',token,tx,len(canonical),flush=True)
+        except Exception as exc:
+            unresolved.append({'tx':tx,'error':str(exc)[:250],'indexed_records':len(entries)})
+            print('UNRESOLVED_RECEIPT',token,tx,str(exc)[:250],flush=True)
+    if unresolved:
+        dump(out/'unresolved.json',unresolved)
+        # Preserve clean rows, without certifying the month complete.
+        with (out/'partial_events.csv').open('w',newline='') as f:
+            w=csv.DictWriter(f,fieldnames=FIELDS);w.writeheader();w.writerows(rows)
+        raise ValueError(f'{len(unresolved)} transactions unresolved; clean rows and raw pages retained')
     return rows
 def eth_rpc_events(token,address,start,end,out):
     rpc=RPC('ethereum')
