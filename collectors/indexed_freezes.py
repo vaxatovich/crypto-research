@@ -42,13 +42,15 @@ def block_at(t,direction):
 def eth_events(token,address,start,end,out):
     # Use the time-to-block index first, avoiding a binary search over pruned blocks.
     try:
-        lo=integer(http(f'https://coins.llama.fi/block/ethereum/{start}')['height'])-128
+        lo=max(0,integer(http(f'https://coins.llama.fi/block/ethereum/{start}')['height'])-128)
         hi=integer(http(f'https://coins.llama.fi/block/ethereum/{end}')['height'])+128
         print('ETH bounds from DefiLlama',lo,hi,flush=True)
     except Exception as e:
         print('DefiLlama block lookup failed',type(e).__name__,flush=True)
         lo,hi=block_at(start,'before'),block_at(end,'after')
     rows=[]
+    span=int(os.getenv('ETH_BLOCK_SPAN','50000'))
+    if not 1<=span<=1000000: raise ValueError('invalid block span')
     for sig in SIGS[token]:
         h=topic(sig)
         def collect(a,b):
@@ -66,9 +68,9 @@ def eth_events(token,address,start,end,out):
                 if a==b: raise ValueError('single block at result limit')
                 mid=(a+b)//2; return collect(a,mid)+collect(mid+1,b)
             return logs
-        for a in range(lo,hi+1,50000):
-            for l in collect(a,min(hi,a+49999)):
-                if l['address'].lower()!=address or l['topics'][0].lower()!=h: raise ValueError('filter mismatch')
+        for a in range(lo,hi+1,span):
+            for l in collect(a,min(hi,a+span-1)):
+                if l['address'].lower()!=address or l['topics'][0].lower()!=h or not lo<=integer(l['blockNumber'])<=hi: raise ValueError('filter mismatch')
                 ts=integer(l['timeStamp'])
                 if not start<=ts<end: continue
                 clean=dict(l,topics=[x for x in l['topics'] if x])
