@@ -75,7 +75,7 @@ def eth_events(token,address,start,end,out):
                 if not start<=ts<end: continue
                 clean=dict(l,topics=[x for x in l['topics'] if x])
                 wallet,destroyed=decode(clean,sig)
-                rows.append(dict(zip(FIELDS,['ethereum',token,address,iso(ts),integer(l['blockNumber']),l['transactionHash'],integer(l['logIndex']),'block',sig,wallet,destroyed,PROVIDER])))
+                rows.append(dict(zip(FIELDS,['ethereum',token,address,iso(ts),integer(l['blockNumber']),l['transactionHash'],integer('0x0' if PROVIDER=='routescan' and l['logIndex']=='0x' else l['logIndex']),'block',sig,wallet,destroyed,PROVIDER])))
     return rows
 def eth_rpc_events(token,address,start,end,out):
     rpc=RPC('ethereum')
