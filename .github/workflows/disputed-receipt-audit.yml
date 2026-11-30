@@ -1,0 +1,32 @@
+name: Targeted disputed receipt audit
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/disputed-receipt-audit.yml'
+      - 'research/01-stablecoin-freezes/audit_disputed_receipts.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download only three disputed artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p audit-input
+          for id in 15322384964 15322438026 15322513072; do
+            gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/$id/zip" > "$id.zip"
+            unzip -q "$id.zip" -d "audit-input/$id"
+          done
+      - name: Audit receipts and blocks
+        run: python3 research/01-stablecoin-freezes/audit_disputed_receipts.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: disputed-receipt-audit
+          path: audit-output/
