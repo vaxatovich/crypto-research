@@ -1,0 +1,38 @@
+name: TRON mass historical balance reconstruction
+on:
+  pull_request:
+    branches: [main]
+    paths: ['collectors/mass_tron_balances.py','.github/workflows/mass-tron-balances.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  balance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '46153630034'
+          name: tron-history
+          path: input/tron-history
+      - run: python collectors/mass_tron_balances.py --shard ${{ matrix.shard }} --shards 32
+        env:
+          TRONGRID_API_KEY: ${{ secrets.TRONGRID_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-tron-balances-${{ matrix.shard }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 30
