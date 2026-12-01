@@ -1,0 +1,26 @@
+name: TRON independent empty history pilot
+on:
+  pull_request:
+    branches: [main]
+    paths: ['collectors/tron_independent_empty_pilot.py','.github/workflows/tron-independent-empty-pilot.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '46586116032'
+          name: consolidated-tron-balances
+          path: input
+      - run: python3 collectors/tron_independent_empty_pilot.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tron-independent-empty-pilot
+          path: output/
