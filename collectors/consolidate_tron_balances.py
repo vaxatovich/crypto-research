@@ -14,12 +14,20 @@ def save(name,rows):
  with (OUT/name).open('w',newline='') as f:
   w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 history={}
+origins={}
+duplicates=[]
 for p in Path('input/history').rglob('*.csv'):
  for r in read(p):
   if r.get('event')!='AddedBlackList(address)' or not '2020-01-01'<=r['timestamp_utc'][:10]<'2026-11-01':continue
   k=key(r,'event')
-  if k in history:raise ValueError('duplicate history event')
+  if k in history:
+   duplicates.append({'key':list(k),'first_file':origins[k],'second_file':str(p),'identical':history[k]==r,'first':history[k],'second':r})
+   continue
   history[k]=r
+  origins[k]=str(p)
+(OUT/'history_duplicate_audit.json').write_text(json.dumps(duplicates,indent=2))
+if any(not d['identical'] for d in duplicates):raise ValueError('conflicting history duplicates; see audit artifact')
+print('Identical history duplicate rows:',len(duplicates),flush=True)
 assert len(history)==9178,len(history)
 balance={}
 shards=[]
