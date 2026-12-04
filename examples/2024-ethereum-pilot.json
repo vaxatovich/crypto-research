@@ -86,5 +86,15 @@
     "seed_addresses": ["0xae4a7cde7c99fb98b0d5fa414aa40f0300531f43"],
     "seed_transactions": ["0x9312ae377d7ebdf3c7c3a86f80514878deb5df51aad38b6191d55db53e42b7f0"],
     "source_ids": ["Sonne Finance official post-mortem", "CertiK incident analysis", "Optimistic Etherscan"]
+  },
+  {
+    "incident_id": "H-159",
+    "name": "LI.FI",
+    "chain_id": 1,
+    "start_timestamp": 1721131595,
+    "horizon_hours": 72,
+    "seed_addresses": ["0x8b3cb6bf982798fba233bca56749e22eec42dcf3"],
+    "seed_transactions": ["0xd82fe84e63b1aa52e1ce540582ee0895ba4a71ec5e7a632a3faa1aff3e763873"],
+    "source_ids": ["LI.FI official security incident report", "MetaSleuth fund-flow analysis", "Etherscan"]
   }
 ]
