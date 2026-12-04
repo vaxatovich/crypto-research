@@ -1,0 +1,36 @@
+name: TRON balance reconstruction pilot
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'collectors/reconstruct_tron_balances.py'
+      - '.github/workflows/balance-reconstruction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: tron-history
+          path: input/tron-history
+          run-id: '46153630034'
+          github-token: ${{ github.token }}
+      - run: python collectors/reconstruct_tron_balances.py
+        env:
+          TRONGRID_API_KEY: ${{ secrets.TRONGRID_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tron-balance-reconstruction
+          path: output/reconstruction/
+          if-no-files-found: warn
+          retention-days: 30
