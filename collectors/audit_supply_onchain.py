@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 UTC=datetime.timezone.utc
 CHAINS={
- "ethereum": (["https://ethereum-rpc.publicnode.com","https://eth.drpc.org","https://rpc.flashbots.net"], {"USDT":"0xdAC17F958D2ee523a2206206994597C13D831ec7","USDC":"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"}),
+ "ethereum": (["https://ethereum-rpc.publicnode.com","https://eth.drpc.org","https://rpc.flashbots.net","https://mainnet.gateway.tenderly.co","https://1rpc.io/eth"], {"USDT":"0xdAC17F958D2ee523a2206206994597C13D831ec7","USDC":"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"}),
  "tron": (["https://tron-evm-rpc.publicnode.com","https://api.trongrid.io/jsonrpc"], {"USDT":"0xa614f803B6FD780986A42c78Ec9c7f77e6DeD13C"})
 }
 def rpc(url,method,params):
@@ -32,7 +32,14 @@ def anchor(task):
         try:
             expected=1 if chain=="ethereum" else 728126428
             if int(rpc(url,"eth_chainId",[]),16)!=expected: raise ValueError("wrong chain")
-            block,h=block_at(url,ts)
+            if chain=="ethereum":
+                block={"2020-01-31":9393153,"2022-12-31":16308189,"2025-06-30":22820673,"2025-07-31":23042513,"2026-10-31":26316188}[day]
+                b=rpc(url,"eth_getBlockByNumber",[hex(block),False])
+                nxt=rpc(url,"eth_getBlockByNumber",[hex(block+1),False])
+                if not int(b["timestamp"],16)<=ts<int(nxt["timestamp"],16): raise ValueError("invalid pinned boundary")
+                h=b["hash"]
+            else:
+                block,h=block_at(url,ts)
             for token,address in tokens.items():
                 try:
                     raw=rpc(url,"eth_call",[{"to":address,"data":"0x18160ddd"},hex(block)])
@@ -44,7 +51,7 @@ def anchor(task):
 if __name__=="__main__":
     # Small fixed pilot spanning early history, the July 2025 cohort and the endpoint.
     days=["2020-01-31","2022-12-31","2025-06-30","2025-07-31","2026-10-31"]
-    tasks=[(c,d) for c in CHAINS for d in days]
+    tasks=[("ethereum",d) for d in days]
     p=Path("output/supply-independent");p.mkdir(parents=True,exist_ok=True)
     with ThreadPoolExecutor(max_workers=4) as ex:
         for i,row in enumerate(ex.map(anchor,tasks)):
