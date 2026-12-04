@@ -1,0 +1,5 @@
+# July 12 TRON cohort audit (2026-12-04)
+
+Source: [consolidation artifact 15456853370](https://github.com/vaxatovich/crypto-research/actions/runs/46586116032/artifacts/15456853370), balances_consolidated.csv. Local CSV analysis: 790 freeze events on 2025-07-12 UTC, 790 distinct wallets, blocks 73880755–73882886. Of these, 679 empty_history_unverified and 111 candidate_ledger_reconciled. No other freeze rows in the 9178-row dataset share these 790 wallets. The 111 candidates are a useful same-day positive control for independent transfer-index checks. Empty history and zero snapshot do not prove zero historical balance.
+
+Overall 8150/9178 candidates; ceil(0.95*9178)=8720, deficit 570. Confirming all 679 would yield 8829/9178 (96.2%) candidate coverage, not independently verified exact-state coverage. Prioritize independent full transfer histories and receipt checks for this cohort, including positive controls, issuer mutations and same-block ordering. No causal attribution to GENIUS Act. No new on-chain balances verified in this audit.
