@@ -1,0 +1,63 @@
+name: Ethereum mass historical balances
+on:
+  pull_request:
+    branches: [main]
+    paths: ['collectors/mass_ethereum_balances.py','.github/workflows/mass-ethereum-balances.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  balance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {token: USDT, year: 2020, expected: 232, run: '46227585031', artifact: 'ethereum-history-USDT-2020'}
+          - {token: USDT, year: 2021, expected: 312, run: '46293217110', artifact: 'ethereum-canonical-repair-USDT-2021'}
+          - {token: USDT, year: 2022, expected: 250, run: '46227585031', artifact: 'ethereum-history-USDT-2022'}
+          - {token: USDT, year: 2023, expected: 440, run: '46293217110', artifact: 'ethereum-canonical-repair-USDT-2023'}
+          - {token: USDT, year: 2024, expected: 755, run: '46293217110', artifact: 'ethereum-canonical-repair-USDT-2024'}
+          - {token: USDT, year: 2025, expected: 657, run: '46293217110', artifact: 'ethereum-canonical-repair-USDT-2025'}
+          - {token: USDT, year: 2026, expected: 533, run: '46293217110', artifact: 'ethereum-canonical-repair-USDT-2026'}
+          - {token: USDC, year: 2020, expected: 1, run: '46227585031', artifact: 'ethereum-history-USDC-2020'}
+          - {token: USDC, year: 2021, expected: 24, run: '46227585031', artifact: 'ethereum-history-USDC-2021'}
+          - {token: USDC, year: 2022, expected: 126, run: '46293217110', artifact: 'ethereum-canonical-repair-USDC-2022'}
+          - {token: USDC, year: 2023, expected: 60, run: '46293217110', artifact: 'ethereum-canonical-repair-USDC-2023'}
+          - {token: USDC, year: 2024, expected: 54, run: '46293217110', artifact: 'ethereum-canonical-repair-USDC-2024'}
+          - {token: USDC, year: 2025, expected: 215, run: '46293217110', artifact: 'ethereum-canonical-repair-USDC-2025'}
+          - {token: USDC, year: 2026, expected: 450, run: '46293217110', artifact: 'ethereum-canonical-repair-USDC-2026'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.run }}
+          name: ${{ matrix.artifact }}
+          path: input/year
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '46464005975'
+          name: targeted-ethereum-reconciliation
+          path: input/targeted
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '46367859701'
+          name: disputed-receipt-audit
+          path: input/disputed
+      - run: python collectors/mass_ethereum_balances.py --token ${{ matrix.token }} --year ${{ matrix.year }} --expected ${{ matrix.expected }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-balances-${{ matrix.token }}-${{ matrix.year }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 30
