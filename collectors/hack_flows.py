@@ -37,8 +37,16 @@ def main(argv=None):
     parser.add_argument("--discover-address-history", action="store_true", help="expand outgoing transactions from verified seed addresses with Blockscout")
     parser.add_argument("--max-transactions", type=int, default=500)
     parser.add_argument("--debug-traces", action="store_true", help="request slow debug_traceTransaction call trees when the provider supports them")
+    parser.add_argument("--workers", type=int, default=4, help="parallel RPC workers (default: 4)")
+    parser.add_argument("--incident-id", action="append", help="process only selected incident IDs; repeat for several")
     args = parser.parse_args(argv)
     incidents = [Incident.from_dict(value) for value in load_json(args.incidents)]
+    if args.incident_id:
+        selected = set(args.incident_id)
+        incidents = [incident for incident in incidents if incident.incident_id in selected]
+        missing = selected - {incident.incident_id for incident in incidents}
+        if missing:
+            raise ValueError(f"incident IDs not found: {', '.join(sorted(missing))}")
     labels = load_json(args.labels) if args.labels else {}
     failed = False
     for incident in incidents:
@@ -50,7 +58,7 @@ def main(argv=None):
             if not base:
                 raise ValueError(f"no Blockscout endpoint configured for chain {incident.chain_id}")
             history = BlockscoutExplorer(base, rpc)
-        observations, edges, manifest = EVMIncidentTracer(rpc, ProtocolRegistry(labels), history, args.max_transactions, args.debug_traces).trace(incident)
+        observations, edges, manifest = EVMIncidentTracer(rpc, ProtocolRegistry(labels), history, args.max_transactions, args.debug_traces, args.workers).trace(incident)
         write_results(args.out, incident, observations, edges, manifest)
         print(json.dumps(manifest, ensure_ascii=False))
         failed |= manifest["status"] == "partial"

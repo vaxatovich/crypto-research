@@ -1,4 +1,5 @@
 import json
+import threading
 import time
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -54,7 +55,7 @@ class CachedRPC:
                 self.last_host = host
                 if cache:
                     path.parent.mkdir(parents=True, exist_ok=True)
-                    temporary = path.with_suffix(".tmp")
+                    temporary = path.with_suffix(f".{threading.get_ident()}.tmp")
                     temporary.write_text(json.dumps({"provider": host, "method": method, "params": params, "result": result}))
                     temporary.replace(path)
                 return result

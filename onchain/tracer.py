@@ -1,5 +1,6 @@
 import csv
 import json
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
 
@@ -25,18 +26,57 @@ class EVMIncidentTracer:
     adapter or by additional verified seed transactions.
     """
 
-    def __init__(self, rpc, registry: ProtocolRegistry | None = None, history=None, max_transactions: int = 500, use_debug_traces: bool = False):
+    def __init__(self, rpc, registry: ProtocolRegistry | None = None, history=None, max_transactions: int = 500, use_debug_traces: bool = False, workers: int = 4):
         self.rpc = rpc
         self.registry = registry or ProtocolRegistry()
         self.history = history
         self.max_transactions = max_transactions
         self.use_debug_traces = use_debug_traces
+        self.workers = max(1, workers)
+
+    def _process_transaction(self, incident: Incident, tx_hash: str):
+        transaction = self.rpc.transaction(tx_hash)
+        receipt = self.rpc.receipt(tx_hash)
+        block_number = integer(receipt["blockNumber"])
+        block = self.rpc.block(block_number)
+        timestamp = integer(block["timestamp"])
+        if not incident.start_timestamp <= timestamp <= incident.end_timestamp:
+            return [], [], {"transaction_hash": tx_hash, "reason": "outside_horizon", "timestamp": timestamp}
+        edges = [{
+            "incident_id": incident.incident_id,
+            "chain_id": incident.chain_id,
+            "transaction_hash": tx_hash,
+            "block_number": block_number,
+            "timestamp": timestamp,
+            "from": transaction.get("from", "").lower(),
+            "to": (transaction.get("to") or "").lower() or None,
+            "asset": "native",
+            "amount_raw": integer(transaction.get("value", "0x0")),
+            "edge_type": "transaction",
+        }]
+        observations = self._classify_receipt(incident, tx_hash, receipt, block_number, timestamp)
+        trace = self.rpc.call_trace(tx_hash) if self.use_debug_traces else None
+        if trace:
+            observations.extend(self._classify_trace(incident, tx_hash, trace, block_number, timestamp))
+            for call in flatten_calls(trace):
+                edges.append({
+                    "incident_id": incident.incident_id,
+                    "chain_id": incident.chain_id,
+                    "transaction_hash": tx_hash,
+                    "block_number": block_number,
+                    "timestamp": timestamp,
+                    "from": (call.get("from") or "").lower() or None,
+                    "to": (call.get("to") or "").lower() or None,
+                    "asset": "native",
+                    "amount_raw": integer(call.get("value", "0x0")),
+                    "edge_type": "internal_call",
+                })
+        return observations, edges, None
 
     def trace(self, incident: Incident) -> tuple[list[Observation], list[dict], dict]:
         observations: list[Observation] = []
         edges: list[dict] = []
         failures: list[dict] = []
-        blocks: dict[int, dict] = {}
         tx_hashes = list(incident.seed_transactions)
         discovered_addresses = set(incident.seed_addresses)
         seed_blocks: list[int] = []
@@ -58,47 +98,18 @@ class EVMIncidentTracer:
         if len(tx_hashes) > self.max_transactions:
             failures.append({"reason": "transaction_limit", "discovered": len(tx_hashes), "limit": self.max_transactions})
             tx_hashes = tx_hashes[: self.max_transactions]
-        for tx_hash in tx_hashes:
+        def process(tx_hash):
             try:
-                transaction = self.rpc.transaction(tx_hash)
-                receipt = self.rpc.receipt(tx_hash)
-                block_number = integer(receipt["blockNumber"])
-                block = blocks.setdefault(block_number, self.rpc.block(block_number))
-                timestamp = integer(block["timestamp"])
-                if not incident.start_timestamp <= timestamp <= incident.end_timestamp:
-                    failures.append({"transaction_hash": tx_hash, "reason": "outside_horizon", "timestamp": timestamp})
-                    continue
-                edges.append({
-                    "incident_id": incident.incident_id,
-                    "chain_id": incident.chain_id,
-                    "transaction_hash": tx_hash,
-                    "block_number": block_number,
-                    "timestamp": timestamp,
-                    "from": transaction.get("from", "").lower(),
-                    "to": (transaction.get("to") or "").lower() or None,
-                    "asset": "native",
-                    "amount_raw": integer(transaction.get("value", "0x0")),
-                    "edge_type": "transaction",
-                })
-                observations.extend(self._classify_receipt(incident, tx_hash, receipt, block_number, timestamp))
-                trace = self.rpc.call_trace(tx_hash) if self.use_debug_traces else None
-                if trace:
-                    observations.extend(self._classify_trace(incident, tx_hash, trace, block_number, timestamp))
-                    for call in flatten_calls(trace):
-                        edges.append({
-                            "incident_id": incident.incident_id,
-                            "chain_id": incident.chain_id,
-                            "transaction_hash": tx_hash,
-                            "block_number": block_number,
-                            "timestamp": timestamp,
-                            "from": (call.get("from") or "").lower() or None,
-                            "to": (call.get("to") or "").lower() or None,
-                            "asset": "native",
-                            "amount_raw": integer(call.get("value", "0x0")),
-                            "edge_type": "internal_call",
-                        })
+                return self._process_transaction(incident, tx_hash)
             except Exception as exc:
-                failures.append({"transaction_hash": tx_hash, "reason": type(exc).__name__, "message": str(exc)})
+                return [], [], {"transaction_hash": tx_hash, "reason": type(exc).__name__, "message": str(exc)}
+
+        with ThreadPoolExecutor(max_workers=self.workers) as executor:
+            for found, found_edges, failure in executor.map(process, tx_hashes):
+                observations.extend(found)
+                edges.extend(found_edges)
+                if failure:
+                    failures.append(failure)
         unique = {}
         for item in observations:
             key = (item.transaction_hash, item.category, item.service, item.evidence_type, item.contract, item.selector_or_topic)
@@ -110,6 +121,7 @@ class EVMIncidentTracer:
             "verified_actor_address_count": len(discovered_addresses),
             "discovered_transaction_count": len(tx_hashes),
             "processed_transaction_count": len({edge["transaction_hash"] for edge in edges}),
+            "workers": self.workers,
             "observation_count": len(unique),
             "edge_count": len(edges),
             "failures": failures,
