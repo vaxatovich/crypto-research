@@ -50,7 +50,10 @@ class BlockscoutExplorer:
     def _v2_transactions(self, address: str, start_timestamp: int, end_timestamp: int) -> list[str]:
         """Use Blockscout's current API, which has a separate rate limit."""
         endpoint = f"{self.base_url}/api/v2/addresses/{address}/transactions"
-        params: dict = {}
+        # Ask Blockscout for outgoing transactions only. Without this filter an
+        # attacker address may receive years of spam transfers, forcing needless
+        # pagination before the incident window is reached.
+        params: dict = {"filter": "from"}
         hashes: dict[str, int] = {}
         for _ in range(100):
             query = f"?{urlencode(params)}" if params else ""

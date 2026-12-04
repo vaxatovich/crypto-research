@@ -1,7 +1,10 @@
 import json
 import unittest
+from io import BytesIO
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
+from onchain.explorer import BlockscoutExplorer
 from onchain.models import Incident
 from onchain.protocols import ProtocolRegistry, signature_hash
 from onchain.tracer import EVMIncidentTracer, write_results
@@ -78,6 +81,21 @@ class HackFlowTests(unittest.TestCase):
     def test_invalid_hash_rejected(self):
         with self.assertRaises(ValueError):
             Incident("bad", 1, 1, seed_transactions=("0x12",))
+
+    def test_blockscout_requests_outgoing_only_and_orders_by_time(self):
+        newer = "0x" + "3" * 64
+        older = "0x" + "4" * 64
+        response = {
+            "items": [
+                {"hash": newer, "timestamp": "2024-03-28T13:00:00Z", "from": {"hash": ADDRESS}},
+                {"hash": older, "timestamp": "2024-03-28T12:00:00Z", "from": {"hash": ADDRESS}},
+            ],
+            "next_page_params": None,
+        }
+        with patch("onchain.explorer.urlopen", return_value=BytesIO(json.dumps(response).encode())) as request:
+            hashes = BlockscoutExplorer("https://example.invalid", FakeRPC())._v2_transactions(ADDRESS, 1711620000, 1711640000)
+        self.assertIn("filter=from", request.call_args.args[0].full_url)
+        self.assertEqual(hashes, [older, newer])
 
 
 if __name__ == "__main__":
