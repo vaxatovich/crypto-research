@@ -1,0 +1,37 @@
+name: TRON full transfer ledger probe
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'collectors/probe_tron_ledger.py'
+      - '.github/workflows/balance-ledger-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: tron-history
+          path: input/tron-history
+          run-id: '46153630034'
+          github-token: ${{ github.token }}
+      - run: python collectors/probe_tron_ledger.py
+        env:
+          TRONGRID_API_KEY: ${{ secrets.TRONGRID_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tron-ledger-probe
+          path: output/ledger_probe/
+          if-no-files-found: warn
+          retention-days: 30
