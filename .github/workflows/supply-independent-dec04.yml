@@ -1,0 +1,29 @@
+name: Independent supply pilot
+on:
+  push:
+    branches:
+      - research/supply-independent-dec04
+    paths:
+      - '.github/workflows/supply-independent-dec04.yml'
+      - 'collectors/audit_supply_onchain.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile collectors/audit_supply_onchain.py
+      - run: python collectors/audit_supply_onchain.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-supply-pilot
+          path: output/supply-independent/
+          if-no-files-found: error
+          retention-days: 30
