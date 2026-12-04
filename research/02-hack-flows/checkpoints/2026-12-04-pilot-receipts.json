@@ -70,18 +70,32 @@
           100,
           "400",
           null
+        ],
+        [
+          "H-137",
+          110,
+          "400",
+          null
+        ],
+        [
+          "H-137",
+          120,
+          "400",
+          null
         ]
       ],
       "obtained": {
         "H-137": 0
-      }
+      },
+      "outcome": "Batch requests returned HTTP 400 without Retry-After. Single requests succeeded in the same run."
     },
     {
       "source": "https://ethereum-rpc.publicnode.com",
       "errors": [],
       "obtained": {
         "H-137": 0
-      }
+      },
+      "outcome": "Batch requests yielded no matching receipts before collection was halted."
     },
     {
       "source": "https://mainnet.optimism.io",
@@ -95,7 +109,8 @@
       "errors": [],
       "obtained": {
         "H-137": 6,
-        "H-143": 1
+        "H-143": 6,
+        "H-145": 6
       }
     }
   ],
@@ -377,11 +392,11 @@
           []
         ]
       ],
-      "scope_note": "Counts describe this checkpoint only. Earlier 30-transaction results remain separately recorded; missing hashes here refer to this checkpoint."
+      "scope_note": "Six single-request spot checks at chronological positions 31–36 in the saved queue. The earlier 30-transaction results are separately recorded. Missing hashes are relative to this checkpoint."
     },
     "H-143": {
       "expected": 101,
-      "validated": 1,
+      "validated": 6,
       "missing": [
         "0x2606d459a50ca4920722a111745c2eeced1d8a01ff25ee762e22d5d4b1595739",
         "0xc7c2efde1096f5cfcc938e4379dc7586aa1de7295ad881a4faf373d203d478cb",
@@ -413,11 +428,6 @@
         "0x4eb093c25d111efa1e8b7f6dc32cc47573c4651b6ea2e30d74bf2449c796692f",
         "0xe182a4c7e245c70d8360e7ac9085f41f03d7d0b297d68c5cb0d022e5dead40d2",
         "0xe105fc4842b2aa5507b087c6deb4b3328d06ec43e3eb7fce54d51b9d1b7b8f3e",
-        "0xabd097b29b773b4e7314d0acd2e5a39f032596921873ad61e681f73c2f8e6c26",
-        "0x51988f56315afb8417c48948092fb6c6b1007b52aac98e71b21010ddeafea95c",
-        "0xc11047eaba745e63deb723cf84a4896b1d6e1443e600e6ba2b9dce7c5376cc38",
-        "0x108a52c403fe206bafb34ce1880138f22591f82b0f45c6c77de7c8787dc6a834",
-        "0xf336ff5c7465893a87c79ac514abe2e3fac1b3e06cbe185c00ea6af18d4e7a84",
         "0xb69834af061462c9f7fff9521c2410d952ca57de12e1b01f5533f333a641dc91",
         "0x9edb3c12cd3d3352ec56c8222aaa51bbec3e47b693deb9ffa3bcd0a0060a420c",
         "0x0a92e83112a06fb63e26154c201913bd66c2a437c01565d76edef651c3de2494",
@@ -486,7 +496,7 @@
       ],
       "provider_conflicts": [],
       "deduplicated_observations": {
-        "Uniswap V2-compatible": 2
+        "Uniswap V2-compatible": 6
       },
       "receipt_fields": [
         "hash",
@@ -539,13 +549,106 @@
               "data": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014249ce2cfdf22702000000000000000000000000000000000000000000000a0d14f67718afc895ad0000000000000000000000000000000000000000000000000000000000000000"
             }
           ]
+        ],
+        [
+          "0xabd097b29b773b4e7314d0acd2e5a39f032596921873ad61e681f73c2f8e6c26",
+          "https://eth.drpc.org",
+          "2024-04-19T07:37:11.000000Z",
+          19688041,
+          "0x01295d3fc25b3ca019b57675a93664f3644d0bcfd77b2135a24024efe27cd509",
+          "0x0",
+          0,
+          []
+        ],
+        [
+          "0x51988f56315afb8417c48948092fb6c6b1007b52aac98e71b21010ddeafea95c",
+          "https://eth.drpc.org",
+          "2024-04-19T07:37:47.000000Z",
+          19688044,
+          "0xf1a8bc71c6feb5492c23f500fe8e36dce811cb3e10654ae421c97c7dfb308cbb",
+          "0x1",
+          17,
+          [
+            {
+              "logIndex": "0x6e",
+              "address": "0xc98936de9640d6bfc24f82de1cf0f8cd9f5b388d",
+              "topics": [
+                "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+                "0x0000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d",
+                "0x0000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d"
+              ],
+              "data": "0x0000000000000000000000000000000000000000000015751b7edcb366402611000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d30830b27cb8701"
+            }
+          ]
+        ],
+        [
+          "0xc11047eaba745e63deb723cf84a4896b1d6e1443e600e6ba2b9dce7c5376cc38",
+          "https://eth.drpc.org",
+          "2024-04-19T07:38:23.000000Z",
+          19688047,
+          "0x1e61f1ce38bbafe6dc45373edff22dcbfe3434822331f0f5915230093e5d569e",
+          "0x1",
+          11,
+          [
+            {
+              "logIndex": "0xc",
+              "address": "0xc98936de9640d6bfc24f82de1cf0f8cd9f5b388d",
+              "topics": [
+                "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+                "0x0000000000000000000000003fc91a3afd70395cd496c647d5a6cc9d4b2b7fad",
+                "0x000000000000000000000000a478c2975ab1ea89e8196811f51a7b7ade33eb11"
+              ],
+              "data": "0x00000000000000000000000000000000000000000001dec90e3bc4973b200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010decf369b0f96c8c"
+            },
+            {
+              "logIndex": "0xf",
+              "address": "0xa478c2975ab1ea89e8196811f51a7b7ade33eb11",
+              "topics": [
+                "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+                "0x0000000000000000000000003fc91a3afd70395cd496c647d5a6cc9d4b2b7fad",
+                "0x0000000000000000000000003fc91a3afd70395cd496c647d5a6cc9d4b2b7fad"
+              ],
+              "data": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010decf369b0f96c8c000000000000000000000000000000000000000000000a0d14f8763d616827c50000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        ],
+        [
+          "0x108a52c403fe206bafb34ce1880138f22591f82b0f45c6c77de7c8787dc6a834",
+          "https://eth.drpc.org",
+          "2024-04-19T07:38:59.000000Z",
+          19688050,
+          "0xd6c6a6bd993748e0c30e47815776f8c8bde7f08a794d72c011c788e6ee57a84b",
+          "0x1",
+          17,
+          [
+            {
+              "logIndex": "0x1f",
+              "address": "0xc98936de9640d6bfc24f82de1cf0f8cd9f5b388d",
+              "topics": [
+                "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+                "0x0000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d",
+                "0x0000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d"
+              ],
+              "data": "0x00000000000000000000000000000000000000000000155ef9a18612554a4371000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b136c7c4cccb670"
+            }
+          ]
+        ],
+        [
+          "0xf336ff5c7465893a87c79ac514abe2e3fac1b3e06cbe185c00ea6af18d4e7a84",
+          "https://eth.drpc.org",
+          "2024-04-19T07:41:47.000000Z",
+          19688064,
+          "0x75cd7a1e0987b0745dc52e711f1179444074ae37804439175bdf55b822bbb816",
+          "0x1",
+          2,
+          []
         ]
       ],
-      "scope_note": "Counts describe this checkpoint only. Earlier 30-transaction results remain separately recorded; missing hashes here refer to this checkpoint."
+      "scope_note": "Six single-request spot checks at chronological positions 31–36 in the saved queue. The earlier 30-transaction results are separately recorded. Missing hashes are relative to this checkpoint."
     },
     "H-145": {
       "expected": 97,
-      "validated": 0,
+      "validated": 6,
       "missing": [
         "0x56e09abb35ff12271fdb38ff8a23e4d4a7396844426a94c4d3af2e8b7a0a2813",
         "0x5f348e5d7802bdfcb5e3b7515d8d0a50c6a1067cf2fe6633334abce4bc2ee8f0",
@@ -577,12 +680,6 @@
         "0xe5e4076cd26eb5f62f8078547fe214806c51c23920297565061f974d075983ff",
         "0x4de6c5fed29a7d7ed110ff69acb70e5bf319830101bf835cb6513f3d2eeb4fec",
         "0xea1f286864e0830ba4eabbb7556f5fe5c5450f0c7a71ae5947ee92d1c38a2e23",
-        "0x05d0c0d07af20290c1d9430fbc6e93d7fac7023e607341e31e223ac36060f574",
-        "0x55f42095c20bf71ed5c5f925b59492211491e8f14f1cf2cd6c5cde48383ed3e7",
-        "0xb95245b12e60cabd96add298a4c57377deef0371277e9698c566c1fd30a12add",
-        "0x76002877c7d6d13a6f4fbc9ac0a2b5424162145daa806c95abc0198ed505a098",
-        "0xeb87094882f2cfc6bcce5bf5a01e7090388741670d4621e357ac65f853101679",
-        "0x4035999ca90fe1417a5296524ce24a06742f30beeb10d1727dadf7fb9030e199",
         "0xee1c85c68d91815263109acca19373b7591bc390fd848b5f0faa8f2edb44d954",
         "0x30db581ecf33ca901216de3693a87e5c7df127c7214e2739a5b2e25e373199d7",
         "0x41a19f1599bc37dc0b514bb749fb7db5f24711d066c2db035723a87d863e5168",
@@ -646,7 +743,10 @@
         "0x2987aba49ddbb02cec783115a69d0994e4133527c46872ba3b18a8fcf6cc0269"
       ],
       "provider_conflicts": [],
-      "deduplicated_observations": {},
+      "deduplicated_observations": {
+        "Balancer V2-compatible": 3,
+        "Uniswap V3-compatible": 1
+      },
       "receipt_fields": [
         "hash",
         "source",
@@ -657,8 +757,137 @@
         "log_count",
         "matching_logs"
       ],
-      "receipts": [],
-      "scope_note": "Counts describe this checkpoint only. Earlier 30-transaction results remain separately recorded; missing hashes here refer to this checkpoint."
+      "receipts": [
+        [
+          "0x05d0c0d07af20290c1d9430fbc6e93d7fac7023e607341e31e223ac36060f574",
+          "https://eth.drpc.org",
+          "2024-09-03T19:26:23.000000Z",
+          20672134,
+          "0x2c59a002d03c4723debbb1e823e720aa11db8dd7b8643d35b7bb7e8cdabad096",
+          "0x1",
+          17,
+          [
+            {
+              "logIndex": "0x39",
+              "address": "0xba12222222228d8ba445958a75a0704d566bf2c8",
+              "topics": [
+                "0x2170c741c41531aec20e7c107c24eecfdd15e69c9bb0a8dd37b1840b9e0b207b",
+                "0xf1bbc5d95cd5ae25af9916b8a193748572050eb00000000000000000000006bc",
+                "0x000000000000000000000000e1b4d34e8754600962cd944b535180bd758e6c2e",
+                "0x000000000000000000000000a1290d69c65a6fe4df752f95823fae25cb99e5a7"
+              ],
+              "data": "0x0000000000000000000000000000000000000000000000056bc75e2d631000000000000000000000000000000000000000000000000000051c0e0f44aad1915f"
+            },
+            {
+              "logIndex": "0x3a",
+              "address": "0xba12222222228d8ba445958a75a0704d566bf2c8",
+              "topics": [
+                "0x2170c741c41531aec20e7c107c24eecfdd15e69c9bb0a8dd37b1840b9e0b207b",
+                "0x58aadfb1afac0ad7fca1148f3cde6aedf5236b6d00000000000000000000067f",
+                "0x000000000000000000000000a1290d69c65a6fe4df752f95823fae25cb99e5a7",
+                "0x000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+              ],
+              "data": "0x0000000000000000000000000000000000000000000000051c0e0f44aad1915f0000000000000000000000000000000000000000000000053817c33ea67e2570"
+            }
+          ]
+        ],
+        [
+          "0x55f42095c20bf71ed5c5f925b59492211491e8f14f1cf2cd6c5cde48383ed3e7",
+          "https://eth.drpc.org",
+          "2024-09-03T19:27:23.000000Z",
+          20672139,
+          "0x35ccdb361c41809d96a8f0fe73656f9c8e03753fe1f34a44235d599e41ba12b0",
+          "0x1",
+          1,
+          []
+        ],
+        [
+          "0xb95245b12e60cabd96add298a4c57377deef0371277e9698c566c1fd30a12add",
+          "https://eth.drpc.org",
+          "2024-09-03T19:28:23.000000Z",
+          20672144,
+          "0x9ff229d86bdaf8657b3778bf721884b4ff7d538f2d6d6339a3f05f9a5ac73926",
+          "0x1",
+          16,
+          [
+            {
+              "logIndex": "0x1a",
+              "address": "0xba12222222228d8ba445958a75a0704d566bf2c8",
+              "topics": [
+                "0x2170c741c41531aec20e7c107c24eecfdd15e69c9bb0a8dd37b1840b9e0b207b",
+                "0xf1bbc5d95cd5ae25af9916b8a193748572050eb00000000000000000000006bc",
+                "0x000000000000000000000000e1b4d34e8754600962cd944b535180bd758e6c2e",
+                "0x000000000000000000000000a1290d69c65a6fe4df752f95823fae25cb99e5a7"
+              ],
+              "data": "0x0000000000000000000000000000000000000000000000056bc75e2d63100000000000000000000000000000000000000000000000000004c0d6a1cfbc4f15d0"
+            },
+            {
+              "logIndex": "0x21",
+              "address": "0x059615ebf32c946aaab3d44491f78e4f8e97e1d3",
+              "topics": [
+                "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+                "0x000000000000000000000000e592427a0aece92de3edee1f18e0157c05861564",
+                "0x000000000000000000000000a600910b670804230e00a100000d28000ae005c0"
+              ],
+              "data": "0x000000000000000000000000000000000000000000000004c0d6a1cfbc4f15d0fffffffffffffffffffffffffffffffffffffffffffffffb265fac0973e826300000000000000000000000000000000000000001029ebfccd057659821543f62000000000000000000000000000000000000000000003e642befe3d2e82c97f400000000000000000000000000000000000000000000000000000000000000cb"
+            }
+          ]
+        ],
+        [
+          "0x76002877c7d6d13a6f4fbc9ac0a2b5424162145daa806c95abc0198ed505a098",
+          "https://eth.drpc.org",
+          "2024-09-03T19:43:35.000000Z",
+          20672220,
+          "0x0f3b4a1fb4c631e2e8c22f768ce06479e8ef162b84dd617cf3ef364ff993acb7",
+          "0x1",
+          1,
+          []
+        ],
+        [
+          "0xeb87094882f2cfc6bcce5bf5a01e7090388741670d4621e357ac65f853101679",
+          "https://eth.drpc.org",
+          "2024-09-03T19:44:11.000000Z",
+          20672223,
+          "0x7c149f05b39aebbb2b71f3685a96fd4ceef8e60fe4118ce28de687ce85748259",
+          "0x1",
+          14,
+          [
+            {
+              "logIndex": "0x9a",
+              "address": "0xba12222222228d8ba445958a75a0704d566bf2c8",
+              "topics": [
+                "0x2170c741c41531aec20e7c107c24eecfdd15e69c9bb0a8dd37b1840b9e0b207b",
+                "0xf1bbc5d95cd5ae25af9916b8a193748572050eb00000000000000000000006bc",
+                "0x000000000000000000000000e1b4d34e8754600962cd944b535180bd758e6c2e",
+                "0x000000000000000000000000a1290d69c65a6fe4df752f95823fae25cb99e5a7"
+              ],
+              "data": "0x0000000000000000000000000000000000000000000000056bc75e2d63100000000000000000000000000000000000000000000000000005352c3f0b838d5a7f"
+            },
+            {
+              "logIndex": "0x9e",
+              "address": "0xba12222222228d8ba445958a75a0704d566bf2c8",
+              "topics": [
+                "0x2170c741c41531aec20e7c107c24eecfdd15e69c9bb0a8dd37b1840b9e0b207b",
+                "0x58aadfb1afac0ad7fca1148f3cde6aedf5236b6d00000000000000000000067f",
+                "0x000000000000000000000000a1290d69c65a6fe4df752f95823fae25cb99e5a7",
+                "0x000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+              ],
+              "data": "0x000000000000000000000000000000000000000000000005352c3f0b838d5a7f00000000000000000000000000000000000000000000000551e9f2f47f34185b"
+            }
+          ]
+        ],
+        [
+          "0x4035999ca90fe1417a5296524ce24a06742f30beeb10d1727dadf7fb9030e199",
+          "https://eth.drpc.org",
+          "2024-09-03T19:44:47.000000Z",
+          20672226,
+          "0xf67ec2a2e5ce67c9c3f93bf24849edc302826f9b9f146fbcbc9a6b6d58f5c5c3",
+          "0x1",
+          1,
+          []
+        ]
+      ],
+      "scope_note": "Six single-request spot checks at chronological positions 31–36 in the saved queue. The earlier 30-transaction results are separately recorded. Missing hashes are relative to this checkpoint."
     },
     "H-153": {
       "expected": 69,
@@ -1661,8 +1890,7 @@
       "comparison": {
         "first_30_observations": 9,
         "remaining_39_observations": 3
-      },
-      "scope_note": "All saved queue receipts verified."
+      }
     }
   },
   "remaining": "Missing receipts stay unknown. Internal transfers, cross-chain continuation, traced value and annual denominators remain outside this collection. Radiant and the open seed candidates retain their previous status."
