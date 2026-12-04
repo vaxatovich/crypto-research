@@ -24,36 +24,38 @@ def block_at(url,ts):
     nxt=rpc(url,"eth_getBlockByNumber",[hex(lo+1),False])
     if not int(b["timestamp"],16)<=ts<int(nxt["timestamp"],16): raise ValueError("invalid boundary")
     return lo,b["hash"]
-def anchor(task):
-    chain,day=task;urls,tokens=CHAINS[chain]
+def anchor(day):
+    urls=["https://eth.drpc.org","https://mainnet.gateway.tenderly.co"]
+    tokens=CHAINS["ethereum"][1]
     ts=int(datetime.datetime.fromisoformat(day).replace(tzinfo=UTC).timestamp())+86399
-    out={"chain":chain,"date":day,"observations":[]}
+    out={"chain":"ethereum","date":day,"observations":[]}
+    try:
+        block,h=block_at(urls[0],ts)
+    except Exception as e:
+        out["boundary_error"]=str(e)
+        return out
     for url in urls:
         try:
-            expected=1 if chain=="ethereum" else 728126428
-            if int(rpc(url,"eth_chainId",[]),16)!=expected: raise ValueError("wrong chain")
-            if chain=="ethereum":
-                block={"2020-01-31":9393153,"2022-12-31":16308189,"2025-06-30":22820673,"2025-07-31":23042513,"2026-10-31":26316188}[day]
-                b=rpc(url,"eth_getBlockByNumber",[hex(block),False])
-                nxt=rpc(url,"eth_getBlockByNumber",[hex(block+1),False])
-                if not int(b["timestamp"],16)<=ts<int(nxt["timestamp"],16): raise ValueError("invalid pinned boundary")
-                h=b["hash"]
-            else:
-                block,h=block_at(url,ts)
+            if int(rpc(url,"eth_chainId",[]),16)!=1: raise ValueError("wrong chain")
+            b=rpc(url,"eth_getBlockByNumber",[hex(block),False])
+            nxt=rpc(url,"eth_getBlockByNumber",[hex(block+1),False])
+            t,nt=int(b["timestamp"],16),int(nxt["timestamp"],16)
+            if b["hash"]!=h or not t<=ts<nt: raise ValueError("boundary disagreement")
             for token,address in tokens.items():
                 try:
                     raw=rpc(url,"eth_call",[{"to":address,"data":"0x18160ddd"},hex(block)])
                     if not isinstance(raw,str) or len(raw)!=66: raise ValueError("invalid uint256")
-                    out["observations"].append({"endpoint":url,"token":token,"block":block,"block_hash":h,"raw":raw,"total_supply_atomic":str(int(raw,16)),"status":"candidate"})
+                    out["observations"].append({"endpoint":url,"token":token,"block":block,"block_hash":h,"timestamp":t,"next_timestamp":nt,"raw":raw,"total_supply_atomic":str(int(raw,16)),"status":"candidate"})
                 except Exception as e: out["observations"].append({"endpoint":url,"token":token,"status":"unavailable","error":str(e)})
         except Exception as e: out["observations"].append({"endpoint":url,"status":"unavailable","error":str(e)})
     return out
 if __name__=="__main__":
-    # Small fixed pilot spanning early history, the July 2025 cohort and the endpoint.
-    days=["2020-01-31","2022-12-31","2025-06-30","2025-07-31","2026-10-31"]
-    tasks=[("ethereum",d) for d in days]
+    import calendar
+    skip={"2020-01-31","2022-12-31","2025-06-30","2025-07-31","2026-10-31"}
+    days=[f"{y:04d}-{m:02d}-{calendar.monthrange(y,m)[1]:02d}" for y in range(2020,2027) for m in range(1,13) if (y,m)<=(2026,10)]
+    days=[d for d in days if d not in skip]
     p=Path("output/supply-independent");p.mkdir(parents=True,exist_ok=True)
     with ThreadPoolExecutor(max_workers=4) as ex:
-        for i,row in enumerate(ex.map(anchor,tasks)):
-            (p/f"{i:02d}.json").write_text(json.dumps(row,indent=2))
-    print("Pilot complete; candidate results require archive-state and treasury reconciliation.")
+        for day,row in zip(days,ex.map(anchor,days)):
+            (p/f"{day}.json").write_text(json.dumps(row,indent=2))
+    print("Monthly anchors complete; not daily circulating supply.")
