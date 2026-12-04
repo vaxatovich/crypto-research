@@ -12,16 +12,17 @@ from onchain.tracer import EVMIncidentTracer, write_results
 
 
 DEFAULT_RPC = {
-    1: "https://eth.drpc.org,https://cloudflare-eth.com,https://ethereum-rpc.publicnode.com",
+    1: "https://cloudflare-eth.com,https://eth.drpc.org,https://ethereum-rpc.publicnode.com",
     56: "https://bsc-rpc.publicnode.com",
     137: "https://polygon-bor-rpc.publicnode.com",
-    42161: "https://arbitrum-one-rpc.publicnode.com",
-    10: "https://optimism-rpc.publicnode.com",
+    42161: "https://arb1.arbitrum.io/rpc,https://arbitrum-one-rpc.publicnode.com",
+    10: "https://mainnet.optimism.io,https://optimism.gateway.tenderly.co,https://optimism-rpc.publicnode.com",
     8453: "https://base-rpc.publicnode.com",
 }
 
 BLOCKSCOUT = {
     1: "https://eth.blockscout.com",
+    10: "https://optimism.blockscout.com",
 }
 
 

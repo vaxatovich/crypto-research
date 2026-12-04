@@ -42,5 +42,49 @@
     "seed_addresses": ["0xd151050d43c28690766f50ce9ea8686c5d243a40"],
     "seed_transactions": ["0xc41687511e31f5612b73647c4b39e500e45dbfb2ae66789b7b8705d2336002f8"],
     "source_ids": ["PlayDapp official post-mortem", "Etherscan"]
+  },
+  {
+    "incident_id": "H-143",
+    "name": "Hedgey Finance",
+    "chain_id": 1,
+    "start_timestamp": 1713510407,
+    "horizon_hours": 72,
+    "seed_addresses": ["0xded2b1a426e1b7d415a40bcad44e98f47181dda2"],
+    "seed_transactions": ["0x2606d459a50ca4920722a111745c2eeced1d8a01ff25ee762e22d5d4b1595739"],
+    "source_ids": ["Hedgey official exploit post-mortem", "CUBE3.AI forensic analysis", "Etherscan"]
+  },
+  {
+    "incident_id": "H-145",
+    "name": "Penpie",
+    "chain_id": 1,
+    "start_timestamp": 1725387815,
+    "horizon_hours": 72,
+    "seed_addresses": ["0xc0eb7e6e2b94aa43bdd0c60e645fe915d5c6eb84"],
+    "seed_transactions": [
+      "0x56e09abb35ff12271fdb38ff8a23e4d4a7396844426a94c4d3af2e8b7a0a2813",
+      "0x42b2ec27c732100dd9037c76da415e10329ea41598de453bb0c0c9ea7ce0d8e5",
+      "0x7e7f9548f301d3dd863eac94e6190cb742ab6aa9d7730549ff743bf84cbd21d1"
+    ],
+    "source_ids": ["Penpie official post-mortem", "Beosin incident analysis", "Etherscan"]
+  },
+  {
+    "incident_id": "H-142",
+    "name": "Radiant Capital",
+    "chain_id": 42161,
+    "start_timestamp": 1704221618,
+    "horizon_hours": 72,
+    "seed_addresses": ["0x826d5f4d8084980366f975e10db6c4cf1f9dde6d"],
+    "seed_transactions": ["0x1ce7e9a9e3b6dd3293c9067221ac3260858ce119ecb7ca860eac28b2474c7c9b"],
+    "source_ids": ["Radiant Capital official post-mortem", "Arbiscan"]
+  },
+  {
+    "incident_id": "H-153",
+    "name": "Sonne Finance",
+    "chain_id": 10,
+    "start_timestamp": 1715725095,
+    "horizon_hours": 72,
+    "seed_addresses": ["0xae4a7cde7c99fb98b0d5fa414aa40f0300531f43"],
+    "seed_transactions": ["0x9312ae377d7ebdf3c7c3a86f80514878deb5df51aad38b6191d55db53e42b7f0"],
+    "source_ids": ["Sonne Finance official post-mortem", "CertiK incident analysis", "Optimistic Etherscan"]
   }
 ]
