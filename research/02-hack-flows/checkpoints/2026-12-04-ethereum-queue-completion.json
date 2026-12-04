@@ -1,0 +1,270 @@
+{
+  "prior_commit": "a5c08c65b1a7fc4813436afcc75d3079f55e3537",
+  "source": "https://eth.drpc.org",
+  "method": "eth_getTransactionReceipt; hash and block compared with the deduplicated 72-hour Blockscout outgoing queue. Observation counts deduplicate by transaction, emitter and topic. Coverage applies to saved outgoing receipt queues only.",
+  "receipt_fields": [
+    "utc",
+    "block",
+    "block_hash",
+    "status",
+    "log_count",
+    "matching_logs"
+  ],
+  "cases": {
+    "H-137": {
+      "prior": 73,
+      "queue_size": 204,
+      "receipts": {},
+      "failures": [],
+      "observations": {},
+      "verified": 73,
+      "remaining": 131
+    },
+    "H-143": {
+      "prior": 73,
+      "queue_size": 101,
+      "receipts": {},
+      "failures": [],
+      "observations": {},
+      "verified": 73,
+      "remaining": 28
+    },
+    "H-145": {
+      "prior": 73,
+      "queue_size": 97,
+      "receipts": {
+        "0x1e069f264b839592383953eec55f8f0ffe9641b7cbf27cef214ef97889f8c7dd": [
+          "2024-09-03T18:48:11.000000Z",
+          20671943,
+          "0x1b5317c60e2762af244f3ff3fdc2008cd3ad1b0706e7558647ff49863a718239",
+          "0x1",
+          0,
+          []
+        ],
+        "0xeeeae7a22ffd11785ff5c4f5d5047b6558c7432d0f31ef02a17eee645fcebc45": [
+          "2024-09-03T18:46:11.000000Z",
+          20671933,
+          "0x45218d0f3262af42f189a28e6289ab43079ff325bbeec92ca80d9da509a257f3",
+          "0x1",
+          0,
+          []
+        ],
+        "0x35bc640dffead9ad8c378c9b2142415c88a6c68015fbf41b13c78e2ca5db9059": [
+          "2024-09-03T18:49:35.000000Z",
+          20671950,
+          "0xeb7edf421b6e35cf8219d329437c952b84e63951d89cc68ae39f5dd03d8a9825",
+          "0x1",
+          1,
+          []
+        ],
+        "0x9dc7fc03039f90a3d1a63e5ff37a632c9aa6ed14c581c455f70263cbea9c4126": [
+          "2024-09-03T18:50:11.000000Z",
+          20671953,
+          "0x76baa773a56fb39b18a6c52d155d1daa238e665bbf6827e043cecd7c160aeed1",
+          "0x1",
+          30,
+          [
+            {
+              "logIndex": "0x7d",
+              "address": "0xdc24316b9ae028f1497c275eb9192a3ea0f67022",
+              "topics": [
+                "0x8b3e96f2b889fa771c53c981b40daf005f63f637f1869f707052d15a3dd97140",
+                "0x000000000000000000000000e37e799d5077682fa0a244d46e5649f71457bd09"
+              ],
+              "data": "0x0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000014dc82d13844252ac80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014daf5ea7080c6f6d2"
+            },
+            {
+              "logIndex": "0x7f",
+              "address": "0xba12222222228d8ba445958a75a0704d566bf2c8",
+              "topics": [
+                "0x2170c741c41531aec20e7c107c24eecfdd15e69c9bb0a8dd37b1840b9e0b207b",
+                "0x93d199263632a4ef4bb438f1feb99e57b4b5f0bd0000000000000000000005c2",
+                "0x0000000000000000000000007f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+                "0x000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+              ],
+              "data": "0x0000000000000000000000000000000000000000000000179e0bbd2d413d5da300000000000000000000000000000000000000000000001aeffbb49b7fd89c15"
+            },
+            {
+              "logIndex": "0x86",
+              "address": "0x109830a1aaad605bbf02a9dfa7b0b92ec2fb7daa",
+              "topics": [
+                "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+                "0x000000000000000000000000e37e799d5077682fa0a244d46e5649f71457bd09",
+                "0x000000000000000000000000e37e799d5077682fa0a244d46e5649f71457bd09"
+              ],
+              "data": "0x00000000000000000000000000000000000000000000005e782ef4b504f5768fffffffffffffffffffffffffffffffffffffffffffffff90c5da1e6728254292000000000000000000000000000000000000000115c8d2e0fa6981533e62085700000000000000000000000000000000000000000018fb5b07318819542872a60000000000000000000000000000000000000000000000000000000000000661"
+            }
+          ]
+        ],
+        "0x292f244d607cca21495ba2e08ed7f85aa6a10d86bbf9b887c40301b91eff6a8b": [
+          "2024-09-03T18:45:35.000000Z",
+          20671930,
+          "0x0e73d976d1c9c0adb075579750fcfe8b0b66bf06279a62c2349e6e0fc6f4fda0",
+          "0x1",
+          2,
+          []
+        ],
+        "0xca87f257280e19378dc1890a478514195f068857affacde0b92c851b897dff9e": [
+          "2024-09-03T18:51:35.000000Z",
+          20671960,
+          "0xe8f1e8e9bc0d73e6affa5f1552a6bb290dacce0092f9fe9d6f93d09ec4a5e628",
+          "0x1",
+          23,
+          []
+        ],
+        "0x4518181610a7e37841333eed71bda5f9398129d6f4087f881aa6248b4c548c57": [
+          "2024-09-03T18:38:59.000000Z",
+          20671897,
+          "0x114fe70693fea60bf697623eb44659a6dc3b1be679fcf6579335bd87467821e3",
+          "0x1",
+          0,
+          []
+        ],
+        "0x4faf26203af1e2e5643ff7814e1d6866c17ecc218aea85dbf0434b9043f7beb5": [
+          "2024-09-03T18:44:11.000000Z",
+          20671923,
+          "0xd431aecc773445958828b20302169f4005a08763d11f88f01f87da819aa29a51",
+          "0x1",
+          2,
+          []
+        ],
+        "0x2a8409144c50d92cd1d6b91a87190ea4dca063078c4802aaa449bdfa33ec74ee": [
+          "2024-09-03T18:41:35.000000Z",
+          20671910,
+          "0xdc90f65ad3fa5548300ac0bdb2b979cc521eb35a4b4df8e98b170c7a8cbbb3d5",
+          "0x1",
+          0,
+          []
+        ],
+        "0x663b55a1ee992603f7636ef23ff5cf19d3b261ab81494d06e218c86482df5342": [
+          "2024-09-03T18:42:35.000000Z",
+          20671915,
+          "0x202fc5929aa296a0118cfd6a6a4f2050d7ee6c2bdac6f3d778e0cbba56b180e2",
+          "0x1",
+          113,
+          []
+        ],
+        "0x78295233f6f169996aba7ec2531ebe6372f0c0681faad7044baeb52b8091dd5d": [
+          "2024-09-03T18:39:59.000000Z",
+          20671902,
+          "0x0153c7ba8fd1b454a50291f1f91ee764a625d1466fdacf1b4824d066288fa00a",
+          "0x1",
+          0,
+          []
+        ],
+        "0x7961b0d3382bddff4c777e432902ea0b6940414ec16aa1a1dcebc4ebcbd8f867": [
+          "2024-09-03T18:40:59.000000Z",
+          20671907,
+          "0xd513e907b14a15ba89bc7bd9d39b7a64d03528ad7fea4d618765dd78df4d1850",
+          "0x1",
+          23,
+          []
+        ],
+        "0x24c29a858375c3f7012719ce899be0d8857f62200b592a1d201e316e9e917873": [
+          "2024-09-03T18:31:35.000000Z",
+          20671860,
+          "0xa420950aa1b708afdf9eec55f3c45550028b7fc7107948eb8b8eacef4c5d1bb4",
+          "0x1",
+          0,
+          []
+        ],
+        "0x5096d1bd1c1f89366a1937dcddf2aee0dea71847c377da258d7b93519357dcae": [
+          "2024-09-03T18:33:59.000000Z",
+          20671872,
+          "0x9e40fd947a0135334c1c2bb0b99b9882a901783d5fab395ed687869314603a09",
+          "0x1",
+          0,
+          []
+        ],
+        "0x59a2bc7f899e6e45ceb478b33ae09d6717615c58cc3edd5139d9e3f68c333d1f": [
+          "2024-09-03T18:36:11.000000Z",
+          20671883,
+          "0x80bc1f5a3fe42ef27b4bd95696e6103414304ea6b95e2346ce18d8c702d7d356",
+          "0x1",
+          0,
+          []
+        ],
+        "0xf08672202a25d9157b2695df1f2a3b84d85aa020b74f17321510961e6b3bdb0d": [
+          "2024-09-03T18:32:23.000000Z",
+          20671864,
+          "0xcb4cfd1146502b7afa3d9d6bf4af4e10474420c33c9dd80c12339df93e01e6bd",
+          "0x1",
+          0,
+          []
+        ],
+        "0x7e7f9548f301d3dd863eac94e6190cb742ab6aa9d7730549ff743bf84cbd21d1": [
+          "2024-09-03T18:35:11.000000Z",
+          20671878,
+          "0xe38c736133bf94cb2df7eb4093da7f7a2e211639f56aef7f0b2ec27be3b9760e",
+          "0x1",
+          23,
+          []
+        ],
+        "0x42b2ec27c732100dd9037c76da415e10329ea41598de453bb0c0c9ea7ce0d8e5": [
+          "2024-09-03T18:37:59.000000Z",
+          20671892,
+          "0x3b27035d3278a2780e1e53f6e8898bb297c44fcf9707550e9b46b0d3483d68a8",
+          "0x1",
+          113,
+          []
+        ],
+        "0x188811c37afbd643a5b6f883b9605deaa94b3249a37d8de56636501384e85476": [
+          "2024-09-03T23:14:35.000000Z",
+          20673271,
+          "0x3b1a17d57afdf3af12dbc0e4bbe6fe58ac6142f8c81a57bdf90a1d2fa44e684c",
+          "0x1",
+          4,
+          []
+        ],
+        "0xafcd753dcd40a50866380fc6642fd9e587d8433b08eb00a0a522f87357c36154": [
+          "2024-09-03T20:17:23.000000Z",
+          20672388,
+          "0xd68a557ca93924f32e8df825c2f3eb20c4ccf080749e325076545619510b54a7",
+          "0x1",
+          0,
+          []
+        ],
+        "0xe0d97710c911f9fbc2b70ab610be926056c446774bf42a2d8727e5d71cfde163": [
+          "2024-09-03T23:15:11.000000Z",
+          20673274,
+          "0xf6629eab9c195cd53441795359f3f9081feca9d19d48a83ca50c1f13f2fcba76",
+          "0x1",
+          0,
+          []
+        ],
+        "0xabc34c66a0f37f7aee67d10c0d75e87965817cc77d171569435109da09ee0b36": [
+          "2024-09-04T04:12:23.000000Z",
+          20674748,
+          "0xb5384ce4c0da280b8768d9789016ca0323698b0954e692728bc6e1f8b33dae55",
+          "0x1",
+          4,
+          []
+        ],
+        "0x5f348e5d7802bdfcb5e3b7515d8d0a50c6a1067cf2fe6633334abce4bc2ee8f0": [
+          "2024-09-03T18:27:11.000000Z",
+          20671838,
+          "0x36f8ad36a31b2bf3eceaf1b22cbdf690dd696806def46aa72cdcb58ca523b8e6",
+          "0x1",
+          4,
+          []
+        ],
+        "0x56e09abb35ff12271fdb38ff8a23e4d4a7396844426a94c4d3af2e8b7a0a2813": [
+          "2024-09-03T18:23:35.000000Z",
+          20671820,
+          "0xb89dc1034a0139d3a2738e5d3cefc1b0667d5a5316bdcf9eb2f264d39129dc54",
+          "0x1",
+          223,
+          []
+        ]
+      },
+      "failures": [],
+      "observations": {
+        "Uniswap V3-compatible": 1,
+        "Balancer V2-compatible": 1,
+        "Curve-compatible": 1
+      },
+      "verified": 97,
+      "remaining": 0
+    }
+  }
+}
