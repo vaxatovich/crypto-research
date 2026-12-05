@@ -1,5 +1,5 @@
 """Independent monthly end-of-day totalSupply anchors; not circulating supply."""
-import json, urllib.request, datetime, time
+import json, urllib.request, urllib.error, datetime, time
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 
@@ -10,7 +10,14 @@ CHAINS={
 }
 def rpc(url,method,params):
     req=urllib.request.Request(url,data=json.dumps({"jsonrpc":"2.0","id":1,"method":method,"params":params}).encode(),headers={"Content-Type":"application/json","User-Agent":"stablecoin-research/1"})
-    with urllib.request.urlopen(req,timeout=12) as res: obj=json.load(res)
+    for attempt in range(3):
+        time.sleep(0.6)
+        try:
+            with urllib.request.urlopen(req,timeout=12) as res: obj=json.load(res)
+            break
+        except urllib.error.HTTPError as e:
+            if e.code!=429 or attempt==2: raise
+            time.sleep(30*(attempt+1))
     if obj.get("error") or obj.get("result") is None: raise ValueError(str(obj)[:500])
     return obj["result"]
 def block_at(url,ts):
@@ -30,7 +37,7 @@ def anchor(day):
     ts=int(datetime.datetime.fromisoformat(day).replace(tzinfo=UTC).timestamp())+86399
     out={"chain":"ethereum","date":day,"observations":[]}
     try:
-        block,h=block_at(urls[0],ts)
+        block,h=block_at(urls[1],ts)
     except Exception as e:
         out["boundary_error"]=str(e)
         return out
@@ -53,9 +60,9 @@ if __name__=="__main__":
     import calendar
     skip={"2020-01-31","2022-12-31","2025-06-30","2025-07-31","2026-10-31"}
     days=[f"{y:04d}-{m:02d}-{calendar.monthrange(y,m)[1]:02d}" for y in range(2020,2027) for m in range(1,13) if (y,m)<=(2026,10)]
-    days=[d for d in days if d not in skip]
+    days=[d for d in days if d not in skip and "2021-06-30"<=d<="2021-11-30"]
     p=Path("output/supply-independent");p.mkdir(parents=True,exist_ok=True)
-    with ThreadPoolExecutor(max_workers=4) as ex:
+    with ThreadPoolExecutor(max_workers=1) as ex:
         for day,row in zip(days,ex.map(anchor,days)):
             (p/f"{day}.json").write_text(json.dumps(row,indent=2))
     print("Monthly anchors complete; not daily circulating supply.")
