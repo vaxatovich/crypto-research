@@ -60,9 +60,9 @@ if __name__=="__main__":
     import calendar
     skip={"2020-01-31","2022-12-31","2025-06-30","2025-07-31","2026-10-31"}
     days=[f"{y:04d}-{m:02d}-{calendar.monthrange(y,m)[1]:02d}" for y in range(2020,2027) for m in range(1,13) if (y,m)<=(2026,10)]
-    # Prior successful dates: 2020-02 through 2021-11, plus five pinned dates.
+    # Prior audited batches cover 2020-02 through 2022-11, plus five pinned dates.
     # Retry next 12 failed anchors only; sequential execution within workflow timeout.
-    days=[d for d in days if d not in skip and "2021-12-31"<=d<="2022-12-31"]
+    days=[d for d in days if d not in skip and "2023-01-31"<=d<="2023-12-31"]
     p=Path("output/supply-independent");p.mkdir(parents=True,exist_ok=True)
     with ThreadPoolExecutor(max_workers=1) as ex:
         for day,row in zip(days,ex.map(anchor,days)):
