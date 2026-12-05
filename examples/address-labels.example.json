@@ -1,0 +1,9 @@
+{
+  "0x0000000000000000000000000000000000000000": {
+    "category": "Миксеры и приватные протоколы",
+    "service": "Example only",
+    "confidence": "example_not_for_research",
+    "source": "replace with a reproducible source",
+    "retrieved_at": "2026-12-04"
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "incident_id": "H-example",
+    "name": "Replace with a verified incident",
+    "chain_id": 1,
+    "start_timestamp": 1704067200,
+    "horizon_hours": 72,
+    "seed_addresses": ["0x0000000000000000000000000000000000000000"],
+    "seed_transactions": ["0x0000000000000000000000000000000000000000000000000000000000000000"],
+    "source_ids": ["S-example"]
+  }
+]

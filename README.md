@@ -35,6 +35,31 @@ Previous-block balance is not exact pre-event balance. Cross-provider validation
 
 [Research methodology](research/01-stablecoin-freezes/methodology.md)
 
+## Crypto-hack flow tracer (experimental)
+
+The hack-flow tracer is a separate pipeline and does not change the stablecoin
+collector or its outputs. It accepts verified EVM seed transactions, stores raw
+RPC responses, extracts transaction and internal-call edges, and records direct
+protocol evidence from event topics. It does not infer attacker ownership from
+an arbitrary recipient address.
+
+```sh
+python -m collectors.hack_flows \
+  --incidents examples/hack_incidents.example.json \
+  --discover-address-history \
+  --out output/hack-flows
+```
+
+Optional `EVM_<chain-id>_RPC_URLS` variables override the read-only public RPC
+defaults. Address labels are accepted through `--labels`; every label must carry
+an explicit category, service and confidence. Current status: transaction-level
+MVP with optional Blockscout address-history expansion. Cross-chain continuation
+is the next gate before research-wide annual shares are recalculated.
+Slow internal call trees are opt-in through `--debug-traces`; receipt logs remain
+the default batch mode because public RPC trace support is inconsistent.
+
+[Hack-flow methodology](research/02-hack-flows/methodology.md)
+
 ## Source documentation
 
 - [Ethereum JSON-RPC](https://ethereum.org/developers/docs/apis/json-rpc/)
