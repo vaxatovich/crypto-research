@@ -1,0 +1,54 @@
+name: Independent July consensus boundary audit
+on:
+  push:
+    branches: [research/supply-slot-audit-dec07]
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p audit
+          python - <<'PY'
+          import datetime as d, json, urllib.request, urllib.error, time
+          genesis=1606824023
+          endpoints=['https://ethereum-beacon-api.publicnode.com','https://lodestar-mainnet.chainsafe.io']
+          def get(base,slot):
+              url=f'{base}/eth/v2/beacon/blocks/{slot}'
+              try:
+                  with urllib.request.urlopen(url,timeout=20) as r:
+                      msg=json.load(r)['data']['message']
+                  p=msg['body']['execution_payload']
+                  return dict(slot=int(msg['slot']),number=int(p['block_number']),hash=p['block_hash'],parent=p['parent_hash'],timestamp=int(p['timestamp']))
+              except urllib.error.HTTPError as e:
+                  return dict(error=str(e),status=e.code)
+              except Exception as e:
+                  return dict(error=str(e))
+          for day in range(15,31):
+              boundary=int(d.datetime(2025,7,day,tzinfo=d.timezone.utc).timestamp())+86400
+              s=(boundary-1-genesis)//12
+              rows=[]
+              for base in endpoints:
+                  before=after=None
+                  attempts=[]
+                  for direction in [-1,1]:
+                      for i in range(5):
+                          slot=s-i if direction==-1 else s+1+i
+                          p=get(base,slot)
+                          attempts.append(dict(requested=slot,response=p))
+                          if 'error' not in p:
+                              if direction==-1: before=p
+                              else: after=p
+                              break
+                          if p.get('status')!=404: break
+                  valid=bool(before and after and before['timestamp']<boundary<=after['timestamp'] and after['parent']==before['hash'] and after['number']==before['number']+1 and all(p['timestamp']==genesis+12*p['slot'] for p in [before,after]))
+                  rows.append(dict(provider=base,before=before,after=after,valid=valid,attempts=attempts))
+              with open(f'audit/2025-07-{day:02}.json','w') as f: json.dump(dict(boundary=boundary,providers=rows),f,indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: july-consensus-boundary-audit
+          path: audit/
