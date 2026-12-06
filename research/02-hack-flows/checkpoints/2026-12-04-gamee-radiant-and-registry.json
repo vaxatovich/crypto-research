@@ -1,0 +1,5090 @@
+{
+  "prior_commit": "80cc265cdc4fb578eaadbab7fd2b7f2483f2886e",
+  "collection_scope": "Public read-only JSON-RPC and indexed explorer data, outgoing address history, receipts, and public internal transfer indexes. Deduplicated against all earlier published checkpoint files before receipt fetch. A targeted second-source check is separately identified.",
+  "evidence_file": "2026-12-04-gamee-radiant-and-registry-evidence.json",
+  "closed_queues_carried_forward": {
+    "WazirX": [
+      204,
+      204
+    ],
+    "Hedgey": [
+      101,
+      101
+    ],
+    "Penpie": [
+      97,
+      97
+    ],
+    "Sonne": [
+      69,
+      69
+    ]
+  },
+  "gamee": {
+    "actor": "0x16afa519642c932b073cd21d82162bdc7a471b86",
+    "window_utc": [
+      "2024-01-22T18:31:15+00:00",
+      "2024-01-25T18:31:15+00:00"
+    ],
+    "previous_polygon_candidate_seed": "https://polygonscan.com/tx/0x70f7e0376c25dcd0dd9263bdd3a1936e21253d734559411a2457be70c1861458",
+    "polygon_withdrawal": "https://polygonscan.com/tx/0xdab0b4e0396e8b9c0d622f68624f92febdf1cf88bc94def8a9713b5f78d39922",
+    "ethereum_exit": "https://etherscan.io/tx/0x1f2d3ba056b2d168eff068f6eecb69ca945e87cb1cb60d627941ad824e72a8a9",
+    "ethereum_exit_utc": "2024-01-22T19:42:59+00:00",
+    "ethereum_exit_amount_raw": "75000000000000000000000000",
+    "proof_match": {
+      "ethereum_tx": "0x1f2d3ba056b2d168eff068f6eecb69ca945e87cb1cb60d627941ad824e72a8a9",
+      "ethereum_block": 19064407,
+      "entrypoint_selector": "0x3805550f",
+      "checkpoint_header": 567850000,
+      "polygon_block": 52629108,
+      "polygon_time_utc": "2024-01-22T18:34:31+00:00",
+      "polygon_tx_root": "0xc57c0963d73dd6565a26dd7484ffc88a09c741ea7fe25128a219abde6914e2c5",
+      "polygon_receipts_root": "0x59d656bf619c610a36219b253e3106e2a37fd14e5de48b11f03c5e996d077bef",
+      "polygon_tx_index": 121,
+      "polygon_tx": "0xdab0b4e0396e8b9c0d622f68624f92febdf1cf88bc94def8a9713b5f78d39922",
+      "polygon_receipt_local_log_index": 1,
+      "polygon_block_global_log_index": 474,
+      "polygon_event": {
+        "address": "0xcf32822ff397ef82425153a9dcb726e5ff61dca7",
+        "topics": [
+          "0x7084f5476618d8e60b11ef0d7d3f06914655adb8793e28ff7f018d4c76d505d5"
+        ],
+        "data": "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b860000000000000000000000000000000000000000003e09de2596099e2b000000",
+        "blockNumber": "0x3230e74",
+        "transactionHash": "0xdab0b4e0396e8b9c0d622f68624f92febdf1cf88bc94def8a9713b5f78d39922",
+        "transactionIndex": "0x79",
+        "blockHash": "0x6a07bea94abbf80619667c8e83f3574c4630115850dfc997cd2ec65c3270f243",
+        "blockTimestamp": "0x65aeb537",
+        "logIndex": "0x1da",
+        "removed": false
+      },
+      "full_receipt_logs_status_gas_bloom_match": true,
+      "polygon_receipt_rlp_sha256": "352dbc3a21556871bf85a5f90817e4ff85d9ac1eaf4b82fa96629153bd141adb",
+      "independent_polygon_header_verified": true
+    },
+    "swap_tx": "https://etherscan.io/tx/0xf41c29d3e5670d73a2fd405610a2d93914fb705346e0358474d02ff7db117c22",
+    "swap_utc": "2024-01-22T19:55:59+00:00",
+    "swap_credit_wei": "136409420773186119104",
+    "swap_native_trace_index": 64,
+    "indexed_outgoing_receipts_checked": 20,
+    "additional_indexed_internal_parent_receipts_checked": 16,
+    "tornado_deposits": [
+      {
+        "tx": "0xacd05693cbc6ad4ad6b183a3b41bc43f1e34aac63e510fe9843d3fbd49897fc5",
+        "block": 19076278,
+        "utc": "2024-01-24T11:44:35+00:00",
+        "value_wei": "1000000000000000000",
+        "pool": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "deposit_log_index": 19
+      },
+      {
+        "tx": "0x4d39025485cd44d677fbee8bd2c19c0f8ee734b1b475cb9721b1a8f43937c68e",
+        "block": 19084034,
+        "utc": "2024-01-25T13:49:47+00:00",
+        "value_wei": "1000000000000000000",
+        "pool": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "deposit_log_index": 21
+      },
+      {
+        "tx": "0xe8b5babbc9c182498340716acaad038db9b1266b141119d0c836f1837b95f426",
+        "block": 19084091,
+        "utc": "2024-01-25T14:01:11+00:00",
+        "value_wei": "100000000000000000000",
+        "pool": "0xa160cdab225685da1d56aa342ad8841c3b53f291",
+        "deposit_log_index": 61
+      },
+      {
+        "tx": "0x7ff28241768fb8476762bc8383abde8f2b33a6fc79653284866e6d1baa1906f4",
+        "block": 19084114,
+        "utc": "2024-01-25T14:05:47+00:00",
+        "value_wei": "100000000000000000000",
+        "pool": "0xa160cdab225685da1d56aa342ad8841c3b53f291",
+        "deposit_log_index": 110
+      },
+      {
+        "tx": "0x6c75c657cfbea0460863d824e491a1ac57ea0307e549f5f96c8a9592ba209c62",
+        "block": 19084515,
+        "utc": "2024-01-25T15:26:23+00:00",
+        "value_wei": "10000000000000000000",
+        "pool": "0x910cbd523d972eb0a6f4cae4618ad62622b39dbf",
+        "deposit_log_index": 2
+      },
+      {
+        "tx": "0x8d7c5f8c86e33d210135205bb1c838ee790adc342923456d060cb20e776472f2",
+        "block": 19084529,
+        "utc": "2024-01-25T15:29:11+00:00",
+        "value_wei": "10000000000000000000",
+        "pool": "0x910cbd523d972eb0a6f4cae4618ad62622b39dbf",
+        "deposit_log_index": 159
+      },
+      {
+        "tx": "0x49ffb9ee35ddf7047c0ff455825b61e9c9c3725818ee4971e017b25645b64975",
+        "block": 19084529,
+        "utc": "2024-01-25T15:29:11+00:00",
+        "value_wei": "10000000000000000000",
+        "pool": "0x910cbd523d972eb0a6f4cae4618ad62622b39dbf",
+        "deposit_log_index": 161
+      },
+      {
+        "tx": "0x0c9e4598e5355b48907e604e7271b18cb08380abe533aad5102100e23e65d932",
+        "block": 19084781,
+        "utc": "2024-01-25T16:19:59+00:00",
+        "value_wei": "10000000000000000000",
+        "pool": "0x910cbd523d972eb0a6f4cae4618ad62622b39dbf",
+        "deposit_log_index": 53
+      },
+      {
+        "tx": "0x5a3ab94d8e71e3762b6d1e1010596c0e7eec7fb9264b03b16c6198f775b90c17",
+        "block": 19084781,
+        "utc": "2024-01-25T16:19:59+00:00",
+        "value_wei": "10000000000000000000",
+        "pool": "0x910cbd523d972eb0a6f4cae4618ad62622b39dbf",
+        "deposit_log_index": 57
+      },
+      {
+        "tx": "0xf954a35702999380575c2fd13f6d431e9e03baffc600fa1817099ded202fff0b",
+        "block": 19084839,
+        "utc": "2024-01-25T16:31:35+00:00",
+        "value_wei": "10000000000000000000",
+        "pool": "0x910cbd523d972eb0a6f4cae4618ad62622b39dbf",
+        "deposit_log_index": 14
+      },
+      {
+        "tx": "0x2026508b751284d09a5ab79954210ce22b316980cfbe965db943f4b2f94aa9aa",
+        "block": 19084843,
+        "utc": "2024-01-25T16:32:23+00:00",
+        "value_wei": "10000000000000000000",
+        "pool": "0x910cbd523d972eb0a6f4cae4618ad62622b39dbf",
+        "deposit_log_index": 101
+      },
+      {
+        "tx": "0x183ac23a846ea073e1a0fd20ce778d38ec03d9907e02f436dca8c34777c9c7a2",
+        "block": 19084859,
+        "utc": "2024-01-25T16:35:35+00:00",
+        "value_wei": "10000000000000000000",
+        "pool": "0x910cbd523d972eb0a6f4cae4618ad62622b39dbf",
+        "deposit_log_index": 223
+      },
+      {
+        "tx": "0x01349e04e7df1937ebfae4dfe394a9e222bc4fd129db4d32b99c74de4b765890",
+        "block": 19084866,
+        "utc": "2024-01-25T16:36:59+00:00",
+        "value_wei": "10000000000000000000",
+        "pool": "0x910cbd523d972eb0a6f4cae4618ad62622b39dbf",
+        "deposit_log_index": 62
+      },
+      {
+        "tx": "0xe7c46b5d5e8cbc2078c5bff11c8a6ef1c50a4205ab953b245eba4cd2e28449aa",
+        "block": 19084974,
+        "utc": "2024-01-25T16:58:35+00:00",
+        "value_wei": "1000000000000000000",
+        "pool": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "deposit_log_index": 75
+      },
+      {
+        "tx": "0xb8e31799ba7d919b4a8ac7e38fb8908071d4d9c74d4a22cf53ea3303c3a0db81",
+        "block": 19084974,
+        "utc": "2024-01-25T16:58:35+00:00",
+        "value_wei": "1000000000000000000",
+        "pool": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "deposit_log_index": 77
+      },
+      {
+        "tx": "0x5756b1cdb5131d14f6fe0d80bd09539cc97106b32d6cdcdd42c8f928281abb3e",
+        "block": 19084974,
+        "utc": "2024-01-25T16:58:35+00:00",
+        "value_wei": "1000000000000000000",
+        "pool": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "deposit_log_index": 81
+      },
+      {
+        "tx": "0x8ca2c009d213af0263d98a82e409e627e35e8412c568a74599e6609075bc1950",
+        "block": 19084987,
+        "utc": "2024-01-25T17:01:23+00:00",
+        "value_wei": "100000000000000000",
+        "pool": "0x12d66f87a04a9e220743712ce6d9bb1b5616b8fc",
+        "deposit_log_index": 97
+      }
+    ],
+    "tornado_deposits_total_wei": "295100000000000000000",
+    "hop_l1_receipts": [
+      {
+        "tx": "0x8cc56e682cd4a323887c610b510e6670a9f58ad71cfc214b3b419ba3fe868cdc",
+        "block": 19064835,
+        "utc": "2024-01-22T21:09:23.000000Z",
+        "value_wei": "6434938469870914688",
+        "trace_index": 1,
+        "log_index": 289,
+        "indexed_fields": [
+          "0xf863d9a4c0800a71fd430395f51ce8389bb0235f879c06f67f6a202ece73ba2b"
+        ]
+      },
+      {
+        "tx": "0xc85c3eb0d9cb6ff8b89e7bb8ef40b312ee97600fa2c7835e9dcee2403922b8a1",
+        "block": 19064906,
+        "utc": "2024-01-22T21:23:47.000000Z",
+        "value_wei": "9650797897022047604",
+        "trace_index": 1,
+        "log_index": 291,
+        "indexed_fields": [
+          "0x50341a0107e4025785484ef920ebb6f1be97138620b0bebd33bf8d1d0806a384"
+        ]
+      },
+      {
+        "tx": "0x1ccd1b561bfe66757f5255e6a698b0a8fef16fc5aa5292a0c8c014ab4d0f4ef9",
+        "block": 19064929,
+        "utc": "2024-01-22T21:28:35.000000Z",
+        "value_wei": "9664037719631263881",
+        "trace_index": 1,
+        "log_index": 500,
+        "indexed_fields": [
+          "0x591bd1f856dbcc034339064143c96e4d437b060e6f059202bd70f0e4e9d0fecc"
+        ]
+      },
+      {
+        "tx": "0x90e69295afdaf96367ed9773a18d9e9ccbf18e323f23bad1930477314138003d",
+        "block": 19064949,
+        "utc": "2024-01-22T21:32:35.000000Z",
+        "value_wei": "16068491314994484774",
+        "trace_index": 1,
+        "log_index": 267,
+        "indexed_fields": [
+          "0xbc1f9625edc30fd162eaeae3ef428b0bf68c1203333e163c7d7debc75fc5f015"
+        ]
+      },
+      {
+        "tx": "0x36e8b5b88ace47ae67142d14cdcae90b5f1f653f4863429d705e85c2bd292590",
+        "block": 19064975,
+        "utc": "2024-01-22T21:37:47.000000Z",
+        "value_wei": "25890624353449885032",
+        "trace_index": 1,
+        "log_index": 486,
+        "indexed_fields": [
+          "0x4b2aa65b5e5154471789d0b63c394a31367bfe3c387ebf114328ee145a6d3ee4"
+        ]
+      },
+      {
+        "tx": "0x0eab09fce357947daddcf2348e8a9ef51f43211dc9399031420a0a91733ab963",
+        "block": 19064993,
+        "utc": "2024-01-22T21:41:35.000000Z",
+        "value_wei": "24550387056636031308",
+        "trace_index": 1,
+        "log_index": 422,
+        "indexed_fields": [
+          "0x04cc87a5b41c356061cac05ee608d64af818d8a06225096c4194fa3c8a33097e"
+        ]
+      },
+      {
+        "tx": "0x9d388d88b33c22084c595d4ee08e3dab090623ae35ff901f4a38dce64e67c7b4",
+        "block": 19065126,
+        "utc": "2024-01-22T22:08:47.000000Z",
+        "value_wei": "9675493646540775534",
+        "trace_index": 1,
+        "log_index": 278,
+        "indexed_fields": [
+          "0x31d5bf83f8e51c347bb85f1d6083e485b7803b96efe9953ec87233e7bb2f63ea"
+        ]
+      },
+      {
+        "tx": "0x29ad9899ac066c8faced5a4873ac4dab069cb1bd13b59e0bdc2be846dac7d1f4",
+        "block": 19065191,
+        "utc": "2024-01-22T22:21:47.000000Z",
+        "value_wei": "9680278933159229119",
+        "trace_index": 1,
+        "log_index": 201,
+        "indexed_fields": [
+          "0xf9221eada68e4db38b65ee67c97999062ca98a8c13107defee6a41a4328b6cf7"
+        ]
+      },
+      {
+        "tx": "0x3eb5c4e8e96daf4c21e08a48c157087df348b53a7c91d9b3067567c85a0de6cf",
+        "block": 19065242,
+        "utc": "2024-01-22T22:32:23.000000Z",
+        "value_wei": "9668582344990049074",
+        "trace_index": 1,
+        "log_index": 478,
+        "indexed_fields": [
+          "0x4f23d4f108bb876d7414f19f7ef3d07666172d9d4d430bd6e16beeb674ec1621"
+        ]
+      },
+      {
+        "tx": "0xb50761b4bc9b923b1cc58c7f25ac9b269dcf81c1917333a8a362131421d3cd34",
+        "block": 19065539,
+        "utc": "2024-01-22T23:33:23.000000Z",
+        "value_wei": "8671584071125993286",
+        "trace_index": 1,
+        "log_index": 362,
+        "indexed_fields": [
+          "0x589a499cd1dcb57e902c6b0a4636170a95261244c0932b081a12358fe6fc631f"
+        ]
+      },
+      {
+        "tx": "0x373b114238e9eec767506168fd57b1b011010a16b2ed56365fc8499e43697c86",
+        "block": 19065793,
+        "utc": "2024-01-23T00:24:47.000000Z",
+        "value_wei": "5735070241551922578",
+        "trace_index": 1,
+        "log_index": 156,
+        "indexed_fields": [
+          "0x4408ce1af552670acd0fad94395d558c974f5574c2ea805be47e68ce3899aef3"
+        ]
+      }
+    ],
+    "hop_l1_total_wei": "135690286048972596878",
+    "other_non_swap_internal_credit_total_wei": "22866762970275171521",
+    "attribution_source": "https://drive.google.com/file/d/1G3obulCm_Z88ajsMc63oSHRIssLsXUhI/view",
+    "open": [
+      "Reconcile total Polygon movement against 600 million GMEE reported",
+      "Pair source-chain Hop messages to Ethereum receipts",
+      "Verify other internal arrivals and allocate deposits with multiple ETH sources",
+      "Independent Ethereum exit receipt provider returned null; caller history, primary receipt and Polygon block header agree"
+    ]
+  },
+  "radiant_h142": {
+    "window_utc": [
+      "2024-01-02T18:53:38Z",
+      "2024-01-05T18:53:38Z"
+    ],
+    "actor": "0x826d5f4d8084980366f975e10db6c4cf1f9dde6d",
+    "official_attribution": "https://medium.com/@RadiantCapital/post-mortem-report-radiant-capital-aea46cb985ae",
+    "indexed_internal_transfers": [
+      {
+        "tx": "0x1ce7e9a9e3b6dd3293c9067221ac3260858ce119ecb7ca860eac28b2474c7c9b",
+        "block": 166405687,
+        "utc": "2024-01-02T18:53:38Z",
+        "value_wei": "90055430124388189263",
+        "internal_path": "call_0_1",
+        "source": "https://arbiscan.io/tx/0x1ce7e9a9e3b6dd3293c9067221ac3260858ce119ecb7ca860eac28b2474c7c9b"
+      },
+      {
+        "tx": "0x2af556386c023f7ebe7c662fd5d1c6cc5ed7fba4723cbd75e00faaa98cd14243",
+        "block": 166405720,
+        "utc": "2024-01-02T18:53:46+00:00",
+        "value_wei": "906166135239243353504",
+        "internal_path": "call_0_1",
+        "source": "https://arbiscan.io/tx/0x2af556386c023f7ebe7c662fd5d1c6cc5ed7fba4723cbd75e00faaa98cd14243"
+      },
+      {
+        "tx": "0xc5c4bbddec70edb58efba60c1f27bce6515a45ffcab4236026a5eeb3e877fc6d",
+        "block": 166405731,
+        "utc": "2024-01-02T18:53:49+00:00",
+        "value_wei": "906166126309789585120",
+        "internal_path": "call_0_1",
+        "source": "https://arbiscan.io/tx/0xc5c4bbddec70edb58efba60c1f27bce6515a45ffcab4236026a5eeb3e877fc6d"
+      }
+    ],
+    "indexed_total_wei": "1902387691673421127887",
+    "receipt_scope": "Two new successful receipts and independent block membership on Arbitrum official RPC; native call amounts from Arbiscan internal records, not from ERC-20 logs. The seed receipt remains in the previous checkpoint.",
+    "open": [
+      "Full actor history and downstream bridge matching through 72 hours",
+      "Second machine-readable native trace and historical balance"
+    ]
+  },
+  "nfprompt": {
+    "candidate_address": "0x60275d1cc368cf021547a82a51cfb8c055390da3",
+    "evidence_level": "reported_only",
+    "old_token": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+    "contract_swap_source": "https://www.binance.com/en/square/post/5997867011881",
+    "certik_attribution": "https://www-cn.certik.com/blog/private-key-compromises",
+    "chainlight_context": "https://drive.google.com/file/d/1G3obulCm_Z88ajsMc63oSHRIssLsXUhI/view",
+    "note": "ChainLight distinguishes earlier airdrop aggregation from alleged treasury provenance. Incident-linked seed receipt and stolen-asset provenance stay open. Historical BSC query scope blocks 36974000–37006999 plus provider probes; limit/error responses provide no negative evidence."
+  },
+  "ethereum_registry_seed_followup": {
+    "H-149": {
+      "case": "Prisma Finance",
+      "window_utc": [
+        "2024-03-28T11:25:11+00:00",
+        "2024-03-31T11:25:11+00:00"
+      ],
+      "indexed_top_level_outgoing_count": 24,
+      "history_complete_for_indexed_top_level": true,
+      "next_page_params": null,
+      "hashes": {
+        "0x699095a9d3858a40ed3a0ea75f2ecd378f0abd69332abcc46e929ad284e9f4a3": {
+          "utc": "2024-03-28T13:34:59.000000Z",
+          "block": 19532938,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "757692417880974171147"
+        },
+        "0xca1ade2aa1b65b04b9c7de8a48c49ecfd9ea0bc930a671ba7c6663798bb6aaf1": {
+          "utc": "2024-03-28T13:31:23.000000Z",
+          "block": 19532920,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "1500000000000000000000"
+        },
+        "0x8bf9483e958e823a48fda42635851e7bab53e5142825c1f63d2c6d096db41c23": {
+          "utc": "2024-03-28T13:25:59.000000Z",
+          "block": 19532894,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "1000000000000000000000"
+        },
+        "0x7c58e683b2c8fdc1780e3a730d99d00fd7ebeb331e19fa3870ff2481c83dc048": {
+          "utc": "2024-03-28T12:16:47.000000Z",
+          "block": 19532553,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0xeac117615ddc9bd9355e05a90acc0ec0f411be996fc31317a877b14224d71066": {
+          "utc": "2024-03-28T12:16:47.000000Z",
+          "block": 19532553,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0xb60d1d89e4a5eb837534055d17040b01faef9674b48b48157be58e2eaeb5dedb": {
+          "utc": "2024-03-28T12:13:47.000000Z",
+          "block": 19532538,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0xcd15358ed1cf3014bb4e88cb1229056cd9a0e81b7d29ede43a4e689e9a97b7a7": {
+          "utc": "2024-03-28T12:12:47.000000Z",
+          "block": 19532533,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0x8c4eb9a7bcb50a27f6c8f8bc6f1a433f704d755994305a6856154cf885ec9b57": {
+          "utc": "2024-03-28T12:09:59.000000Z",
+          "block": 19532519,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0x51ba177ae85e58133c5910e7c3a5d027d2edfa67d10e5e3874c323b88ecc377a": {
+          "utc": "2024-03-28T12:07:47.000000Z",
+          "block": 19532508,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0xb794a14987facb50b17fa9f76c29d3a81a127311c487957e72fce9e781b15280": {
+          "utc": "2024-03-28T11:59:59.000000Z",
+          "block": 19532470,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0xc30d1bf615b7507853aab27d00c14d456d14a6b3ee99f0e40240563b7cd446bc": {
+          "utc": "2024-03-28T11:58:59.000000Z",
+          "block": 19532465,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0xe50854f27ff42561fbc4199dfd854cf3662df63cc6584bb3e8ab3287721bbff3": {
+          "utc": "2024-03-28T11:58:23.000000Z",
+          "block": 19532462,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "500000000000000000"
+        },
+        "0x395d17328d331d7cdf83097963c3fd8d424d82257d8d6f64618fcc6e1e0065a6": {
+          "utc": "2024-03-28T11:54:47.000000Z",
+          "block": 19532444,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0xfddfb8cbcffb27f9f4564a3a5b0a8adb35bea104afc15d6af49fc004dd7441b0": {
+          "utc": "2024-03-28T11:53:47.000000Z",
+          "block": 19532439,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0x2c36989b8108e263d7e50e659dbbfc47d8202e93557f7107f89d2396a9f03bcb": {
+          "utc": "2024-03-28T11:48:11.000000Z",
+          "block": 19532411,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0xe419162da24761275b7b7e9766f3136ddfd9bdb3c4bff13be685197eed11a3ba": {
+          "utc": "2024-03-28T11:45:47.000000Z",
+          "block": 19532399,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0x4d3831d7dc2496fbcd644a4c4e38efc0bb8d0f09e6daf2118b94262c573ea708": {
+          "utc": "2024-03-28T11:43:23.000000Z",
+          "block": 19532387,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0x6832181c0c3a9b217314abe82d0653c5944c7a79324de4706d2a2fc6ef93e849": {
+          "utc": "2024-03-28T11:39:23.000000Z",
+          "block": 19532367,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0x8a3d597bf77c8c8afab1a91386dba21b52f7e303815d006bc29bdecb54f71e06": {
+          "utc": "2024-03-28T11:38:59.000000Z",
+          "block": 19532365,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0x22bc2a7e2f5087296fa0da9bc2c8f11073e76045443c0c94aff88fb00b4a6fc8": {
+          "utc": "2024-03-28T11:37:47.000000Z",
+          "block": 19532360,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0x5b00512a78bab3a6055d43207ea514f044b25b06c6e4e54b48befceff2c3ac93": {
+          "utc": "2024-03-28T11:36:47.000000Z",
+          "block": 19532355,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0xe15fa959627871845f2f5bbfbd7529e6d2aff20ab14ece743f11641700bd7188": {
+          "utc": "2024-03-28T11:29:11.000000Z",
+          "block": 19532317,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0x0d4b5a415fa9a1452a09f8788c85a4acd2e0866519e73bdc37f5591e027b36ac": {
+          "utc": "2024-03-28T11:28:11.000000Z",
+          "block": 19532312,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        },
+        "0x00c503b595946bccaea3d58025b5f9b3726177bbdc9674e634244135282116c7": {
+          "utc": "2024-03-28T11:25:11.000000Z",
+          "block": 19532297,
+          "address": "0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202",
+          "value_wei": "0"
+        }
+      },
+      "new_receipts": {
+        "0x0d4b5a415fa9a1452a09f8788c85a4acd2e0866519e73bdc37f5591e027b36ac": {
+          "block": 19532312,
+          "block_hash": "0x9f04e759ec7e52b0527bb9daafb06b83cff814679731724e096d8f9059e61b7b",
+          "status": "0x1",
+          "log_count": 74,
+          "source": "https://etherscan.io/tx/0x0d4b5a415fa9a1452a09f8788c85a4acd2e0866519e73bdc37f5591e027b36ac"
+        },
+        "0xe15fa959627871845f2f5bbfbd7529e6d2aff20ab14ece743f11641700bd7188": {
+          "block": 19532317,
+          "block_hash": "0x38e495831db67d65f9b2495041dc5d5566c52291a640d09a68fa9be907fc44b5",
+          "status": "0x1",
+          "log_count": 74,
+          "source": "https://etherscan.io/tx/0xe15fa959627871845f2f5bbfbd7529e6d2aff20ab14ece743f11641700bd7188"
+        },
+        "0x5b00512a78bab3a6055d43207ea514f044b25b06c6e4e54b48befceff2c3ac93": {
+          "block": 19532355,
+          "block_hash": "0xd2af3d2bf1801a4713efb0e44643b4b9f7a2a259d63368a3225d37acdd79624c",
+          "status": "0x1",
+          "log_count": 74,
+          "source": "https://etherscan.io/tx/0x5b00512a78bab3a6055d43207ea514f044b25b06c6e4e54b48befceff2c3ac93"
+        },
+        "0x22bc2a7e2f5087296fa0da9bc2c8f11073e76045443c0c94aff88fb00b4a6fc8": {
+          "block": 19532360,
+          "block_hash": "0x4bc21257ca5c070d293bc7981a9fb6ad798d41a91fe89e6fac5763d47d40f3d0",
+          "status": "0x1",
+          "log_count": 1,
+          "source": "https://etherscan.io/tx/0x22bc2a7e2f5087296fa0da9bc2c8f11073e76045443c0c94aff88fb00b4a6fc8"
+        },
+        "0x8a3d597bf77c8c8afab1a91386dba21b52f7e303815d006bc29bdecb54f71e06": {
+          "block": 19532365,
+          "block_hash": "0x9e0cf1f06731e80c6b1f58b221d777cbadf84c4b71bbc76bd2a018c1368d4933",
+          "status": "0x1",
+          "log_count": 1,
+          "source": "https://etherscan.io/tx/0x8a3d597bf77c8c8afab1a91386dba21b52f7e303815d006bc29bdecb54f71e06"
+        },
+        "0x6832181c0c3a9b217314abe82d0653c5944c7a79324de4706d2a2fc6ef93e849": {
+          "block": 19532367,
+          "block_hash": "0x03302e271c0dbac0aa8e737cb62d2e51a7f18dc4f40dbcf791deb897fbc1acd4",
+          "status": "0x1",
+          "log_count": 28,
+          "source": "https://etherscan.io/tx/0x6832181c0c3a9b217314abe82d0653c5944c7a79324de4706d2a2fc6ef93e849"
+        },
+        "0x4d3831d7dc2496fbcd644a4c4e38efc0bb8d0f09e6daf2118b94262c573ea708": {
+          "block": 19532387,
+          "block_hash": "0xfeb1cb984fa976ccb9617af5d523b4ffdcca9e0e45ccdd09046515a24fe4b265",
+          "status": "0x1",
+          "log_count": 74,
+          "source": "https://etherscan.io/tx/0x4d3831d7dc2496fbcd644a4c4e38efc0bb8d0f09e6daf2118b94262c573ea708"
+        },
+        "0xe419162da24761275b7b7e9766f3136ddfd9bdb3c4bff13be685197eed11a3ba": {
+          "block": 19532399,
+          "block_hash": "0x0cc1b9a1a1a9f372937a4dea54cf07fc28ce92268d01c7c641e1e56cbea3c39a",
+          "status": "0x1",
+          "log_count": 74,
+          "source": "https://etherscan.io/tx/0xe419162da24761275b7b7e9766f3136ddfd9bdb3c4bff13be685197eed11a3ba"
+        },
+        "0x2c36989b8108e263d7e50e659dbbfc47d8202e93557f7107f89d2396a9f03bcb": {
+          "block": 19532411,
+          "block_hash": "0x0bf781ff32d50671bd23877d01c5f9757a2b3cdae58b6a99ad53eaf3a5f496a6",
+          "status": "0x1",
+          "log_count": 74,
+          "source": "https://etherscan.io/tx/0x2c36989b8108e263d7e50e659dbbfc47d8202e93557f7107f89d2396a9f03bcb"
+        },
+        "0xfddfb8cbcffb27f9f4564a3a5b0a8adb35bea104afc15d6af49fc004dd7441b0": {
+          "block": 19532439,
+          "block_hash": "0x49c0cb06670c685f7c53e1a9440758d1eb2f529375a81ee5d921b098ba0d8221",
+          "status": "0x1",
+          "log_count": 74,
+          "source": "https://etherscan.io/tx/0xfddfb8cbcffb27f9f4564a3a5b0a8adb35bea104afc15d6af49fc004dd7441b0"
+        },
+        "0x00c503b595946bccaea3d58025b5f9b3726177bbdc9674e634244135282116c7": {
+          "block": 19532297,
+          "block_hash": "0x00b62b69c6c3206f53229ce2efa8e510d0eef48cb0c835ba0af40dcb0f69b9a8",
+          "status": "0x1",
+          "log_count": 75,
+          "source": "https://etherscan.io/tx/0x00c503b595946bccaea3d58025b5f9b3726177bbdc9674e634244135282116c7"
+        }
+      },
+      "previously_recorded_hashes_in_history": [],
+      "untested_or_unavailable_receipts": [
+        "0x395d17328d331d7cdf83097963c3fd8d424d82257d8d6f64618fcc6e1e0065a6",
+        "0x51ba177ae85e58133c5910e7c3a5d027d2edfa67d10e5e3874c323b88ecc377a",
+        "0x699095a9d3858a40ed3a0ea75f2ecd378f0abd69332abcc46e929ad284e9f4a3",
+        "0x7c58e683b2c8fdc1780e3a730d99d00fd7ebeb331e19fa3870ff2481c83dc048",
+        "0x8bf9483e958e823a48fda42635851e7bab53e5142825c1f63d2c6d096db41c23",
+        "0x8c4eb9a7bcb50a27f6c8f8bc6f1a433f704d755994305a6856154cf885ec9b57",
+        "0xb60d1d89e4a5eb837534055d17040b01faef9674b48b48157be58e2eaeb5dedb",
+        "0xb794a14987facb50b17fa9f76c29d3a81a127311c487957e72fce9e781b15280",
+        "0xc30d1bf615b7507853aab27d00c14d456d14a6b3ee99f0e40240563b7cd446bc",
+        "0xca1ade2aa1b65b04b9c7de8a48c49ecfd9ea0bc930a671ba7c6663798bb6aaf1",
+        "0xcd15358ed1cf3014bb4e88cb1229056cd9a0e81b7d29ede43a4e689e9a97b7a7",
+        "0xe50854f27ff42561fbc4199dfd854cf3662df63cc6584bb3e8ab3287721bbff3",
+        "0xeac117615ddc9bd9355e05a90acc0ec0f411be996fc31317a877b14224d71066"
+      ]
+    },
+    "H-154": {
+      "case": "UwU Lend",
+      "window_utc": [
+        "2024-06-10T12:05:59+00:00",
+        "2024-06-13T12:05:59+00:00"
+      ],
+      "indexed_top_level_outgoing_count": 28,
+      "history_complete_for_indexed_top_level": true,
+      "next_page_params": null,
+      "hashes": {
+        "0x9235e0662e230bdfa94f56f4932fd09a95fea17e4b9b44a4f40a59449e216110": {
+          "utc": "2024-06-13T07:46:23.000000Z",
+          "block": 20081504,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0x64a07b42214a2d642b92c9c33910ddfb99b14dbcebee50618e834257f1527b1a": {
+          "utc": "2024-06-10T12:50:11.000000Z",
+          "block": 20061540,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "972986878286905142739"
+        },
+        "0xd6a09f630958b7096ee4f1c0806d191f103e98cc8d2a5705947846f14a3adb5c": {
+          "utc": "2024-06-10T12:49:23.000000Z",
+          "block": 20061536,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "300000000000000000000"
+        },
+        "0x19581ff2cbe0210b96ea9c9c9d9b48889d9e8116d9fd6b72a1c7c2041346bfe3": {
+          "utc": "2024-06-10T12:48:11.000000Z",
+          "block": 20061530,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "900000000000000000000"
+        },
+        "0x30e139f7c89ba039205b9ed1ac2cd2c1bd33ddb111863bb3cd959bd334f8ebc7": {
+          "utc": "2024-06-10T12:45:47.000000Z",
+          "block": 20061518,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "1000000000000000000000"
+        },
+        "0x69a8e846d95e04ff78577b5e2d1398eba379d96e23d3d095e79523c47fd8c4c0": {
+          "utc": "2024-06-10T12:42:47.000000Z",
+          "block": 20061503,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "1000000000000000000000"
+        },
+        "0xd71d082b75b9979497885a08cbfb07535c9fbb571a051c4a00ad9d77683d1480": {
+          "utc": "2024-06-10T12:41:47.000000Z",
+          "block": 20061498,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "1000000000000000000000"
+        },
+        "0xc2fc765ef02134411352bb80e1268fac1a2a2970d721d5be958879d6b8cc5d3e": {
+          "utc": "2024-06-10T12:41:11.000000Z",
+          "block": 20061495,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "100000000000000000000"
+        },
+        "0x0014833205b29994a078941e6d088e62ae4acfa9c93f60a6e58f56006d7e650e": {
+          "utc": "2024-06-10T12:39:59.000000Z",
+          "block": 20061489,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0x83f42f53533d924002c5c098b0f1025d8173217fb144a3d4aca2b7e3dcd9f5f5": {
+          "utc": "2024-06-10T12:38:59.000000Z",
+          "block": 20061484,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0xf99d8e591a15ab0584d727f3299e9e1392c680b73b80f8b840a089335dbf9395": {
+          "utc": "2024-06-10T12:37:47.000000Z",
+          "block": 20061478,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0x36c6994859d2e3fb352799ccf6157f54f9c23515ce298b4578404fd1ad4de478": {
+          "utc": "2024-06-10T12:35:35.000000Z",
+          "block": 20061467,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0xc1415abbaf22a849f8f1b2e643af4f1f935a6132cda0c28348559f3e6c13c5bd": {
+          "utc": "2024-06-10T12:30:59.000000Z",
+          "block": 20061444,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0x54a16530f0556954256b4a5096c4f8f99544ce648f2bb5d7073420b62adbe8d0": {
+          "utc": "2024-06-10T12:29:59.000000Z",
+          "block": 20061439,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0x8930475bac1a80954390ff5ddb98351dba5971192afadf99d41bc49e04be558e": {
+          "utc": "2024-06-10T12:28:23.000000Z",
+          "block": 20061431,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0x07a86b77888d766e4ecd4eb144e53a54d8cf39c672091a3073c20042bdd9453a": {
+          "utc": "2024-06-10T12:27:35.000000Z",
+          "block": 20061427,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0x17818229cb774ff87fecdab8366da4c64b99115bff75ae037bb3b6bb9d1efe97": {
+          "utc": "2024-06-10T12:25:35.000000Z",
+          "block": 20061417,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0xe6079b7d6d985d643b0fa1aec77459e2c8d5d1e8375f4ad87ad5b50c89d8f8e9": {
+          "utc": "2024-06-10T12:24:35.000000Z",
+          "block": 20061412,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0xc1ee7a844cb7532a39eeb610376a34055b57a83d7bf723275d3ada8f632ed75b": {
+          "utc": "2024-06-10T12:23:59.000000Z",
+          "block": 20061409,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0x8e9a98194275d520c1104c9a54a81e0be96cdb1e77f6289a07f9732ac02bed83": {
+          "utc": "2024-06-10T12:23:11.000000Z",
+          "block": 20061405,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0x31dbea410b7828c6cb0c1cd37eabeac2e11fe7f20ab625c8a142a67ae80e4fab": {
+          "utc": "2024-06-10T12:22:23.000000Z",
+          "block": 20061401,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0xf5450a2c8809d4c58e04457e2b9b22bc72b319fb2b472a4401f2eb42cd723745": {
+          "utc": "2024-06-10T12:21:35.000000Z",
+          "block": 20061397,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0xebe1339271286d95f7672813163d9ddbcab90a8b0cc08e9cc269e398574d10f6": {
+          "utc": "2024-06-10T12:17:35.000000Z",
+          "block": 20061377,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0xca1bbf3b320662c89232006f1ec6624b56242850f07e0f1dadbe4f69ba0d6ac3": {
+          "utc": "2024-06-10T12:12:35.000000Z",
+          "block": 20061352,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0xabd4064ab537f8f5c1f750ba764b18be0a739eadf616b736d70edea4fa957eab": {
+          "utc": "2024-06-10T12:10:47.000000Z",
+          "block": 20061343,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "10000000000000000000"
+        },
+        "0xbba4d913b29e63410ce90970c40de8e73c064afa354efab3575be1264aa2cbe5": {
+          "utc": "2024-06-10T12:10:35.000000Z",
+          "block": 20061342,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "10000000000000000000"
+        },
+        "0xb3f067618ce54bc26a960b660cfc28f9ea0315e2e9a1a855ede1508eb4017376": {
+          "utc": "2024-06-10T12:06:35.000000Z",
+          "block": 20061322,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        },
+        "0x242a0fb4fde9de0dc2fd42e8db743cbc197ffa2bf6a036ba0bba303df296408b": {
+          "utc": "2024-06-10T12:05:59.000000Z",
+          "block": 20061319,
+          "address": "0x841ddf093f5188989fa1524e7b893de64b421f47",
+          "value_wei": "0"
+        }
+      },
+      "new_receipts": {
+        "0xbba4d913b29e63410ce90970c40de8e73c064afa354efab3575be1264aa2cbe5": {
+          "block": 20061342,
+          "block_hash": "0x32e56c8987897da6e5d5ab304ae574e6d28f7f9d9fb1f5316589d9d9d4ca2c2e",
+          "status": "0x1",
+          "log_count": 0,
+          "source": "https://etherscan.io/tx/0xbba4d913b29e63410ce90970c40de8e73c064afa354efab3575be1264aa2cbe5"
+        },
+        "0xabd4064ab537f8f5c1f750ba764b18be0a739eadf616b736d70edea4fa957eab": {
+          "block": 20061343,
+          "block_hash": "0x9c51693765a68c87cf6e83a19c584931a2003284a77c34690d73a6d3903f8516",
+          "status": "0x1",
+          "log_count": 0,
+          "source": "https://etherscan.io/tx/0xabd4064ab537f8f5c1f750ba764b18be0a739eadf616b736d70edea4fa957eab"
+        },
+        "0xebe1339271286d95f7672813163d9ddbcab90a8b0cc08e9cc269e398574d10f6": {
+          "block": 20061377,
+          "block_hash": "0x250590c6fa04899243f2d11623de16a27e2a03013949e9fd90c9f905ba874192",
+          "status": "0x1",
+          "log_count": 1,
+          "source": "https://etherscan.io/tx/0xebe1339271286d95f7672813163d9ddbcab90a8b0cc08e9cc269e398574d10f6"
+        },
+        "0xf5450a2c8809d4c58e04457e2b9b22bc72b319fb2b472a4401f2eb42cd723745": {
+          "block": 20061397,
+          "block_hash": "0xf56612c64fbda0f8c50f4a9bd6b632daf438096d1ac5cae79df7613c11b09c2f",
+          "status": "0x1",
+          "log_count": 9,
+          "source": "https://etherscan.io/tx/0xf5450a2c8809d4c58e04457e2b9b22bc72b319fb2b472a4401f2eb42cd723745"
+        },
+        "0x31dbea410b7828c6cb0c1cd37eabeac2e11fe7f20ab625c8a142a67ae80e4fab": {
+          "block": 20061401,
+          "block_hash": "0x3928498d1a2d34eb9a818f480720dfaee515bb9d3348b60c68ad5088bbdda1c8",
+          "status": "0x1",
+          "log_count": 17,
+          "source": "https://etherscan.io/tx/0x31dbea410b7828c6cb0c1cd37eabeac2e11fe7f20ab625c8a142a67ae80e4fab"
+        },
+        "0x8e9a98194275d520c1104c9a54a81e0be96cdb1e77f6289a07f9732ac02bed83": {
+          "block": 20061405,
+          "block_hash": "0x263ae18d0b2277eb44a62e2ca3d8825349de3f1b27fc5a86b6c2d5d369b3e9b9",
+          "status": "0x1",
+          "log_count": 17,
+          "source": "https://etherscan.io/tx/0x8e9a98194275d520c1104c9a54a81e0be96cdb1e77f6289a07f9732ac02bed83"
+        },
+        "0xc1ee7a844cb7532a39eeb610376a34055b57a83d7bf723275d3ada8f632ed75b": {
+          "block": 20061409,
+          "block_hash": "0xaf1a6c0df4d7b84a767cd62288726dafdca13994b21fda6c8c0eaca9e2745ed7",
+          "status": "0x1",
+          "log_count": 17,
+          "source": "https://etherscan.io/tx/0xc1ee7a844cb7532a39eeb610376a34055b57a83d7bf723275d3ada8f632ed75b"
+        },
+        "0xe6079b7d6d985d643b0fa1aec77459e2c8d5d1e8375f4ad87ad5b50c89d8f8e9": {
+          "block": 20061412,
+          "block_hash": "0x54d09cf24530c017b770cba202c9d2c9f11483b7b1479633142c5380e7cd846b",
+          "status": "0x1",
+          "log_count": 8,
+          "source": "https://etherscan.io/tx/0xe6079b7d6d985d643b0fa1aec77459e2c8d5d1e8375f4ad87ad5b50c89d8f8e9"
+        },
+        "0x17818229cb774ff87fecdab8366da4c64b99115bff75ae037bb3b6bb9d1efe97": {
+          "block": 20061417,
+          "block_hash": "0x8051963be09a83ee579980ffd3d5860cb4deb09327d8896a847f79e5e7a5ef4b",
+          "status": "0x1",
+          "log_count": 8,
+          "source": "https://etherscan.io/tx/0x17818229cb774ff87fecdab8366da4c64b99115bff75ae037bb3b6bb9d1efe97"
+        },
+        "0x07a86b77888d766e4ecd4eb144e53a54d8cf39c672091a3073c20042bdd9453a": {
+          "block": 20061427,
+          "block_hash": "0x4f083ff8b391b71974a2c9e190436797c45f44e818054c899bb5739c3205aa71",
+          "status": "0x1",
+          "log_count": 1,
+          "source": "https://etherscan.io/tx/0x07a86b77888d766e4ecd4eb144e53a54d8cf39c672091a3073c20042bdd9453a"
+        },
+        "0x242a0fb4fde9de0dc2fd42e8db743cbc197ffa2bf6a036ba0bba303df296408b": {
+          "block": 20061319,
+          "block_hash": "0x816935ab493780d1dbdb1c2d43bddfaf4fb7ef5e3e755e37cf6c9358631d89d2",
+          "status": "0x1",
+          "log_count": 561,
+          "source": "https://etherscan.io/tx/0x242a0fb4fde9de0dc2fd42e8db743cbc197ffa2bf6a036ba0bba303df296408b"
+        },
+        "0xb3f067618ce54bc26a960b660cfc28f9ea0315e2e9a1a855ede1508eb4017376": {
+          "block": 20061322,
+          "block_hash": "0x6ceb5c73a9eaea8b54b874d11494ac7756a155955b3bc040418bda163f2628db",
+          "status": "0x1",
+          "log_count": 572,
+          "source": "https://etherscan.io/tx/0xb3f067618ce54bc26a960b660cfc28f9ea0315e2e9a1a855ede1508eb4017376"
+        },
+        "0xca1bbf3b320662c89232006f1ec6624b56242850f07e0f1dadbe4f69ba0d6ac3": {
+          "block": 20061352,
+          "block_hash": "0x66585cde422845e5fd7af802e60077e7d4ea0982cf9f27b9a445f8573cc5425b",
+          "status": "0x1",
+          "log_count": 537,
+          "source": "https://etherscan.io/tx/0xca1bbf3b320662c89232006f1ec6624b56242850f07e0f1dadbe4f69ba0d6ac3"
+        }
+      },
+      "previously_recorded_hashes_in_history": [],
+      "untested_or_unavailable_receipts": [
+        "0x0014833205b29994a078941e6d088e62ae4acfa9c93f60a6e58f56006d7e650e",
+        "0x19581ff2cbe0210b96ea9c9c9d9b48889d9e8116d9fd6b72a1c7c2041346bfe3",
+        "0x30e139f7c89ba039205b9ed1ac2cd2c1bd33ddb111863bb3cd959bd334f8ebc7",
+        "0x36c6994859d2e3fb352799ccf6157f54f9c23515ce298b4578404fd1ad4de478",
+        "0x54a16530f0556954256b4a5096c4f8f99544ce648f2bb5d7073420b62adbe8d0",
+        "0x64a07b42214a2d642b92c9c33910ddfb99b14dbcebee50618e834257f1527b1a",
+        "0x69a8e846d95e04ff78577b5e2d1398eba379d96e23d3d095e79523c47fd8c4c0",
+        "0x83f42f53533d924002c5c098b0f1025d8173217fb144a3d4aca2b7e3dcd9f5f5",
+        "0x8930475bac1a80954390ff5ddb98351dba5971192afadf99d41bc49e04be558e",
+        "0x9235e0662e230bdfa94f56f4932fd09a95fea17e4b9b44a4f40a59449e216110",
+        "0xc1415abbaf22a849f8f1b2e643af4f1f935a6132cda0c28348559f3e6c13c5bd",
+        "0xc2fc765ef02134411352bb80e1268fac1a2a2970d721d5be958879d6b8cc5d3e",
+        "0xd6a09f630958b7096ee4f1c0806d191f103e98cc8d2a5705947846f14a3adb5c",
+        "0xd71d082b75b9979497885a08cbfb07535c9fbb571a051c4a00ad9d77683d1480",
+        "0xf99d8e591a15ab0584d727f3299e9e1392c680b73b80f8b840a089335dbf9395"
+      ]
+    },
+    "H-144": {
+      "case": "PlayDapp",
+      "window_utc": [
+        "2024-02-09T13:39:23+00:00",
+        "2024-02-12T13:39:23+00:00"
+      ],
+      "indexed_top_level_outgoing_count": 4,
+      "history_complete_for_indexed_top_level": true,
+      "next_page_params": null,
+      "hashes": {
+        "0xc41687511e31f5612b73647c4b39e500e45dbfb2ae66789b7b8705d2336002f8": {
+          "utc": "2024-02-12T13:01:47.000000Z",
+          "block": 19212111,
+          "address": "0xd151050d43c28690766f50ce9ea8686c5d243a40",
+          "value_wei": "0"
+        },
+        "0x112e22e366e8e93f6e43592ac5463874716313e8d54e88ba2333839b94db4361": {
+          "utc": "2024-02-12T07:27:35.000000Z",
+          "block": 19210453,
+          "address": "0xd151050d43c28690766f50ce9ea8686c5d243a40",
+          "value_wei": "0"
+        },
+        "0x5f73c86a516616e25b3d13188f3289472d22a06cb1029ff174e00596a97e13b9": {
+          "utc": "2024-02-09T14:31:23.000000Z",
+          "block": 19191181,
+          "address": "0xd151050d43c28690766f50ce9ea8686c5d243a40",
+          "value_wei": "0"
+        },
+        "0xe8be05f6a3360f63b9e78a30b4ba16ea4c7d0b530a8abf99390f1c831851fb7e": {
+          "utc": "2024-02-09T13:45:11.000000Z",
+          "block": 19190952,
+          "address": "0xd151050d43c28690766f50ce9ea8686c5d243a40",
+          "value_wei": "0"
+        }
+      },
+      "new_receipts": {
+        "0xe8be05f6a3360f63b9e78a30b4ba16ea4c7d0b530a8abf99390f1c831851fb7e": {
+          "block": 19190952,
+          "block_hash": "0xdc9a470dac393072756ad5cece68c9fb2a124bcf9f5f1a6bee5f1e3dd77000d4",
+          "status": "0x1",
+          "log_count": 1,
+          "source": "https://etherscan.io/tx/0xe8be05f6a3360f63b9e78a30b4ba16ea4c7d0b530a8abf99390f1c831851fb7e"
+        },
+        "0x5f73c86a516616e25b3d13188f3289472d22a06cb1029ff174e00596a97e13b9": {
+          "block": 19191181,
+          "block_hash": "0xd5acb96ff57fcab9488246cf9083a90b69377d550972ed4f3c6d6e3950476623",
+          "status": "0x1",
+          "log_count": 1,
+          "source": "https://etherscan.io/tx/0x5f73c86a516616e25b3d13188f3289472d22a06cb1029ff174e00596a97e13b9"
+        },
+        "0x112e22e366e8e93f6e43592ac5463874716313e8d54e88ba2333839b94db4361": {
+          "block": 19210453,
+          "block_hash": "0x49dabad53c65205e25a54920cce590da0022287b4e96cff0c43f90bd25f06e1e",
+          "status": "0x1",
+          "log_count": 1,
+          "source": "https://etherscan.io/tx/0x112e22e366e8e93f6e43592ac5463874716313e8d54e88ba2333839b94db4361"
+        },
+        "0xc41687511e31f5612b73647c4b39e500e45dbfb2ae66789b7b8705d2336002f8": {
+          "block": 19212111,
+          "block_hash": "0xd123d2d286b728ebe78585dd37a039baa7ca93e92884964d10c49e00df06c4e3",
+          "status": "0x1",
+          "log_count": 1,
+          "source": "https://etherscan.io/tx/0xc41687511e31f5612b73647c4b39e500e45dbfb2ae66789b7b8705d2336002f8"
+        }
+      },
+      "previously_recorded_hashes_in_history": [],
+      "untested_or_unavailable_receipts": []
+    },
+    "H-159": {
+      "case": "LI.FI",
+      "window_utc": [
+        "2024-07-16T12:06:35+00:00",
+        "2024-07-19T12:06:35+00:00"
+      ],
+      "indexed_top_level_outgoing_count": 90,
+      "history_complete_for_indexed_top_level": true,
+      "next_page_params": null,
+      "hashes": {
+        "0xc4e48be415b6d797655faddef06b048f6ff60c6473da2275c50dd76091f69957": {
+          "utc": "2024-07-16T14:15:23.000000Z",
+          "block": 20319604,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "242441195733907397811"
+        },
+        "0x27d20c3972ac7085a740e531c19812859c6958accc01112282a4db8ea9e312b8": {
+          "utc": "2024-07-16T14:12:23.000000Z",
+          "block": 20319589,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "226540000000000000000"
+        },
+        "0xe2379835bfd6985949e741562d23e1e3fae892546d7a7d68c3812e1319f26415": {
+          "utc": "2024-07-16T14:09:47.000000Z",
+          "block": 20319576,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "206487000000000000000"
+        },
+        "0x72e7c8649944fcd7ea1c3cac0d64aaa9039a66de396ece8267c479c09ca59228": {
+          "utc": "2024-07-16T14:07:35.000000Z",
+          "block": 20319566,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "204360000000000000000"
+        },
+        "0xe31d5bc82526f06cdb97e5317a3c9d494e7f7880f97583e2cc29e374041a36b1": {
+          "utc": "2024-07-16T14:05:35.000000Z",
+          "block": 20319556,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "201890000000000000000"
+        },
+        "0x829402086abd9007884ba75f59a652502e7afd8c9fb895fe873f526ae5b9a0ad": {
+          "utc": "2024-07-16T13:59:23.000000Z",
+          "block": 20319525,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "204350000000000000000"
+        },
+        "0x5de44f25fe6c948604b6a259a1ba2e46f1604d1476efecea3f5e1fd89d039ed2": {
+          "utc": "2024-07-16T13:55:59.000000Z",
+          "block": 20319508,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "203154000000000000000"
+        },
+        "0xb2381d3085808b588c13ebf0d0625eb723527997b816a06a47d9b67639cf5dbc": {
+          "utc": "2024-07-16T13:48:35.000000Z",
+          "block": 20319472,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "150000000000000"
+        },
+        "0x3fa864ad342a0903737fd8bb9a8356b8ead6342c72adb5bd16fde689c09a7b40": {
+          "utc": "2024-07-16T13:47:47.000000Z",
+          "block": 20319468,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xb7120836b98c9e9d658d2088bc4e357f77aea6969c43609fbdf4e31447ba205c": {
+          "utc": "2024-07-16T13:37:59.000000Z",
+          "block": 20319419,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "209310000000000000000"
+        },
+        "0x44fa54c2ad4ea1a41e473bb87dc90908f37c351d0d901ddcf97d4e3a1158af4c": {
+          "utc": "2024-07-16T13:35:59.000000Z",
+          "block": 20319409,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "212310000000000000000"
+        },
+        "0x13d90b2bff6b609e06cf6d482ef418aac752a9371e13421bb9401d33fdc26d98": {
+          "utc": "2024-07-16T13:24:59.000000Z",
+          "block": 20319354,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x8e27acf21089de72cd927e2efc44d99af9494d56c21fd49eaf0c5b7e56e7316e": {
+          "utc": "2024-07-16T13:19:11.000000Z",
+          "block": 20319325,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x0c8eb888af367d1e3f25ec58ab52f95915b7cbad92600e5b54d0490e8f293e25": {
+          "utc": "2024-07-16T13:17:47.000000Z",
+          "block": 20319318,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x815d3d690befff9178c5f66587c033c11d8ce6520ecdfdb2cb1bba91272428ed": {
+          "utc": "2024-07-16T13:16:35.000000Z",
+          "block": 20319312,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x180db8c60451c08bb138fa93d556704b4a85d5d4c743fc70e17aba304a3c460d": {
+          "utc": "2024-07-16T13:13:23.000000Z",
+          "block": 20319296,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xcb4ffb10246bf118ac61372e970970aa5fbde2e1e3edaf6f2b3a565e26738bd6": {
+          "utc": "2024-07-16T13:12:11.000000Z",
+          "block": 20319290,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x21df0d851cf76914fad483021924d05ce71ad2f0152e858b93969c69a43f98e2": {
+          "utc": "2024-07-16T13:03:35.000000Z",
+          "block": 20319247,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xd67209d9ba83044ad94684af4204d718168700c94f10c9aa8060c279037c965c": {
+          "utc": "2024-07-16T12:58:47.000000Z",
+          "block": 20319223,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xb4a4cb9084043b6fe2d789de51d6a15b6ce321cb6334ca033b5824562b2f5904": {
+          "utc": "2024-07-16T12:57:23.000000Z",
+          "block": 20319216,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xd319ec5de4ebb75400862e37aa1be8426b76cece9a44d9dd662a4678ddaecc68": {
+          "utc": "2024-07-16T12:55:35.000000Z",
+          "block": 20319207,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x32dedf72d50d276f7ec46ba2e46611f5cd7eb6d9be4772a872a0116c13a00e5b": {
+          "utc": "2024-07-16T12:52:47.000000Z",
+          "block": 20319193,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "1000000000000000000"
+        },
+        "0x047056478cabe20b7c32a85b34f558dd90e7b3235b77d1a4342fdc15b74c910f": {
+          "utc": "2024-07-16T12:39:59.000000Z",
+          "block": 20319129,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x38af5d230e94a739f396a540a385286c21eb3a14fa70ecbcbaeb32fdd02b5676": {
+          "utc": "2024-07-16T12:39:59.000000Z",
+          "block": 20319129,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "100000000000000000"
+        },
+        "0x93684b238fd392d7f046eb10295f7a3505744d689a2246c97211fe0a9e787df9": {
+          "utc": "2024-07-16T12:39:59.000000Z",
+          "block": 20319129,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x91c697a9371f8fb3adcc4218e529ed33c428f70660d7034d30713393cb8ec539": {
+          "utc": "2024-07-16T12:39:59.000000Z",
+          "block": 20319129,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x909f5000636dce99528ab9a14475744e481a6b4e060fc693cf6e0fca48fa7deb": {
+          "utc": "2024-07-16T12:38:47.000000Z",
+          "block": 20319123,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x2dd2a5228e26ef2e52b13f0fa8c90f7d55d4b551b16977f976eb4acabc16912c": {
+          "utc": "2024-07-16T12:38:47.000000Z",
+          "block": 20319123,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "100000000000000000"
+        },
+        "0xc6d98618fd8dd1c4e6cd1443c75f7ecdd933d74b9c78546a36d673116c393652": {
+          "utc": "2024-07-16T12:38:47.000000Z",
+          "block": 20319123,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x0011d1a0c79da0cb367d4e08863beea73a91191a58c954aee2f1a01be5a3f4a1": {
+          "utc": "2024-07-16T12:38:47.000000Z",
+          "block": 20319123,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xaa88931369fc09f507c9a02b9ccbc6bec1eca83845745ceb551c1f9fba157c4a": {
+          "utc": "2024-07-16T12:36:35.000000Z",
+          "block": 20319112,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x22b1bf5a5dd695b344e19b46c4932bd080673ebf75c2f165606bf84430635146": {
+          "utc": "2024-07-16T12:36:35.000000Z",
+          "block": 20319112,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "100000000000000000"
+        },
+        "0x2ae52dd3a9eb024eb85e0b21fa5a84b945c2b2109e306095ba8338ba11538241": {
+          "utc": "2024-07-16T12:36:35.000000Z",
+          "block": 20319112,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xb893730491673b82e2bc97ebd23bd9732424d5348c66baf85d096d8253c9d8e5": {
+          "utc": "2024-07-16T12:36:35.000000Z",
+          "block": 20319112,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x58f46f445d5f28cb0a803ae579791fdec549e9a37ff8ebd704e9e748ab2f0a3a": {
+          "utc": "2024-07-16T12:35:59.000000Z",
+          "block": 20319109,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x728c9bf98fcb1f35dd6551fb7a411e841570d2f73ac408916698cecdcffde36a": {
+          "utc": "2024-07-16T12:34:47.000000Z",
+          "block": 20319103,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x96c214153fed9c159fdc593a204c497abe6d1bd0d984ea132326f5fe01683211": {
+          "utc": "2024-07-16T12:34:47.000000Z",
+          "block": 20319103,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "100000000000000000"
+        },
+        "0x4bf905d8cf79acae943bc811071a1c63fa054e269230cf120a00a69076e56348": {
+          "utc": "2024-07-16T12:34:47.000000Z",
+          "block": 20319103,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x1dc393f9240b5986b895ef3cdb880d56e9e2b2c7db18314a3501d2e3143bc009": {
+          "utc": "2024-07-16T12:34:47.000000Z",
+          "block": 20319103,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xf22f3a23134645210a33375d14258d194f3c41314e5c649618d486166990718b": {
+          "utc": "2024-07-16T12:33:59.000000Z",
+          "block": 20319099,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x27695b8901e8f473a7cff3c51bfb515ea95c39d1156db19e8de72a54c1b43499": {
+          "utc": "2024-07-16T12:33:11.000000Z",
+          "block": 20319095,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xa67d8a6d59dc258e74a93a22abd26d49d159fb123dbe243d3c5b6b41a499086b": {
+          "utc": "2024-07-16T12:32:11.000000Z",
+          "block": 20319090,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x624a00696f1e2ed9027df04e0d27a0781df4df7465b78af9085b5107736f7b49": {
+          "utc": "2024-07-16T12:32:11.000000Z",
+          "block": 20319090,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "100000000000000000"
+        },
+        "0x1c09fd1464c2b4bc6f34716862805f40b8504871df055072f1bc5adecf774a1e": {
+          "utc": "2024-07-16T12:32:11.000000Z",
+          "block": 20319090,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xef064daaeb7f643114c3a053d9ffbf1fba121a079d364148c1342a9a4548d157": {
+          "utc": "2024-07-16T12:32:11.000000Z",
+          "block": 20319090,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x11ddeef2d279de82717272301d6f6e08795a8ac83b90972c71761e015a9c644c": {
+          "utc": "2024-07-16T12:31:35.000000Z",
+          "block": 20319087,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x4e613c57d39198a3288da0f4bfb3ec2949813e1f0534a3efa210a0412cbed79e": {
+          "utc": "2024-07-16T12:29:59.000000Z",
+          "block": 20319079,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x58899ff07cfa88f297b016c4936918db055de84867e47b1827d0c52788064438": {
+          "utc": "2024-07-16T12:28:23.000000Z",
+          "block": 20319071,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "1000000000000000000"
+        },
+        "0xeae6b6fc59c70a0d5df55d7d8e8dbfac5ddd908709578e491320ab02eeb65c85": {
+          "utc": "2024-07-16T12:27:59.000000Z",
+          "block": 20319069,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x1f0c9ddd7a90a613c793072adfcedbe41f55eacd126dc16405148c9565d3e0ad": {
+          "utc": "2024-07-16T12:26:47.000000Z",
+          "block": 20319063,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x050c935a0fb442aa5b4b669c7fa84bbf88bf3f6a43c50eb176d472cd4ac1d3d9": {
+          "utc": "2024-07-16T12:25:23.000000Z",
+          "block": 20319056,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xd3a8f569bc5013c4fa2fc47791fec2574fc4eb8db2b7b34b5000ca65eb45189d": {
+          "utc": "2024-07-16T12:23:47.000000Z",
+          "block": 20319048,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x2aa0b91af67ea332cd5bd744b6a8a6cd012d1acc7977e3cd6bf9682ab29c0308": {
+          "utc": "2024-07-16T12:23:47.000000Z",
+          "block": 20319048,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "100000000000000000"
+        },
+        "0x857cdf5f7e3dc9ae9314a37eb06357fff25e248e3c51242f785ecc3a1d7cc886": {
+          "utc": "2024-07-16T12:23:47.000000Z",
+          "block": 20319048,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x52d1cfd0d45163f26d3577c4320750313bdd525e4fdb5a0b073087a4e2a9bed0": {
+          "utc": "2024-07-16T12:23:47.000000Z",
+          "block": 20319048,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "36478000000000000000"
+        },
+        "0x0729eda09a8b5743d7328a717019d51b2a05634d6fe764d5213fd6fb3e303f59": {
+          "utc": "2024-07-16T12:22:35.000000Z",
+          "block": 20319042,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xe04b77a2f43b21c8757ef6ad2f2801d8838535b4a479239420ad27628966829b": {
+          "utc": "2024-07-16T12:22:35.000000Z",
+          "block": 20319042,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "100000000000000000"
+        },
+        "0x67bde73600ffb9e6e7278f3251e6c388f5f7b2f685da15208d0033201ac4cef6": {
+          "utc": "2024-07-16T12:22:35.000000Z",
+          "block": 20319042,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x888f63d84eeba258f312b1ef29a56eb60515ad7a1caeeba3b1659f422333426a": {
+          "utc": "2024-07-16T12:22:35.000000Z",
+          "block": 20319042,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x46c001fb4149c2381196c8e1428d966dc44dd46061f8ecf8383a5363adeee312": {
+          "utc": "2024-07-16T12:21:23.000000Z",
+          "block": 20319036,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x8bd771066ebd00a3309d471c00085ac6adf1862455747a31719774d265be3bc0": {
+          "utc": "2024-07-16T12:21:23.000000Z",
+          "block": 20319036,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "100000000000000000"
+        },
+        "0x2f6184306056aac469584093bfa7f9f06ab5f9c6c8c2b3d9cc4ac148b85c5815": {
+          "utc": "2024-07-16T12:21:23.000000Z",
+          "block": 20319036,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x51946916c86b0ec00cccc987f51a7ba1c32eedd1979ab1ee3ceebb0e3039ed2d": {
+          "utc": "2024-07-16T12:21:23.000000Z",
+          "block": 20319036,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xdf9b2b855e5a55f4add1b95f29f4c2be6917560c30e0de11ea55270eb711886e": {
+          "utc": "2024-07-16T12:17:35.000000Z",
+          "block": 20319018,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x2cb7206f1067df3e9e4b9e5d05139c4a907f69e235f3ce0f64e424a874c65d54": {
+          "utc": "2024-07-16T12:16:47.000000Z",
+          "block": 20319014,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x83f9786bca0c8c369dce5a66073b508e51a945026b2412a9a0533e5765d647e3": {
+          "utc": "2024-07-16T12:16:47.000000Z",
+          "block": 20319014,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "100000000000000000"
+        },
+        "0xd1e140833640d009decbdc6ec3e6bb4e6f1fea57876b78cd6146814b103b2210": {
+          "utc": "2024-07-16T12:16:47.000000Z",
+          "block": 20319014,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xfcc029d6aa90b2ed23517445ffb54f874e9b437b865e4784d2515a61cd133376": {
+          "utc": "2024-07-16T12:16:47.000000Z",
+          "block": 20319014,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x896a599a85260997c23c65d4862ca42591a0cf45ce0d6d23b10768df3c3850b6": {
+          "utc": "2024-07-16T12:15:23.000000Z",
+          "block": 20319007,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x143d4e723badbc347a0ea7039edad34ea624de7fdd39ca053a4b4485bbe3dcd5": {
+          "utc": "2024-07-16T12:15:23.000000Z",
+          "block": 20319007,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x57ff54bda419773a31653fe63dbb00981b6e971b4c2b2b650c2f10b4342f8464": {
+          "utc": "2024-07-16T12:12:47.000000Z",
+          "block": 20318994,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x4e7821183dbe10f5a8ffc8ba44b7e494650a67d60372befdbc40db0182253fd2": {
+          "utc": "2024-07-16T12:12:47.000000Z",
+          "block": 20318994,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "100000000000000000"
+        },
+        "0xd15887df5c1fd70afbd8424d1ec48a53bc10debf24ee2a86859e296f7a855b58": {
+          "utc": "2024-07-16T12:12:47.000000Z",
+          "block": 20318994,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xc24eeb741f86d4ed3f24765d75aab65ca28747b13649cd9d9c2c6ebf73e014b0": {
+          "utc": "2024-07-16T12:12:47.000000Z",
+          "block": 20318994,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xa63052e97b989eecd789b76f670d6a5ed8a72334ce99831a36d7a642b087537f": {
+          "utc": "2024-07-16T12:11:35.000000Z",
+          "block": 20318988,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xc313da95050698b0676ca95b386e56fc3d49947c4a76567074350fe2528d27c4": {
+          "utc": "2024-07-16T12:11:35.000000Z",
+          "block": 20318988,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "100000000000000000"
+        },
+        "0x191e3d08dd09935f4581b602f7895c9459e64792c029c2e08a560b483d80a0c6": {
+          "utc": "2024-07-16T12:11:35.000000Z",
+          "block": 20318988,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x19d84ecf49adc052a34ada89e7e7c7e6e0b7c9875b79476dec997a3d2b5c3b5f": {
+          "utc": "2024-07-16T12:11:35.000000Z",
+          "block": 20318988,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x606a49471ebcb608bf034abd982750d626b7eaf45a963118d5aae5baae4a2da2": {
+          "utc": "2024-07-16T12:10:35.000000Z",
+          "block": 20318983,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x78d876f4fc352d3fc1692bd076b6cfe686ebeb1eb854201d18987afeee011586": {
+          "utc": "2024-07-16T12:10:35.000000Z",
+          "block": 20318983,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "100000000000000000"
+        },
+        "0x9004e33d6675403d60aa9a523473b024a71f404393dde6b8320dbe7e74b191c9": {
+          "utc": "2024-07-16T12:10:35.000000Z",
+          "block": 20318983,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x001cbced9cbe7e0fa03027f4a6295e44a23fd775eae9fabb2b264ea1453d7e13": {
+          "utc": "2024-07-16T12:10:35.000000Z",
+          "block": 20318983,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x86fe6933f03c14f75167e560e6635a23fab59b268e68c86d60c4d46afe0aeabc": {
+          "utc": "2024-07-16T12:09:11.000000Z",
+          "block": 20318976,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x2e6a5ec9e181da0cb3416a93f07b935993f7f4505d0b8908b76009e78d80e0de": {
+          "utc": "2024-07-16T12:09:11.000000Z",
+          "block": 20318976,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "100000000000000000"
+        },
+        "0xfb7890cbbab669e40ba0d06af2f162d96cdf210b52f55f5b30ba698b911d295d": {
+          "utc": "2024-07-16T12:09:11.000000Z",
+          "block": 20318976,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x695e377948f48d89ff6b51b90eab4b015251e8eb114cdb89aba36cf10a27ccc9": {
+          "utc": "2024-07-16T12:09:11.000000Z",
+          "block": 20318976,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0xd82fe84e63b1aa52e1ce540582ee0895ba4a71ec5e7a632a3faa1aff3e763873": {
+          "utc": "2024-07-16T12:06:35.000000Z",
+          "block": 20318963,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x8b01d82ace64de260641d3353d66c087dcf4d286a045d857db2a767bcdce7adf": {
+          "utc": "2024-07-16T12:06:35.000000Z",
+          "block": 20318963,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "100000000000000000"
+        },
+        "0x0c0a6db24a31615ef986ab64600d560ba528867e46ba2dde486117b36c60fa78": {
+          "utc": "2024-07-16T12:06:35.000000Z",
+          "block": 20318963,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        },
+        "0x04f4c24e5d15c5a5708bc6f5c70c872b36ea777d5951fa4aca82c8973a3e14fc": {
+          "utc": "2024-07-16T12:06:35.000000Z",
+          "block": 20318963,
+          "address": "0x8b3cb6bf982798fba233bca56749e22eec42dcf3",
+          "value_wei": "0"
+        }
+      },
+      "new_receipts": {
+        "0x1f0c9ddd7a90a613c793072adfcedbe41f55eacd126dc16405148c9565d3e0ad": {
+          "block": 20319063,
+          "block_hash": "0x1e8bceef72e8e4342f1d981b3f0e1987e3f2c2929c3fad971445ee8ecc1ab07b",
+          "status": "0x1",
+          "log_count": 1,
+          "source": "https://etherscan.io/tx/0x1f0c9ddd7a90a613c793072adfcedbe41f55eacd126dc16405148c9565d3e0ad"
+        },
+        "0xeae6b6fc59c70a0d5df55d7d8e8dbfac5ddd908709578e491320ab02eeb65c85": {
+          "block": 20319069,
+          "block_hash": "0x3ef4b9ac95d4e536dec42e4e0a7f795e3ae0dbf920925f185994c8c5db5f7c60",
+          "status": "0x1",
+          "log_count": 1,
+          "source": "https://etherscan.io/tx/0xeae6b6fc59c70a0d5df55d7d8e8dbfac5ddd908709578e491320ab02eeb65c85"
+        },
+        "0x58899ff07cfa88f297b016c4936918db055de84867e47b1827d0c52788064438": {
+          "block": 20319071,
+          "block_hash": "0x1cc2798abec289fdd7aa3bef35f7c6ee0513f78cfb03a06f84cbd06cee8db20b",
+          "status": "0x1",
+          "log_count": 3,
+          "source": "https://etherscan.io/tx/0x58899ff07cfa88f297b016c4936918db055de84867e47b1827d0c52788064438"
+        },
+        "0x4e613c57d39198a3288da0f4bfb3ec2949813e1f0534a3efa210a0412cbed79e": {
+          "block": 20319079,
+          "block_hash": "0x8b276d492ffb5cbb94cd63b6e2098a22766b27b5005b28b2ad3e1cd08dc08d90",
+          "status": "0x1",
+          "log_count": 38,
+          "source": "https://etherscan.io/tx/0x4e613c57d39198a3288da0f4bfb3ec2949813e1f0534a3efa210a0412cbed79e"
+        },
+        "0x11ddeef2d279de82717272301d6f6e08795a8ac83b90972c71761e015a9c644c": {
+          "block": 20319087,
+          "block_hash": "0xc43c95f71116749a6bec7d36b0348ba72ee769bf0e93587819d2c2753e516ccd",
+          "status": "0x1",
+          "log_count": 9,
+          "source": "https://etherscan.io/tx/0x11ddeef2d279de82717272301d6f6e08795a8ac83b90972c71761e015a9c644c"
+        },
+        "0xa67d8a6d59dc258e74a93a22abd26d49d159fb123dbe243d3c5b6b41a499086b": {
+          "block": 20319090,
+          "block_hash": "0x1e90105e9f7ce17413903851feb697130ff76f347e751aa02ac4d354e85fab4a",
+          "status": "0x1",
+          "log_count": 27,
+          "source": "https://etherscan.io/tx/0xa67d8a6d59dc258e74a93a22abd26d49d159fb123dbe243d3c5b6b41a499086b"
+        },
+        "0x624a00696f1e2ed9027df04e0d27a0781df4df7465b78af9085b5107736f7b49": {
+          "block": 20319090,
+          "block_hash": "0x1e90105e9f7ce17413903851feb697130ff76f347e751aa02ac4d354e85fab4a",
+          "status": "0x1",
+          "log_count": 0,
+          "source": "https://etherscan.io/tx/0x624a00696f1e2ed9027df04e0d27a0781df4df7465b78af9085b5107736f7b49"
+        },
+        "0x1c09fd1464c2b4bc6f34716862805f40b8504871df055072f1bc5adecf774a1e": {
+          "block": 20319090,
+          "block_hash": "0x1e90105e9f7ce17413903851feb697130ff76f347e751aa02ac4d354e85fab4a",
+          "status": "0x1",
+          "log_count": 0,
+          "source": "https://etherscan.io/tx/0x1c09fd1464c2b4bc6f34716862805f40b8504871df055072f1bc5adecf774a1e"
+        },
+        "0xef064daaeb7f643114c3a053d9ffbf1fba121a079d364148c1342a9a4548d157": {
+          "block": 20319090,
+          "block_hash": "0x1e90105e9f7ce17413903851feb697130ff76f347e751aa02ac4d354e85fab4a",
+          "status": "0x1",
+          "log_count": 0,
+          "source": "https://etherscan.io/tx/0xef064daaeb7f643114c3a053d9ffbf1fba121a079d364148c1342a9a4548d157"
+        },
+        "0x27695b8901e8f473a7cff3c51bfb515ea95c39d1156db19e8de72a54c1b43499": {
+          "block": 20319095,
+          "block_hash": "0x63b8de8417be54709d57cbf7eb98d895f8f5f6649817e09ebf20f9bae5dbcd4b",
+          "status": "0x1",
+          "log_count": 1,
+          "source": "https://etherscan.io/tx/0x27695b8901e8f473a7cff3c51bfb515ea95c39d1156db19e8de72a54c1b43499"
+        },
+        "0xd82fe84e63b1aa52e1ce540582ee0895ba4a71ec5e7a632a3faa1aff3e763873": {
+          "block": 20318963,
+          "block_hash": "0x63781338b9e93916b9708787f3039244de3c7879e07b8f5df8baa841a265a3f0",
+          "status": "0x1",
+          "log_count": 3,
+          "source": "https://etherscan.io/tx/0xd82fe84e63b1aa52e1ce540582ee0895ba4a71ec5e7a632a3faa1aff3e763873"
+        }
+      },
+      "previously_recorded_hashes_in_history": [],
+      "untested_or_unavailable_receipts": [
+        "0x0011d1a0c79da0cb367d4e08863beea73a91191a58c954aee2f1a01be5a3f4a1",
+        "0x001cbced9cbe7e0fa03027f4a6295e44a23fd775eae9fabb2b264ea1453d7e13",
+        "0x047056478cabe20b7c32a85b34f558dd90e7b3235b77d1a4342fdc15b74c910f",
+        "0x04f4c24e5d15c5a5708bc6f5c70c872b36ea777d5951fa4aca82c8973a3e14fc",
+        "0x050c935a0fb442aa5b4b669c7fa84bbf88bf3f6a43c50eb176d472cd4ac1d3d9",
+        "0x0729eda09a8b5743d7328a717019d51b2a05634d6fe764d5213fd6fb3e303f59",
+        "0x0c0a6db24a31615ef986ab64600d560ba528867e46ba2dde486117b36c60fa78",
+        "0x0c8eb888af367d1e3f25ec58ab52f95915b7cbad92600e5b54d0490e8f293e25",
+        "0x13d90b2bff6b609e06cf6d482ef418aac752a9371e13421bb9401d33fdc26d98",
+        "0x143d4e723badbc347a0ea7039edad34ea624de7fdd39ca053a4b4485bbe3dcd5",
+        "0x180db8c60451c08bb138fa93d556704b4a85d5d4c743fc70e17aba304a3c460d",
+        "0x191e3d08dd09935f4581b602f7895c9459e64792c029c2e08a560b483d80a0c6",
+        "0x19d84ecf49adc052a34ada89e7e7c7e6e0b7c9875b79476dec997a3d2b5c3b5f",
+        "0x1dc393f9240b5986b895ef3cdb880d56e9e2b2c7db18314a3501d2e3143bc009",
+        "0x21df0d851cf76914fad483021924d05ce71ad2f0152e858b93969c69a43f98e2",
+        "0x22b1bf5a5dd695b344e19b46c4932bd080673ebf75c2f165606bf84430635146",
+        "0x27d20c3972ac7085a740e531c19812859c6958accc01112282a4db8ea9e312b8",
+        "0x2aa0b91af67ea332cd5bd744b6a8a6cd012d1acc7977e3cd6bf9682ab29c0308",
+        "0x2ae52dd3a9eb024eb85e0b21fa5a84b945c2b2109e306095ba8338ba11538241",
+        "0x2cb7206f1067df3e9e4b9e5d05139c4a907f69e235f3ce0f64e424a874c65d54",
+        "0x2dd2a5228e26ef2e52b13f0fa8c90f7d55d4b551b16977f976eb4acabc16912c",
+        "0x2e6a5ec9e181da0cb3416a93f07b935993f7f4505d0b8908b76009e78d80e0de",
+        "0x2f6184306056aac469584093bfa7f9f06ab5f9c6c8c2b3d9cc4ac148b85c5815",
+        "0x32dedf72d50d276f7ec46ba2e46611f5cd7eb6d9be4772a872a0116c13a00e5b",
+        "0x38af5d230e94a739f396a540a385286c21eb3a14fa70ecbcbaeb32fdd02b5676",
+        "0x3fa864ad342a0903737fd8bb9a8356b8ead6342c72adb5bd16fde689c09a7b40",
+        "0x44fa54c2ad4ea1a41e473bb87dc90908f37c351d0d901ddcf97d4e3a1158af4c",
+        "0x46c001fb4149c2381196c8e1428d966dc44dd46061f8ecf8383a5363adeee312",
+        "0x4bf905d8cf79acae943bc811071a1c63fa054e269230cf120a00a69076e56348",
+        "0x4e7821183dbe10f5a8ffc8ba44b7e494650a67d60372befdbc40db0182253fd2",
+        "0x51946916c86b0ec00cccc987f51a7ba1c32eedd1979ab1ee3ceebb0e3039ed2d",
+        "0x52d1cfd0d45163f26d3577c4320750313bdd525e4fdb5a0b073087a4e2a9bed0",
+        "0x57ff54bda419773a31653fe63dbb00981b6e971b4c2b2b650c2f10b4342f8464",
+        "0x58f46f445d5f28cb0a803ae579791fdec549e9a37ff8ebd704e9e748ab2f0a3a",
+        "0x5de44f25fe6c948604b6a259a1ba2e46f1604d1476efecea3f5e1fd89d039ed2",
+        "0x606a49471ebcb608bf034abd982750d626b7eaf45a963118d5aae5baae4a2da2",
+        "0x67bde73600ffb9e6e7278f3251e6c388f5f7b2f685da15208d0033201ac4cef6",
+        "0x695e377948f48d89ff6b51b90eab4b015251e8eb114cdb89aba36cf10a27ccc9",
+        "0x728c9bf98fcb1f35dd6551fb7a411e841570d2f73ac408916698cecdcffde36a",
+        "0x72e7c8649944fcd7ea1c3cac0d64aaa9039a66de396ece8267c479c09ca59228",
+        "0x78d876f4fc352d3fc1692bd076b6cfe686ebeb1eb854201d18987afeee011586",
+        "0x815d3d690befff9178c5f66587c033c11d8ce6520ecdfdb2cb1bba91272428ed",
+        "0x829402086abd9007884ba75f59a652502e7afd8c9fb895fe873f526ae5b9a0ad",
+        "0x83f9786bca0c8c369dce5a66073b508e51a945026b2412a9a0533e5765d647e3",
+        "0x857cdf5f7e3dc9ae9314a37eb06357fff25e248e3c51242f785ecc3a1d7cc886",
+        "0x86fe6933f03c14f75167e560e6635a23fab59b268e68c86d60c4d46afe0aeabc",
+        "0x888f63d84eeba258f312b1ef29a56eb60515ad7a1caeeba3b1659f422333426a",
+        "0x896a599a85260997c23c65d4862ca42591a0cf45ce0d6d23b10768df3c3850b6",
+        "0x8b01d82ace64de260641d3353d66c087dcf4d286a045d857db2a767bcdce7adf",
+        "0x8bd771066ebd00a3309d471c00085ac6adf1862455747a31719774d265be3bc0",
+        "0x8e27acf21089de72cd927e2efc44d99af9494d56c21fd49eaf0c5b7e56e7316e",
+        "0x9004e33d6675403d60aa9a523473b024a71f404393dde6b8320dbe7e74b191c9",
+        "0x909f5000636dce99528ab9a14475744e481a6b4e060fc693cf6e0fca48fa7deb",
+        "0x91c697a9371f8fb3adcc4218e529ed33c428f70660d7034d30713393cb8ec539",
+        "0x93684b238fd392d7f046eb10295f7a3505744d689a2246c97211fe0a9e787df9",
+        "0x96c214153fed9c159fdc593a204c497abe6d1bd0d984ea132326f5fe01683211",
+        "0xa63052e97b989eecd789b76f670d6a5ed8a72334ce99831a36d7a642b087537f",
+        "0xaa88931369fc09f507c9a02b9ccbc6bec1eca83845745ceb551c1f9fba157c4a",
+        "0xb2381d3085808b588c13ebf0d0625eb723527997b816a06a47d9b67639cf5dbc",
+        "0xb4a4cb9084043b6fe2d789de51d6a15b6ce321cb6334ca033b5824562b2f5904",
+        "0xb7120836b98c9e9d658d2088bc4e357f77aea6969c43609fbdf4e31447ba205c",
+        "0xb893730491673b82e2bc97ebd23bd9732424d5348c66baf85d096d8253c9d8e5",
+        "0xc24eeb741f86d4ed3f24765d75aab65ca28747b13649cd9d9c2c6ebf73e014b0",
+        "0xc313da95050698b0676ca95b386e56fc3d49947c4a76567074350fe2528d27c4",
+        "0xc4e48be415b6d797655faddef06b048f6ff60c6473da2275c50dd76091f69957",
+        "0xc6d98618fd8dd1c4e6cd1443c75f7ecdd933d74b9c78546a36d673116c393652",
+        "0xcb4ffb10246bf118ac61372e970970aa5fbde2e1e3edaf6f2b3a565e26738bd6",
+        "0xd15887df5c1fd70afbd8424d1ec48a53bc10debf24ee2a86859e296f7a855b58",
+        "0xd1e140833640d009decbdc6ec3e6bb4e6f1fea57876b78cd6146814b103b2210",
+        "0xd319ec5de4ebb75400862e37aa1be8426b76cece9a44d9dd662a4678ddaecc68",
+        "0xd3a8f569bc5013c4fa2fc47791fec2574fc4eb8db2b7b34b5000ca65eb45189d",
+        "0xd67209d9ba83044ad94684af4204d718168700c94f10c9aa8060c279037c965c",
+        "0xdf9b2b855e5a55f4add1b95f29f4c2be6917560c30e0de11ea55270eb711886e",
+        "0xe04b77a2f43b21c8757ef6ad2f2801d8838535b4a479239420ad27628966829b",
+        "0xe2379835bfd6985949e741562d23e1e3fae892546d7a7d68c3812e1319f26415",
+        "0xe31d5bc82526f06cdb97e5317a3c9d494e7f7880f97583e2cc29e374041a36b1",
+        "0xf22f3a23134645210a33375d14258d194f3c41314e5c649618d486166990718b",
+        "0xfb7890cbbab669e40ba0d06af2f162d96cdf210b52f55f5b30ba698b911d295d",
+        "0xfcc029d6aa90b2ed23517445ffb54f874e9b437b865e4784d2515a61cd133376"
+      ]
+    }
+  },
+  "denominators": {
+    "annual_case_counts": null,
+    "annual_stolen_value": null,
+    "reason": "The repository branch has a pilot seed list; there is no reconciled 2020–2026 incident denominator in the checked tree."
+  },
+  "requests": {
+    "arb_actor_account_eth": {
+      "source": "https://eth.blockscout.com/api/v2/addresses/0x826d5f4d8084980366f975e10db6c4cf1f9dde6d/transactions?filter=from",
+      "rpc": null,
+      "request_sha256": "6d7c3909c85c57ba589efaa4ccdb84c097df2a2f55ae3c45029cc19f678b46a6",
+      "requested_at_utc": "2026-12-04T19:27:48.866776+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "arb_actor_alt": {
+      "source": "https://arbitrum-one.blockscout.com/api/v2/addresses/0x826d5f4d8084980366f975e10db6c4cf1f9dde6d/transactions?filter=from",
+      "rpc": null,
+      "request_sha256": "793025d78b73ce5dde5ffe10abee4b3ffedd80534b7dfb54c66b5e2af3099aeb",
+      "requested_at_utc": "2026-12-04T19:25:57.432072+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 404,
+      "response_sha256": "673c79de9e33392bc95881a3d58488cf44e0509352a299e09bf119e2b09d170a",
+      "response_bytes": 21
+    },
+    "arb_actor_api": {
+      "source": "https://arbitrum.blockscout.com/api/v2/addresses/0x826d5f4d8084980366f975e10db6c4cf1f9dde6d/transactions?filter=from",
+      "rpc": null,
+      "request_sha256": "3ce79fe0546391756773ce1f2ec069f852027e439b323a143c50df12ea5b992f",
+      "requested_at_utc": "2026-12-04T19:25:57.431076+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403,
+      "response_sha256": "0c8e361f8bba4064c609aa9b44e4acee2603d6df0099792118e4a05b9367c0c0",
+      "response_bytes": 5590
+    },
+    "arb_actor_arbi_legacy": {
+      "source": "https://arbitrum.blockscout.com/api?module=account&action=txlist&address=0x826d5f4d8084980366f975e10db6c4cf1f9dde6d&startblock=166405687&endblock=167900000&sort=asc",
+      "rpc": null,
+      "request_sha256": "ed03edf83693ea2b291b2b416ef0fd7fc7794fe60abb00ec274eade29e2fbd61",
+      "requested_at_utc": "2026-12-04T19:27:48.870637+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403,
+      "response_sha256": "cc7e85351e849736111565d8de619ca1956be9e5e161e58c87f67ae693b1aefa",
+      "response_bytes": 5847
+    },
+    "arb_actor_page": {
+      "source": "https://arbiscan.io/txs?a=0x826d5f4d8084980366f975e10db6c4cf1f9dde6d",
+      "rpc": null,
+      "request_sha256": "612690c1213957be057f6e2a48365f561eeffa74902d5e0d9b35552b81783cbc",
+      "requested_at_utc": "2026-12-04T19:25:57.430203+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403,
+      "response_sha256": "5365b861cf2e37a6b505ee419f2a9bb5960498affcea5dd1a20b2bf71f52c7ac",
+      "response_bytes": 5412
+    },
+    "arb_actor_routescan": {
+      "source": "https://api.routescan.io/v2/network/mainnet/evm/42161/etherscan/api?module=account&action=txlist&address=0x826d5f4d8084980366f975e10db6c4cf1f9dde6d&startblock=166405687&endblock=167900000&sort=asc",
+      "rpc": null,
+      "request_sha256": "d578ef4392f5fbf297b518f93829806e08c1dd88eec0107b74e72f3617ef31ca",
+      "requested_at_utc": "2026-12-04T19:27:48.863157+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "NoneType"
+    },
+    "arb_block_0": {
+      "source": "https://arb1.arbitrum.io/rpc",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x9eb2658",
+          false
+        ]
+      },
+      "request_sha256": "eb9b3864015e79e4e40ca8c317638a50b1d7b8a5cf601d4a562f0579b5ce4612",
+      "requested_at_utc": "2026-12-04T19:25:57.427514+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "arb_block_1": {
+      "source": "https://arb1.arbitrum.io/rpc",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x9eb2663",
+          false
+        ]
+      },
+      "request_sha256": "bc055ba97a03d73bcab53d02c0db44b517fa2b60aa9744b20b1c668fc4b9484b",
+      "requested_at_utc": "2026-12-04T19:25:57.429483+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "arb_receipt_0": {
+      "source": "https://arb1.arbitrum.io/rpc",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x2af556386c023f7ebe7c662fd5d1c6cc5ed7fba4723cbd75e00faaa98cd14243"
+        ]
+      },
+      "request_sha256": "52cd847cf643cc8157d3ef639a80ae6f99e16d1ccf3da4a199cef37e298f4e4d",
+      "requested_at_utc": "2026-12-04T19:25:57.426377+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "arb_receipt_1": {
+      "source": "https://arb1.arbitrum.io/rpc",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xc5c4bbddec70edb58efba60c1f27bce6515a45ffcab4236026a5eeb3e877fc6d"
+        ]
+      },
+      "request_sha256": "8ffe51d67180dfe0ee64e3c525163ef36ad874490b37e8d9afafd9945cfef75a",
+      "requested_at_utc": "2026-12-04T19:25:57.428703+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "arb_trace_0": {
+      "source": "https://arbitrum-one-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "debug_traceTransaction",
+        "params": [
+          "0x2af556386c023f7ebe7c662fd5d1c6cc5ed7fba4723cbd75e00faaa98cd14243",
+          {
+            "tracer": "callTracer",
+            "tracerConfig": {
+              "onlyTopCall": false
+            }
+          }
+        ]
+      },
+      "request_sha256": "5950acc77fd5a35b4b98317d0b13b3ab057441a4e8216f4be7fc8a0e48573095",
+      "requested_at_utc": "2026-12-04T19:26:35.967328+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32601,
+        "message": "the method debug_traceTransaction does not exist/is not available"
+      }
+    },
+    "arb_trace_1": {
+      "source": "https://arbitrum-one-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "debug_traceTransaction",
+        "params": [
+          "0xc5c4bbddec70edb58efba60c1f27bce6515a45ffcab4236026a5eeb3e877fc6d",
+          {
+            "tracer": "callTracer",
+            "tracerConfig": {
+              "onlyTopCall": false
+            }
+          }
+        ]
+      },
+      "request_sha256": "091f02410317401765949cb7db859da47f98a6edf38b0b39856176c91ed7ac84",
+      "requested_at_utc": "2026-12-04T19:26:36.527896+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32601,
+        "message": "the method debug_traceTransaction does not exist/is not available"
+      }
+    },
+    "arb_trace_alt_0": {
+      "source": "https://arbitrum.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_transaction",
+        "params": [
+          "0x2af556386c023f7ebe7c662fd5d1c6cc5ed7fba4723cbd75e00faaa98cd14243"
+        ]
+      },
+      "request_sha256": "ee5c58db0e9fc476e896e6b6b721d590ee2da032116f24db86f2282386441635",
+      "requested_at_utc": "2026-12-04T19:26:36.411732+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 400,
+      "rpc_error": {
+        "message": "method is not available",
+        "code": -32601
+      }
+    },
+    "arb_trace_alt_1": {
+      "source": "https://arbitrum.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_transaction",
+        "params": [
+          "0xc5c4bbddec70edb58efba60c1f27bce6515a45ffcab4236026a5eeb3e877fc6d"
+        ]
+      },
+      "request_sha256": "5a4d5fa2af46d34eb0f4aa6bc8bb341ff1146eccde7a2c2ff5e1f2511d11dfc3",
+      "requested_at_utc": "2026-12-04T19:26:38.896047+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 400,
+      "rpc_error": {
+        "message": "method is not available",
+        "code": -32601
+      }
+    },
+    "arb_trace_seed": {
+      "source": "https://arbitrum-one-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "debug_traceTransaction",
+        "params": [
+          "0x1ce7e9a9e3b6dd3293c9067221ac3260858ce119ecb7ca860eac28b2474c7c9b",
+          {
+            "tracer": "callTracer"
+          }
+        ]
+      },
+      "request_sha256": "fd2e9de33b9f54d22c9ffc1d56e47149e8a3cfd4b3bc9f95d40f82acde0e96d6",
+      "requested_at_utc": "2026-12-04T19:26:39.063082+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32601,
+        "message": "the method debug_traceTransaction does not exist/is not available"
+      }
+    },
+    "bnb_node": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_chainId",
+        "params": []
+      },
+      "request_sha256": "0952317356b0022f7246493c3ffcf1c0d7e0b172ee8b1bab10dd2d4d7e836d86",
+      "requested_at_utc": "2026-12-04T19:26:03.083099+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "str"
+    },
+    "bnb_probe": {
+      "source": "https://bsc-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x2344520",
+          false
+        ]
+      },
+      "request_sha256": "b0ca2ab1245a65b78baafc7318a4153bcc158afd7cdf470459fad6031f65c4a1",
+      "requested_at_utc": "2026-12-04T19:26:32.013191+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "bnb_publicnode": {
+      "source": "https://bsc-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_chainId",
+        "params": []
+      },
+      "request_sha256": "0c3fa6569ac7c1dcb70b217c0dc4b25a084009923f2a709d508e62a891df927d",
+      "requested_at_utc": "2026-12-04T19:26:03.115467+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "str"
+    },
+    "eth_actor_page": {
+      "source": "https://etherscan.io/txs?a=0x16afa519642c932b073cd21d82162bdc7a471b86",
+      "rpc": null,
+      "request_sha256": "c33f47747adb9ed9daba188b544e5cd6670a4c8e6e6632deaf470071307ad95d",
+      "requested_at_utc": "2026-12-04T19:26:03.610341+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403,
+      "response_sha256": "8d4034b65eec9b2c1e29a540149210f93c101d4cf8ff0eb21020e81a6d097225",
+      "response_bytes": 5413
+    },
+    "eth_block_probe": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x122d520",
+          false
+        ]
+      },
+      "request_sha256": "e575a3a2ad778f0b9c7ebe1f566c0dfbad54d7d7ff190ae16c9861aad6312be3",
+      "requested_at_utc": "2026-12-04T19:26:03.139198+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gamee_eth_bracket0": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x122e0d8",
+          false
+        ]
+      },
+      "request_sha256": "56588d562fee71a07dd277c1b6ad5fd1309f8d1c0518f455e4163a24e10df3b0",
+      "requested_at_utc": "2026-12-04T19:26:32.016091+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gamee_eth_bracket1": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x12336c8",
+          false
+        ]
+      },
+      "request_sha256": "7d0e233be5716222fb50f43a7e064eb2e73d140677018781f1c946b00655a35e",
+      "requested_at_utc": "2026-12-04T19:26:32.016899+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gamee_eth_erc20_hist": {
+      "source": "https://eth.blockscout.com/api/v2/addresses/0x16afa519642c932b073cd21d82162bdc7a471b86/token-transfers?type=ERC-20",
+      "rpc": null,
+      "request_sha256": "56dc924286634419eb2fa6e6d0834fca36219b33cf9ebc0b2cc8f60c2eeda793",
+      "requested_at_utc": "2026-12-04T19:26:32.014106+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "gamee_eth_hist": {
+      "source": "https://eth.blockscout.com/api/v2/addresses/0x16afa519642c932b073cd21d82162bdc7a471b86/transactions?filter=from",
+      "rpc": null,
+      "request_sha256": "90671184cc15cd065eea409da0fa8da926b744db25b11d73c68b6094ef96dd1b",
+      "requested_at_utc": "2026-12-04T19:26:32.014993+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "gamee_eth_log_wide": {
+      "source": "https://ethereum-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x122dcf0",
+            "toBlock": "0x1233ab0",
+            "address": "0xd9016a907dc0ecfa3ca425ab20b6b785b42f2373",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "c284db5a2824ba8d03d06c6ab77118f55c356766bd3a934dfe8c37a5ff5a36ac",
+      "requested_at_utc": "2026-12-04T19:26:35.347539+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403,
+      "rpc_error": {
+        "code": -32602,
+        "message": "Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"
+      }
+    },
+    "gamee_poly_history": {
+      "source": "https://polygon.blockscout.com/api/v2/addresses/0x16afa519642c932b073cd21d82162bdc7a471b86/transactions?filter=from",
+      "rpc": null,
+      "request_sha256": "6c48cd0ea6983f3cc2c593d2d2cd401fb6d810696ade26b00b8e7c11e6541c20",
+      "requested_at_utc": "2026-12-04T19:27:48.947466+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403,
+      "response_sha256": "82a3b401f5aba78151b72b9fe121a61e27b90aa0036c6fefe126fd1d4a631c22",
+      "response_bytes": 5580
+    },
+    "gamee_poly_proxy_slot": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getStorageAt",
+        "params": [
+          "0xcf32822ff397ef82425153a9dcb726e5ff61dca7",
+          "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+          "0x3230e74"
+        ]
+      },
+      "request_sha256": "ae5cb25976a3c668c6e8ebf3823a6d8d1c5c6f881f4959b65bec5a400d4baa95",
+      "requested_at_utc": "2026-12-04T19:26:35.339192+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "str"
+    },
+    "gamee_poly_token_history": {
+      "source": "https://polygon.blockscout.com/api/v2/addresses/0x16afa519642c932b073cd21d82162bdc7a471b86/token-transfers?type=ERC-20",
+      "rpc": null,
+      "request_sha256": "fc4dee8df72b47d1ff574d7d31fb18dc06167f1309b998fb875798ad42ecff23",
+      "requested_at_utc": "2026-12-04T19:27:51.744484+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403,
+      "response_sha256": "b581a0ac3275792f48c0c5e3142352bf2a91e9bb6433eeb7606c56c84c08705a",
+      "response_bytes": 5592
+    },
+    "gmee_block_19064407": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x122e657",
+          false
+        ]
+      },
+      "request_sha256": "e04ee1c8a888a94699b52a063660a96ab66f90b596b138eebba4f8252d553f87",
+      "requested_at_utc": "2026-12-04T19:27:28.194445+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_block_19064467": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x122e693",
+          false
+        ]
+      },
+      "request_sha256": "7cd1cab53ea183f51e50bf62c98160c0b71bdf1ac45934c35e230422a0b27486",
+      "requested_at_utc": "2026-12-04T19:27:28.195618+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_block_19064470": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x122e696",
+          false
+        ]
+      },
+      "request_sha256": "19b90d94e96219e038140a2db61be4b72808ecacb3f4475f5a4691dce50df560",
+      "requested_at_utc": "2026-12-04T19:27:28.197742+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_block_19076278": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x12314b6",
+          false
+        ]
+      },
+      "request_sha256": "aadebaf0614238833b25866fe701c7148228833e5ea49a8bf6923c86224e8074",
+      "requested_at_utc": "2026-12-04T19:27:28.199116+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_block_19084034": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x1233302",
+          false
+        ]
+      },
+      "request_sha256": "941d30b8024abc929e2063e29920bcfae3487cde05608365d9a825722f1b7a08",
+      "requested_at_utc": "2026-12-04T19:27:35.113718+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_block_19084091": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x123333b",
+          false
+        ]
+      },
+      "request_sha256": "918533b9bcf23d0cdde0cc264e2d2d313bcb9c7c0b677b1f2cc045f037c9d87f",
+      "requested_at_utc": "2026-12-04T19:27:35.115490+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_block_19084114": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x1233352",
+          false
+        ]
+      },
+      "request_sha256": "ffca37bed03253a23052fe5867a4a3433fde93db1325a729efb69982303678d9",
+      "requested_at_utc": "2026-12-04T19:27:35.171181+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_block_19084515": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x12334e3",
+          false
+        ]
+      },
+      "request_sha256": "a3724b91aa5d2565e3293ca520170e31135a04a25cf2a8b5b23eb39da26ad245",
+      "requested_at_utc": "2026-12-04T19:27:35.206993+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_block_19084529": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x12334f1",
+          false
+        ]
+      },
+      "request_sha256": "d0fc373376e752a15f96d505e25cd6fe52e5c6f5cf3214681b6bd56f821ff68e",
+      "requested_at_utc": "2026-12-04T19:27:35.211041+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_block_19084781": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x12335ed",
+          false
+        ]
+      },
+      "request_sha256": "8f23072919a2860dfe5672d9e44a9b10e29ba1e18ff65eba5bb34191e2713cc2",
+      "requested_at_utc": "2026-12-04T19:27:35.222839+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_block_19084839": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x1233627",
+          false
+        ]
+      },
+      "request_sha256": "4d1789b4f84b0ec24dcdd21b1e317f7849629863603cb1761f2afcdb560a2c64",
+      "requested_at_utc": "2026-12-04T19:27:41.527340+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_block_19084843": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x123362b",
+          false
+        ]
+      },
+      "request_sha256": "6d18a991d806f31d5d7979d392855ad4db329c18793d2ef0ddf21b27b0ee325a",
+      "requested_at_utc": "2026-12-04T19:27:41.539143+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_block_19084859": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x123363b",
+          false
+        ]
+      },
+      "request_sha256": "e2c9dec13b8e93b5c47b07e90ed55c7fccb011581e4c16a1ddc813b66432c9cc",
+      "requested_at_utc": "2026-12-04T19:27:41.581057+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_block_19084866": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x1233642",
+          false
+        ]
+      },
+      "request_sha256": "1e9af115d9d3fe07c3369ef80cb13143e15824e570b998acbfd49bd4834e3f24",
+      "requested_at_utc": "2026-12-04T19:27:41.581783+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_block_19084974": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x12336ae",
+          false
+        ]
+      },
+      "request_sha256": "57923d21ef140e228508d261a73736645195850ee98ae155125baab67042342f",
+      "requested_at_utc": "2026-12-04T19:27:41.582521+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_block_19084987": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x12336bb",
+          false
+        ]
+      },
+      "request_sha256": "441907ba760daa848d8d7849bf94472f19890386642fa3c6e6368c1e6e5e9f92",
+      "requested_at_utc": "2026-12-04T19:27:41.599747+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_eth_actor_internal": {
+      "source": "https://eth.blockscout.com/api/v2/addresses/0x16afa519642c932b073cd21d82162bdc7a471b86/internal-transactions",
+      "rpc": null,
+      "request_sha256": "6a71e63de21476bc51ec9952dccf9a9ea0e5fad0a6de8718165edd001efcbf13",
+      "requested_at_utc": "2026-12-04T19:28:31.086964+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "gmee_eth_internal": {
+      "source": "https://eth.blockscout.com/api/v2/transactions/0xf41c29d3e5670d73a2fd405610a2d93914fb705346e0358474d02ff7db117c22/internal-transactions",
+      "rpc": null,
+      "request_sha256": "c66bff90b24bff027371034afb93acbbb7a3e2a9ccde9a9a0327f047b4725b65",
+      "requested_at_utc": "2026-12-04T19:28:31.086184+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "error": "TimeoutError"
+    },
+    "gmee_eth_swap_internal_retry": {
+      "source": "https://eth.blockscout.com/api/v2/transactions/0xf41c29d3e5670d73a2fd405610a2d93914fb705346e0358474d02ff7db117c22/internal-transactions",
+      "rpc": null,
+      "request_sha256": "c66bff90b24bff027371034afb93acbbb7a3e2a9ccde9a9a0327f047b4725b65",
+      "requested_at_utc": "2026-12-04T19:29:24.547891+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "error": "TimeoutError"
+    },
+    "gmee_exit_receipt_second": {
+      "source": "https://ethereum-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x1f2d3ba056b2d168eff068f6eecb69ca945e87cb1cb60d627941ad824e72a8a9"
+        ]
+      },
+      "request_sha256": "f8c814d0797414971a508bcc4840bea39fcc79f96511854ec98be1d6f9bb158e",
+      "requested_at_utc": "2026-12-04T19:27:48.858746+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "NoneType"
+    },
+    "gmee_exit_tx": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionByHash",
+        "params": [
+          "0x1f2d3ba056b2d168eff068f6eecb69ca945e87cb1cb60d627941ad824e72a8a9"
+        ]
+      },
+      "request_sha256": "babf91432e9272c0f6691e39c844ef2c9da9ccb4979de669ea363dc6d7b13845",
+      "requested_at_utc": "2026-12-04T19:27:48.819383+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_internal_receipt_00": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xf80d63218d3ff8b01c2553998b9214d226dc95240491e63d2851d613b3b392db"
+        ]
+      },
+      "request_sha256": "426ed5ea7fe12c30ce87f0a9ebb3417404adefe35ecec6091d7d8e542673058d",
+      "requested_at_utc": "2026-12-04T19:29:11.384818+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_internal_receipt_01": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x373b114238e9eec767506168fd57b1b011010a16b2ed56365fc8499e43697c86"
+        ]
+      },
+      "request_sha256": "c8bafd4e788b3677a013f67061e7568a4e111957ce51d51cee53f8d23ebeee48",
+      "requested_at_utc": "2026-12-04T19:29:11.385893+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_internal_receipt_02": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xb50761b4bc9b923b1cc58c7f25ac9b269dcf81c1917333a8a362131421d3cd34"
+        ]
+      },
+      "request_sha256": "b3a1fef86cfa134aec8329fd7f9bf06b761e9617f58e180841cb3297b9e1f056",
+      "requested_at_utc": "2026-12-04T19:29:11.386533+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_internal_receipt_03": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x3eb5c4e8e96daf4c21e08a48c157087df348b53a7c91d9b3067567c85a0de6cf"
+        ]
+      },
+      "request_sha256": "630e96398254be1572e6ccfc54793db6016acec27b35bd60b0282bd9f5af0b86",
+      "requested_at_utc": "2026-12-04T19:29:11.387192+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_internal_receipt_04": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x29ad9899ac066c8faced5a4873ac4dab069cb1bd13b59e0bdc2be846dac7d1f4"
+        ]
+      },
+      "request_sha256": "0768bf419b74b65bf118af5065a119f42899e0c0e85eebd49ac6d7eeea6690a7",
+      "requested_at_utc": "2026-12-04T19:29:11.388282+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_internal_receipt_05": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x9d388d88b33c22084c595d4ee08e3dab090623ae35ff901f4a38dce64e67c7b4"
+        ]
+      },
+      "request_sha256": "72a34d90ab1f57a15d9332246f2e77e55069e3b372737db5a4fc0cf945f02fbe",
+      "requested_at_utc": "2026-12-04T19:29:11.389645+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_internal_receipt_06": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x0eab09fce357947daddcf2348e8a9ef51f43211dc9399031420a0a91733ab963"
+        ]
+      },
+      "request_sha256": "2d706375dfc2267e40b8556c335c4ac1eec93d19d4c75bd925f7466516f92807",
+      "requested_at_utc": "2026-12-04T19:29:17.900957+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_internal_receipt_07": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x36e8b5b88ace47ae67142d14cdcae90b5f1f653f4863429d705e85c2bd292590"
+        ]
+      },
+      "request_sha256": "4cd51fb73d412304a4dfdb63193d992f95fdcae8fe56c6759229801dbc459d8a",
+      "requested_at_utc": "2026-12-04T19:29:17.938676+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_internal_receipt_08": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x90e69295afdaf96367ed9773a18d9e9ccbf18e323f23bad1930477314138003d"
+        ]
+      },
+      "request_sha256": "0efcbd3b47698543f9f3c436378ff23f6e99926e5bc8f99c66b100d5dfe04288",
+      "requested_at_utc": "2026-12-04T19:29:17.940838+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_internal_receipt_09": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x1ccd1b561bfe66757f5255e6a698b0a8fef16fc5aa5292a0c8c014ab4d0f4ef9"
+        ]
+      },
+      "request_sha256": "d6006b372ac708a4e442a46db6ce46e729802b33a941ae8687e4ad723200edb6",
+      "requested_at_utc": "2026-12-04T19:29:17.952150+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_internal_receipt_10": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xc85c3eb0d9cb6ff8b89e7bb8ef40b312ee97600fa2c7835e9dcee2403922b8a1"
+        ]
+      },
+      "request_sha256": "1298ff75c61033ab641f7f880883229f12f9ff5696f84404fee7e87564749c8f",
+      "requested_at_utc": "2026-12-04T19:29:17.955121+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_internal_receipt_11": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x6b50905c799ca2b4f6b1da6e67bc64c91ad3707defc2aebe01303b6bb14a2693"
+        ]
+      },
+      "request_sha256": "c79942f00d2f6bcb969634e2e0fff2da2ed72f6832153698d204aff945a86d2a",
+      "requested_at_utc": "2026-12-04T19:29:17.957172+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_internal_receipt_12": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x8cc56e682cd4a323887c610b510e6670a9f58ad71cfc214b3b419ba3fe868cdc"
+        ]
+      },
+      "request_sha256": "829d21a71eaad189c41a69fa3949791d0947292275a9734febe4b1c95fea6156",
+      "requested_at_utc": "2026-12-04T19:29:24.495741+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_internal_receipt_13": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x396c0828217c4722c059c793a00193145c504de3aebb39acaa6493bfcc76738b"
+        ]
+      },
+      "request_sha256": "3aae8782b33bd79e4a32bbadd9555bae1c86c8ca57073b26e40e0b20e14fa8e5",
+      "requested_at_utc": "2026-12-04T19:29:24.543412+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_internal_receipt_14": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xed39c8d7a561c90288cd9cc6ff365c2fda8ef4d352bc95a53e373da57c25e7da"
+        ]
+      },
+      "request_sha256": "3112a85fa7885ad9c92762fe31c7b60432bde797fd2c9b13c99ab0f5961cb5f9",
+      "requested_at_utc": "2026-12-04T19:29:24.546550+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_internal_receipt_15": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xd8f850d57ef21358315c16d8e788553b81dd02ba7d29366d003c121e56c8be7d"
+        ]
+      },
+      "request_sha256": "614102cf1047330c17f18dc17102c63a4fc6d115057a930e139c651f0fd22c0b",
+      "requested_at_utc": "2026-12-04T19:29:24.547010+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_poly_all_first_events": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x3230df4",
+            "toBlock": "0x3230e3a",
+            "address": "0xcf32822ff397ef82425153a9dcb726e5ff61dca7",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "83587f3d38e85d94cccb583bb253f00db1dc54c31bb70bc93a541edba1fe6286",
+      "requested_at_utc": "2026-12-04T19:28:39.190662+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "list"
+    },
+    "gmee_poly_withdraw_events": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x3230e44",
+            "toBlock": "0x3230ea7",
+            "address": "0xcf32822ff397ef82425153a9dcb726e5ff61dca7",
+            "topics": [
+              "0x7084f5476618d8e60b11ef0d7d3f06914655adb8793e28ff7f018d4c76d505d5"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "07e9ed59e051758dc6e22cba4f1a43d1b27a1e870bae74815910086796d3e820",
+      "requested_at_utc": "2026-12-04T19:28:40.295359+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "list"
+    },
+    "gmee_polygon_proof_block": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x3230e74",
+          false
+        ]
+      },
+      "request_sha256": "03c2e6b9fd6aa4d4baddfc4a1415c1184a02389544c46664395e04d07dbf8f00",
+      "requested_at_utc": "2026-12-04T19:28:31.085138+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_00": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x1f2d3ba056b2d168eff068f6eecb69ca945e87cb1cb60d627941ad824e72a8a9"
+        ]
+      },
+      "request_sha256": "5704513b66aa5db019087612af223b83e7593fd43afccf5d76a8bbc1edd62ca7",
+      "requested_at_utc": "2026-12-04T19:27:10.096034+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_01": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xcf935895aaf7d38fcdee3020b574abd2c22d800fb01ed0614546ddc9c3626788"
+        ]
+      },
+      "request_sha256": "0bd29704a28d7b0e867d6fe4fa635e67a9cda5458e0ff7eb8735eaf1b558a3ee",
+      "requested_at_utc": "2026-12-04T19:27:10.097050+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_02": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xf41c29d3e5670d73a2fd405610a2d93914fb705346e0358474d02ff7db117c22"
+        ]
+      },
+      "request_sha256": "a822fe7da09c181d34ebcb8c5a27b6078aafff3443dd9731d7167156dc07329a",
+      "requested_at_utc": "2026-12-04T19:27:10.097816+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_03": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xacd05693cbc6ad4ad6b183a3b41bc43f1e34aac63e510fe9843d3fbd49897fc5"
+        ]
+      },
+      "request_sha256": "82f3250d3c0ac415729a862ab2f2e5469edde3d87e37415fd1fb1f95ffb1e263",
+      "requested_at_utc": "2026-12-04T19:27:10.098458+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_04": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x4d39025485cd44d677fbee8bd2c19c0f8ee734b1b475cb9721b1a8f43937c68e"
+        ]
+      },
+      "request_sha256": "4c2f31320975e715855be1bb17c80214d4fab8533b7535b5638e68a92761ba99",
+      "requested_at_utc": "2026-12-04T19:27:10.099160+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_05": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xe8b5babbc9c182498340716acaad038db9b1266b141119d0c836f1837b95f426"
+        ]
+      },
+      "request_sha256": "032af8cda8dc111843728cc154c47856d8a91b07177d4797af1e4d03fa90dd4f",
+      "requested_at_utc": "2026-12-04T19:27:10.100074+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_06": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x7ff28241768fb8476762bc8383abde8f2b33a6fc79653284866e6d1baa1906f4"
+        ]
+      },
+      "request_sha256": "cc4513225e4df72d353a162b3b420ccf2260136a5faf59b2e77a1387d07aec7b",
+      "requested_at_utc": "2026-12-04T19:27:15.796150+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_07": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x6c75c657cfbea0460863d824e491a1ac57ea0307e549f5f96c8a9592ba209c62"
+        ]
+      },
+      "request_sha256": "4cb35bdb29c7b9b4598c48e89a152135030b3ea2e17cbb0b1122c818c82ae1ce",
+      "requested_at_utc": "2026-12-04T19:27:15.838564+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_08": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x8d7c5f8c86e33d210135205bb1c838ee790adc342923456d060cb20e776472f2"
+        ]
+      },
+      "request_sha256": "e6edb939a2ca8be7aed3c4a3ee59e76e35111217802f690cbba2f39ea86a886a",
+      "requested_at_utc": "2026-12-04T19:27:15.840182+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_09": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x49ffb9ee35ddf7047c0ff455825b61e9c9c3725818ee4971e017b25645b64975"
+        ]
+      },
+      "request_sha256": "dbd4b897df29726fe7a563f15945f88c9f4d82602a288f3376dbda0e6a939e8b",
+      "requested_at_utc": "2026-12-04T19:27:15.842181+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_10": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x0c9e4598e5355b48907e604e7271b18cb08380abe533aad5102100e23e65d932"
+        ]
+      },
+      "request_sha256": "2b105b420edf6ebede81096a42ea99d32f8e7a2f82494df0e309a4fe59ac527c",
+      "requested_at_utc": "2026-12-04T19:27:15.867532+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_11": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x5a3ab94d8e71e3762b6d1e1010596c0e7eec7fb9264b03b16c6198f775b90c17"
+        ]
+      },
+      "request_sha256": "37724278f115492581a04297654434c99a6f16b747e073a703a8e9823b1e595b",
+      "requested_at_utc": "2026-12-04T19:27:15.882964+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_12": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xf954a35702999380575c2fd13f6d431e9e03baffc600fa1817099ded202fff0b"
+        ]
+      },
+      "request_sha256": "c8677657c6174b60418634ba522070860dc7999004bee58b8fe765a1b3c8b3ef",
+      "requested_at_utc": "2026-12-04T19:27:22.031612+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_13": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x2026508b751284d09a5ab79954210ce22b316980cfbe965db943f4b2f94aa9aa"
+        ]
+      },
+      "request_sha256": "ca66944e3cab50ff36a4ce8bc15c807f4f0e60c4da65f985c507b3b604c1c94e",
+      "requested_at_utc": "2026-12-04T19:27:22.035480+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_14": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x183ac23a846ea073e1a0fd20ce778d38ec03d9907e02f436dca8c34777c9c7a2"
+        ]
+      },
+      "request_sha256": "072cff72f5a76c0552296662065cb1b30e47949da57d3c853fbdf1c5ae17693b",
+      "requested_at_utc": "2026-12-04T19:27:22.036546+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_15": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x01349e04e7df1937ebfae4dfe394a9e222bc4fd129db4d32b99c74de4b765890"
+        ]
+      },
+      "request_sha256": "19a8b9a870e3d594c83b04ac0e5c60ebadb80abd30ad9f1a1fb22f7c59620c00",
+      "requested_at_utc": "2026-12-04T19:27:22.039533+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_16": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xe7c46b5d5e8cbc2078c5bff11c8a6ef1c50a4205ab953b245eba4cd2e28449aa"
+        ]
+      },
+      "request_sha256": "8e1bcce49f0d060907dd005f37170feda2beeefee67c81a23e01df3292b3c5ba",
+      "requested_at_utc": "2026-12-04T19:27:22.040058+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_17": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xb8e31799ba7d919b4a8ac7e38fb8908071d4d9c74d4a22cf53ea3303c3a0db81"
+        ]
+      },
+      "request_sha256": "ca3b555456491b897a2fc95d015ab4f23f819ec8e7e0962aa32bd4715a0e8aeb",
+      "requested_at_utc": "2026-12-04T19:27:22.065793+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_18": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x5756b1cdb5131d14f6fe0d80bd09539cc97106b32d6cdcdd42c8f928281abb3e"
+        ]
+      },
+      "request_sha256": "019507fcc489c7d82bdfe21b426667fa690a0faabb3020b9f6947167d307402e",
+      "requested_at_utc": "2026-12-04T19:27:28.153799+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "gmee_receipt_19": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x8ca2c009d213af0263d98a82e409e627e35e8412c568a74599e6609075bc1950"
+        ]
+      },
+      "request_sha256": "e49c20505f29a0e5a17d892e00e29f3e5d57233064ac8bae68c280f4f0463d99",
+      "requested_at_utc": "2026-12-04T19:27:28.154324+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "nf_drpc_out": {
+      "source": "https://bsc.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2344520",
+            "toBlock": "0x2344583",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "9d4bfa6331f8462c5bb87fe4b52427c45ba40a9055a76ddb654c238dae50b01c",
+      "requested_at_utc": "2026-12-04T19:28:38.931192+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 429,
+      "rpc_error": {
+        "message": "You reached Public endpoint rate limit, please upgrade to paid plan",
+        "code": 15
+      },
+      "retry_note": "No provider retry interval available"
+    },
+    "nf_page": {
+      "source": "https://bscscan.com/txs?a=0x60275d1cc368cf021547a82a51cfb8c055390da3",
+      "rpc": null,
+      "request_sha256": "c26d5c18b09399489d4b19d51459c2ba4e863264f64b382521f326f56e421596",
+      "requested_at_utc": "2026-12-04T19:26:02.874638+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403,
+      "response_sha256": "f17573d602e98c4426dc60bc502f5026cdb7f4b9b4291b434e87afb380dfc6db",
+      "response_bytes": 5417
+    },
+    "nf_public_in": {
+      "source": "https://bsc-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2342db0",
+            "toBlock": "0x234ae97",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              null,
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "ec002b54c8a30277de9c4c52c8b2d8387e6117b0375607a33a16b15b50dd2717",
+      "requested_at_utc": "2026-12-04T19:28:34.430908+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403,
+      "rpc_error": {
+        "code": -32602,
+        "message": "Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"
+      }
+    },
+    "nf_public_out": {
+      "source": "https://bsc-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2342db0",
+            "toBlock": "0x234ae97",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "096ea5af74efb61fe50b63c1e216e4e5c2207b8283b55bb6de82688b0d1146ea",
+      "requested_at_utc": "2026-12-04T19:28:37.434228+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403,
+      "rpc_error": {
+        "code": -32602,
+        "message": "Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"
+      }
+    },
+    "nf_public_usdt": {
+      "source": "https://bsc-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2342db0",
+            "toBlock": "0x234ae97",
+            "address": "0x55d398326f99059ff775485246999027b3197955",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "e9ffb617f4124a75104eb2d180d6ee535407a0f9638129f5cd656f53e34eb018",
+      "requested_at_utc": "2026-12-04T19:28:37.448742+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403,
+      "rpc_error": {
+        "code": -32602,
+        "message": "Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"
+      }
+    },
+    "nf_short_out": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2344520",
+            "toBlock": "0x2344713",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "6dadf0e4633e6ad17513077a4912c7b45948f737a5a456ba03c7d8a40ba867be",
+      "requested_at_utc": "2026-12-04T19:28:37.538196+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nf_token_page": {
+      "source": "https://bscscan.com/token/generic-tokentxns2?contractAddress=0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb&a=0x60275d1cc368cf021547a82a51cfb8c055390da3",
+      "rpc": null,
+      "request_sha256": "84a571fabf97d6362bc154359dcbde18c8e169e0a9d6b6f206559190252fa5ae",
+      "requested_at_utc": "2026-12-04T19:26:03.052449+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403,
+      "response_sha256": "1132756abbceafb74125ea5b73ad089f7073771040d4f48055659663b3fa9fc8",
+      "response_bytes": 5755
+    },
+    "nfp_bsc_api": {
+      "source": "https://api.bscscan.com/api?module=account&action=txlist&address=0x60275d1cc368cf021547a82a51cfb8c055390da3",
+      "rpc": null,
+      "request_sha256": "c81efe6d94e58279b0f6e241681f6689b6b9c25dda352eace438242a7aa7c274",
+      "requested_at_utc": "2026-12-04T19:26:32.012511+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "response_sha256": "d0d21c1b0955a672da2998ec6446f2e1f334e020c0b8c61f2ab88f17243d1822",
+      "response_bytes": 123113
+    },
+    "nfp_bsc_history": {
+      "source": "https://bsc.blockscout.com/api/v2/addresses/0x60275d1cc368cf021547a82a51cfb8c055390da3/transactions?filter=from",
+      "rpc": null,
+      "request_sha256": "0a18d178564386064adaf1fcc116ff2a076720bf4d774fd1e3726297bbcc11fc",
+      "requested_at_utc": "2026-12-04T19:26:32.011189+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 404,
+      "response_sha256": "673c79de9e33392bc95881a3d58488cf44e0509352a299e09bf119e2b09d170a",
+      "response_bytes": 21
+    },
+    "nfp_in_36974000": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2342db0",
+            "toBlock": "0x2343f43",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              null,
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "1e96db7f43abed5ebbbadd1b44140e0a77ca0956278839cfcba9b6ae4eb71b6b",
+      "requested_at_utc": "2026-12-04T19:27:51.793469+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_in_36978500": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2343f44",
+            "toBlock": "0x23450d7",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              null,
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "0bceb21f7a50eb6577542413bfc5a839dda0fe6046b11e6746e21546f896fbb4",
+      "requested_at_utc": "2026-12-04T19:27:51.837321+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_in_36983000": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x23450d8",
+            "toBlock": "0x234626b",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              null,
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "5c4a9810f213ac70b74539a789acd611f1054f0f92d3fc91c9383e90e8c47c40",
+      "requested_at_utc": "2026-12-04T19:27:51.987767+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_in_36987500": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x234626c",
+            "toBlock": "0x23473ff",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              null,
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "f6a3725f7b30bd4e1097453c6c44752698ac06b7d158c53536264bfe044a776c",
+      "requested_at_utc": "2026-12-04T19:27:52.057375+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_in_36992000": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2347400",
+            "toBlock": "0x2348593",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              null,
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "e344df242f4cf780a5fceee5005f2db9aff80cc28d83402e920c2da6fce8448d",
+      "requested_at_utc": "2026-12-04T19:27:54.983457+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_in_36996500": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2348594",
+            "toBlock": "0x2349727",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              null,
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "9c6299d9204697c1e697e73ac3703a12cf0ee0691afdb0f7e14d01d3c536fb20",
+      "requested_at_utc": "2026-12-04T19:27:54.997304+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_in_37001000": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2349728",
+            "toBlock": "0x234a8bb",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              null,
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "b411439d18f089f5a59914c14c67c64ebb74b23ab005398c0e94ad1298f24b41",
+      "requested_at_utc": "2026-12-04T19:27:55.242515+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_in_37005500": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x234a8bc",
+            "toBlock": "0x234ae97",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              null,
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "f038770b2952785707d81ac94aabce4a0e8869a978805d44862958dd88bec95e",
+      "requested_at_utc": "2026-12-04T19:27:55.243318+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_out_36974000": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2342db0",
+            "toBlock": "0x2343f43",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "1832d7cb95d7487820a6c46c0b87171eb32d8dc0e0d5ad1c344acbc1bfd67e60",
+      "requested_at_utc": "2026-12-04T19:27:55.243815+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_out_36978500": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2343f44",
+            "toBlock": "0x23450d7",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "7b805e51d9c8f8da2168788566a52e59a5280555c37e340d52f5b2fb36a14526",
+      "requested_at_utc": "2026-12-04T19:27:55.294767+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_out_36983000": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x23450d8",
+            "toBlock": "0x234626b",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "f14e0a7612e524f6b247ed3fc0e5d479ed91f0a6d66894d224f91c54c6a32f71",
+      "requested_at_utc": "2026-12-04T19:27:58.202951+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_out_36987500": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x234626c",
+            "toBlock": "0x23473ff",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "de726ccafb37de02cf7705116bc3bdc54ad2e2103c59e2ecbbec97a4cce51325",
+      "requested_at_utc": "2026-12-04T19:27:58.253232+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_out_36992000": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2347400",
+            "toBlock": "0x2348593",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "4f761d0ab1e0fa0ce04d3ec75ec54867d318d76aeb50363427330cc71d170c4f",
+      "requested_at_utc": "2026-12-04T19:27:58.254089+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_out_36996500": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2348594",
+            "toBlock": "0x2349727",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "15333d9d507b8fcbdb40e3b27ce0110b073b9de0cc3dfdf271e9c6fe57f45340",
+      "requested_at_utc": "2026-12-04T19:27:58.276597+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_out_37001000": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2349728",
+            "toBlock": "0x234a8bb",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "54414b100a1f75097c3e3c6b557b7b75091d7230520a6befa8cbb9dfaff39341",
+      "requested_at_utc": "2026-12-04T19:27:58.277912+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_out_37005500": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x234a8bc",
+            "toBlock": "0x234ae97",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "10061501288590b67a75e3a596ff53623d40c5062cf1d304094096ea56d8e785",
+      "requested_at_utc": "2026-12-04T19:27:58.278953+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_scribd": {
+      "source": "https://www.scribd.com/document/879998615/ChainLight-Web3-Hack-Postmortem-2024-V1-0",
+      "rpc": null,
+      "request_sha256": "8ee1b3dc787860a359a46fce2cc04fb4da51592b746db0820cec00061c8ebb50",
+      "requested_at_utc": "2026-12-04T19:29:24.550773+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "response_sha256": "826f321e344b9cc7965bcd18034c40f2b33078b2d9181b2bbd5ac1f6ce68a944",
+      "response_bytes": 1428390
+    },
+    "nfp_short_probe_alt_0": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2344520",
+            "toBlock": "0x2344583",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "2a06ccca8602dd949719e6b40362cb2323c563ebcd61964256b2df631f8a2a0c",
+      "requested_at_utc": "2026-12-04T19:29:28.208412+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_short_probe_alt_1": {
+      "source": "https://1rpc.io/bnb",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2344520",
+            "toBlock": "0x2344583",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "a420fec4daf21d02eaf43aae5a60746ab87e7c79b93841ca317f1e0d89d0186f",
+      "requested_at_utc": "2026-12-04T19:29:30.866148+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403,
+      "response_sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+      "response_bytes": 195
+    },
+    "nfp_short_probe_alt_2": {
+      "source": "https://bsc-mainnet.public.blastapi.io",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2344520",
+            "toBlock": "0x2344583",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "5abab620f36d6cf1e5aefb70d7ebd711fca39d686187a7ddcb9121d07314fbcf",
+      "requested_at_utc": "2026-12-04T19:29:30.908044+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 429,
+      "rpc_error": {
+        "code": -32000,
+        "message": "Your request has been rate-limited due to unusually high traffic on the Alchemy public API. Consider creating a free Alchemy account or upgrading to a paid plan for guaranteed throughput, even in times of extraordinary request traffic."
+      },
+      "retry_note": "No provider retry interval available"
+    },
+    "nfp_short_probe_alt_3": {
+      "source": "https://bsc.meowrpc.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2344520",
+            "toBlock": "0x2344583",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "37874e7d8c3109d53e549a17c06213b2047c9b4b7a14e1cfb7366442b63936a3",
+      "requested_at_utc": "2026-12-04T19:29:30.913367+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32000,
+        "message": "The method eth_getLogs is not supported."
+      }
+    },
+    "nfp_short_probe_alt_4": {
+      "source": "https://bsc.llamarpc.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2344520",
+            "toBlock": "0x2344583",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "f27953f483d50629b6c67f791f3b7ac80acdbe37a26d7f4e310756ee65dd1fb6",
+      "requested_at_utc": "2026-12-04T19:29:30.921037+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 525,
+      "response_sha256": "f28010ee4bebf3921c03ddd425fdde6c937c24298bd0888b701a71ad53030a0e",
+      "response_bytes": 16
+    },
+    "nfp_short_probe_alt_5": {
+      "source": "https://binance.nodereal.io",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2344520",
+            "toBlock": "0x2344583",
+            "address": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "3d1f77c2795397f6b7e4178f10e4fff454d9e20d68cd8ac427e16441a7cbe8bd",
+      "requested_at_utc": "2026-12-04T19:29:31.211612+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_usdt_out_36974000": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2342db0",
+            "toBlock": "0x2343f43",
+            "address": "0x55d398326f99059ff775485246999027b3197955",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "ba8925222df4696b563fd5c6db5994d92aeb8846cd2545c476edf70e806ebd32",
+      "requested_at_utc": "2026-12-04T19:28:05.334533+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_usdt_out_36978500": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2343f44",
+            "toBlock": "0x23450d7",
+            "address": "0x55d398326f99059ff775485246999027b3197955",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "f863dd2650552a58ee6691e618dc32a344f036ac006b745fa0be992ef466125d",
+      "requested_at_utc": "2026-12-04T19:28:05.335590+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_usdt_out_36983000": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x23450d8",
+            "toBlock": "0x234626b",
+            "address": "0x55d398326f99059ff775485246999027b3197955",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "9f2147be0fae360b26eebb271ca7fbea9e647ab2eacb9cc2731468935d17c5f9",
+      "requested_at_utc": "2026-12-04T19:28:05.336429+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_usdt_out_36987500": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x234626c",
+            "toBlock": "0x23473ff",
+            "address": "0x55d398326f99059ff775485246999027b3197955",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "717809b4db006137751f7867154df01f84cb1b0cf0a2ecc19e78e8422c20648e",
+      "requested_at_utc": "2026-12-04T19:28:05.337208+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_usdt_out_36992000": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2347400",
+            "toBlock": "0x2348593",
+            "address": "0x55d398326f99059ff775485246999027b3197955",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "7791c98e09c3f2227d55362c692c88209a8b50f91cad894de061d28987354557",
+      "requested_at_utc": "2026-12-04T19:28:05.337664+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_usdt_out_36996500": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2348594",
+            "toBlock": "0x2349727",
+            "address": "0x55d398326f99059ff775485246999027b3197955",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "75d078d727db6796617f9e3a94a2234d756c425c9d42d097f1f02283caa80923",
+      "requested_at_utc": "2026-12-04T19:28:05.338368+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_usdt_out_37001000": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x2349728",
+            "toBlock": "0x234a8bb",
+            "address": "0x55d398326f99059ff775485246999027b3197955",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "80c3328b57ae23a105ddf1217f6ddefd97acbf7548204674c6399c29e34f2b29",
+      "requested_at_utc": "2026-12-04T19:28:12.353326+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "nfp_usdt_out_37005500": {
+      "source": "https://bsc-dataseed.bnbchain.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "fromBlock": "0x234a8bc",
+            "toBlock": "0x234ae97",
+            "address": "0x55d398326f99059ff775485246999027b3197955",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x00000000000000000000000060275d1cc368cf021547a82a51cfb8c055390da3"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "a0ca16ba52cd38e63e6c30dd1a799cda4b0d96c8584d1847c631152439f16ba5",
+      "requested_at_utc": "2026-12-04T19:28:12.401170+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32005,
+        "message": "limit exceeded"
+      }
+    },
+    "poly_actor_page": {
+      "source": "https://polygonscan.com/txs?a=0x16afa519642c932b073cd21d82162bdc7a471b86",
+      "rpc": null,
+      "request_sha256": "4434fb4115c9b4cf585603463e0b52f05710a8fa9bc5b2c2c380e24734f8eec9",
+      "requested_at_utc": "2026-12-04T19:26:05.793291+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403,
+      "response_sha256": "eafc38f48f122cb9ee1c62f0d7153ec54b6b9b7ae15806d8b1a45afc578926dd",
+      "response_bytes": 5435
+    },
+    "rad_addr_blockscout": {
+      "source": "https://arbitrum.blockscout.com/api/v2/addresses/0x826d5f4d8084980366f975e10db6c4cf1f9dde6d/internal-transactions",
+      "rpc": null,
+      "request_sha256": "79037958ad8e6e950844143cf7d503d911474dc10aeca79fbbd1ce4a33d5559b",
+      "requested_at_utc": "2026-12-04T19:28:34.393569+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403,
+      "response_sha256": "8dbf2b7dfc2f169c99690c16fce5674cc3eaa784f810cbf07a2e6144b135765f",
+      "response_bytes": 5558
+    },
+    "rad_end_blk": {
+      "source": "https://arb1.arbitrum.io/rpc",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x9fb0208",
+          false
+        ]
+      },
+      "request_sha256": "33e88eedcfbbddf0ddef74c3f735610bf08fd65a167c2d6a79175d2bdd358925",
+      "requested_at_utc": "2026-12-04T19:28:31.087732+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "rad_get_after_balance": {
+      "source": "https://arb1.arbitrum.io/rpc",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBalance",
+        "params": [
+          "0x826d5f4d8084980366f975e10db6c4cf1f9dde6d",
+          "0x9eb2663"
+        ]
+      },
+      "request_sha256": "4fdce729879294fb170c3abcfe97d67dfa7d2db4b7c0a7387c054ec72dc02e58",
+      "requested_at_utc": "2026-12-04T19:28:34.343184+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32000,
+        "message": "missing trie node 4733a736263709a97c321b0338bff219a35b34fcbca94224a4d1e26d912f35b9 (path ) state 0x4733a736263709a97c321b0338bff219a35b34fcbca94224a4d1e26d912f35b9 is not available, not found"
+      }
+    },
+    "rad_get_first_balance": {
+      "source": "https://arb1.arbitrum.io/rpc",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBalance",
+        "params": [
+          "0x826d5f4d8084980366f975e10db6c4cf1f9dde6d",
+          "0x9eb2636"
+        ]
+      },
+      "request_sha256": "f3cbb36f23c76c0cbf2cf51bfa586599f79e39a86cb8e9f114971cf8dfe6b79c",
+      "requested_at_utc": "2026-12-04T19:28:31.091441+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32000,
+        "message": "historical state cf37e45154f87aeb368f8b69e7b9430ceff8595bed99df339e9a74aaa2a9c7c3 is not available"
+      }
+    },
+    "rad_get_out_cnt": {
+      "source": "https://arb1.arbitrum.io/rpc",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionCount",
+        "params": [
+          "0x826d5f4d8084980366f975e10db6c4cf1f9dde6d",
+          "0x9eb2663"
+        ]
+      },
+      "request_sha256": "f0aec9b286aee5da47ff6a4130e27d9d480255642f775fca6389829ff18e8595",
+      "requested_at_utc": "2026-12-04T19:28:31.088494+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "rpc_error": {
+        "code": -32000,
+        "message": "historical state 4733a736263709a97c321b0338bff219a35b34fcbca94224a4d1e26d912f35b9 is not available"
+      }
+    },
+    "rad_receipt_cross_1": {
+      "source": "https://arbitrum-one-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xc5c4bbddec70edb58efba60c1f27bce6515a45ffcab4236026a5eeb3e877fc6d"
+        ]
+      },
+      "request_sha256": "74a728e5969672a158ba066ea26a4d10b7a0e14c6edc089ae4d00b53fc027446",
+      "requested_at_utc": "2026-12-04T19:28:34.382892+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403,
+      "rpc_error": {
+        "code": -32602,
+        "message": "Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"
+      }
+    },
+    "registry_H-144_0": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xc41687511e31f5612b73647c4b39e500e45dbfb2ae66789b7b8705d2336002f8"
+        ]
+      },
+      "request_sha256": "7052b145b39cb74606747612470b851d5c1617169d1e03ef80af3da6f2de0046",
+      "requested_at_utc": "2026-12-04T19:30:16.269634+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_H-149_0": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x00c503b595946bccaea3d58025b5f9b3726177bbdc9674e634244135282116c7"
+        ]
+      },
+      "request_sha256": "c987afb78c3484fec77a46e2efa14b1a343288fb405ac7a916124e660fa2800a",
+      "requested_at_utc": "2026-12-04T19:30:09.602570+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_H-154_0": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x242a0fb4fde9de0dc2fd42e8db743cbc197ffa2bf6a036ba0bba303df296408b"
+        ]
+      },
+      "request_sha256": "5af5468e3e56afc30f41314afaacb2495d050f74dddf6d91bf7a232f0d2eb124",
+      "requested_at_utc": "2026-12-04T19:30:09.604205+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_H-154_1": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xb3f067618ce54bc26a960b660cfc28f9ea0315e2e9a1a855ede1508eb4017376"
+        ]
+      },
+      "request_sha256": "3e5a98f59f8eef255e82c76e2a53e0c9a46a71d9704cf3b8283a09fde6a51b86",
+      "requested_at_utc": "2026-12-04T19:30:09.604842+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_H-154_2": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xca1bbf3b320662c89232006f1ec6624b56242850f07e0f1dadbe4f69ba0d6ac3"
+        ]
+      },
+      "request_sha256": "655d0c1c6b50ea1b234db7542aceb3dc297c413a9a34427e30446b431c22e828",
+      "requested_at_utc": "2026-12-04T19:30:09.606113+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_H-159_0": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xd82fe84e63b1aa52e1ce540582ee0895ba4a71ec5e7a632a3faa1aff3e763873"
+        ]
+      },
+      "request_sha256": "06d5b4353e780b4a1abd8db6c844cfe60e4789765483be38f77a205a9c20f569",
+      "requested_at_utc": "2026-12-04T19:30:16.291765+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_cream_check": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92"
+        ]
+      },
+      "request_sha256": "00ab126085a4364b9e057e30816d7f1775edec0ad4a5b2d06ae582ef0c1d5ebd",
+      "requested_at_utc": "2026-12-04T19:30:19.748054+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_history_H-144_0": {
+      "source": "https://eth.blockscout.com/api/v2/addresses/0xd151050d43c28690766f50ce9ea8686c5d243a40/transactions?filter=from",
+      "rpc": null,
+      "request_sha256": "1b6d586fbaa74d4a0eedffdcb2c4343d3bd57bf546a8a752800141bc540a86cc",
+      "requested_at_utc": "2026-12-04T19:30:16.270933+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "registry_history_H-149_0": {
+      "source": "https://eth.blockscout.com/api/v2/addresses/0x7e39e3b3ff7adef2613d5cc49558eab74b9a4202/transactions?filter=from",
+      "rpc": null,
+      "request_sha256": "39635d0ce2a3df7f99758120900e8a7f922bb60ff326f9fd3578848946455f6d",
+      "requested_at_utc": "2026-12-04T19:30:09.603492+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "registry_history_H-154_0": {
+      "source": "https://eth.blockscout.com/api/v2/addresses/0x841ddf093f5188989fa1524e7b893de64b421f47/transactions?filter=from",
+      "rpc": null,
+      "request_sha256": "7e533c3aab22abb367ad9dff25ed4ea5a622945a6c784d00e24f6a60c76aa422",
+      "requested_at_utc": "2026-12-04T19:30:15.001861+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "registry_history_H-159_0": {
+      "source": "https://eth.blockscout.com/api/v2/addresses/0x8b3cb6bf982798fba233bca56749e22eec42dcf3/transactions?filter=from",
+      "rpc": null,
+      "request_sha256": "8ba2e1a7e852e610272ce14b90295d7ffc7a656fae35a49bd8cc78409ff74ab3",
+      "requested_at_utc": "2026-12-04T19:30:16.333113+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "registry_history_H-159_1": {
+      "source": "https://eth.blockscout.com/api/v2/addresses/0x8b3cb6bf982798fba233bca56749e22eec42dcf3/transactions?index=96&value=0&filter=from&hash=0x1f0c9ddd7a90a613c793072adfcedbe41f55eacd126dc16405148c9565d3e0ad&inserted_at=2024-07-16T12%3A26%3A50.773049Z&block_number=20319063&fee=582302652669227",
+      "rpc": null,
+      "request_sha256": "40fd39291e717f52e0a942d729fc52c7d1b6c0a0390c40857499ee391064e18b",
+      "requested_at_utc": "2026-12-04T19:30:59.070930+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "registry_more_H-144_00": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xe8be05f6a3360f63b9e78a30b4ba16ea4c7d0b530a8abf99390f1c831851fb7e"
+        ]
+      },
+      "request_sha256": "2a778129beab19b83602024841cdebade470428fa73f627e612c657cc7707d78",
+      "requested_at_utc": "2026-12-04T19:30:59.027603+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-144_01": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x5f73c86a516616e25b3d13188f3289472d22a06cb1029ff174e00596a97e13b9"
+        ]
+      },
+      "request_sha256": "2601bc4667e15e742eba9a0eff2976d0d7ef012bc061d64bf52d26d225e407f6",
+      "requested_at_utc": "2026-12-04T19:30:59.030457+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-144_02": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x112e22e366e8e93f6e43592ac5463874716313e8d54e88ba2333839b94db4361"
+        ]
+      },
+      "request_sha256": "5da8faa0e6c5d4c297ae63b179bf27d17479b7cf0768ba0a19212548c9fbd1e7",
+      "requested_at_utc": "2026-12-04T19:30:59.063023+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-149_00": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x0d4b5a415fa9a1452a09f8788c85a4acd2e0866519e73bdc37f5591e027b36ac"
+        ]
+      },
+      "request_sha256": "fddeb5d2eeda44f184d16e48f0c2e7b6733dec0ef3439ee887ff3b2eb7edb321",
+      "requested_at_utc": "2026-12-04T19:30:36.774338+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-149_01": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xe15fa959627871845f2f5bbfbd7529e6d2aff20ab14ece743f11641700bd7188"
+        ]
+      },
+      "request_sha256": "b525867382ec3bff58819e291c3d143269ad1d41256edb230821399001dacc5e",
+      "requested_at_utc": "2026-12-04T19:30:36.775836+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-149_02": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x5b00512a78bab3a6055d43207ea514f044b25b06c6e4e54b48befceff2c3ac93"
+        ]
+      },
+      "request_sha256": "369f7a18abf7cffea318e76b29f71d70b0eecedf819ebff173e96265d0add512",
+      "requested_at_utc": "2026-12-04T19:30:36.776709+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-149_03": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x22bc2a7e2f5087296fa0da9bc2c8f11073e76045443c0c94aff88fb00b4a6fc8"
+        ]
+      },
+      "request_sha256": "126940af677a79f6ff39fbfa92a4bedde0f81e1e23ee5729b434a8592e79aba7",
+      "requested_at_utc": "2026-12-04T19:30:36.777449+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-149_04": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x8a3d597bf77c8c8afab1a91386dba21b52f7e303815d006bc29bdecb54f71e06"
+        ]
+      },
+      "request_sha256": "ac5f8d8c5e7ba845e85b91fd3daac4c538e52ecb0d532003a3fd6b5f45c7db0c",
+      "requested_at_utc": "2026-12-04T19:30:36.778618+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-149_05": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x6832181c0c3a9b217314abe82d0653c5944c7a79324de4706d2a2fc6ef93e849"
+        ]
+      },
+      "request_sha256": "250ba3a801b8019efeffde5c897c6fe4462ce2a639648432502ae21580ffb1ef",
+      "requested_at_utc": "2026-12-04T19:30:36.779538+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-149_06": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x4d3831d7dc2496fbcd644a4c4e38efc0bb8d0f09e6daf2118b94262c573ea708"
+        ]
+      },
+      "request_sha256": "6a1dfc9798bb94b0aa80cf7b74f69647013473a49730e2fdd9b0903a438ff5c3",
+      "requested_at_utc": "2026-12-04T19:30:43.431964+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-149_07": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xe419162da24761275b7b7e9766f3136ddfd9bdb3c4bff13be685197eed11a3ba"
+        ]
+      },
+      "request_sha256": "d37411a07694a21507c0971268a47ec5c14d95e34a7e36ffdf2be7578711344a",
+      "requested_at_utc": "2026-12-04T19:30:43.432725+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-149_08": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x2c36989b8108e263d7e50e659dbbfc47d8202e93557f7107f89d2396a9f03bcb"
+        ]
+      },
+      "request_sha256": "4cbda8f145b84b23963fbc96c1053464a822c5a9bafa20a9a8a691edff9e33d1",
+      "requested_at_utc": "2026-12-04T19:30:43.449463+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-149_09": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xfddfb8cbcffb27f9f4564a3a5b0a8adb35bea104afc15d6af49fc004dd7441b0"
+        ]
+      },
+      "request_sha256": "01d8353acf0168e2ce42a3adef7558a19e6f33b08348d53f66901f4ac0eb7943",
+      "requested_at_utc": "2026-12-04T19:30:43.486613+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-154_00": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xbba4d913b29e63410ce90970c40de8e73c064afa354efab3575be1264aa2cbe5"
+        ]
+      },
+      "request_sha256": "477a42bc7fd8a5b6c7c6530210d1d647df30271f921b06915f01291548639c1d",
+      "requested_at_utc": "2026-12-04T19:30:43.487098+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-154_01": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xabd4064ab537f8f5c1f750ba764b18be0a739eadf616b736d70edea4fa957eab"
+        ]
+      },
+      "request_sha256": "e8497bcc70c0ae5fbab78677ced978c4e13eea94fc0a1b499b98e0c14951d10b",
+      "requested_at_utc": "2026-12-04T19:30:43.496837+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-154_02": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xebe1339271286d95f7672813163d9ddbcab90a8b0cc08e9cc269e398574d10f6"
+        ]
+      },
+      "request_sha256": "10d8da45359dccb1a4d957bcf4aa993976724c075a40646f55f6b2ebcdb5cf47",
+      "requested_at_utc": "2026-12-04T19:30:48.326902+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-154_03": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xf5450a2c8809d4c58e04457e2b9b22bc72b319fb2b472a4401f2eb42cd723745"
+        ]
+      },
+      "request_sha256": "63dfdf75ca54d83eba104685bb8f38b6066efebb922ed0f4fe37ee627848fc7d",
+      "requested_at_utc": "2026-12-04T19:30:48.336650+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-154_04": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x31dbea410b7828c6cb0c1cd37eabeac2e11fe7f20ab625c8a142a67ae80e4fab"
+        ]
+      },
+      "request_sha256": "00a5e95ddd2ab72e2a576063c26f3a944c75b2b813d09ff79a1e97e9b75087a1",
+      "requested_at_utc": "2026-12-04T19:30:48.366631+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-154_05": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x8e9a98194275d520c1104c9a54a81e0be96cdb1e77f6289a07f9732ac02bed83"
+        ]
+      },
+      "request_sha256": "467b527acc0025a6b59bd60bf5ca1cdb3f2d12a07ac17dcb218e7b0ca0d2ff9c",
+      "requested_at_utc": "2026-12-04T19:30:48.376976+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-154_06": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xc1ee7a844cb7532a39eeb610376a34055b57a83d7bf723275d3ada8f632ed75b"
+        ]
+      },
+      "request_sha256": "05c92ea8494ca837be52cbbc905d59292be5e9f3de45f1dfe8c2e6b6a62fdfa6",
+      "requested_at_utc": "2026-12-04T19:30:48.384826+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-154_07": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xe6079b7d6d985d643b0fa1aec77459e2c8d5d1e8375f4ad87ad5b50c89d8f8e9"
+        ]
+      },
+      "request_sha256": "f7e418c59f4e86c7f9ca0eafb8e15e7397ee15a9efd9868dfb5c20ccb78b761e",
+      "requested_at_utc": "2026-12-04T19:30:48.388297+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-154_08": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x17818229cb774ff87fecdab8366da4c64b99115bff75ae037bb3b6bb9d1efe97"
+        ]
+      },
+      "request_sha256": "a1e3a28a027fe35db1042a1509ef8451db17d0851e127685e6dbaec4d1e90f46",
+      "requested_at_utc": "2026-12-04T19:30:59.016630+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-154_09": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x07a86b77888d766e4ecd4eb144e53a54d8cf39c672091a3073c20042bdd9453a"
+        ]
+      },
+      "request_sha256": "25f15e65b8a1a293a947e1d6b29cf8cc027e9a0aaaf9ca52b1afcf5367c172ea",
+      "requested_at_utc": "2026-12-04T19:30:59.025015+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-159_00": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x1f0c9ddd7a90a613c793072adfcedbe41f55eacd126dc16405148c9565d3e0ad"
+        ]
+      },
+      "request_sha256": "b8f21d1237a4ee9d0ac0743777951275cf05f13a43cef1d0d79171dc1e224a17",
+      "requested_at_utc": "2026-12-04T19:31:02.571080+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-159_01": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xeae6b6fc59c70a0d5df55d7d8e8dbfac5ddd908709578e491320ab02eeb65c85"
+        ]
+      },
+      "request_sha256": "b1cafd57f7de8971d080b26872a45d39b3573f0a24890a1cec0ff265a5bd05ea",
+      "requested_at_utc": "2026-12-04T19:31:05.541767+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-159_02": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x58899ff07cfa88f297b016c4936918db055de84867e47b1827d0c52788064438"
+        ]
+      },
+      "request_sha256": "8da27e48a79ca1381c3914b391692c9d3933ebf1439fafb1c486011bd1471ec4",
+      "requested_at_utc": "2026-12-04T19:31:05.559477+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-159_03": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x4e613c57d39198a3288da0f4bfb3ec2949813e1f0534a3efa210a0412cbed79e"
+        ]
+      },
+      "request_sha256": "10b046b183df4e26c7a4f9cb3d5080a50930976632448216f92f2cced7818198",
+      "requested_at_utc": "2026-12-04T19:31:05.563751+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-159_04": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x11ddeef2d279de82717272301d6f6e08795a8ac83b90972c71761e015a9c644c"
+        ]
+      },
+      "request_sha256": "e5c022093227083a16ad6a40744058f3cd57bf01dd7f380c3852e3b7adc62dc1",
+      "requested_at_utc": "2026-12-04T19:31:05.566954+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-159_05": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xa67d8a6d59dc258e74a93a22abd26d49d159fb123dbe243d3c5b6b41a499086b"
+        ]
+      },
+      "request_sha256": "bfb8855d85978ef3026e35b9140f3fc3d519717531bb9c9192f16cd7d2f5563e",
+      "requested_at_utc": "2026-12-04T19:31:05.598524+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-159_06": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x624a00696f1e2ed9027df04e0d27a0781df4df7465b78af9085b5107736f7b49"
+        ]
+      },
+      "request_sha256": "8cdb39408d3dbf0f660470c91ca5f5289c8efe6f24cad002c911ba8103f6ac74",
+      "requested_at_utc": "2026-12-04T19:31:05.618626+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-159_07": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x1c09fd1464c2b4bc6f34716862805f40b8504871df055072f1bc5adecf774a1e"
+        ]
+      },
+      "request_sha256": "29ec26d83ae95c2d06969dd8014030d0ff63e7c457b80e06dd3c39a89842ebd1",
+      "requested_at_utc": "2026-12-04T19:31:11.833919+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-159_08": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xef064daaeb7f643114c3a053d9ffbf1fba121a079d364148c1342a9a4548d157"
+        ]
+      },
+      "request_sha256": "7a7b0e15d2f86d7cf390c001d291be0bb58a205d584f4c890689ec4ace8c2e34",
+      "requested_at_utc": "2026-12-04T19:31:11.879510+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    },
+    "registry_more_H-159_09": {
+      "source": "https://eth.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x27695b8901e8f473a7cff3c51bfb515ea95c39d1156db19e8de72a54c1b43499"
+        ]
+      },
+      "request_sha256": "d6ef080e9f4e15b84c93f4dfb50d9f1a54beb4fd1f1e1ea8ed3d774671b4dbb6",
+      "requested_at_utc": "2026-12-04T19:31:11.884126+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200,
+      "result_type": "dict"
+    }
+  }
+}
