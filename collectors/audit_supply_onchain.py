@@ -60,9 +60,9 @@ if __name__=="__main__":
     import calendar
     skip={"2020-01-31","2022-12-31","2025-06-30","2025-07-31","2026-10-31"}
     days=[f"{y:04d}-{m:02d}-{calendar.monthrange(y,m)[1]:02d}" for y in range(2020,2027) for m in range(1,13) if (y,m)<=(2026,10)]
-    days=sorted(skip)  # Repair missing UTC boundary evidence for pinned pilot dates.
+    days=[(datetime.date(2025,7,1)+datetime.timedelta(days=i)).isoformat() for i in range(14)]  # Daily expansion pilot, excluding validated anchors.
     p=Path("output/supply-independent");p.mkdir(parents=True,exist_ok=True)
     with ThreadPoolExecutor(max_workers=1) as ex:
         for day,row in zip(days,ex.map(anchor,days)):
             (p/f"{day}.json").write_text(json.dumps(row,indent=2))
-    print("Monthly anchors complete; not daily circulating supply.")
+    print("Daily expansion pilot complete; not circulating supply.")
