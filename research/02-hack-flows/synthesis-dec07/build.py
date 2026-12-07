@@ -106,8 +106,6 @@ DECISIONS = {
           'https://dn.institute/research/cyberattacks/incidents/2020-01-23-bitcoin-gold/'),
     14: ('confirmed', 'canonical_visor_incident_conflicting_loss_estimates', COLLISIONS),
     174: ('duplicate', 'same_visor_incident_as_row_14', COLLISIONS),
-    801: ('insufficient', 'two_merlin_events_reported_row_to_hash_assignment_open', COLLISIONS),
-    883: ('insufficient', 'two_merlin_events_reported_row_to_hash_assignment_open', COLLISIONS),
     472: ('insufficient', 'shezmu_description_ocelot_name_conflict', COLLISIONS),
     958: ('insufficient', 'standalone_ocelot_anchor_missing', COLLISIONS),
     662: ('excluded', 'protective_withdrawal_and_return', '2026-12-05-missing-loss-review.md'),
@@ -128,6 +126,14 @@ DECISIONS = {
     1130: ('confirmed', 'certik_reports_sashimiswap_loss',
            'https://www.certik.com/blog/sashimi-swap-exploit'),
 }
+def load_2021_decisions():
+    with (OUT / 'decisions-evidence-2021.csv').open(newline='') as source:
+        return {
+            int(row['row']): (row['decision'], row['reason'], row['source'])
+            for row in csv.DictReader(source)
+        }
+
+
 INTERVALS = {
     1066: ('pool_liquidity_observed', 2121, '2026-12-07-batch-audit.md'),
     1018: ('pool_liquidity_observed', 14715, '2026-12-07-poly-curve.md'),
@@ -144,6 +150,8 @@ T80 = {
 }
 
 SCOPE = {
+    32: 'explorer_proceeds_flow_verified_first_debit_open',
+    883: 'bsc_receipt_and_block_verified_full_route_unverified',
     291: 'btc_withdrawals_and_partial_72h_route_verified',
     322: 'withdrawal_anchor_linked_partial_logs',
     381: 'btc_utxo_72h_reconciled',
@@ -160,6 +168,8 @@ def main():
     annual = [['year', 'catalog_rows', 'confirmed', 'excluded', 'duplicate', 'insufficient',
                'loss_missing', 'tool_share_n', 'exact_first_use_n', 'observed_intervals_n', 't80_n']]
     all_rows = set()
+    decisions_2021 = load_2021_decisions()
+    review = DECISIONS | decisions_2021
     for p in sorted((ROOT / 'catalog-register').glob('20*.csv')):
         year = p.stem
         counts = Counter()
@@ -168,7 +178,7 @@ def main():
             i = int(row['snapshot_row'])
             assert i not in all_rows
             all_rows.add(i)
-            status, reason, source = DECISIONS.get(i, (None, None, None))
+            status, reason, source = review.get(i, (None, None, None))
             if not status and row['verified_withdrawal_anchor']:
                 status, reason, source = 'confirmed', 'previous_verified_withdrawal_anchor', BATCH
             if not status and row['pilot_candidate'].split(':')[-1] in {
@@ -193,7 +203,7 @@ def main():
                        ('confirmed', 'excluded', 'duplicate', 'insufficient', 'missing')),
                        0, 0, counts['interval'], counts['t80']])
     assert len(all_rows) == 1307
-    assert (DECISIONS.keys() | INTERVALS.keys() | T80.keys() | SCOPE.keys()) <= all_rows
+    assert (review.keys() | INTERVALS.keys() | T80.keys() | SCOPE.keys()) <= all_rows
     write_csv(OUT / 'annual.csv', annual)
     write_csv(OUT / 'observations.csv',
               [['row', 'observation', 'elapsed_seconds', 'source']] +
