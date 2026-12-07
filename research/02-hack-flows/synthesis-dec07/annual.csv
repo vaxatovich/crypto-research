@@ -1,5 +1,5 @@
 year,catalog_rows,confirmed,excluded,duplicate,insufficient,loss_missing,tool_share_n,exact_first_use_n,observed_intervals_n,t80_n
-2020,46,0,0,0,46,1,0,0,0,0
+2020,46,15,1,0,30,1,0,0,0,0
 2021,127,6,1,1,119,4,0,0,2,0
 2022,185,2,0,0,183,9,0,0,0,0
 2023,197,1,0,0,196,1,0,0,1,0
