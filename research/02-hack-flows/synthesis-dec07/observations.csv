@@ -1,4 +1,5 @@
 row,observation,elapsed_seconds,source
+1059,dex_swap_observed,1731,2022-review.md
 1066,pool_liquidity_observed,2121,2026-12-07-batch-audit.md
 1018,pool_liquidity_observed,14715,2026-12-07-poly-curve.md
 962,privacy_pool_observed,6432,2026-12-06-euler-timing.md

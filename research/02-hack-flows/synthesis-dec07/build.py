@@ -126,8 +126,10 @@ DECISIONS = {
     1130: ('confirmed', 'certik_reports_sashimiswap_loss',
            'https://www.certik.com/blog/sashimi-swap-exploit'),
 }
-def load_2021_decisions():
-    with (OUT / 'decisions-evidence-2021.csv').open(newline='') as source:
+
+
+def load_review_decisions(year):
+    with (OUT / f'decisions-evidence-{year}.csv').open(newline='') as source:
         return {
             int(row['row']): (row['decision'], row['reason'], row['source'])
             for row in csv.DictReader(source)
@@ -135,6 +137,9 @@ def load_2021_decisions():
 
 
 INTERVALS = {
+    1059: ('dex_swap_observed',
+           json.loads((OUT / 'ronin-2022-72h.json').read_text())['seconds_to_first_observed_dex'],
+           '2022-review.md'),
     1066: ('pool_liquidity_observed', 2121, '2026-12-07-batch-audit.md'),
     1018: ('pool_liquidity_observed', 14715, '2026-12-07-poly-curve.md'),
     962: ('privacy_pool_observed', 6432, '2026-12-06-euler-timing.md'),
@@ -150,6 +155,8 @@ T80 = {
 }
 
 SCOPE = {
+    1059: 'two_ethereum_debits_and_main_72h_flows_reconciled',
+    1274: 'initial_four_ethereum_wbtc_debits_verified_full_route_open',
     370: 'bywbtc_branch_matched_to_btc_payout_full_incident_open',
     588: 'indexed_proceeds_address_72h_balances_reconciled_full_pool_loss_open',
     32: 'explorer_proceeds_flow_verified_first_debit_open',
@@ -170,8 +177,7 @@ def main():
     annual = [['year', 'catalog_rows', 'confirmed', 'excluded', 'duplicate', 'insufficient',
                'loss_missing', 'tool_share_n', 'exact_first_use_n', 'observed_intervals_n', 't80_n']]
     all_rows = set()
-    decisions_2021 = load_2021_decisions()
-    review = DECISIONS | decisions_2021
+    review = DECISIONS | load_review_decisions(2021) | load_review_decisions(2022)
     for p in sorted((ROOT / 'catalog-register').glob('20*.csv')):
         year = p.stem
         counts = Counter()
