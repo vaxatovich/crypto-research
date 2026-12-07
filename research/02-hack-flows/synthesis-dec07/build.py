@@ -2,6 +2,7 @@
 import csv
 import json
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent
@@ -136,7 +137,21 @@ def load_review_decisions(year):
         }
 
 
+def tapioca_bridge_interval():
+    evidence = json.loads((OUT / '2023-2025-onchain-gaps.json').read_text())
+    tapioca = {row['source_role']: row for row in evidence['transactions']
+               if row['case'] == 'tapioca' and row['status'] == 'ok'}
+    debit = tapioca['USDC pool outflow']
+    bridge = tapioca['first checked USDC branch Stargate source']
+    assert debit['sender'] == bridge['sender']
+    start = datetime.fromisoformat(debit['timestamp'])
+    end = datetime.fromisoformat(bridge['timestamp'])
+    assert start < end
+    return int((end - start).total_seconds())
+
+
 INTERVALS = {
+    27: ('bridge_send_observed', tapioca_bridge_interval(), '2023-2025-onchain-followup.md'),
     1059: ('dex_swap_observed',
            json.loads((OUT / 'ronin-2022-72h.json').read_text())['seconds_to_first_observed_dex'],
            '2022-review.md'),
@@ -155,6 +170,13 @@ T80 = {
 }
 
 SCOPE = {
+    27: 'arbitrum_pool_and_vesting_debits_and_selected_bridge_sends_verified',
+    430: 'five_large_vault_debits_verified_full_recipient_window_open',
+    992: 'ethereum_pool_outflow_and_distinct_ethereum_optimism_recovery_verified',
+    590: 'ethereum_user_usdt_debit_verified_arbitrum_and_full_route_open',
+    1122: 'collateral_outflows_and_preparation_distinguished_full_route_open',
+    1189: 'two_arbitrum_extractions_verified_third_and_full_route_open',
+    540: 'native_and_steth_cold_wallet_debits_verified_full_route_open',
     278: 'penpie_ethereum_and_arbitrum_anchor_receipts_verified',
     414: 'bridge_initial_assets_and_selected_72h_transfers_verified',
     509: 'htx_eth_hot_wallet_withdrawal_verified_full_route_open',
@@ -183,7 +205,9 @@ def main():
     annual = [['year', 'catalog_rows', 'confirmed', 'excluded', 'duplicate', 'insufficient',
                'loss_missing', 'tool_share_n', 'exact_first_use_n', 'observed_intervals_n', 't80_n']]
     all_rows = set()
-    review = DECISIONS | load_review_decisions(2021) | load_review_decisions(2022) | load_review_decisions(2023) | load_review_decisions(2024)
+    review = DECISIONS.copy()
+    for year in range(2021, 2026):
+        review.update(load_review_decisions(year))
     for p in sorted((ROOT / 'catalog-register').glob('20*.csv')):
         year = p.stem
         counts = Counter()

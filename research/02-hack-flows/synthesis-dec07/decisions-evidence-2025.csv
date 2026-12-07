@@ -1,0 +1,4 @@
+row,decision,reason,source
+540,confirmed,bybit_native_withdrawal_previously_verified_steth_cold_wallet_debit_verified,2023-2025-onchain-followup.md
+1245,confirmed,elliptic_reports_exchange_wallet_debits_control_of_destination_addresses_unestablished,https://www.elliptic.co/insights/iranian-crypto-exchange-nobitex-hacked-pro-israel-group/
+1382,confirmed,cetus_confirms_sui_clmm_pool_outflows_recovery_distinct,https://cetusprotocol.notion.site/Cetus-Incident-Report-May-22-2025-Attack-Disclosure-1ff1dbf3ac8680d7a98de6158597d416
