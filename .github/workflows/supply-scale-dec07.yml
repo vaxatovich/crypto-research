@@ -1,4 +1,4 @@
-name: August daily supply expansion
+name: September and October daily supply expansion
 on:
   push:
     branches: [research/supply-scale-dec07]
@@ -15,10 +15,14 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - {start: '2025-08-01', end: '2025-08-08'}
-          - {start: '2025-08-09', end: '2025-08-16'}
-          - {start: '2025-08-17', end: '2025-08-24'}
-          - {start: '2025-08-25', end: '2025-08-31'}
+          - {start: '2025-09-01', end: '2025-09-08'}
+          - {start: '2025-09-09', end: '2025-09-16'}
+          - {start: '2025-09-17', end: '2025-09-24'}
+          - {start: '2025-09-25', end: '2025-09-30'}
+          - {start: '2025-10-01', end: '2025-10-08'}
+          - {start: '2025-10-09', end: '2025-10-16'}
+          - {start: '2025-10-17', end: '2025-10-24'}
+          - {start: '2025-10-25', end: '2025-10-31'}
     steps:
       - uses: actions/checkout@v4
       - run: python -m py_compile collectors/audit_supply_onchain.py
