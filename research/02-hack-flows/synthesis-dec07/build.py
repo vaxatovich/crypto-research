@@ -150,7 +150,21 @@ def tapioca_bridge_interval():
     return int((end - start).total_seconds())
 
 
+def minterest_bridge_interval():
+    evidence = json.loads((OUT / '2024-2025-case-receipts.json').read_text())
+    minterest = {row['source_role']: row for row in evidence['evm']
+                 if row['row'] == 665 and row['status'] == 'ok'}
+    start = minterest['protocol-linked outflow candidate']
+    send = minterest['WETH branch bridge send']
+    assert start['sender'] == send['sender']
+    seconds = int((datetime.fromisoformat(send['timestamp'])
+                   - datetime.fromisoformat(start['timestamp'])).total_seconds())
+    assert seconds > 0
+    return seconds
+
+
 INTERVALS = {
+    665: ('bridge_send_observed', minterest_bridge_interval(), '2024-2025-verified-routes.md'),
     27: ('bridge_send_observed', tapioca_bridge_interval(), '2023-2025-onchain-followup.md'),
     1059: ('dex_swap_observed',
            json.loads((OUT / 'ronin-2022-72h.json').read_text())['seconds_to_first_observed_dex'],
@@ -170,7 +184,13 @@ T80 = {
 }
 
 SCOPE = {
-    27: 'arbitrum_pool_and_vesting_debits_and_selected_bridge_sends_verified',
+    27: 'arbitrum_outflows_and_one_bnb_bridge_credit_verified_full_route_open',
+    22: 'bsc_july21_receipt_verified_full_route_open',
+    40: 'optimism_march14_receipt_verified_full_route_open',
+    183: 'ethereum_frontrunner_receipt_and_original_revert_verified',
+    665: 'mantle_debits_and_two_layerzero_destinations_verified_full_route_open',
+    839: 'bsc_oct21_receipt_verified_full_route_open',
+    1382: 'sui_first_success_and_recipient_balance_changes_verified_full_route_open',
     430: 'five_large_vault_debits_verified_full_recipient_window_open',
     992: 'ethereum_pool_outflow_and_distinct_ethereum_optimism_recovery_verified',
     590: 'ethereum_user_usdt_debit_verified_arbitrum_and_full_route_open',

@@ -1,4 +1,5 @@
 row,observation,elapsed_seconds,source
+665,bridge_send_observed,186,2024-2025-verified-routes.md
 27,bridge_send_observed,159,2023-2025-onchain-followup.md
 1059,dex_swap_observed,1731,2022-review.md
 1066,pool_liquidity_observed,2121,2026-12-07-batch-audit.md
