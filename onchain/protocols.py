@@ -28,6 +28,8 @@ RULES = (
     Rule("DEX и swap-протоколы", "Uniswap V2-compatible", "Swap(address,uint256,uint256,uint256,uint256,address)"),
     Rule("DEX и swap-протоколы", "Uniswap V3-compatible", "Swap(address,address,int256,int256,uint160,uint128,int24)"),
     Rule("DEX и swap-протоколы", "Curve-compatible", "TokenExchange(address,int128,uint256,int128,uint256)"),
+    Rule("Пулы ликвидности", "Curve-compatible", "AddLiquidity(address,uint256[3],uint256[3],uint256,uint256)"),
+    Rule("Пулы ликвидности", "Curve-compatible", "RemoveLiquidityOne(address,uint256,uint256)"),
     Rule("DEX и swap-протоколы", "Balancer V2-compatible", "Swap(bytes32,address,address,uint256,uint256)"),
     Rule("Кроссчейн-мосты", "Wormhole-compatible", "LogMessagePublished(address,uint64,uint32,bytes,uint8)"),
     Rule("Кроссчейн-мосты", "Circle CCTP-compatible", "MessageSent(bytes)"),
