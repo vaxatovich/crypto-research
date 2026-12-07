@@ -184,6 +184,7 @@ T80 = {
 }
 
 SCOPE = {
+    220: 'arbitrum_wbtc_vault_outflow_verified_full_route_open',
     27: 'arbitrum_outflows_and_one_bnb_bridge_credit_verified_full_route_open',
     22: 'bsc_july21_receipt_verified_full_route_open',
     40: 'optimism_march14_receipt_verified_full_route_open',
