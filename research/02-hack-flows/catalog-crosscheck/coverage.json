@@ -1,0 +1,12 @@
+{
+  "external_sha256": "b399aacfcbc2daed5605efc8b8ffe0f1df0abf1bc739ec74030afc4bb145e78f",
+  "external_rows": 735,
+  "catalog_rows": 1307,
+  "matched_rows": 192,
+  "unique_match_rows": 191,
+  "unique_with_hash": 182,
+  "ethereum_new_hash_candidates": 196,
+  "rpc_status": {
+    "matched": 36
+  }
+}
