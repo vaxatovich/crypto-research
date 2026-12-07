@@ -1,0 +1,17 @@
+external_id,decision,catalog_row,basis,source
+DEFI-0001,insufficient,813,Registry February date conflicts with October WLEO project report,https://inleo.io/%40leofinance/wrapped-leo-white-paper-investigative-report-lp-refunds-and-wleo-relaunch
+DEFI-0002,matched,25,bZx also listed as Ooki February 15,https://www.palkeo.com/en/projets/ethereum/bzx.html
+DEFI-0003,matched,743,bZx also listed as Ooki February 18,https://www.theblock.co/news/defi/2020-02-18-bzx-attacked-again-645k-in-eth-estimated-to-be-lost-56207
+DEFI-0006,matched,269,Lendf.Me is the dForce lending protocol,https://medium.com/dforcenet/dforce-ecosystem-update-april-2020-f2f620cfe5ed
+DEFI-0008,matched,932,June approval episode older than catalog version,https://revoke.cash/exploits/bancor
+DEFI-0009,matched,90,Same pool incident on June 28,https://www-cn.certik.com/blog/little-pains-great-gains-balancer-defi-contract-was-drained
+DEFI-0010,matched,537,Same Vether token and July date,https://thecryptoguardian.com/crypto-incidents/veth-2020-07-01/
+DEFI-0011,matched,1111,Same Opyn Ethereum put episode,https://medium.com/opyn/opyn-eth-put-exploit-c5565c528ad2
+DEFI-0012,excluded,,Funds locked after rebase bug,https://medium.com/yam-finance/yam-post-rescue-attempt-update-c9c90c05953f
+DEFI-0013,insufficient,1157,SYFI alias and September 3 documented but pool debit remains open,https://tollbit.forbes.com/sites/nicholasgans/2020/09/09/another-project-bites-the-dust-how-someone-turned-200-into-250k/
+DEFI-0014,confirmed_outside_snapshot,,Third bZx episode with subsequent recovery,https://www.coindesk.com/markets/2020/09/14/defi-lender-bzx-reclaims-8m-stolen-in-sundays-attack
+DEFI-0015,matched,736,Same Eminence outflow and partial return with September 28 versus 29 discrepancy,https://www.theblock.co/news/defi/2020-09-29-yfi-eminence-defi-protocol-exploited-79061
+DEFI-0017,matched,87,Same Axion launch incident,https://decrypt.co/46909/exploit-sinks-axion-token-price-99-on-first-day
+DEFI-0018,excluded,,Funds locked by interest rate update,https://percent-finance.medium.com/important-announcement-d35f9a0df112
+DEFI-0024,matched,1226,Same Pickle incident with November 21 versus 22 discrepancy,https://assets.coingecko.com/reports/2020-Year-End-Report/CoinGecko-2020-Report.pdf#page=23
+DEFI-0025,matched,514,Same Warp outflow reported December 17 to 18,https://www.theblock.co/news/defi/2020-12-18-defi-warp-finance-attacked-lost-7-7-million-stablecoins-88415

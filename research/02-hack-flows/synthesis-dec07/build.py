@@ -46,6 +46,64 @@ DECISIONS = {
           "https://assets.coingecko.com/reports/2020-Year-End-Report/CoinGecko-2020-Report.pdf#page=23"),
     59: ("insufficient", "documented_reorganization_without_victim_outflow_attribution",
           "https://forum.grin.mw/t/grin-51-attack-technical-report-published/7946/"),
+    25: ('confirmed', 'bzx_feb15_distinct_with_lender_loss_separate_from_initiator_profit',
+          'https://www.palkeo.com/en/projets/ethereum/bzx.html'),
+    29: ('confirmed', 'exchange_reported_btc_eth_and_other_asset_theft',
+          'https://cointelegraph.com/news/hacked-italian-exchange-altsbit-to-shut-down-in-may-2020'),
+    87: ('confirmed', 'project_reports_liquidity_removed_realized_proceeds_separate_from_price_drop',
+          'https://decrypt.co/46909/exploit-sinks-axion-token-price-99-on-first-day'),
+    90: ('confirmed', 'forensic_report_identifies_pool_drain_at_block_10355807',
+          'https://www-cn.certik.com/blog/little-pains-great-gains-balancer-defi-contract-was-drained'),
+    221: ('confirmed', 'reported_eth_outflow_compensation_separate',
+          'https://thecryptoguardian.com/crypto-incidents/soda-2020-09-20/'),
+    229: ('confirmed', 'dec28_incident_reported_one_initiator_returned_proceeds',
+          'https://www.theblock.co/post/89368/defi-protocol-cover-exploited-attackers-minted-at-least-40-quintillion-tokens'),
+    246: ('insufficient', 'exchange_loss_claim_disputed_no_verified_victim_transfer',
+          'https://altillyfiles.com/chronicle'),
+    291: ('confirmed', 'two_affected_wallet_outflows_verified_in_bitcoin_blocks_638606_and_638692',
+          'https://www.certik.com/blog/analysis-how-hackers-stole-337-btc-cashaa-bitcoin-wallets'),
+    322: ('confirmed', 'peckshield_confirms_nov06_withdrawal_nov16_publication',
+          'https://peckshield.medium.com/cheese-bank-incident-root-cause-analysis-d076bf87a1e7'),
+    340: ('insufficient', 'exchange_claimed_attack_without_independent_victim_withdrawal',
+          'https://www.theblock.co/news/markets/2021-01-18-russian-crypto-exchange-livecoin-shutting-down-after-claimed-attack-loss-91581'),
+    357: ('confirmed', 'secondary_incident_report_attributes_two_eth_withdrawals_exact_utc_open',
+          'https://thecryptoguardian.com/crypto-incidents/ethercrash-2020-10-30/'),
+    374: ('excluded', 'zero_bid_auction_losses_without_evidence_of_unauthorized_withdrawal',
+          'https://www3.weforum.org/docs/WEF_DeFi_Policy_Maker_Toolkit_2021.pdf#page=19'),
+    385: ('confirmed', 'reported_xrp_phishing_theft_nov06_publication_first_debit_unverified',
+          'https://invezz.com/news/2020/11/06/ledger-wallet-users-lose-1m-xrp-to-a-fraudulent-site/'),
+    537: ('confirmed', 'slowmist_reports_veth_removed_from_pool_compensation_separate',
+          'https://hacked.slowmist.io/?c=&page=103'),
+    676: ('confirmed', 'okex_reports_etc_double_spend_loss_in_first_august_attack_distinct_from_row_1339',
+          'https://www.coindesk.com/markets/2020/08/17/okex-mulls-etc-delisting-after-losses-from-two-51-attacks'),
+    692: ('confirmed', 'slowmist_reports_trx_loss_partial_addresses_only',
+          'https://hacked.slowmist.io/?c=Tron&page=1'),
+    736: ('confirmed', 'reported_eminence_outflow_and_partial_return',
+          'https://www.theblock.co/news/defi/2020-09-29-yfi-eminence-defi-protocol-exploited-79061'),
+    743: ('confirmed', 'bzx_feb18_second_distinct_loss',
+          'https://www.theblock.co/news/defi/2020-02-18-bzx-attacked-again-645k-in-eth-estimated-to-be-lost-56207'),
+    813: ('confirmed', 'reported_eth_realized_from_pool_during_withdrawal',
+          'https://decrypt.co/44645/ethereum-pro'),
+    917: ('confirmed', 'secondary_incident_report_attributes_eos_outflow_hashes_open',
+          'https://thecryptoguardian.com/crypto-incidents/coral-2020-09-10/'),
+    932: ('confirmed', 'bancor_2020_third_party_sweep_separate_from_protective_operations_catalog_version_mismatch',
+          'https://revoke.cash/exploits/bancor'),
+    968: ('confirmed', 'exchange_reported_customer_btc_and_eth_theft',
+          'https://www.coindesk.com/markets/2020/08/03/crypto-firm-hacked-for-14m-admits-it-will-struggle-to-reimburse-users'),
+    1028: ('confirmed', 'documented_uniswap_v1_pool_loss_distinct_from_lendfme',
+          'https://www.fsa.go.jp/policy/bgin/ResearchPaper_Summary_qunie_en.pdf#page=31'),
+    1157: ('insufficient', 'reported_initiator_proceeds_victim_pool_debits_not_reconciled',
+          'https://www.chainsec.io/defi-hacks'),
+    1205: ('confirmed', 'foundation_reports_recovered_ae_tokens_exchange_debits_and_timing_open',
+          'https://blog.aeternity.com/a-tale-of-attack-and-recovery'),
+    1244: ('confirmed', 'project_contributor_reports_loss_in_sushiswap_pool',
+          'https://forklog.com/en/defi-protocol-sushiswap-loses-up-to-15000-due-to-vulnerability/'),
+    1250: ('confirmed', 'exchange_reported_multichain_hot_wallet_outflow',
+          'https://www.theblock.co/news/markets/2020-09-08-european-crypto-exchange-eterbase-hacked-lost-5-million-77141'),
+    1339: ('confirmed', 'documented_second_etc_double_spend_distinct_from_okex_first_wave',
+          'https://www.bitquery.io/blog/ethereum-classic-attack-8-august-catch-me-if-you-can'),
+    1370: ('insufficient', 'double_spend_reported_victim_and_off_chain_payout_unverified',
+          'https://dn.institute/research/cyberattacks/incidents/2020-01-23-bitcoin-gold/'),
     14: ('confirmed', 'canonical_visor_incident_conflicting_loss_estimates', COLLISIONS),
     174: ('duplicate', 'same_visor_incident_as_row_14', COLLISIONS),
     801: ('insufficient', 'two_merlin_events_reported_row_to_hash_assignment_open', COLLISIONS),
@@ -75,6 +133,20 @@ INTERVALS = {
     1018: ('pool_liquidity_observed', 14715, '2026-12-07-poly-curve.md'),
     962: ('privacy_pool_observed', 6432, '2026-12-06-euler-timing.md'),
     1204: ('lending_deposit_observed', 192, BATCH),
+}
+
+
+T80 = {
+    291: ('t80_post_withdrawal_bitcoin',
+          json.loads((OUT / 'cashaa-72h-evidence.json').read_text())['t80_elapsed_seconds'],
+          'cashaa-72h-evidence.json'),
+    381: ('t80_same_bitcoin_block', '', ROUTES),
+}
+
+SCOPE = {
+    291: 'btc_withdrawals_and_partial_72h_route_verified',
+    322: 'withdrawal_anchor_linked_partial_logs',
+    381: 'btc_utxo_72h_reconciled',
 }
 
 
@@ -113,19 +185,19 @@ def main():
             counts[status] += 1
             counts['missing'] += missing
             counts['interval'] += i in INTERVALS
-            counts['t80'] += i == 381
+            counts['t80'] += i in T80
             decisions.append([i, status, reason, source, 'unknown' if missing else 'catalog_estimate',
-                              'btc_utxo_72h_reconciled' if i == 381 else 'full_route_unverified'])
+                              SCOPE.get(i, 'full_route_unverified')])
         write_csv(OUT / f'decisions-{year}.csv', decisions)
         annual.append([year, len(decisions) - 1, *(counts[k] for k in
                        ('confirmed', 'excluded', 'duplicate', 'insufficient', 'missing')),
                        0, 0, counts['interval'], counts['t80']])
     assert len(all_rows) == 1307
-    assert DECISIONS.keys() <= all_rows and INTERVALS.keys() <= all_rows
+    assert (DECISIONS.keys() | INTERVALS.keys() | T80.keys() | SCOPE.keys()) <= all_rows
     write_csv(OUT / 'annual.csv', annual)
     write_csv(OUT / 'observations.csv',
               [['row', 'observation', 'elapsed_seconds', 'source']] +
-              [[i, *value] for i, value in INTERVALS.items()] + [[381, 't80_same_bitcoin_block', '', ROUTES]])
+              [[i, *value] for i, value in INTERVALS.items()] + [[i, *value] for i, value in T80.items()])
     print(json.dumps(annual))
 
 
