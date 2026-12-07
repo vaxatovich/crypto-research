@@ -34,7 +34,7 @@ row,decision,reason,source,loss_status,scope_status
 324,duplicate,same_reported_4_4m_chainswap_episode_as_row_230,https://cdn-aorpci5.actonsoftware.com/acton/cdna/6183/f-bd1cdf74-0417-41d3-991a-527fc3589397/1/0/Chainswap%20v%20Persons%20Unknown%20-%202022-0031%20-%20judgment%20-%20040522%20-%20final%20as%20handed%20down.pdf,catalog_estimate,full_route_unverified
 328,confirmed,treasury_stablecoin_outflow_project_statement,https://fullycrypto.com/8ight-finance-admits-opsec-was-low-after-treasury-compromised,catalog_estimate,full_route_unverified
 366,confirmed,project_confirms_fraudulent_discord_payments_compensation_separate,https://www.animocabrands.com/announcement/animoca-brands-update-on-hacking-of-discord-server-of-phantom-galaxies-will-cover-users-losses,catalog_estimate,full_route_unverified
-370,confirmed,december_user_wallet_outflows_separate_from_january_sushimaker,https://www.coindesk.com/business/2021/12/02/badger-dao-protocol-suffers-10m-exploit/,catalog_estimate,full_route_unverified
+370,confirmed,december_user_wallet_outflows_separate_from_january_sushimaker,https://www.coindesk.com/business/2021/12/02/badger-dao-protocol-suffers-10m-exploit/,catalog_estimate,bywbtc_branch_matched_to_btc_payout_full_incident_open
 371,confirmed,eth_extracted_via_sale_reported_minted_value_separate,https://www.theblockcrypto.com/linked/97411/paid-network-token-minting-exploit-eth,catalog_estimate,full_route_unverified
 395,insufficient,same_catalog_claim_independent_debit_evidence_missing,https://investors.defillama.com/protocol/polydex,catalog_estimate,full_route_unverified
 398,confirmed,court_case_records_unauthorized_sales_from_fetch_binance_account,https://www.enterprisechambers.com/wp-content/uploads/2021/10/Fetch.ai-v-Persons-Unknown.pdf#page=1,catalog_estimate,full_route_unverified
@@ -56,7 +56,7 @@ row,decision,reason,source,loss_status,scope_status
 565,confirmed,early_july_user_wallet_outflows_distinct_from_july10,https://cryptopotato.com/chainswap-exploited-projects-using-the-bridge-protocol-crashed-99/,catalog_estimate,full_route_unverified
 569,confirmed,may5_value_defi_outflow_distinct_from_may7,https://rekt.news/value-rekt2,catalog_estimate,full_route_unverified
 577,confirmed,documented_squid_rug_pull_realized_proceeds_separate_from_market_value,https://hub.trmlabs.com/hubfs/Blog%20Assets/TRM%20AU%20Token%20Mapping%20Response%20-%20Formatted.pdf#page=9,catalog_estimate,full_route_unverified
-588,confirmed,reported_user_assets_removed_from_index_pools,https://cryptobriefing.com/defi-protocol-indexed-finance-suffers-16m-exploit/,catalog_estimate,full_route_unverified
+588,confirmed,reported_user_assets_removed_from_index_pools,https://cryptobriefing.com/defi-protocol-indexed-finance-suffers-16m-exploit/,catalog_estimate,indexed_proceeds_address_72h_balances_reconciled_full_pool_loss_open
 592,confirmed,reported_outflow_grim_vaults_on_fantom,https://www.coindesk.com/tech/2021/12/20/fantom-defi-project-grim-finance-exploited-for-30m/,catalog_estimate,full_route_unverified
 603,confirmed,project_confirms_june3_incident_catalog_usd_amount_missing,https://medium.com/hunnyfinance/pancakehunny-preliminary-incident-report-6da18bc3c0e6,unknown,full_route_unverified
 607,confirmed,reported_vault_outflows_actor_attribution_disputed,https://www.theblockcrypto.com/linked/97082/rug-pull-defi-meerkat-31-million,catalog_estimate,full_route_unverified

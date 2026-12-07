@@ -150,6 +150,8 @@ T80 = {
 }
 
 SCOPE = {
+    370: 'bywbtc_branch_matched_to_btc_payout_full_incident_open',
+    588: 'indexed_proceeds_address_72h_balances_reconciled_full_pool_loss_open',
     32: 'explorer_proceeds_flow_verified_first_debit_open',
     883: 'bsc_receipt_and_block_verified_full_route_unverified',
     291: 'btc_withdrawals_and_partial_72h_route_verified',

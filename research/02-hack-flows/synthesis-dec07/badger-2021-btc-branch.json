@@ -1,0 +1,452 @@
+{
+  "log_query": {
+    "fromBlock": "0xd169b6",
+    "toBlock": "0xd17956",
+    "address": "0x4b92d19c11435614cd49af1b589001b7c08cd4d5",
+    "topics": [
+      "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+      "0x0000000000000000000000004fbf7701b3078b5bed6f3e64df3ae09650ee7de5"
+    ]
+  },
+  "logs": [
+    {
+      "address": "0x4b92d19c11435614cd49af1b589001b7c08cd4d5",
+      "topics": [
+        "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+        "0x0000000000000000000000004fbf7701b3078b5bed6f3e64df3ae09650ee7de5",
+        "0x000000000000000000000000b6ea1d3fb9100a2cf166febe11f24367b5fcd24a"
+      ],
+      "data": "0x00000000000000000000000000000000000000000000000000000014e1b390c2",
+      "blockNumber": "0xd169d2",
+      "transactionHash": "0x8c1600f5575bb3806ba0e4c3b57e8ba713604dd09547e7079a4dc57c6ebbd27f",
+      "transactionIndex": "0x35",
+      "blockHash": "0x8922deffc4497312304496ddb161bbd1d243ba7d60c02971e899dd4850ceb81e",
+      "logIndex": "0x53",
+      "blockTimestamp": "0x61a80e4f",
+      "removed": false
+    }
+  ],
+  "receipts": {
+    "0x8c1600f5575bb3806ba0e4c3b57e8ba713604dd09547e7079a4dc57c6ebbd27f": {
+      "block": 13724114,
+      "time": 1638403663,
+      "status": "0x1",
+      "events": [
+        [
+          "0x4b92d19c11435614cd49af1b589001b7c08cd4d5",
+          "0x4fbf7701b3078b5bed6f3e64df3ae09650ee7de5",
+          "0xb6ea1d3fb9100a2cf166febe11f24367b5fcd24a",
+          89685987522,
+          83
+        ],
+        [
+          "0xa696a63cc78dffa1a63e9e50587c197387ff6c7e",
+          "0x4b92d19c11435614cd49af1b589001b7c08cd4d5",
+          "0x0000000000000000000000000000000000000000",
+          89685987522,
+          85
+        ],
+        [
+          "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+          "0xa696a63cc78dffa1a63e9e50587c197387ff6c7e",
+          "0x4b92d19c11435614cd49af1b589001b7c08cd4d5",
+          91176242070,
+          86
+        ],
+        [
+          "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+          "0x4b92d19c11435614cd49af1b589001b7c08cd4d5",
+          "0xb65cef03b9b89f99517643226d76e286ee999e77",
+          91176242,
+          87
+        ],
+        [
+          "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+          "0x4b92d19c11435614cd49af1b589001b7c08cd4d5",
+          "0xb6ea1d3fb9100a2cf166febe11f24367b5fcd24a",
+          91085065828,
+          89
+        ],
+        [
+          "0x4b92d19c11435614cd49af1b589001b7c08cd4d5",
+          "0xb6ea1d3fb9100a2cf166febe11f24367b5fcd24a",
+          "0x0000000000000000000000000000000000000000",
+          89685987522,
+          90
+        ],
+        [
+          "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+          "0xb6ea1d3fb9100a2cf166febe11f24367b5fcd24a",
+          "0x1a6bc004fcdd57f1f55ba3a3807fae71f8d89e8d",
+          91085065828,
+          94
+        ],
+        [
+          "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+          "0x1a6bc004fcdd57f1f55ba3a3807fae71f8d89e8d",
+          "0xc64f268bd8075b3222a508d7869e9c600be7c47f",
+          91085065828,
+          95
+        ],
+        [
+          "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+          "0xc64f268bd8075b3222a508d7869e9c600be7c47f",
+          "0x93054188d876f558f4a66b2ef1d97d16edf0895b",
+          91085065828,
+          96
+        ],
+        [
+          "0xeb4c2781e4eba804ce9a9803c67d0893436bb27d",
+          "0x93054188d876f558f4a66b2ef1d97d16edf0895b",
+          "0xc64f268bd8075b3222a508d7869e9c600be7c47f",
+          91075829222,
+          97
+        ],
+        [
+          "0xeb4c2781e4eba804ce9a9803c67d0893436bb27d",
+          "0xc64f268bd8075b3222a508d7869e9c600be7c47f",
+          "0xb6ea1d3fb9100a2cf166febe11f24367b5fcd24a",
+          91075829222,
+          99
+        ],
+        [
+          "0xeb4c2781e4eba804ce9a9803c67d0893436bb27d",
+          "0xb6ea1d3fb9100a2cf166febe11f24367b5fcd24a",
+          "0xb65cef03b9b89f99517643226d76e286ee999e77",
+          182151658,
+          101
+        ],
+        [
+          "0xeb4c2781e4eba804ce9a9803c67d0893436bb27d",
+          "0xb6ea1d3fb9100a2cf166febe11f24367b5fcd24a",
+          "0xe95b56685327c9caf83c3e6f0a54b8d9708f32c4",
+          182151658,
+          102
+        ],
+        [
+          "0xeb4c2781e4eba804ce9a9803c67d0893436bb27d",
+          "0xb6ea1d3fb9100a2cf166febe11f24367b5fcd24a",
+          "0x0000000000000000000000000000000000000000",
+          90711525906,
+          103
+        ]
+      ]
+    }
+  },
+  "withdrawal_receipts": {
+    "0x951babddbfbbba81bbbb7991a959d9815e80cc5d9418d10e692f41541029869": "invalid_hash_length",
+    "0x951babdddbfbbba81bbbb7991a959d9815e80cc5d9418d10e692f41541029869": {
+      "block": 13724086,
+      "time": 1638403223,
+      "status": "0x1",
+      "sender": "0x1fcdb04d0c5364fbd92c73ca8af9baa72c269107",
+      "events": [
+        [
+          "0x4b92d19c11435614cd49af1b589001b7c08cd4d5",
+          "0x53461e4fddcc1385f1256ae24ce3505be664f249",
+          "0x4fbf7701b3078b5bed6f3e64df3ae09650ee7de5",
+          89685987522,
+          272
+        ]
+      ]
+    },
+    "0x1982ad468429191a9b037f4ab87dcf71a0e3089ea88c98574e64a06373e68c5e": {
+      "block": 13726701,
+      "time": 1638439163,
+      "status": "0x1",
+      "sender": "0x1fcdb04d0c5364fbd92c73ca8af9baa72c269107",
+      "events": [
+        [
+          "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+          "0x3fc3e6514fd4925f55fb3ae17bbfbca2eb126608",
+          "0x1b1b391d1026a4e3fb7f082ede068b25358a61f2",
+          136302807,
+          165
+        ]
+      ]
+    }
+  },
+  "gateway_burn": {
+    "log": {
+      "address": "0xe4b679400f0f267212d5d812b95f58c83243ee71",
+      "topics": [
+        "0x1619fc95050ffb8c94c9077c82b3e1ebbf8d571b6234241c55ba0aaf40da019e",
+        "0x00000000000000000000000000000000000000000000000000000000000099ce",
+        "0x6fcc28a13d1f2eebdd3e897575d3feae5d7e8b7cfa501b090df54c19eb1db7ed"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000151ed40a12000000000000000000000000000000000000000000000000000000000000002a626331716373763838717732336b6863703668356535736b7a7034616179326572376568356a646d667300000000000000000000000000000000000000000000",
+      "blockNumber": "0xd169d2",
+      "transactionHash": "0x8c1600f5575bb3806ba0e4c3b57e8ba713604dd09547e7079a4dc57c6ebbd27f",
+      "transactionIndex": "0x35",
+      "blockHash": "0x8922deffc4497312304496ddb161bbd1d243ba7d60c02971e899dd4850ceb81e",
+      "logIndex": "0x68",
+      "blockTimestamp": "0x61a80e4f",
+      "removed": false
+    },
+    "destination": "bc1qcsv88qw23khcp6h5e5skzp4aay2er7eh5jdmfs",
+    "amount_sats": 90711525906
+  },
+  "bitcoin": {
+    "address": "bc1qcsv88qw23khcp6h5e5skzp4aay2er7eh5jdmfs",
+    "window_start": 1638403663,
+    "window_end": 1638662423,
+    "in_window": [
+      {
+        "txid": "545227ff62ffe8defb07eae8bd6783027d0a1d177442bd9912a477e380efc23f",
+        "vout": 0,
+        "value_sats": 90648012890,
+        "status": {
+          "confirmed": true,
+          "block_height": 712149,
+          "block_hash": "00000000000000000002847927e51256d6c38705d52a866f929ac0cd74f2b474",
+          "block_time": 1638404829
+        }
+      }
+    ],
+    "requests": [
+      {
+        "source": "https://mempool.space/api/address/bc1qcsv88qw23khcp6h5e5skzp4aay2er7eh5jdmfs/txs",
+        "request_sha256": "9543c35a3350fcb1b4d3a4fa21596f66c627b74b0459f3322b0ab81f055da35d",
+        "http_status": 200,
+        "retry_after": null,
+        "result": [
+          {
+            "txid": "b7c4aa9119427fcaf3f1ef8384ea918e5926a552bc6862e7fabdb113ed515761",
+            "version": 2,
+            "locktime": 739524,
+            "vin": [
+              {
+                "txid": "545227ff62ffe8defb07eae8bd6783027d0a1d177442bd9912a477e380efc23f",
+                "vout": 0,
+                "prevout": {
+                  "scriptpubkey": "0014c4187381ca8daf80eaf4cd216106bde91591fb37",
+                  "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 c4187381ca8daf80eaf4cd216106bde91591fb37",
+                  "scriptpubkey_type": "v0_p2wpkh",
+                  "scriptpubkey_address": "bc1qcsv88qw23khcp6h5e5skzp4aay2er7eh5jdmfs",
+                  "value": 90648012890
+                },
+                "scriptsig": "",
+                "scriptsig_asm": "",
+                "witness": [
+                  "304402206bf90a9440f4227725357a1b377d08557ab515a42b5dd003547a1c74f261eb95022022a2e613a6587241f40d0716d67e89b2dc85be338544b00f95d6afd41f07d9aa01",
+                  "03ca6376b2563c8707a6fa0a3948c9aa9ead0a88d6ee6b3138b70fb23f18a1f4ec"
+                ],
+                "is_coinbase": false,
+                "sequence": 4294967293
+              },
+              {
+                "txid": "fc312cc06d33d6d6e518124458dfa79698ba3065a6602b87415f335015c8c58c",
+                "vout": 0,
+                "prevout": {
+                  "scriptpubkey": "0014c4187381ca8daf80eaf4cd216106bde91591fb37",
+                  "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 c4187381ca8daf80eaf4cd216106bde91591fb37",
+                  "scriptpubkey_type": "v0_p2wpkh",
+                  "scriptpubkey_address": "bc1qcsv88qw23khcp6h5e5skzp4aay2er7eh5jdmfs",
+                  "value": 600
+                },
+                "scriptsig": "",
+                "scriptsig_asm": "",
+                "witness": [
+                  "30440220767f2f9792f5cba5224357edd559b9888a3efe9ccea8b999841f83719ecfa61a02200d898b45aba6e7e11f5a8307aa60d0ab00408d7ac65cbd2aa825e8e5cd6c3a9401",
+                  "03ca6376b2563c8707a6fa0a3948c9aa9ead0a88d6ee6b3138b70fb23f18a1f4ec"
+                ],
+                "is_coinbase": false,
+                "sequence": 4294967293
+              }
+            ],
+            "vout": [
+              {
+                "scriptpubkey": "001431614b6235bbb9f62fab89ce0f5aa3addf5a5fd8",
+                "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 31614b6235bbb9f62fab89ce0f5aa3addf5a5fd8",
+                "scriptpubkey_type": "v0_p2wpkh",
+                "scriptpubkey_address": "bc1qx9s5kc34hwulvtat388q7k4r4h045h7cjc60hy",
+                "value": 502000000
+              },
+              {
+                "scriptpubkey": "00148fa63bbf58d5b2aeab909e0a929e8665ba73b808",
+                "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 8fa63bbf58d5b2aeab909e0a929e8665ba73b808",
+                "scriptpubkey_type": "v0_p2wpkh",
+                "scriptpubkey_address": "bc1q37nrh06c6ke2a2usnc9f985xvka88wqgg0d5nq",
+                "value": 90146010000
+              }
+            ],
+            "size": 370,
+            "weight": 832,
+            "sigops": 2,
+            "fee": 3490,
+            "status": {
+              "confirmed": true,
+              "block_height": 739525,
+              "block_hash": "000000000000000000051042fe2a12160aed91f02dbe06300d9e81d47ef29d47",
+              "block_time": 1654504660
+            }
+          },
+          {
+            "txid": "fc312cc06d33d6d6e518124458dfa79698ba3065a6602b87415f335015c8c58c",
+            "version": 2,
+            "locktime": 0,
+            "vin": [
+              {
+                "txid": "97fab621f184b5b65f649f130c4504c2ebaaa0f7871fdb896e78160bebbba57e",
+                "vout": 0,
+                "prevout": {
+                  "scriptpubkey": "76a91456d8e525ccec2d9095a764cdf5e1b9831affc0f288ac",
+                  "scriptpubkey_asm": "OP_DUP OP_HASH160 OP_PUSHBYTES_20 56d8e525ccec2d9095a764cdf5e1b9831affc0f2 OP_EQUALVERIFY OP_CHECKSIG",
+                  "scriptpubkey_type": "p2pkh",
+                  "scriptpubkey_address": "18vCwdkqMrDCFjWVwdL1KKfet6hT1Rwe9W",
+                  "value": 880
+                },
+                "scriptsig": "483045022100a22f04d9161dbf87f95e105f51769b15fb0d9ab60056128acbc7a076cde95298022072dfa15ed8f30c51ce333393bc0abf20fd93898fe4ef7f76097867ea42ec2f60012102bbe023e2f3b4acc8a948a12a3d33df743137f7352d7416c6e85dd7a8aa1d138e",
+                "scriptsig_asm": "OP_PUSHBYTES_72 3045022100a22f04d9161dbf87f95e105f51769b15fb0d9ab60056128acbc7a076cde95298022072dfa15ed8f30c51ce333393bc0abf20fd93898fe4ef7f76097867ea42ec2f6001 OP_PUSHBYTES_33 02bbe023e2f3b4acc8a948a12a3d33df743137f7352d7416c6e85dd7a8aa1d138e",
+                "is_coinbase": false,
+                "sequence": 4294967295
+              },
+              {
+                "txid": "c809ea4bb10248130921766913f04a7e588756b77ccb71ef7c5b372e843c0938",
+                "vout": 1,
+                "prevout": {
+                  "scriptpubkey": "001488c8ae76d449ab841f32796a50558a5602d92d0e",
+                  "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 88c8ae76d449ab841f32796a50558a5602d92d0e",
+                  "scriptpubkey_type": "v0_p2wpkh",
+                  "scriptpubkey_address": "bc1q3ry2uak5fx4cg8ej0949q4v22cpdjtgwvxhtxs",
+                  "value": 694
+                },
+                "scriptsig": "",
+                "scriptsig_asm": "",
+                "witness": [
+                  "3045022100f26242de7fc8e6825c226df5af367c1a2aad66e859347706a3cc1f2893ddeda902201b7d632711b3fa47a1febb4d82feae5db76ed70390b7b307019f758b2776f62101",
+                  "027e281595fe84bdcf74c6122a5a3e52fc75f6eda1bd5ed76b495412e1ada3d757"
+                ],
+                "is_coinbase": false,
+                "sequence": 4294967295
+              }
+            ],
+            "vout": [
+              {
+                "scriptpubkey": "0014c4187381ca8daf80eaf4cd216106bde91591fb37",
+                "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 c4187381ca8daf80eaf4cd216106bde91591fb37",
+                "scriptpubkey_type": "v0_p2wpkh",
+                "scriptpubkey_address": "bc1qcsv88qw23khcp6h5e5skzp4aay2er7eh5jdmfs",
+                "value": 600
+              }
+            ],
+            "size": 341,
+            "weight": 1031,
+            "sigops": 1,
+            "fee": 974,
+            "status": {
+              "confirmed": true,
+              "block_height": 713015,
+              "block_hash": "000000000000000000069c4c33e9cea2677f00e7cfb8ad17fb2223aef9d64d44",
+              "block_time": 1638870706
+            }
+          },
+          {
+            "txid": "545227ff62ffe8defb07eae8bd6783027d0a1d177442bd9912a477e380efc23f",
+            "version": 2,
+            "locktime": 0,
+            "vin": [
+              {
+                "txid": "6075aab7a4db244c39cd720d457d058b367d8a77e3d49ce71a32069a26672714",
+                "vout": 1,
+                "prevout": {
+                  "scriptpubkey": "76a9145faa9576e45acbc9662b6abf323229b748a9495d88ac",
+                  "scriptpubkey_asm": "OP_DUP OP_HASH160 OP_PUSHBYTES_20 5faa9576e45acbc9662b6abf323229b748a9495d OP_EQUALVERIFY OP_CHECKSIG",
+                  "scriptpubkey_type": "p2pkh",
+                  "scriptpubkey_address": "19iqYbeATe4RxghQZJnYVFU4mjUUu76EA6",
+                  "value": 2273657732692
+                },
+                "scriptsig": "4730440220598d7b627225988f1d65d0f99f956f00e3a45059ca5d428a5bdb0541ba1f4c5102200c72c9b980d73337aa1b6c5533ba82937936e60cf9263b5c8f6fee344181912f012103a02e93cf8c47b250075b0af61f96ebd10376c0aaa7635148e889cb2b51c96927",
+                "scriptsig_asm": "OP_PUSHBYTES_71 30440220598d7b627225988f1d65d0f99f956f00e3a45059ca5d428a5bdb0541ba1f4c5102200c72c9b980d73337aa1b6c5533ba82937936e60cf9263b5c8f6fee344181912f01 OP_PUSHBYTES_33 03a02e93cf8c47b250075b0af61f96ebd10376c0aaa7635148e889cb2b51c96927",
+                "is_coinbase": false,
+                "sequence": 4294967295
+              }
+            ],
+            "vout": [
+              {
+                "scriptpubkey": "0014c4187381ca8daf80eaf4cd216106bde91591fb37",
+                "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 c4187381ca8daf80eaf4cd216106bde91591fb37",
+                "scriptpubkey_type": "v0_p2wpkh",
+                "scriptpubkey_address": "bc1qcsv88qw23khcp6h5e5skzp4aay2er7eh5jdmfs",
+                "value": 90648012890
+              },
+              {
+                "scriptpubkey": "76a9145faa9576e45acbc9662b6abf323229b748a9495d88ac",
+                "scriptpubkey_asm": "OP_DUP OP_HASH160 OP_PUSHBYTES_20 5faa9576e45acbc9662b6abf323229b748a9495d OP_EQUALVERIFY OP_CHECKSIG",
+                "scriptpubkey_type": "p2pkh",
+                "scriptpubkey_address": "19iqYbeATe4RxghQZJnYVFU4mjUUu76EA6",
+                "value": 2183009705402
+              }
+            ],
+            "size": 222,
+            "weight": 888,
+            "sigops": 4,
+            "fee": 14400,
+            "status": {
+              "confirmed": true,
+              "block_height": 712149,
+              "block_hash": "00000000000000000002847927e51256d6c38705d52a866f929ac0cd74f2b474",
+              "block_time": 1638404829
+            }
+          }
+        ]
+      },
+      {
+        "source": "https://mempool.space/api/address/bc1qcsv88qw23khcp6h5e5skzp4aay2er7eh5jdmfs",
+        "request_sha256": "4dfb0145eeaa298eb3d6be0b1723d7941ae47c792d86e707d7c17606d68db440",
+        "http_status": 200,
+        "retry_after": null,
+        "result": {
+          "address": "bc1qcsv88qw23khcp6h5e5skzp4aay2er7eh5jdmfs",
+          "chain_stats": {
+            "funded_txo_count": 2,
+            "funded_txo_sum": 90648013490,
+            "spent_txo_count": 2,
+            "spent_txo_sum": 90648013490,
+            "tx_count": 3
+          },
+          "mempool_stats": {
+            "funded_txo_count": 0,
+            "funded_txo_sum": 0,
+            "spent_txo_count": 0,
+            "spent_txo_sum": 0,
+            "tx_count": 0
+          }
+        }
+      },
+      {
+        "source": "https://mempool.space/api/tx/545227ff62ffe8defb07eae8bd6783027d0a1d177442bd9912a477e380efc23f/outspends",
+        "request_sha256": "2e875985fb5eebeb29fcd605cac5e6c6c2b156f5bceb9ce14846be96647a25e8",
+        "http_status": 200,
+        "retry_after": null,
+        "result": [
+          {
+            "spent": true,
+            "txid": "b7c4aa9119427fcaf3f1ef8384ea918e5926a552bc6862e7fabdb113ed515761",
+            "vin": 0,
+            "status": {
+              "confirmed": true,
+              "block_height": 739525,
+              "block_hash": "000000000000000000051042fe2a12160aed91f02dbe06300d9e81d47ef29d47",
+              "block_time": 1654504660
+            }
+          },
+          {
+            "spent": true,
+            "txid": "080c7ec878431c67e9abc102bade2102974726119855971db6f42c53dbd3721a",
+            "vin": 2,
+            "status": {
+              "confirmed": true,
+              "block_height": 712150,
+              "block_hash": "0000000000000000000615e524f7b28f50d8d3f9e376e2667253b0d81b0b0ebf",
+              "block_time": 1638406303
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "time_to_ren_burn_seconds": 440,
+  "time_to_bitcoin_payout_seconds": 1606,
+  "ren_burn_to_bitcoin_difference_sats": 63513016
+}
