@@ -72,6 +72,7 @@ def main():
     p.add_argument('register', type=Path)
     p.add_argument('output', type=Path)
     p.add_argument('--rpc-limit', type=int, default=0)
+    p.add_argument('--skip-rpc', type=Path)
     args = p.parse_args()
     raw = args.external.read_bytes()
     external = json.loads(raw)
@@ -106,7 +107,10 @@ def main():
         queues[date[:4]].append(h)
     order = list(dict.fromkeys(h for i in range(max(map(len, queues.values()), default=0))
                                for q in queues.values() if i < len(q) for h in [q[i]]))
-    with ThreadPoolExecutor(max_workers=10) as pool:
+    if args.skip_rpc:
+        prior = {item['hash'] for item in json.loads(args.skip_rpc.read_text())}
+        order = [h for h in order if h not in prior]
+    with ThreadPoolExecutor(max_workers=12) as pool:
         verified = list(pool.map(verify, order[:args.rpc_limit]))
     args.output.mkdir(parents=True, exist_ok=True)
     with (args.output / 'matches.csv').open('w', newline='') as f:
