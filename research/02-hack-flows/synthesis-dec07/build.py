@@ -155,6 +155,11 @@ T80 = {
 }
 
 SCOPE = {
+    278: 'penpie_ethereum_and_arbitrum_anchor_receipts_verified',
+    414: 'bridge_initial_assets_and_selected_72h_transfers_verified',
+    509: 'htx_eth_hot_wallet_withdrawal_verified_full_route_open',
+    1053: 'ethereum_initial_civ_debit_receipt_verified',
+    1201: 'curve_alchemix_pool_debits_and_selected_returns_verified',
     962: 'linked_privacy_pool_deposit_and_selected_return_transactions',
     1059: 'two_ethereum_debits_and_main_72h_flows_reconciled',
     1274: 'escrow_72h_outflows_and_recovery_wallet_verified_routes_open',
@@ -178,7 +183,7 @@ def main():
     annual = [['year', 'catalog_rows', 'confirmed', 'excluded', 'duplicate', 'insufficient',
                'loss_missing', 'tool_share_n', 'exact_first_use_n', 'observed_intervals_n', 't80_n']]
     all_rows = set()
-    review = DECISIONS | load_review_decisions(2021) | load_review_decisions(2022) | load_review_decisions(2023)
+    review = DECISIONS | load_review_decisions(2021) | load_review_decisions(2022) | load_review_decisions(2023) | load_review_decisions(2024)
     for p in sorted((ROOT / 'catalog-register').glob('20*.csv')):
         year = p.stem
         counts = Counter()
