@@ -5,7 +5,7 @@ row,decision,reason,source,loss_status,scope_status
 6,insufficient,phishing_record_no_verified_victim_debit_legacy_review,../2026-12-05-missing-loss-summary.md,unknown,full_route_unverified
 9,confirmed,plea_records_solanas_nirvana_withdrawals_forfeiture_separate,https://www.justice.gov/usao-sdny/pr/former-security-engineer-international-technology-company-pleads-guilty-hacking-two,catalog_estimate,full_route_unverified
 10,confirmed,independent_source_reports_asset_outflow_incident_scope_to_reconcile,https://www.theblock.co/post/185796/polychain-dfx-finance-hacked,catalog_estimate,full_route_unverified
-13,insufficient,catalog_or_secondary_candidate_victim_debit_not_independently_established,https://www.theblock.co/news/regulation/2022-11-03-skyward-finance-exploit-near-protocol-182495,catalog_estimate,full_route_unverified
+13,confirmed,skyward_team_acknowledges_treasury_drain_november_2,https://www.theblock.co/news/regulation/2022-11-03-skyward-finance-exploit-near-protocol-182495,catalog_estimate,full_route_unverified
 17,confirmed,reported_october_user_api_theft_distinct_from_november_exchange_wallet_outflows,https://thecryptoguardian.com/crypto-incidents/ftx-2022-10-13/,catalog_estimate,full_route_unverified
 23,insufficient,catalog_or_secondary_candidate_victim_debit_not_independently_established,https://defillama.com/protocol/kaoyaswap,catalog_estimate,full_route_unverified
 28,confirmed,reported_dns_hijack_induced_wallet_debits_multi_chain,https://bir.badjoke-lab.com/incident/celer-cbridge-2022-dns-hijacking/,catalog_estimate,full_route_unverified
@@ -15,7 +15,7 @@ row,decision,reason,source,loss_status,scope_status
 66,confirmed,reported_templedao_staking_asset_outflow_and_private_recovery_unknown,https://www.theblock.co/post/176299/hacker-steals-2-3-million-from-templedao,catalog_estimate,full_route_unverified
 67,confirmed,published_february_flurry_drain_with_compensations_unreconciled,https://www.csidb.net/csidb/incidents/8a413bee-cb25-4a9f-9023-f9ddbe3fc9ee/,catalog_estimate,full_route_unverified
 71,confirmed,independent_source_reports_asset_outflow_incident_scope_to_reconcile,https://www.coindesk.com/markets/2022/12/02/defi-protocol-ankr-exploited-for-over-5m/,catalog_estimate,full_route_unverified
-82,insufficient,catalog_or_secondary_candidate_victim_debit_not_independently_established,https://www.certik.com/blog/feg-token-flashloan-exploit-analysis,catalog_estimate,full_route_unverified
+82,confirmed,certik_reports_two_may_events_1_9m_record_associated_with_second_date_requires_utc_resolution,https://www.certik.com/ko/blog/may-2022-monthly-report,catalog_estimate,full_route_unverified
 91,confirmed,certik_reports_wbnb_extraction_catalog_usd_valuation_open,https://www.certik.com/blog/gym-network-exploit-analysis,catalog_estimate,full_route_unverified
 99,confirmed,gnosis_lending_pool_outflow_distinct_from_agave,https://blockmetric.io/security/incidents/2,catalog_estimate,full_route_unverified
 111,confirmed,published_multichain_user_outflows_reported_return_offer_separate,https://www.theblock.co/news/regulation/2022-01-19-hacker-steals-200000-through-multichain-bug-offers-to-return-80-to-victim-130818,catalog_estimate,full_route_unverified
@@ -164,12 +164,12 @@ row,decision,reason,source,loss_status,scope_status
 1260,confirmed,independent_source_reports_asset_outflow_incident_scope_to_reconcile,https://www.coindesk.com/tech/2022/03/03/stolen-smol-brains-nfts-returned-to-users-hours-after-treasure-exploit/,catalog_estimate,full_route_unverified
 1271,confirmed,beosin_documents_bnb_outflows,https://www.beosin.com/resources/analysis-of-attack-on-feminist-metaverse,catalog_estimate,full_route_unverified
 1273,insufficient,catalog_or_secondary_candidate_victim_debit_not_independently_established,https://defillama.com/protocol/numbers-protocol?events=false&fdv=true&tvl=false,catalog_estimate,full_route_unverified
-1274,confirmed,verified_initial_eth_escrow_four_wbtc_withdrawals_gross_incident_open,https://www.coinbase.com/en-fr/blog/nomad-bridge-incident-analysis,catalog_estimate,initial_four_ethereum_wbtc_debits_verified_full_route_open
+1274,confirmed,all_project_ethereum_receive_events_matched_to_escrow_outflows_recovery_wallet_verified,https://github.com/nomad-xyz/hack-data/tree/ba9adb9323517e8e677c774fbfc58364566df43b,catalog_estimate,escrow_72h_outflows_and_recovery_wallet_verified_routes_open
 1275,insufficient,catalog_or_secondary_candidate_victim_debit_not_independently_established,https://bitminer.io/ledger/failures/method/access-control/,catalog_estimate,full_route_unverified
 1278,confirmed,independent_source_reports_asset_outflow_incident_scope_to_reconcile,https://www.coindesk.com/tech/2022/09/01/defi-platform-kyber-network-discloses-265k-exploit-vows-to-reimburse-all-funds/,catalog_estimate,full_route_unverified
 1282,confirmed,independent_source_reports_asset_outflow_incident_scope_to_reconcile,https://blog.chainsafe.io/breaking-down-the-meter-io-hack-a46a389e7ae4,catalog_estimate,full_route_unverified
 1297,insufficient,slowmist_entry_requires_gera_asset_and_economic_role_reconciliation,https://hacked.slowmist.io/?c=ETH&page=18,catalog_estimate,full_route_unverified
-1305,insufficient,catalog_or_secondary_candidate_victim_debit_not_independently_established,https://www.theblock.co/news/markets/2022-11-02-crypto-exchange-deribit-loses-28-million-in-hack-halts-withdrawals-182048,catalog_estimate,full_route_unverified
+1305,confirmed,exchange_acknowledges_btc_eth_and_usdc_wallet_outflows_company_reserves_separate,https://insights.deribit.com/exchange-updates/1-november-incident-report-and-next-steps/,catalog_estimate,full_route_unverified
 1321,insufficient,convex_dns_hijack_confirmed_debit_and_asset_scope_open,https://defillama.com/protocol/convex-finance,catalog_estimate,full_route_unverified
 1326,confirmed,published_cf_bsc_outflow,https://thecryptoguardian.com/crypto-incidents/cf-2022-04-11/,catalog_estimate,full_route_unverified
 1335,insufficient,catalog_or_secondary_candidate_victim_debit_not_independently_established,https://investors.defillama.com/protocol/aur-protocol,catalog_estimate,full_route_unverified
