@@ -1,0 +1,6 @@
+row,observation,elapsed_seconds,source
+1066,pool_liquidity_observed,2121,2026-12-07-batch-audit.md
+1018,pool_liquidity_observed,14715,2026-12-07-poly-curve.md
+962,privacy_pool_observed,6432,2026-12-06-euler-timing.md
+1204,lending_deposit_observed,192,2026-12-07-route-batch.md
+381,t80_same_bitcoin_block,,route-audit-dec07/README.md
