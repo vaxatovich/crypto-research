@@ -39,6 +39,20 @@ early = {
     '516': ('include', 'Harmony Horizon: отчёт FBI и ветка Ethereum'),
     '580': ('include', 'Wormhole: списания из резерва Ethereum и внешняя сверка Solana'),
 }
+# Decisions reconciled against the incident dossiers.
+reconciled = {
+    (2021, '86'): ("Uranium Finance: Дебеты пулов BNB Smart Chain и внешняя оценка около $50 млн", "../synthesis-dec07/large-hacks-2021-followup.md"),
+    (2021, '94'): ("MonoX: Исходные списания Ethereum и Polygon, внешняя оценка около $31 млн", "../synthesis-dec07/large-hacks-2021-followup.md"),
+    (2021, '370'): ("BadgerDAO: Компрометация интерфейса и ущерб около $120 млн, сверена ветка byvWBTC", "../synthesis-dec07/large-hacks-study.md"),
+    (2021, '730'): ("Spartan: Дебеты BNB Smart Chain, исходные поступления WBNB и внешняя оценка выше порога", "../synthesis-dec07/large-hacks-2021-followup.md"),
+    (2021, '1018'): ("Poly Network: Межсетевое хищение выше порога, проверена ветка депозита Curve", "../synthesis-dec07/large-hacks-study.md"),
+    (2021, '1066'): ("CREAM октябрь: Хищение около $130 млн, проверено внесение в Curve", "../synthesis-dec07/large-hacks-study.md"),
+    (2021, '1224'): ("BitMart: Компрометация горячих кошельков, проверены фрагменты Ethereum", "../synthesis-dec07/large-hacks-2021-swaps.md"),
+    (2022, '306'): ("Beanstalk: Раскрытие проекта оценивает реально похищенные активы кроме BEAN примерно в $77 млн", "../synthesis-dec07/large-hacks-2022-followup.md"),
+    (2022, '902'): ("Wintermute сентябрь: Подтверждены списания из контракта и дальнейшее внесение средств в Curve", "../synthesis-dec07/large-hacks-2022-followup.md"),
+    (2022, '1059'): ("Ronin: Исходные списания ETH и USDC, сверена ветка 25,5 млн USDC", "../synthesis-dec07/2022-review.md"),
+    (2022, '1274'): ("Nomad: Проверены списания из Ethereum-хранилища и разделены обмены внутри списания и дальнейшее движение", "../synthesis-dec07/2022-review.md"),
+}
 rows = []
 for year in range(2020, 2027):
     decisions = {r['row']: r for r in read(audit / f'decisions-{year}.csv')}
@@ -50,6 +64,10 @@ for year in range(2020, 2027):
         status, reason = early.get(row, ('', '')) if year <= 2022 else ('', '')
         if row in scope:
             status, reason = scope[row]['scope_screen'], scope[row]['reason']
+        supplemental = scope.get(row, {}).get('supplemental_source', '')
+        if (year, row) in reconciled:
+            reason, supplemental = reconciled[year, row]
+            status = 'include'
         amount = item['catalog_loss_usd']
         screened = ('missing_catalog_amount' if not amount else
             'catalog_ge_10m' if float(amount) >= 10_000_000 else 'catalog_lt_10m')
@@ -57,7 +75,7 @@ for year in range(2020, 2027):
             broad_reason=decision['reason'], broad_source=decision['source'],
             loss_status=decision['loss_status'], route_status=decision['scope_status'],
             catalog_threshold_status=screened, strict_review=status or 'not_adjudicated',
-            strict_reason=reason, supplemental_source=scope.get(row, {}).get('supplemental_source', '')))
+            strict_reason=reason, supplemental_source=supplemental))
 assert len(rows) == 1307
 assert len({(r['year'],r['snapshot_row']) for r in rows}) == len(rows)
 write(out / 'crypto-hacks-2020-2026.csv', rows)
