@@ -1,0 +1,3 @@
+year,row,seconds,time_basis,destination,source
+2022,1059,1731,observed_after_withdrawal,DEX,../synthesis-dec07/2022-review.md
+2026,1204,384,observed_after_withdrawal,DEX,final-evidence/kelp-pool-manager.json
