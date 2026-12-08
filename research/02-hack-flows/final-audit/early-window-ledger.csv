@@ -110,7 +110,7 @@
 2025,1245,Nobitex,unknown,,,,unresolved,0,unverified,
 2025,1323,CoinDCX,unknown,,,,unresolved,0,unverified,
 2025,1363,Cork V1,unknown,,,,unresolved,0,unverified,
-2025,1365,Infini,unknown,,,,unresolved,0,unverified,
+2025,1365,Infini,observed,,same_block_after_withdrawal,Конвертация через PSM,unresolved,0,unverified,final-evidence/infini-token-windows.json
 2025,1382,Cetus CLMM,unknown,,,,unresolved,0,unverified,
 2026,199,Rhea Lend,unknown,,,,unresolved,0,unverified,
 2026,200,COLDCARD,unknown,,,,unresolved,0,unverified,
