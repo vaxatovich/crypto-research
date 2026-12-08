@@ -1,3 +1,6 @@
 year,row,seconds,time_basis,destination,source
 2022,1059,1731,observed_after_withdrawal,DEX,../synthesis-dec07/2022-review.md
 2026,1204,384,observed_after_withdrawal,DEX,final-evidence/kelp-pool-manager.json
+2025,1365,,documented_after_withdrawal_time_unverified,DEX,https://www.certik.com/blog/0xinfini-incident-analysis
+2025,343,,documented_after_withdrawal_time_unverified,Мост,https://garden.finance/blog/garden-incident-report-october-30-2025
+2025,343,,documented_after_withdrawal_time_unverified,Миксер,https://garden.finance/blog/garden-incident-report-october-30-2025
