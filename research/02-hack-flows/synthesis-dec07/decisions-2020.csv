@@ -16,7 +16,7 @@ row,decision,reason,source,loss_status,scope_status
 300,excluded,funds_locked_by_error_no_attacker_withdrawal_reported,https://defillama.com/hacks?chain=Ethereum,catalog_estimate,full_route_unverified
 319,confirmed,project_confirms_stablecoin_vault_drain,https://harvest.finance/docs/other/security/incidents/fusdc-fusdt-economic-attack-oct-26-2020,catalog_estimate,full_route_unverified
 322,confirmed,peckshield_confirms_nov06_withdrawal_nov16_publication,https://peckshield.medium.com/cheese-bank-incident-root-cause-analysis-d076bf87a1e7,catalog_estimate,withdrawal_anchor_linked_partial_logs
-340,insufficient,exchange_claimed_attack_without_independent_victim_withdrawal,https://www.theblock.co/news/markets/2021-01-18-russian-crypto-exchange-livecoin-shutting-down-after-claimed-attack-loss-91581,catalog_estimate,full_route_unverified
+340,insufficient,operator_claims_loss_independent_wallet_attribution_not_established,https://www.theblock.co/news/markets/2021-01-18-russian-crypto-exchange-livecoin-shutting-down-after-claimed-attack-loss-91581,catalog_estimate,full_route_unverified
 357,confirmed,secondary_incident_report_attributes_two_eth_withdrawals_exact_utc_open,https://thecryptoguardian.com/crypto-incidents/ethercrash-2020-10-30/,catalog_estimate,full_route_unverified
 374,excluded,zero_bid_auction_losses_without_evidence_of_unauthorized_withdrawal,https://www3.weforum.org/docs/WEF_DeFi_Policy_Maker_Toolkit_2021.pdf#page=19,catalog_estimate,full_route_unverified
 385,confirmed,reported_xrp_phishing_theft_nov06_publication_first_debit_unverified,https://invezz.com/news/2020/11/06/ledger-wallet-users-lose-1m-xrp-to-a-fraudulent-site/,catalog_estimate,full_route_unverified
@@ -37,7 +37,7 @@ row,decision,reason,source,loss_status,scope_status
 983,confirmed,reported_gross_drain_and_partial_return_separate,https://www.theblock.co/news/defi/2020-11-14-value-defi-exploit-dai-attack-protocol-84653,catalog_estimate,full_route_unverified
 1028,confirmed,documented_uniswap_v1_pool_loss_distinct_from_lendfme,https://www.fsa.go.jp/policy/bgin/ResearchPaper_Summary_qunie_en.pdf#page=31,catalog_estimate,full_route_unverified
 1111,confirmed,opyn_reported_371260_usdc_stolen,https://medium.com/opyn/opyn-eth-put-exploit-c5565c528ad2,catalog_estimate,full_route_unverified
-1157,insufficient,reported_initiator_proceeds_victim_pool_debits_not_reconciled,https://www.chainsec.io/defi-hacks,catalog_estimate,full_route_unverified
+1157,confirmed,independent_reports_document_eth_removed_from_syfi_pool_catalog_day_differs,https://smartcontractshacking.com/hacks/soft-yearn-finance-hack-2020,catalog_estimate,full_route_unverified
 1171,confirmed,reported_btc_and_xmr_theft_from_individual_trades,https://www.theblock.co/news/markets/2020-04-08-decentralized-crypto-exchange-bisq-halts-trading-due-to-critical-security-vulnerability-61226,catalog_estimate,full_route_unverified
 1205,confirmed,foundation_reports_recovered_ae_tokens_exchange_debits_and_timing_open,https://blog.aeternity.com/a-tale-of-attack-and-recovery,catalog_estimate,full_route_unverified
 1226,confirmed,coingecko_records_pickle_incident_nov21_catalog_nov22,https://assets.coingecko.com/reports/2020-Year-End-Report/CoinGecko-2020-Report.pdf#page=23,catalog_estimate,full_route_unverified

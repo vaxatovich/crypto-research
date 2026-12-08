@@ -85,7 +85,7 @@ row,decision,reason,source,loss_status,scope_status
 615,confirmed,reported_audius_treasury_token_outflow_market_and_realized_values_separate,https://cointelegraph.com/news/hacker-drains-1-08m-from-audius-following-passing-of-malicious-proposal,catalog_estimate,full_route_unverified
 618,confirmed,reported_outflow_with_partial_recovery_separate,https://www.coindesk.com/business/2022/06/27/ethereum-lending-protocol-xcarnival-hit-with-38m-exploit-recovers-50,catalog_estimate,full_route_unverified
 622,insufficient,catalog_or_secondary_candidate_victim_debit_not_independently_established,https://digitalassetdatabase.com/incidents?year=2022,catalog_estimate,full_route_unverified
-649,insufficient,reported_bitbns_wallet_loss_independent_confirmation_and_chain_open,https://0xzx.com/en/hacks/bns-2022-02,catalog_estimate,full_route_unverified
+649,confirmed,forensic_report_documents_bitbns_fund_loss_operator_confirms_compromise,https://dn.institute/research/cyberattacks/incidents/2022-02-01-bitbns/,catalog_estimate,full_route_unverified
 666,insufficient,catalog_reports_event_usd_and_exact_debits_unresolved,https://enterprise.defillama.com/protocol/overnight-finance,unknown,full_route_unverified
 670,insufficient,catalog_or_secondary_candidate_victim_debit_not_independently_established,https://defillama.com/hacks?chain=Ethereum,catalog_estimate,full_route_unverified
 671,confirmed,fantom_outflow_not_ethereum_catalog_network_unresolved,https://www.coindesk.com/tech/2022/03/10/fantom-based-algo-protocol-fantasm-exploited-for-26m/,catalog_estimate,full_route_unverified
@@ -97,7 +97,7 @@ row,decision,reason,source,loss_status,scope_status
 705,insufficient,may_anchor_entry_requires_separate_proof_of_victim_debit_from_terra_collapse,https://bitcompare.net/research/crypto-lender-failures/terra-anchor,catalog_estimate,full_route_unverified
 706,confirmed,february_wallet_phishing_distinct_from_january_stale_listing,https://www.theverge.com/2022/2/20/22943228/opensea-phishing-hack-smart-contract-bug-stolen-nft,catalog_estimate,full_route_unverified
 717,confirmed,court_filing_details_lcx_asset_outflows,https://www.hklaw.com/-/media/files/generalpages/lcx-ag-v-doe/exhibit1_nyscefno3.pdf?hash=D3A6937A7E5F5FD29A9C04922E6BE425&rev=fd5d95f052eb479ea488525e327aa2d3&sc_lang=en#page=4,catalog_estimate,full_route_unverified
-721,insufficient,pnetwork_claimed_defensive_drain_huobi_loss_and_third_party_debits_need_reconciliation,https://www.theblock.co/news/regulation/2022-11-04-developers-of-pnetwork-bridge-drain-4-3-million-from-pancakeswap-in-white-hat-attack-182969,catalog_estimate,full_route_unverified
+721,excluded,operator_and_bridge_registry_document_protective_drain_ethereum_collateral_intact,https://medium.com/pnetwork/pgala-post-mortem-measures-taken-to-safeguard-the-ecosystem-from-malicious-actors-and-recovery-6407048f4497,catalog_estimate,full_route_unverified
 723,confirmed,slowmist_reports_bsc_pool_outflows,https://hacked.slowmist.io/?c=BSC&page=18,catalog_estimate,full_route_unverified
 728,confirmed,project_confirms_multitoken_vault_outflow,https://revestfinance.medium.com/revest-protocol-exploit-recovery-plan-b06ca33fbdf5,catalog_estimate,full_route_unverified
 738,insufficient,catalog_or_secondary_candidate_victim_debit_not_independently_established,https://digitalassetdatabase.com/incidents?year=2022,catalog_estimate,full_route_unverified
@@ -147,7 +147,7 @@ row,decision,reason,source,loss_status,scope_status
 1116,confirmed,published_ribbon_reimbursement_distinct_from_initial_debits,https://smartcontractshacking.com/hacks/ribbon-finance-hack-2022,catalog_estimate,full_route_unverified
 1125,confirmed,reported_stale_listing_asset_extraction_distinct_from_february_phishing,https://breachnotes.vulnes.is/cryptocurrency/2022-01_opensea-listing-bug/,catalog_estimate,full_route_unverified
 1146,confirmed,solana_pool_outflow_documented_partial_return_and_retained_bounty_separate,https://www.theblock.co/news/defi/2022-07-06-crema-finance-hacker-returns-7-6-million-worth-of-stolen-crypto-156250,catalog_estimate,full_route_unverified
-1162,insufficient,catalog_only_rikkei_economic_link_open,https://defillama.com/protocol/rikkei-finance,catalog_estimate,full_route_unverified
+1162,confirmed,slowmist_documents_rikkei_liquidity_pool_debits,https://slowmist.medium.com/slowmist-forensic-analysis-of-rikkei-finance-hack-ba0a77d582bc,catalog_estimate,full_route_unverified
 1166,confirmed,published_bsc_pool_extraction_tifi,https://0xzx.com/en/hacks/tifi-2022-12,catalog_estimate,full_route_unverified
 1170,confirmed,reported_november_ftx_wallet_outflows_branch_attribution_and_recovery_open,https://www.coindesk.com/tech/2022/11/15/ftx-accounts-drainer-swaps-millions-in-stolen-crypto-becomes-35th-largest-ether-holder,catalog_estimate,full_route_unverified
 1173,insufficient,venus_luna_oracle_bad_debt_to_separate_from_unauthorized_debits,https://blockmetric.io/security/incidents/6,catalog_estimate,full_route_unverified
@@ -181,6 +181,6 @@ row,decision,reason,source,loss_status,scope_status
 1359,confirmed,independent_source_reports_asset_outflow_incident_scope_to_reconcile,https://www.coindesk.com/tech/2022/04/28/how-deus-finance-was-exploited-for-134m-on-fantom/,catalog_estimate,full_route_unverified
 1362,insufficient,acala_unauthorized_issuance_freeze_and_realized_payout_not_reconciled,https://cointelegraph.com/news/network-and-token-freeze-after-acala-exploit-raises-questions,catalog_estimate,full_route_unverified
 1366,confirmed,reported_celo_lending_assets_removed_and_later_returned,https://www.coindesk.com/markets/2022/10/19/celo-protocol-moola-market-loses-over-10m-in-market-manipulation-attack/,catalog_estimate,full_route_unverified
-1375,insufficient,reaper_withdrawal_amounts_and_primary_transaction_roles_open,https://defillama.com/hacks?chain=Fantom,catalog_estimate,full_route_unverified
+1375,confirmed,beosin_reports_reaper_farm_outflows_catalog_day_differs,https://www.coinlive.com/en/news-flash/190,catalog_estimate,full_route_unverified
 1376,confirmed,published_dao_swap_pool_outflows_distinct_from_treasure,https://smartcontractshacking.com/hacks/dao-swap-hack-2022,catalog_estimate,full_route_unverified
 1383,confirmed,independent_source_reports_asset_outflow_incident_scope_to_reconcile,https://therecord.media/klayswap-crypto-users-lose-funds-after-bgp-hijack/,catalog_estimate,full_route_unverified

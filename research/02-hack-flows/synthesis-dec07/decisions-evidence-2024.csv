@@ -27,7 +27,7 @@ row,decision,reason,source
 137,confirmed,project_confirmed_withdrawal_outflows_in_base_and_optimism,https://www.tradingview.com/news/cointelegraph%3A8f0f1711d094b%3A0-clipper-dex-says-recent-450k-hack-wasn-t-caused-by-private-key-leak/
 138,confirmed,solareum_announced_solana_user_wallet_debits,https://decrypt.co/224371/solana-telegram-trading-
 154,confirmed,slowmist_separates_may31_loss_from_june14,https://hacked.slowmist.io/?c=BSC&page=7
-155,insufficient,initial_drain_reported_operator_intent_and_actual_return_still_disputed,https://unchainedcrypto.com/white-hat-hacker-offers-to-reimburse-users-after-4-6-million-exploit/
+155,insufficient,asset_outflow_documented_protective_claim_and_recovery_leave_classification_open,https://unchainedcrypto.com/white-hat-hacker-offers-to-reimburse-users-after-4-6-million-exploit/
 157,confirmed,thala_team_confirms_aptos_farming_pool_outflows_and_recovery,https://thalalabs.medium.com/thala-nov-15-post-mortem-5aea82bb3916
 165,confirmed,remilia_identifies_two_wallet_theft_waves_march16_disclosure_march17,https://wiki.remilia.org/Remilia_Wallet_Breach
 177,confirmed,hacken_reports_january5_outflows_distinct_from_july2023,https://assets.hacken.io/assets/2025/03/BNB-Chain-Security-Report-2024-2.pdf#page=8
@@ -41,7 +41,7 @@ row,decision,reason,source
 212,confirmed,pumpfun_reports_sol_withdrawal_and_separate_distribution,https://www.theblock.co/news/regulation/2024-05-16-pump-fun-post-mortem-295029
 213,confirmed,unizen_user_wallet_debits_and_reimbursement_are_distinct,https://bir.badjoke-lab.com/incident/unizen-2024-external-call-approval-exploit/
 218,confirmed,investigators_report_base_pool_outflow_after_inflated_claims,https://techfund.jp/en/media/Tsuru-Hack-Analysis
-219,insufficient,reviewed_candidate_evidence_inadequate_for_victim_asset_debit,https://www.rektautopsy.com/rekt/sunrayfinance-arbitrum-2024-10-30
+219,confirmed,slowmist_reports_sunray_liquidity_debits_catalog_day_differs,https://hacked.slowmist.io/?c=&page=34
 224,confirmed,forensic_summary_identifies_usdt_debit_from_bnb_escrow,https://smartcontractshacking.com/hacks/proxy-b7e1-hack-2024
 247,insufficient,targeted_search_did_not_establish_independent_victim_outflow,https://digitalassetdatabase.com/incidents?year=2024
 248,confirmed,june10_uwu_outflow_distinct_from_june13,https://www.scribd.com/document/879998615/ChainLight-Web3-Hack-Postmortem-2024-V1-0
@@ -121,12 +121,12 @@ row,decision,reason,source
 776,confirmed,terra_confirms_asset_outflows_catalog_dollar_estimate_conflicts,https://t.me/s/terra_announcements/872
 779,confirmed,project_confirms_incident_and_monitor_reports_wallet_debits,https://www.theblock.co/news/business/2024-09-25-coinbase-ventures-backed-truflation-hacked-for-about-5-million-says-zachxbt-318209
 789,confirmed,forensic_review_keeps_eth_outflow_separate_from_reported_recovery,https://itokenly.com/hacks/blueberry-protocol
-791,insufficient,reviewed_candidate_evidence_inadequate_for_victim_asset_debit,https://www.quadrigainitiative.com/hackfraudscam/coinpokerhotwalletthirdpartyvulnerability.php
+791,confirmed,independent_report_cites_cyvers_on_coinpoker_hot_wallet_outflows,https://m.web3isgoinggreat.com/?id=coinpoker-hack
 797,confirmed,revoke_reports_arbitrum_wallet_debits,https://revoke.cash/exploits/rico
 800,insufficient,targeted_search_did_not_establish_independent_victim_outflow,https://digitalassetdatabase.com/incidents?year=2024
 805,confirmed,forensic_report_identifies_14773_usdc_wallet_debit,https://smartcontractshacking.com/hacks/erc20transfer-hack-2024
 807,insufficient,suspected_treasury_transfer_and_return_authorization_not_independently_established,https://decrypt.co/288151/us-government-cr
-816,insufficient,reviewed_candidate_evidence_inadequate_for_victim_asset_debit,https://www.threatwire.tech/defi/exploits/20240221-gain
+816,confirmed,verichains_documents_gain_asset_outflows,https://blog.verichains.io/p/deep-dive-into-the-gain-project-incident
 833,confirmed,project_reports_pool_outflows_on_linea_and_zksync_era,https://www.theblock.co/news/regulation/2024-06-02-decentralized-exchange-velocore-addresses-7-million-hack-in-postmortem-offers-bounty-to-hacker-298032
 836,confirmed,monitoring_report_attributes_lending_outflow,https://forklog.com/en/vulnerability-in-base-lending-contracts-results-in-1-million-theft/
 837,confirmed,reported_presale_escrow_outflows_attribution_basis_retained,https://www.theblock.co/news/ecosystems/2024-02-26-blast-gamblefi-platform-riskonblast-rugpull-279004
@@ -156,12 +156,12 @@ row,decision,reason,source
 994,confirmed,slowmist_reports_bob_btc_market_incident_and_loss,https://hacked.slowmist.io/?c=&page=30
 996,confirmed,zest_reports_322k_stx_withdrawn_april11_catalog_april12,https://www.zestprotocol.com/blog/zest-protocol-security-update
 1013,insufficient,targeted_search_did_not_establish_independent_victim_outflow,https://digitalassetdatabase.com/incidents?year=2024
-1014,insufficient,reviewed_candidate_evidence_inadequate_for_victim_asset_debit,https://hacked.slowmist.io/?c=Polkadot
+1014,confirmed,reported_starlay_acala_usdc_pool_outflow,https://www.secnews.gr/en/517888/starlay-finance-usdc-pool-hacked-klapikan-assets/
 1016,confirmed,project_confirms_unauthorized_gala_issuance_and_realized_sale_separately,https://news.gala.com/gala-games/incident-report-unauthorized-token-minting-blockchain-game-partners-inc/
 1017,confirmed,foundation_confirms_participant_wallet_outflows_on_subtensor,https://blog.bittensor.com/bittnesor-community-update-july-3-2024-45661b1d542d
 1026,insufficient,targeted_search_did_not_establish_independent_victim_outflow,https://defillama.com/protocol/fegex
 1049,insufficient,targeted_search_did_not_establish_independent_victim_outflow,https://digitalassetdatabase.com/incidents?year=2024
-1051,insufficient,reviewed_candidate_evidence_inadequate_for_victim_asset_debit,https://crystalintelligence.com/rohirov/2025/09/HACKS-report.pdf#page=49
+1051,confirmed,operator_confirms_banana_gun_user_wallet_theft,https://www.theblock.co/news/ecosystems/2024-09-25-banana-gun-exploit-refund-318074
 1055,confirmed,ethereum_and_solana_hot_wallet_outflows_reported,https://www.theblock.co/news/regulation/2024-11-03-crypto-casino-metawin-loses-4-million-to-exploit-of-ethereum-solana-hot-wallets-324251
 1056,confirmed,exchange_reports_hot_wallet_attack_multichain_loss_requires_reconciliation,https://bingxservice.zendesk.com/hc/en-001/articles/11258544410767-Notice-on-the-Wallet-Maintenance
 1078,confirmed,slowmist_reports_staking_contract_outflow,https://hacked.slowmist.io/?c=&page=36

@@ -12,7 +12,7 @@ row,decision,reason,source
 96,confirmed,certik_reports_zunami_1178_eth_outflow,https://www.certik.com/blog/zunami-protocol-incident-analysis
 100,confirmed,fbi_confirms_stake_wallet_debits_across_networks,https://www.fbi.gov/news/press-releases/fbi-identifies-lazarus-group-cyber-actors-as-responsible-for-theft-of-41-million-from-stakecom
 101,confirmed,telcoin_polygon_wallet_losses_reported_compensation_separate,https://www.coindesk.com/tech/2023/12/26/telcoin-suffers-apparent-exploit-related-to-polygon-wallet-implementation-tel-drops-40
-102,insufficient,governance_takeover_and_torn_disposition_need_verified_economic_scope,https://www.blockchainbreaches.com/en/breaches/tornado-cash-governance-2023
+102,confirmed,openzeppelin_documents_tornado_governance_treasury_outflow,https://www.openzeppelin.com/news/openzeppelin-security-report-top-security-incidents-and-insights-from-april-june-2023
 106,insufficient,candidate_source_reviewed_independent_victim_debit_unresolved,https://investors.defillama.com/protocol/hope-lend
 108,insufficient,candidate_source_reviewed_independent_victim_debit_unresolved,https://digitalassetdatabase.com/incidents?year=2023
 112,confirmed,halborn_reports_zksync_liquidity_withdrawals,https://www.halborn.com/blog/post/explained-the-kannagi-finance-rug-pull-july-2023
@@ -25,7 +25,7 @@ row,decision,reason,source
 228,confirmed,published_dkp_pool_extraction_and_loss_estimate,https://thecryptoguardian.com/crypto-incidents/dkp-2023-03-08/
 237,confirmed,source_reports_l2_lending_outflows_returned_funds_separate,https://dn.institute/research/cyberattacks/incidents/2023-02-09-dforce/
 238,confirmed,published_swapos_token_extraction,https://smartcontractshacking.com/hacks/swapos-hack-2023
-239,insufficient,candidate_source_reviewed_independent_victim_debit_unresolved,https://defillama.com/protocol/gooddollar
+239,confirmed,operator_reports_gooddollar_asset_loss_catalog_day_differs,https://medium.com/gooddollar/gooddollar-community-update-navigating-challenges-and-forging-ahead-2c59db554a92
 250,insufficient,source_disagrees_between_2022_and_2023_verify_block_date,https://www.numencyber.com/gds-flash-loan-attack-technical-analysis/
 251,confirmed,reported_okx_dex_approval_wallet_outflows,https://itokenly.com/hacks/okx-dex
 258,confirmed,independent_report_links_heco_market_outflows_january12_and_disclosure,https://dn.institute/research/cyberattacks/incidents/2023-01-12-lendhub/
@@ -56,7 +56,7 @@ row,decision,reason,source
 427,insufficient,candidate_source_reviewed_independent_victim_debit_unresolved,https://digitalassetdatabase.com/incidents?year=2023
 430,confirmed,orbit_vault_ethereum_withdrawals_dec31_utc_and_asset_units_verified,2023-2025-onchain-followup.md
 449,confirmed,certik_reports_eralend_zksync_pool_outflow,https://www.certik.com/ko/blog/4NPEuNEiaUUcm6S3gdKKLP-eralend-incident-analysis
-452,insufficient,operator_confirms_loss_but_disclosed_2023_incident_happened_in_2022,https://techcabal.com/2023/05/28/statement-regarding-the-recent-restrictions-on-withdrawals/
+452,insufficient,independent_reporting_dates_breach_to_2022_catalog_2023_disclosure,https://techcabal.com/2023/05/27/patricia-loses-2m-to-hack/
 453,confirmed,reported_safemoon_pool_outflows_and_negotiated_return_separate,https://www.theblock.co/news/ecosystems/2023-03-28-safemoon-liquidity-pair-compromised-in-8-9-million-hack-223547
 465,insufficient,candidate_source_reviewed_independent_victim_debit_unresolved,https://defillama.com/protocol/rodeo
 486,insufficient,candidate_source_reviewed_independent_victim_debit_unresolved,https://defillama.com/hacks?chain=Ethereum
@@ -71,7 +71,7 @@ row,decision,reason,source
 524,confirmed,project_postmortem_documents_plp_vault_debit,https://palmswap.medium.com/palmswap-security-report-e41f6d9029c4
 527,insufficient,candidate_source_reviewed_independent_victim_debit_unresolved,https://defillama.com/hacks?chain=Ethereum
 535,confirmed,source_reports_eth_drained_from_base_liquidity_pools,https://www.theblock.co/news/ecosystems/2023-07-31-leetswap-bases-leading-dex-halts-trading-amid-reports-of-an-exploit-242402
-545,insufficient,candidate_source_reviewed_independent_victim_debit_unresolved,https://digitalassetdatabase.com/incidents?images=studio&year=2023
+545,confirmed,independent_report_documents_florence_usdc_outflow,https://www.web3isgoinggreat.com/?id=florence-finance-theft
 546,insufficient,candidate_source_reviewed_independent_victim_debit_unresolved,https://digitalassetdatabase.com/incidents?images=studio&year=2023
 558,confirmed,reported_yearn_v1_related_outflow_separate_from_2021_dai_incident,https://itokenly.com/hacks/yearn-finance-yusdt
 573,confirmed,published_bra_pool_outflows_estimates_vary,https://codebuff.dev/blog/bra-token-exploit/
@@ -99,7 +99,7 @@ row,decision,reason,source
 760,confirmed,independent_timeline_attributes_ethereum_bsc_debits,https://time.graphics/line/755449
 761,confirmed,reported_eth_omnipool_outflow,https://www.theblock.co/news/regulation/2023-07-21-conic-finance-security-attack-240917
 769,insufficient,candidate_source_reviewed_independent_victim_debit_unresolved,https://digitalassetdatabase.com/incidents?year=2023
-770,insufficient,reported_custody_loss_holder_and_confirmed_outflow_open,https://bitminer.io/ledger/incident/fortress-trust-2023-09-07/
+770,confirmed,regulator_documents_fortress_customer_asset_theft,https://portal.ct.gov/-/media/dob/enforcement/consumer-credit/2024-cc-orders/fortress-trust-llc-dba-fortress-trust---ss-temp-cd-noi-rev-cd-cp.pdf?hash=3BE605429E465DFEF2AE36700BEB19F6&rev=9b976b61e39d43f6a4d3f6fa18fdf10f#page=3
 774,confirmed,slowmist_reports_trustpad_staking_outflow,https://hacked.slowmist.io/?c=BSC&page=10
 775,insufficient,candidate_source_reviewed_independent_victim_debit_unresolved,https://monitoringroom.com/situation/crypto-hack/carson-defi
 784,insufficient,insurance_fund_loss_confirmed_unauthorized_victim_debit_and_actor_proceeds_open,https://dydx.exchange/blog/sushi-yfi-incident

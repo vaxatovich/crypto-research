@@ -130,7 +130,7 @@ row,decision,reason,source,loss_status,scope_status
 1272,excluded,auditor_reports_protective_intervention_no_theft,https://www.openzeppelin.com/news/web3-security-auditors-2025-rewind,catalog_estimate,full_route_unverified
 1283,confirmed,operator_postmortem_confirms_april_loss,https://impermax.medium.com/impermax-v3-exploit-post-mortem-6b0818897b25,catalog_estimate,full_route_unverified
 1311,confirmed,forensic_review_reports_webkeydao_loss_date_and_estimate_conflict,https://followin.io/en/feed/17334895,catalog_estimate,full_route_unverified
-1316,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
+1316,confirmed,slowmist_reports_corepound_user_asset_withdrawals,https://hacked.slowmist.io/?page=21,catalog_estimate,full_route_unverified
 1319,confirmed,foundation_reports_swaps_against_existing_dex_liquidity_separate_from_counterfeit_supply,https://www.flow.com/post/dec-27-technical-post-mortem,catalog_estimate,full_route_unverified
 1322,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 1323,confirmed,operator_confirms_operational_account_outflow,https://coindcx.com/blog/announcements/incident-report-july-19-2025,catalog_estimate,full_route_unverified

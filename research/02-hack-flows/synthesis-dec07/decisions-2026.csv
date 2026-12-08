@@ -78,7 +78,7 @@ row,decision,reason,source,loss_status,scope_status
 293,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 299,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 301,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
-307,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
+307,confirmed,certik_reports_ethereum_mev_bot_asset_debit,https://www.certik.com/blog/jaredfromsubway-mev-bot-incident-analysis,catalog_estimate,full_route_unverified
 308,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 309,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 313,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
@@ -158,7 +158,7 @@ row,decision,reason,source,loss_status,scope_status
 581,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 584,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 589,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
-591,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
+591,insufficient,same_module_and_reporting_date_as_squidrouter_case_asset_scope_overlap_unresolved,https://www.theblock.co/news/regulation/2026-05-25-we-dont-know-who-deployed-this-squid-distances-itself-from-3-2-million-third-party-module-exploit-402487,catalog_estimate,full_route_unverified
 593,insufficient,prior_review_does_not_establish_eligibility,2026-12-05-missing-loss-review-5.md,unknown,full_route_unverified
 602,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 605,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
@@ -178,7 +178,7 @@ row,decision,reason,source,loss_status,scope_status
 655,confirmed,operator_reports_volo_vault_outflows,https://www.theblock.co/news/ecosystems/2026-04-21-sui-volo-protocol-exploited-398393,catalog_estimate,full_route_unverified
 656,insufficient,prior_review_does_not_establish_eligibility,2026-12-05-missing-loss-review-6.md,unknown,full_route_unverified
 668,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
-669,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
+669,confirmed,security_researcher_documents_cyrus_treasury_liquidity_outflow,https://blue.olympix.ai/exploits/cyrus-finances-517k-loss-and-how-olympix-would-have-prevented-it,catalog_estimate,full_route_unverified
 679,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 680,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 682,insufficient,prior_review_does_not_establish_eligibility,2026-12-05-missing-loss-review-5.md,unknown,full_route_unverified
@@ -219,7 +219,7 @@ row,decision,reason,source,loss_status,scope_status
 798,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 804,insufficient,prior_review_does_not_establish_eligibility,2026-12-05-missing-loss-review-4.md,unknown,full_route_unverified
 808,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
-809,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
+809,confirmed,operator_report_describes_stolen_gua_incident_proceeds,https://bbx.com/news-detail/2908318,catalog_estimate,full_route_unverified
 811,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 814,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,unknown,full_route_unverified
 820,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
@@ -317,7 +317,7 @@ row,decision,reason,source,loss_status,scope_status
 1133,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 1134,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 1135,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
-1136,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
+1136,confirmed,slowmist_documents_yieldblox_stellar_asset_outflow,https://hacked.slowmist.io/?page=20,catalog_estimate,full_route_unverified
 1138,confirmed,exchange_reports_october_hot_wallet_theft,https://www.binance.com/en/support/announcement/detail/d3306d9dca5243548c813b605e1d1751,catalog_estimate,full_route_unverified
 1140,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 1144,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
@@ -335,10 +335,10 @@ row,decision,reason,source,loss_status,scope_status
 1220,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 1222,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 1228,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
-1230,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
+1230,insufficient,report_dates_user_safe_outflow_may25_catalog_may4_possible_overlap_with_row_591,https://www.theblock.co/news/regulation/2026-05-25-we-dont-know-who-deployed-this-squid-distances-itself-from-3-2-million-third-party-module-exploit-402487,catalog_estimate,full_route_unverified
 1231,insufficient,prior_review_does_not_establish_eligibility,2026-12-05-missing-loss-review-4.md,unknown,full_route_unverified
 1235,confirmed,reported_hot_bridge_treasury_outflows_and_full_return,https://neareverywhere.com/intents-380/,catalog_estimate,full_route_unverified
-1236,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
+1236,confirmed,community_incident_review_confirms_lazy_summer_vaults_catalog_day_differs,https://forum.summer.fi/t/recap-community-call-16-july-6-incident-review-community-q-a-next-steps/858,catalog_estimate,full_route_unverified
 1238,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 1239,insufficient,no_independent_case_attribution_in_register,https://api.llama.fi/hacks,catalog_estimate,full_route_unverified
 1240,confirmed,reported_swapnet_user_approval_outflows_affecting_matcha,https://cointelegraph.com/news/swapnet-hack-smart-contract-exploit-base,catalog_estimate,full_route_unverified

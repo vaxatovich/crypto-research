@@ -107,6 +107,7 @@ row,decision,reason,source
 1272,excluded,auditor_reports_protective_intervention_no_theft,https://www.openzeppelin.com/news/web3-security-auditors-2025-rewind
 1283,confirmed,operator_postmortem_confirms_april_loss,https://impermax.medium.com/impermax-v3-exploit-post-mortem-6b0818897b25
 1311,confirmed,forensic_review_reports_webkeydao_loss_date_and_estimate_conflict,https://followin.io/en/feed/17334895
+1316,confirmed,slowmist_reports_corepound_user_asset_withdrawals,https://hacked.slowmist.io/?page=21
 1319,confirmed,foundation_reports_swaps_against_existing_dex_liquidity_separate_from_counterfeit_supply,https://www.flow.com/post/dec-27-technical-post-mortem
 1323,confirmed,operator_confirms_operational_account_outflow,https://coindcx.com/blog/announcements/incident-report-july-19-2025
 1331,confirmed,operator_reports_february_pool_loss,https://cryptoslate.com/bnb-chains-memecoin-launchpad-four-meme-hit-by-200k-exploit-suspends-liquidity/

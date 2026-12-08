@@ -36,14 +36,14 @@ row,decision,reason,source,loss_status,scope_status
 366,confirmed,project_confirms_fraudulent_discord_payments_compensation_separate,https://www.animocabrands.com/announcement/animoca-brands-update-on-hacking-of-discord-server-of-phantom-galaxies-will-cover-users-losses,catalog_estimate,full_route_unverified
 370,confirmed,december_user_wallet_outflows_separate_from_january_sushimaker,https://www.coindesk.com/business/2021/12/02/badger-dao-protocol-suffers-10m-exploit/,catalog_estimate,bywbtc_branch_matched_to_btc_payout_full_incident_open
 371,confirmed,eth_extracted_via_sale_reported_minted_value_separate,https://www.theblockcrypto.com/linked/97411/paid-network-token-minting-exploit-eth,catalog_estimate,full_route_unverified
-395,insufficient,same_catalog_claim_independent_debit_evidence_missing,https://investors.defillama.com/protocol/polydex,catalog_estimate,full_route_unverified
+395,confirmed,operator_reports_polydex_plx_locker_outflow,https://polydex.medium.com/plx-locker-smart-contract-incident-post-mortem-75342124a3e8,catalog_estimate,full_route_unverified
 398,confirmed,court_case_records_unauthorized_sales_from_fetch_binance_account,https://www.enterprisechambers.com/wp-content/uploads/2021/10/Fetch.ai-v-Persons-Unknown.pdf#page=1,catalog_estimate,full_route_unverified
 400,confirmed,published_research_attributes_outflow_from_nowswap_pool,https://www.usenix.org/system/files/usenixsecurity23-zhang-zhuo-exploit.pdf#page=12,catalog_estimate,full_route_unverified
 415,confirmed,forensic_report_attributes_bsc_contract_outflow,https://medium.com/%40Knownsec_Blockchain_Lab/knowsec-blockchain-lab-dot-finance-flash-loan-security-incident-analysis-98f7b5707a15,catalog_estimate,full_route_unverified
 435,confirmed,reported_terra_collateral_outflow_disclosed_months_later,https://www.theblock.co/news/regulation/2022-05-30-a-90-million-defi-exploit-on-terra-went-unnoticed-for-seven-months-149342,catalog_estimate,full_route_unverified
 436,confirmed,august_cream_outflow_distinct_from_october,https://cointelegraph.com/news/cream-finance-defi-platform-loses-19m-in-a-flash-loan-hack,catalog_estimate,full_route_unverified
 442,confirmed,yearn_vault_loss_feb_04_disclosure_feb_05,https://github.com/yearn/yearn-security/blob/master/disclosures/2021-02-04.md,catalog_estimate,full_route_unverified
-454,insufficient,incorrect_reward_distribution_reported_claims_and_returns_need_economic_reconciliation,https://www.coindesk.com/tech/2021/09/30/defi-money-market-compound-overpays-15m-in-comp-rewards-in-possible-exploit/,catalog_estimate,full_route_unverified
+454,insufficient,operator_confirms_excess_reward_claims_intent_and_realized_loss_attribution_unresolved,https://compound.substack.com/p/compound-treasury-updates-comp-bug,catalog_estimate,full_route_unverified
 477,confirmed,user_wallet_outflows_after_key_theft,https://www.theblockcrypto.com/post/127270/96-private-keys-stolen-from-vulcan-forged-in-140-million-theft,catalog_estimate,full_route_unverified
 482,confirmed,reported_nonwhitehat_matic_outflow_separate_from_protected_value,https://dn.institute/research/cyberattacks/incidents/2021-12-05-polygon/,catalog_estimate,full_route_unverified
 488,confirmed,project_confirms_multitoken_outflow_nov26_utc_nov27_disclosure,https://levernetwork.medium.com/full-report-of-the-lever-hack-ee508cf7488c,catalog_estimate,full_route_unverified
@@ -97,7 +97,7 @@ row,decision,reason,source,loss_status,scope_status
 1066,confirmed,october_cream_loss_and_observed_route,https://www.coindesk.com/business/2021/10/27/cream-finance-exploited-in-flash-loan-attack-worth-over-100m/,catalog_estimate,full_route_unverified
 1071,insufficient,bad_debt_and_liquidations_documented_unauthorized_actor_proceeds_unreconciled,https://www.fsa.go.jp/policy/bgin/ResearchPaper_Summary_qunie_en.pdf#page=65,catalog_estimate,full_route_unverified
 1081,confirmed,august_customer_usdc_outflow_distinct_from_september_vesting,https://cointelegraph.com/news/dao-maker-crowdfunding-platform-loses-7m-in-latest-defi-exploit,catalog_estimate,full_route_unverified
-1086,insufficient,reported_economic_extraction_asset_and_victim_debit_need_primary_confirmation,https://smartcontractshacking.com/hacks/evodefi-hack-2021,catalog_estimate,full_route_unverified
+1086,confirmed,knownsec_documents_evodefi_bsc_outflows,https://medium.com/%40Knownsec_Blockchain_Lab/knownsec-blockchain-lab-evodefi-attack-event-analysis-e1cba8a789ce,catalog_estimate,full_route_unverified
 1093,confirmed,reported_usdc_and_usdt_removed_from_polygon_pool,https://beincrypto.com/defi-exploit-streak-hits-polygon-safedollar-crashes-zero/,catalog_estimate,full_route_unverified
 1103,confirmed,gross_outflow_and_partial_return_separate,https://rekt.news/punkprotocol-rekt/,catalog_estimate,full_route_unverified
 1109,confirmed,reported_pool_outflow,https://www.theblockcrypto.com/post/106457/missing-line-of-code-leads-to-7-2-million-exploit-of-dex-burgerswap,catalog_estimate,full_route_unverified

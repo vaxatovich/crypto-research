@@ -227,7 +227,7 @@ def main():
                'loss_missing', 'tool_share_n', 'exact_first_use_n', 'observed_intervals_n', 't80_n']]
     all_rows = set()
     review = DECISIONS.copy()
-    for year in range(2021, 2027):
+    for year in range(2020, 2027):
         review.update(load_review_decisions(year))
     for p in sorted((ROOT / 'catalog-register').glob('20*.csv')):
         year = p.stem
