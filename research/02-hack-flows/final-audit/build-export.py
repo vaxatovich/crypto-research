@@ -53,6 +53,11 @@ reconciled = {
     (2022, '1059'): ("Ronin: Исходные списания ETH и USDC, сверена ветка 25,5 млн USDC", "../synthesis-dec07/2022-review.md"),
     (2022, '1274'): ("Nomad: Проверены списания из Ethereum-хранилища и разделены обмены внутри списания и дальнейшее движение", "../synthesis-dec07/2022-review.md"),
 }
+adjudications = {
+    (int(r['year']), r['row']): (r['status'], r['reason'])
+    for r in read(out / 'decisions-2021-2022.csv')
+}
+assert not adjudications.keys() & reconciled.keys()
 rows = []
 for year in range(2020, 2027):
     decisions = {r['row']: r for r in read(audit / f'decisions-{year}.csv')}
@@ -68,6 +73,9 @@ for year in range(2020, 2027):
         if (year, row) in reconciled:
             reason, supplemental = reconciled[year, row]
             status = 'include'
+        if (year, row) in adjudications:
+            assert not status, (year, row, status)
+            status, reason = adjudications[year, row]
         amount = item['catalog_loss_usd']
         screened = ('missing_catalog_amount' if not amount else
             'catalog_ge_10m' if float(amount) >= 10_000_000 else 'catalog_lt_10m')
