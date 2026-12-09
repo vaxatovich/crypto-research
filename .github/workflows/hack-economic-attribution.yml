@@ -1,0 +1,33 @@
+name: Historical hack economic attribution
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - 'collectors/hack_economic_attribution.py'
+      - '.github/workflows/hack-economic-attribution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  attribution:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-coverage-ledger
+          run-id: 48236887012
+          github-token: ${{ github.token }}
+          path: input/coverage
+      - run: python -m collectors.hack_economic_attribution
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-economic-attribution
+          path: output/hack-attribution/
+          if-no-files-found: warn
