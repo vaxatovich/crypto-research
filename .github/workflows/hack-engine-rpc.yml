@@ -12,7 +12,7 @@ on:
       checkpoint_artifact:
         description: Name of the SQLite checkpoint artifact
         type: string
-        default: hack-engine-evidence-store
+        default: hack-engine-hydrated-store
       budget:
         description: Max missing receipts (0 means all)
         type: number
@@ -35,8 +35,8 @@ jobs:
       - run: pip install -r requirements.txt
       - uses: actions/download-artifact@v4
         with:
-          name: ${{ inputs.checkpoint_artifact || 'hack-engine-evidence-store' }}
-          run-id: ${{ inputs.checkpoint_run_id || '48321554906' }}
+          name: ${{ inputs.checkpoint_artifact || 'hack-engine-hydrated-store' }}
+          run-id: ${{ inputs.checkpoint_run_id || '48322100196' }}
           github-token: ${{ github.token }}
           path: output
       - name: Hydrate missing EVM evidence
