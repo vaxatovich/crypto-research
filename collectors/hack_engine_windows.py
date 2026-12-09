@@ -17,7 +17,7 @@ CONFIG={
  "base":(8453,2,2000,["https://gateway.tenderly.co/public/base","https://mainnet.base.org","https://base-rpc.publicnode.com","https://base.drpc.org"],["https://gateway.tenderly.co/public/base","https://base-rpc.publicnode.com","https://base.drpc.org"])}
 # Explicit selected component cases; the event still must match the
 # reviewed ledger, canonical receipt and simple transfer constraints.
-PILOT={"100","1059","1240","414","416","540","590","370","516","580","1243","337","188","902","1365","1201","588"}
+PILOT={"100","1059","1240","414","416","540","590","370","516","580","1243","337","188","902","1365","1201","588","94","992"}
 ZERO="0x"+"0"*40
 def plan(c):
     grouped=defaultdict(list)
@@ -65,6 +65,24 @@ def plan(c):
             assert len({e["asset"] for e in scoped})==len(scoped)
             events=scoped
             evidence=evidence+[{"role":"initial_debit","source":"https://ndxfi.medium.com/indexed-attack-post-mortem-b006094f0bdc","corroboration":"https://blocksec.com/blog/the-analysis-of-indexed-finance-security-incident","scope":"final beneficiary token credits, not gross internal movements or flash-loan amounts"}]
+        elif row=="94":
+            assert h=="0x9f14d093a2349de08f02fc0fb018dadb449351d0cdb7d0738ff69cc6fef5f299"
+            wallet="0x8f6a86f3ab015f4d03ddb13abb02710e6d7ab31b"
+            expected={275:"452912053033493786925",279:"1796239277284333418370",282:"2142797145",288:"5155863718616852657152992",294:"4125858256772000000000",300:"274939044087758284822"}
+            scoped=[e for e in events if wallet in (e["src"],e["dst"])]
+            assert {e["log_index"]:e["raw"] for e in scoped}==expected
+            assert all(e["dst"]==wallet and e["src"] in {"0x59653e37f8c491c3be36e5dd4d503ca32b5ab2f4","0xf079d7911c13369e7fd85607970036d2883afcfd"} for e in scoped)
+            events=scoped
+            evidence=evidence+[{"role":"initial_debit","source":"https://medium.com/%40Knownsec_Blockchain_Lab/knownsec-blockchain-lab-i-kill-myself-monox-finance-security-incident-analysis-2dcb4d5ac8f","corroboration":"https://etherscan.io/address/0x8f6a86f3ab015f4d03ddb13abb02710e6d7ab31b","scope":"final selected recipient credits; excludes other outputs and native traces, no incident total"}]
+        elif row=="992":
+            assert h=="0x396a83df7361519416a6dc960d394e689dd0f158095cbc6a6c387640716f5475"
+            wallet="0xc9b826bad20872eb29f9b1d8af4befe8460b50c6"
+            expected={218:"32359711420",219:"2548804968791375657",335:"4630690495504823523",336:"192194354498504288901718",454:"287919243156368393",455:"35812011594",567:"2054685392857451919",568:"19184859751108358586988",686:"114641192803512962",687:"9801937450941582"}
+            scoped=[e for e in events if wallet in (e["src"],e["dst"])]
+            assert {e["log_index"]:e["raw"] for e in scoped}==expected
+            assert all(e["dst"]==wallet and e["src"]=="0xaf2acf3d4ab78e4c702256d214a3189a874cdc13" for e in scoped)
+            events=scoped
+            evidence=evidence+[{"role":"initial_debit","source":"https://blog.kyberswap.com/post-mortem-kyberswap-elastic-exploit/","corroboration":"https://www.certik.com/blog/kyberswap-elastic","receipt_link":"https://etherscan.io/tx/"+h,"scope":"selected net recipient credits from documented exploit contract; first pair explicitly corroborated in postmortem; recipient actor label/ownership and other incident receipts remain open"}]
         elif row=="188":
             assert h=="0x8bf64bd802d039d03c63bf3614afc042f345e158ea0814c74be4b5b14436afb9"
             events=[e for e in events if e["log_index"] in {18,23}]
