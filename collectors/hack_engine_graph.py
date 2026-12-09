@@ -73,9 +73,11 @@ def selftest():
     assert swaps(r,e+[{"asset":"0x"+"55"*20,"from":sender,"to":pool,"raw":"1"}])[0]["status"]=="signal_only"
     assert signed((1<<256)-1)==-1
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--db",type=Path,required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    p=argparse.ArgumentParser();p.add_argument("--db",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--rebuild",action="store_true");a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     selftest();start=time.perf_counter();c=connect(a.db);c.executescript(SCHEMA)
-    assert c.execute("SELECT count(*) FROM graph_event").fetchone()[0]==0,"graph already exists; use a fresh checkpoint or incremental update"
+    if a.rebuild:
+        for table in ("graph_event","operation_signal","graph_tx"):c.execute("DELETE FROM "+table)
+    else:assert c.execute("SELECT count(*) FROM graph_event").fetchone()[0]==0,"graph already exists; pass --rebuild"
     baseline=[tuple(x) for x in c.execute("SELECT row,chain,hash,status,payload FROM tx ORDER BY row,chain,hash")]
     txs=list(c.execute("""SELECT t.row,t.chain,t.hash,t.status,t.payload,o.payload AS observation FROM tx t
       JOIN task q ON t.row=q.row AND t.chain=q.chain AND t.hash=q.hash
