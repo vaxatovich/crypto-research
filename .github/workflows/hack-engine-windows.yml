@@ -7,10 +7,10 @@ on:
     inputs:
       checkpoint_run_id:
         type: string
-        default: '48327979504'
+        default: '48334750702'
       checkpoint_artifact:
         type: string
-        default: hack-engine-metric-store
+        default: hack-engine-classification-store
       limit:
         type: number
         default: 20
@@ -29,13 +29,13 @@ jobs:
       - run: pip install -r requirements.txt
       - uses: actions/download-artifact@v4
         with:
-          name: ${{ inputs.checkpoint_artifact || 'hack-engine-metric-store' }}
-          run-id: ${{ inputs.checkpoint_run_id || '48327979504' }}
+          name: ${{ inputs.checkpoint_artifact || 'hack-engine-classification-store' }}
+          run-id: ${{ inputs.checkpoint_run_id || '48334750702' }}
           github-token: ${{ github.token }}
           path: output
       - env:
           LIMIT: ${{ inputs.limit || 20 }}
-        run: python -m collectors.hack_engine_windows --db output/store.sqlite --out output --limit "$LIMIT" --workers 3
+        run: python -m collectors.hack_engine_windows --db output/store.sqlite --out output --limit "$LIMIT" --workers 3 --rows 337 188
       - uses: actions/upload-artifact@v4
         if: success()
         with:
