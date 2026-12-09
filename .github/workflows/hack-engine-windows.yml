@@ -1,0 +1,44 @@
+name: Historical hack token window engine
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-windows.yml']
+  workflow_dispatch:
+    inputs:
+      checkpoint_run_id:
+        type: string
+        default: '48327979504'
+      checkpoint_artifact:
+        type: string
+        default: hack-engine-metric-store
+      limit:
+        type: number
+        default: 20
+permissions:
+  contents: read
+  actions: read
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.checkpoint_artifact || 'hack-engine-metric-store' }}
+          run-id: ${{ inputs.checkpoint_run_id || '48327979504' }}
+          github-token: ${{ github.token }}
+          path: output
+      - env:
+          LIMIT: ${{ inputs.limit || 20 }}
+        run: python -m collectors.hack_engine_windows --db output/store.sqlite --out output --limit "$LIMIT" --workers 3
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: hack-engine-window-store
+          path: output/
+          if-no-files-found: error
