@@ -1,0 +1,110 @@
+name: Missing hack identifiers evidence batch
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-missing-seed-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-recovery-evidence
+          run-id: 48287267574
+          github-token: ${{ github.token }}
+          path: input/prior
+      - run: |
+          python - <<'PY'
+          import json, csv, re
+          from pathlib import Path
+          from collections import Counter, defaultdict
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime, timezone
+          from collectors.hack_seed_inventory import COHORT, read_csv
+          from collectors.hack_priority_queue import key, MOVEMENT, make_queue, csv_write
+          from onchain.rpc import CachedRPC
+          out=Path("output/missing-seed-audit");out.mkdir(parents=True,exist_ok=True)
+          d=json.loads(Path("input/prior/result.json").read_text())
+          cohort={r["snapshot_row"]:r for r in read_csv(COHORT)}
+          rows={key(t):t for t in d["transactions"]}
+          missing=set(d["remaining_rows"]); candidates=set(d["remaining_without_any_candidate"])
+          assert len(rows)==499 and len(candidates)==19
+          cfg={"ethereum":(1,["https://gateway.tenderly.co/public/mainnet","https://ethereum-rpc.publicnode.com","https://eth.drpc.org"]),
+               "base":(8453,["https://base-rpc.publicnode.com","https://mainnet.base.org","https://base.drpc.org"]),
+               "bsc":(56,["https://bsc-rpc.publicnode.com","https://bsc-dataseed.binance.org","https://bsc.drpc.org"]),
+               "arbitrum":(42161,["https://arbitrum-one-rpc.publicnode.com","https://arb1.arbitrum.io/rpc","https://arbitrum.drpc.org"])}
+          # row, chain, hash, UTC day, role, documentary source, optional exact
+          # native amount or exact ERC20 transfer amount. No scope promotion.
+          seeds=[
+            ("1289","bsc","0xf0ba46c8a20e1e75ad382e42c509bf71393e1b3b90326165c747a5d3cc5d967c","2021-06-23","scope_disputed_rugpull_initial","https://rekt.news/stablemagnet-rekt",None,None),
+            ("707","ethereum","0x110506f72bce296cf46848e101e367739ec92fcf1a7fe3e84b68699c2c200799","2024-09-10","source_reported_native_debit","https://etherscan.io/address/0x51836a753e344257b361519e948ffcaf5fb8d521?amt=1-10k","6500000000000000000",None),
+            ("707","ethereum","0x2fb049749f2860323b5bc8514e53a4266db02d36c254bb876746b15781ee7dcd","2024-09-10","source_reported_native_debit","https://etherscan.io/address/0x51836a753e344257b361519e948ffcaf5fb8d521","50000000000000000",None),
+            ("252","ethereum","0x3ddf31174ce51174eff9fa1e480df28380d160461415df60b254fa433ac11b70","2024-10-14","source_reported_later_movement_outside_72h","https://www.linkedin.com/posts/whitestream-blockchain-intelligence_crypto-cryptocurrency-exchange-activity-7275558248756170752-QRq3",None,None),
+            ("1200","ethereum","0xe7f6195c4920154a003f61931c3148780c284f9540f624bf735937740fe04d04","2025-09-24","source_reported_downstream_movement","https://rekt.news/sbi-crypto-rekt",None,None),
+            ("1240","base","0xc15df1d131e98d24aa0f107a67e33e66cf2ea27903338cc437a3665b6404dd57","2026-01-25","official_initial_exploit","https://meta.matcha.xyz/SwapNet-Incident-Post-Mortem",None,("0x833589fcd6edb6e08f4c7c32d4f71b54bda02913","13342433169249")),
+            ("989","arbitrum","0x1b6f68247603d6c3d1754680d9f73aee87d1791a8e51ec92bea1dfa58a47733e","2026-11-20","source_reported_downstream_bridge","https://bitquery.io/investigations/xmr1-hyperliquid-hack",None,None),
+          ]
+          address_candidates=[
+            {"row":"1267","chain":"ethereum","address":"0xc404160b79bd8905061a1caecbeca2eeab3f72dd","source":"https://bitquery.io/investigations/tectonic-exploit-120-million","role":"downstream_only_rollback_scope"},
+            {"row":"1313","chain":"tron","address":"TH9kgjfrKeTNeyXtDKvxCXZ1dVKr7neKVa","source":"https://www.binance.com/en/square/post/339336108730945","role":"source_reported_consolidation_unverified"},
+          ]
+          # BTC reported later movements are separate from the 72-hour sample.
+          extra_leads=[{"row":"252","chain":"bitcoin","source":"https://www.linkedin.com/posts/whitestream-blockchain-intelligence_crypto-cryptocurrency-exchange-activity-7275558248756170752-QRq3","role":"outside_72h","hash":h} for h in ["73978114ff44385d417379eb622535ad3823ce86914bc7bfe9a0c92d27b83d25","a34c2b4fa56b8f04717fea520689b3d62cb7ee73a1a075cc171e391419501673","7045c88f2c63f90007320628e4d5e8adbf5b56b9997b3354c39f7acb0ace7bd1","bde3fac995ec0a84ecb92e981c74c2664aac6b76c96bcde812a9ac477add4ce9"]]
+          topic="0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+          def verify(s):
+              row,chain,h,day,role,source,native,token=s
+              a={"row":row,"chain":chain,"transaction_id":h,"role":role,"source":source,"expected_date":day}
+              try:
+                  assert row in candidates and re.fullmatch(r"0x[0-9a-f]{64}",h)
+                  assert not any(k[1:]==(chain,h) for k in rows)
+                  cid,urls=cfg[chain];rpc=CachedRPC(urls,cid,out/"raw"/chain,timeout=8)
+                  tx=rpc.transaction(h);r=rpc.receipt(h);block=rpc.block(int(r["blockNumber"],16))
+                  if r["transactionHash"].lower()!=h or tx["hash"].lower()!=h or int(r["status"],16)!=1 or tx["blockHash"].lower()!=r["blockHash"].lower() or block["hash"].lower()!=r["blockHash"].lower():raise ValueError("canonical identity/status")
+                  ts=int(block["timestamp"],16)
+                  observed=datetime.fromtimestamp(ts,timezone.utc).date().isoformat()
+                  if observed!=day and not (row=="1289" and observed=="2021-06-24"):raise ValueError("date mismatch "+observed)
+                  transfers=[{"token":l["address"].lower(),"from":"0x"+l["topics"][1][-40:].lower(),"to":"0x"+l["topics"][2][-40:].lower(),"amount_raw":str(int(l["data"],16)),"log_index":int(l["logIndex"],16)} for l in r["logs"] if len(l["topics"])==3 and l["topics"][0].lower()==topic and not l.get("removed")]
+                  if native is not None:
+                      if int(tx["value"],16)!=int(native) or tx["from"].lower()!="0x51836a753e344257b361519e948ffcaf5fb8d521" or tx["to"].lower()!="0xb0a2e43d3e0dc4c71346a71484ac6a2627bbcbed":raise ValueError("native movement mismatch")
+                  matches=[] if token is None else [l for l in transfers if (l["token"],l["amount_raw"])==token]
+                  if token is not None and len(matches)!=1:raise ValueError("expected debit not unique")
+                  a.update(status="verified",block=int(r["blockNumber"],16),timestamp=ts,from_address=tx["from"],to_address=tx["to"],native_raw=str(int(tx["value"],16)),transfer_events=len(transfers),exact_transfer_matches=matches)
+              except Exception as e:a.update(status="unresolved",error=type(e).__name__+": "+str(e)[:200])
+              return a
+          with ThreadPoolExecutor(max_workers=3) as pool: checks=list(pool.map(verify,seeds))
+          new_candidates={s[0] for s in seeds}|{s["row"] for s in address_candidates}
+          assert new_candidates<=candidates
+          candidates-=new_candidates
+          # Distinguish a source-reported transaction from an initial theft anchor;
+          # only the official Matcha debit and explicit Indodax transfers pass exact checks.
+          for a in checks:
+              if a["status"]!="verified":continue
+              row=a["row"];role=a["role"];k=key(a)
+              promoted=role in {"official_initial_exploit","source_reported_native_debit"}
+              rows[k]={"row":row,"year":int(cohort[row]["year"]),"name":cohort[row]["name"],"chain":a["chain"],"transaction_id":a["transaction_id"],"status":"reviewed_movement" if promoted else "source_role_only","reviewed_roles":["initial_debit" if promoted else role],"receipt":a,"additional_review":[{"source":a["source"],"role":role}]}
+              missing.discard(row)
+          counts=Counter(t["status"] for t in rows.values());queue=make_queue(rows,cohort)
+          summary={"cohort":len(cohort),"transactions":len(rows),"statuses":dict(counts),"movement_records":sum(counts[x] for x in MOVEMENT),"movement_incidents":len({k[0] for k,t in rows.items() if t["status"] in MOVEMENT}),"missing_candidates":len(candidates),"missing_identifiers":len(missing),"new_receipt_checks":dict(Counter(a["status"] for a in checks)),"new_candidate_incidents":len(new_candidates),"complete_tool_classified_routes":0}
+          report={**d,"summary":summary,"transactions":list(rows.values()),"remaining_rows":sorted(missing),"remaining_without_any_candidate":sorted(candidates),"new_seed_checks":checks,"address_candidates":address_candidates,"additional_unverified_leads":extra_leads,"queue":queue}
+          (out/"result.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          csv_write(out/"missing-incidents.csv",[{"row":r,"year":cohort[r]["year"],"name":cohort[r]["name"]} for r in sorted(candidates)],["row","year","name"])
+          print("SEED_SUMMARY "+json.dumps(summary))
+          print("CHECK_STATUS "+json.dumps([{k:a.get(k) for k in ("row","chain","status","role","error","timestamp","exact_transfer_matches")} for a in checks]))
+          print("REMAINING "+json.dumps([(r,cohort[r]["name"]) for r in sorted(candidates)],ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-missing-seed-audit
+          path: output/missing-seed-audit/
+          if-no-files-found: warn
