@@ -14,10 +14,10 @@ from onchain.rpc import CachedRPC
 
 CONFIG={
  "ethereum":(1,12,4000,["https://gateway.tenderly.co/public/mainnet","https://ethereum-rpc.publicnode.com","https://eth.drpc.org"],["https://gateway.tenderly.co/public/mainnet","https://eth.drpc.org","https://ethereum-rpc.publicnode.com"]),
- "base":(8453,2,10000,["https://mainnet.base.org","https://base-rpc.publicnode.com","https://base.drpc.org"],["https://gateway.tenderly.co/public/base","https://base-rpc.publicnode.com","https://base.drpc.org"])}
+ "base":(8453,2,2000,["https://gateway.tenderly.co/public/base","https://mainnet.base.org","https://base-rpc.publicnode.com","https://base.drpc.org"],["https://gateway.tenderly.co/public/base","https://base-rpc.publicnode.com","https://base.drpc.org"])}
 # Explicit selected component cases; the event still must match the
 # reviewed ledger, canonical receipt and simple transfer constraints.
-PILOT={"100","1059","1240","414","416","540","590","370","516","580","1243","337","188","902","1365","1201"}
+PILOT={"100","1059","1240","414","416","540","590","370","516","580","1243","337","188","902","1365","1201","588"}
 ZERO="0x"+"0"*40
 def plan(c):
     grouped=defaultdict(list)
@@ -51,6 +51,20 @@ def plan(c):
             events=[e for e in events if e["log_index"]==28]
             assert len(events)==1 and (events[0]["asset"],events[0]["src"],events[0]["dst"],events[0]["raw"])==("0x0100546f2cd4c9d97f798ffc9755e47865ff7ee6","0xc4c319e2d4d66cca4464c0c2b32c9bd23ebe784e","0x30fb95794a2051abe30a67892b3a1fa73947aee5","4821550464760440887778")
             evidence=evidence+[{"role":"initial_debit","source":"https://alchemixfi.medium.com/curve-exploit-post-mortem-7142e78bc339","scope":"alETH extracted, exclude returned 40000 WETH flash loan and LP issuance"}]
+        elif row=="588":
+            # The project postmortem identifies the beneficiary. Select only
+            # final receipts of net proceeds after the exploit-contract accounting.
+            beneficiary="0xba5ed1488be60ba2facc6b66c6d6f0befba22ebe"
+            expected={
+              "0x44aad3b853866468161735496a5d9cc961ce5aa872924c5d78673076b1cd95aa":("0x277e851587eb5da22b52a10f4788576e68150277",{511,516,517,518,519,520}),
+              "0xbde4521c5ac08d0033019993b0e7e1d29b1457e80e7743d318a3c27649ca4417":("0xfbc2e6b188013fc5eacd9944e6b8ced2c467464a",{1030,1031,1036,1037,1038,1039,1040,1041,1042,1043})}
+            source,indices=expected[h]
+            scoped=[e for e in events if beneficiary in (e["src"],e["dst"])]
+            assert {e["log_index"] for e in scoped}==indices
+            assert all(e["src"]==source and e["dst"]==beneficiary for e in scoped)
+            assert len({e["asset"] for e in scoped})==len(scoped)
+            events=scoped
+            evidence=evidence+[{"role":"initial_debit","source":"https://ndxfi.medium.com/indexed-attack-post-mortem-b006094f0bdc","corroboration":"https://blocksec.com/blog/the-analysis-of-indexed-finance-security-incident","scope":"final beneficiary token credits, not gross internal movements or flash-loan amounts"}]
         elif row=="188":
             assert h=="0x8bf64bd802d039d03c63bf3614afc042f345e158ea0814c74be4b5b14436afb9"
             events=[e for e in events if e["log_index"] in {18,23}]
