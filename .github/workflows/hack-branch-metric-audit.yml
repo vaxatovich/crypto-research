@@ -2,7 +2,7 @@ name: Historical branch metric eligibility audit
 on:
   push:
     branches: [feat/hack-flow-tracer]
-    paths: ['.github/workflows/hack-branch-metric-audit.yml']
+    paths: ['.github/workflows/hack-branch-metric-audit.yml', 'collectors/hack_branch_metric_audit.py']
   workflow_dispatch:
 permissions:
   contents: read
