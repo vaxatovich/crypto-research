@@ -1,0 +1,105 @@
+name: Ostium sequential proceeds metric audit
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-ostium-sequential-metrics.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ostium-72h-audit
+          run-id: 48316967283
+          github-token: ${{ github.token }}
+          path: input/prior
+      - run: |
+          python - <<'PY'
+          import csv,json,hashlib
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from collectors.hack_seed_inventory import COHORT,read_csv
+          from collectors.hack_priority_queue import key,MOVEMENT,make_queue,csv_write
+          p=Path("input/prior/result.json");d=json.loads(p.read_text())
+          w=d["ostium_72h_window"];assert w["balance_reconciled"]
+          out=Path("output/ostium-sequential");out.mkdir(parents=True,exist_ok=True)
+          wallet="0x321df194646029e7a6193ea05573d4b9c398bfd9"
+          anchor={a["hash"]:int(a["beneficiary_usdc_net_raw"]) for a in d["ostium_poly_furu_team_checks"] if a["row"]=="1077"}
+          assert len(anchor)==8 and all(q>0 for q in anchor.values())
+          q=sum(anchor.values());assert q==int(w["anchor_net_raw"])
+          seq=list(csv.DictReader(Path("input/prior/events.csv").open(encoding="utf-8-sig")))
+          assert len(seq)==w["events"] and len({(e["hash"],e["index"]) for e in seq})==len(seq)
+          assert seq==sorted(seq,key=lambda e:(int(e["block"]),int(e["index"])))
+          groups={}
+          for e in seq:groups.setdefault(e["hash"],[]).append(e)
+          rows={key(t):t for t in d["transactions"]};assert len(rows)==526
+          cohort={r["snapshot_row"]:r for r in read_csv(COHORT)}
+          opening=int(w["opening_raw"]);bal=opening
+          injected=0;gross=0;nonanchor_in=0;seen=set();times={};moves=[];zero=None
+          thresholds={"first":1,**{"t"+str(i):(q*i+99)//100 for i in (70,80,90,100)}}
+          # Only the interval until all anchored proceeds have arrived and
+          # the address first reaches zero is evaluated. No intervening
+          # unrelated inflows or re-entry allowed in this isolated interval.
+          for h,es in groups.items():
+              delta=sum(int(e["raw"])*((e["to"]==wallet)-(e["from"]==wallet)) for e in es)
+              bal+=delta;assert bal==int(es[-1]["balance_raw"]) and bal>=0
+              ts=int(es[0]["timestamp"])-w["start"]
+              if h in anchor:
+                  assert delta==anchor[h]
+                  injected+=delta;seen.add(h)
+              elif delta<0:
+                  assert all(e["from"]==wallet and e["to"]!=wallet for e in es),"mixed nonanchor transaction"
+                  gross-=delta
+                  lo=max(0,gross-opening);hi=min(injected,gross)
+                  assert lo<=hi
+                  moves.append({"hash":h,"seconds":ts,"outgoing_raw":str(-delta),"cumulative_lower_raw":str(lo),"cumulative_upper_raw":str(hi),"events":es})
+                  for name,target in thresholds.items():
+                      if hi>=target:times.setdefault(name,{}).setdefault("earliest_seconds",ts)
+                      if lo>=target:times.setdefault(name,{}).setdefault("latest_seconds",ts)
+              elif delta>0:raise ValueError("unrelated inflow before first depletion")
+              if bal==0 and seen==set(anchor):
+                  zero=ts;break
+          assert zero is not None and injected==q and gross==q+opening
+          assert all("earliest_seconds" in t and "latest_seconds" in t and t["earliest_seconds"]<=t["latest_seconds"] for t in times.values())
+          for t in times.values():t["status"]="block_timestamp_exact" if t["earliest_seconds"]==t["latest_seconds"] else "interval"
+          for a in moves:
+              k=("1077","arbitrum",a["hash"])
+              assert not any(v[1:]==k[1:] and v[0]!=k[0] for v in rows)
+              if k not in rows:
+                  rows[k]={"row":"1077","year":2026,"name":cohort["1077"]["name"],"chain":"arbitrum","transaction_id":k[2],"receipt":{"verification":"successful_canonical_receipt_checked_in_48316967283","event_logs":a["events"]},"status":"branch_movement_bound_verified","reviewed_roles":["beneficiary_usdc_first_exit_destination_unclassified"],"additional_review":[{"source":"actions/runs/48316967283","scope":"isolated sequential proceeds, cumulative provenance bounds","evidence":a}]}
+          byrow=defaultdict(list)
+          for k,t in rows.items():byrow[k[0]].append(t)
+          candidates=set(d["remaining_without_any_candidate"]);missing=set(d["remaining_rows"])
+          coverage=[]
+          for row,r in cohort.items():
+              tx=byrow[row];coverage.append({"row":row,"year":int(r["year"]),"name":r["name"],"records":len(tx),"movement_records":sum(t["status"] in MOVEMENT for t in tx),"role_unresolved":sum(t["status"]=="role_unresolved" for t in tx),"source_role_only":sum(t["status"]=="source_role_only" for t in tx),"candidate_present":row not in candidates,"prior_missing_identifier":row in missing})
+          annual=[]
+          for y in sorted({r["year"] for r in coverage}):
+              a=[r for r in coverage if r["year"]==y];annual.append({"year":y,"cohort":len(a),"candidate_coverage":sum(r["candidate_present"] for r in a),"receipt_coverage":sum(r["records"]>0 for r in a),"movement_incidents":sum(r["movement_records"]>0 for r in a),"unresolved_records":sum(r["role_unresolved"] for r in a)})
+          counts=Counter(t["status"] for t in rows.values());queue=make_queue(rows,cohort)
+          metric={"scope":"beneficiary-address first exits of net proceeds, not incident-wide nor ultimate destinations","anchor_net_raw":str(q),"opening_unrelated_raw":str(opening),"gross_first_depletion_raw":str(gross),"distinct_exit_raw":str(q),"first_depletion_seconds":zero,"metrics":times,"outbound_transactions":len(moves),"moves":moves}
+          summary={**d["summary"],"transactions":len(rows),"statuses":dict(counts),"movement_records":sum(counts[x] for x in MOVEMENT),"movement_incidents":sum(r["movement_records"]>0 for r in coverage),"ostium_branch_metric_eligible":True,"branch_metric_windows":16,"branch_metric_incidents":10,"new_records":len(rows)-526}
+          report={**d,"summary":summary,"transactions":list(rows.values()),"ostium_sequential_metrics":metric,"annual_coverage":annual,"queue":queue,"input_sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+          (out/"result.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          (out/"metric.json").write_text(json.dumps(metric,indent=2))
+          csv_write(out/"incident-coverage.csv",coverage,list(coverage[0]))
+          csv_write(out/"annual-coverage.csv",annual,list(annual[0]))
+          csv_write(out/"priority-queue.csv",queue,["priority","reason","row","year","name","chain","transaction_id","status"])
+          print("SEQUENTIAL "+json.dumps({k:v for k,v in metric.items() if k!="moves"}))
+          print("SUMMARY "+json.dumps(summary))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ostium-sequential-metrics
+          path: output/ostium-sequential/
+          if-no-files-found: warn
