@@ -206,8 +206,18 @@ def run(spec,db,out):
             assert actual==expected,"receipt log scope mismatch"
             receipts[h]=r
         anchors={(a["hash"],a["index"]):a for a in spec["anchors"]}
-        for k,a in anchors.items():
-            e=ev[k];assert all(e[v]==a[v] for v in ("hash","index","block","src","dst","raw"))
+        atomic=bool(spec.get("atomic_net_credit"))
+        if atomic:
+            assert not wrapped and len(anchors)==1
+            a=next(iter(anchors.values()))
+            scoped=[e for e in seq if e["hash"]==a["hash"]]
+            assert scoped and all(e["block"]==a["block"] for e in scoped)
+            assert [(e["index"],e["src"],e["dst"],e["raw"]) for e in scoped]==[tuple(v) for v in a["scoped_events"]]
+            net=sum(int(e["raw"])*((e["dst"]==wallet)-(e["src"]==wallet)) for e in scoped)
+            assert net==int(a["raw"])>0 and a["index"]==scoped[-1]["index"]
+        else:
+            for k,a in anchors.items():
+                e=ev[k];assert all(e[v]==a[v] for v in ("hash","index","block","src","dst","raw"))
         def balance(n):return int(archive.call("eth_call",[{"to":asset,"data":"0x70a08231"+wallet[2:].rjust(64,"0")},hex(n)]),16)
         op,cl=balance(first-1),balance(last)
         inc=sum(int(e["raw"]) for e in seq if e["dst"]==wallet and e["src"]!=wallet)
@@ -220,12 +230,27 @@ def run(spec,db,out):
             e["timestamp"]=bt(e["block"]);assert start<=e["timestamp"]<=end
             if e["src"]==e["dst"] or int(e["raw"])==0:continue
             delta=int(e["raw"])*(1 if e["dst"]==wallet else -1)
+            if atomic and e["hash"]==a["hash"]:
+                # The initial transaction is atomic: principal and its repayment
+                # do not count as post-credit exits. Keep every physical log.
+                if e["index"]==a["index"]:
+                    entries.append((e["block"],e["index"],int(a["raw"]),True))
+                continue
             entries.append((e["block"],e["index"],delta,(e["hash"],e["index"]) in anchors))
             if delta<0:frontier.append({"hash":e["hash"],"index":e["index"],"recipient":None if e["kind"]=="unwrap_weth" else e["dst"],"kind":e["kind"],"raw":e["raw"],"timestamp":e["timestamp"],"status":"conversion_to_native_eth_trace_open" if e["kind"]=="unwrap_weth" else "observed_exit_provenance_and_destination_open"})
         total=sum(int(a["raw"]) for a in anchors.values())
+        if atomic:
+            # Reject hidden preexisting position or a second scoped event
+            # before the atomic initial credit; all such cases need review.
+            assert op==0 and seq[0]["hash"]==a["hash"]
+            gross=op
+            for e in seq:
+                gross+=int(e["raw"])*((e["dst"]==wallet)-(e["src"]==wallet))
+                assert gross>=0
+            assert gross==cl
         m=first_exit_bounds(entries,op,total);assert int(m["closing_raw"])==cl
         timed(m,bt,start,end-start)
-        s.update(status="reconciled",metric_eligible=True,metric=m,anchor_raw=str(total),frontier=frontier,metric_scope="first exit from token position; WETH unwrapping is not necessarily exit from address" if wrapped else "first exit from token address balance",wrapped_accounting=wrapped)
+        s.update(status="reconciled",metric_eligible=True,metric=m,anchor_raw=str(total),frontier=frontier,metric_scope="first exit of atomic net token credit, excluding internal churn" if atomic else "first exit from token position; WETH unwrapping is not necessarily exit from address" if wrapped else "first exit from token address balance",wrapped_accounting=wrapped)
     except Exception as e:s["error"]=type(e).__name__+": "+str(e)[:350]
     finally:
         c.close()
