@@ -51,7 +51,7 @@ jobs:
               # Source archive labels both cases "heco". Correct the distinct HTX mapping.
               if t['token_transfers']:
                   add(row,'ethereum',t['hash'],'initial_debit','heco-htx-2023-withdrawals.json; 2023-onchain-closeout.md',t['block'],[norm(e) for e in t['token_transfers']],movement=True)
-              elif t['value_wei']>0:
+              elif t['value_wei'] is not None and t['value_wei']>0:
                   add(row,'ethereum',t['hash'],'initial_debit','heco-htx-2023-withdrawals.json; 2023-onchain-closeout.md',t['block'],native=(t['sender'],t['recipient'],t['value_wei']),movement=True)
               else:
                   add(row,'ethereum',t['hash'],'source_reported_native_debit_trace_open','heco-htx-2023-withdrawals.json',t['block'])
@@ -85,7 +85,7 @@ jobs:
               elif role.startswith('copycat'):tag='separate_copycat_withdrawal'
               elif role=='recovery of locked assets':tag='recovery_outside_72h'
               else:continue
-              add(row,{'eth':'ethereum','opt':'optimism'}[t['chain']],t['hash'],tag,'2023-2025-onchain-gaps.json; 2023-2025-onchain-followup.md',t['block_number'],[norm(e) for e in t['erc20_transfers']],(t['sender'],t['recipient'],int(t['top_level_value_wei'])) if int(t['top_level_value_wei'])>0 else None,movement=tag=='initial_debit')
+              add(row,{'eth':'ethereum','opt':'optimism'}[t['chain']],t['hash'],tag,'2023-2025-onchain-gaps.json; 2023-2025-onchain-followup.md',t['block_number'],[norm(e) for e in t['erc20_transfers']],(t['sender'],t['recipient'],int(t['top_level_value_wei'])) if t['top_level_value_wei'] is not None and int(t['top_level_value_wei'])>0 else None,movement=tag=='initial_debit')
           assert len({(j['row'],j['chain'],j['h']) for j in jobs})==len(jobs)
           def check(j):
               try:
