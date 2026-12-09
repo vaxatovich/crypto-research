@@ -1,0 +1,45 @@
+name: Historical balance attribution audit
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - 'collectors/hack_balance_attribution.py'
+      - '.github/workflows/hack-balance-attribution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-economic-attribution
+          run-id: 48242475363
+          github-token: ${{ github.token }}
+          path: input/attribution
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-coverage-ledger
+          run-id: 48236887012
+          github-token: ${{ github.token }}
+          path: input/coverage
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-residual-source-v3
+          run-id: 48242800105
+          github-token: ${{ github.token }}
+          path: input/v3
+      - run: python -m collectors.hack_balance_attribution
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-balance-attribution
+          path: output/hack-balance-audit/
+          if-no-files-found: warn
