@@ -1,0 +1,192 @@
+"""Parallel historical ERC20 window acquisition from reviewed debit components.
+
+Each lot is a selected transaction event, not an incident total. The source
+ledger is immutable. Historical balances and complete scoped log pages are
+required; failed/limited windows are retained explicitly.
+"""
+import argparse,json,time,csv
+from pathlib import Path
+from collections import Counter,defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from collectors.hack_engine import connect,encode,digest,dump,evm_receipt,identity,TRANSFER
+from collectors.hack_engine_metrics import first_exit_bounds,timed
+from onchain.rpc import CachedRPC
+
+CONFIG={
+ "ethereum":(1,12,4000,["https://gateway.tenderly.co/public/mainnet","https://ethereum-rpc.publicnode.com","https://eth.drpc.org"],["https://gateway.tenderly.co/public/mainnet","https://eth.drpc.org","https://ethereum-rpc.publicnode.com"]),
+ "base":(8453,2,10000,["https://mainnet.base.org","https://base-rpc.publicnode.com","https://base.drpc.org"],["https://gateway.tenderly.co/public/base","https://base-rpc.publicnode.com","https://base.drpc.org"])}
+# Explicit selected component cases; the event still must match the
+# reviewed ledger, canonical receipt and simple transfer constraints.
+PILOT={"100","1059","1240","414","416","540","590","370","516","580","1243"}
+ZERO="0x"+"0"*40
+def plan(c):
+    grouped=defaultdict(list)
+    for t in c.execute("SELECT * FROM tx ORDER BY row,chain,hash"):
+        row,ch,h=t["row"],t["chain"],t["hash"]
+        if row not in PILOT or ch not in CONFIG or t["status"]!="reviewed_movement":continue
+        p=json.loads(t["payload"])
+        if "initial_debit" not in p.get("reviewed_roles",[]):continue
+        evidence=p.get("evidence",[])+p.get("additional_review",[])
+        if not any(v.get("role") in {"initial_debit","official_initial_exploit"} for v in evidence):continue
+        events=list(c.execute("SELECT * FROM graph_event WHERE row=? AND chain=? AND hash=? ORDER BY log_index",(row,ch,h)))
+        if len(events)!=1 and not (row in {"416","1243"} and len(events)==2 and len({(e["src"],e["dst"]) for e in events})==1 and len({e["asset"] for e in events})==2):continue
+        if not all(e["kind"]=="token_transfer" for e in events):continue
+        data,status,refs=evm_receipt(c,ch,h)
+        if status!="verified":continue
+        r,ts=data
+        if int(r["status"],16)!=1:continue
+        for e in events:
+            a={"hash":h,"index":e["log_index"],"block":int(r["blockNumber"],16),"timestamp":ts,"src":e["src"],"dst":e["dst"],"asset":e["asset"],"raw":e["raw"],"receipt_refs":refs,"role_sources":evidence}
+            grouped[(row,ch,e["dst"],e["asset"])].append(a)
+    jobs=[]
+    for (row,ch,w,asset),anchors in sorted(grouped.items()):
+        anchors.sort(key=lambda a:(a["block"],a["index"]))
+        # All reviewed anchor events in this address/token are included; no
+        # silent truncation of a multi-credit lot.
+        if anchors[-1]["timestamp"]-anchors[0]["timestamp"]>259200:continue
+        spec={"row":row,"chain":ch,"wallet":w,"asset":asset,"anchors":anchors,"start":anchors[0]["timestamp"],"end":anchors[0]["timestamp"]+259200,"scope":"reviewed token-credit lot; not complete incident or destination ownership"}
+        spec["id"]=digest(encode([row,ch,w,asset,[(a["hash"],a["index"]) for a in anchors]]))
+        jobs.append(spec)
+    return jobs
+def parse_log(l,asset):
+    assert l["address"].lower()==asset and len(l["topics"])==3 and l["topics"][0].lower()==TRANSFER and not l.get("removed")
+    assert len(l["data"])==66
+    return {"hash":l["transactionHash"].lower(),"index":int(l["logIndex"],16),"block":int(l["blockNumber"],16),"block_hash":l["blockHash"].lower(),"src":"0x"+l["topics"][1][-40:].lower(),"dst":"0x"+l["topics"][2][-40:].lower(),"raw":str(int(l["data"],16))}
+def run(spec,db,out):
+    t0=time.perf_counter();s={**spec,"status":"incomplete","metric_eligible":False}
+    ch=spec["chain"];cid,spacing,width,urls,archives=CONFIG[ch];root=out/"raw"/ch
+    c=connect(db,True)
+    rpc=CachedRPC(urls,cid,root,timeout=7);archive=CachedRPC(archives,cid,root,timeout=8)
+    wallet,asset=spec["wallet"],spec["asset"];topic="0x"+wallet[2:].rjust(64,"0")
+    pages=[];seq=[];blocks={};receipts={}
+    def block(n):
+        if n not in blocks:
+            # Reuse exact canonical cached blocks, including other lots.
+            v=list(c.execute("SELECT DISTINCT b.payload FROM raw_call q JOIN raw_blob b ON b.sha=q.sha WHERE q.chain=? AND q.method='eth_getBlockByNumber' AND q.identity IN (SELECT identity FROM raw_call WHERE chain=? AND method='eth_getBlockByNumber')",(ch,ch))) if False else []
+            blocks[n]=rpc.block(n)
+        return blocks[n]
+    def bt(n):return int(block(n)["timestamp"],16)
+    def bound(t,lo,hi):
+        assert bt(lo)<t<=bt(hi)
+        while lo+1<hi:
+            m=(lo+hi)//2
+            if bt(m)<t:lo=m
+            else:hi=m
+        return hi
+    try:
+        start,end=spec["start"],spec["end"];first_anchor=spec["anchors"][0]["block"]
+        left=max(0,first_anchor-1000)
+        while bt(left)>=start:
+            left=max(0,left-10000)
+            if left==0:break
+        first=bound(start,left,first_anchor)
+        hi=first_anchor+int(259200/spacing*1.6)+1000
+        while bt(hi)<=end:hi+=int(259200/spacing)
+        last=bound(end+1,first_anchor,hi)-1
+        assert bt(first-1)<start<=bt(first) and bt(last)<=end<bt(last+1)
+        s.update(first_block=first,last_block=last)
+        # No unbounded recursive splitting: each failure can be retried with
+        # narrower pages in a later pass without discarding successful data.
+        def page(direction,a,b,depth=0):
+            topics=[TRANSFER,topic] if direction=="out" else [TRANSFER,None,topic]
+            try:
+                logs=rpc.call("eth_getLogs",[{"fromBlock":hex(a),"toBlock":hex(b),"address":asset,"topics":topics}])
+                assert isinstance(logs,list) and len(logs)<10000
+                pages.append({"direction":direction,"first":a,"last":b,"logs":logs})
+            except Exception as e:
+                if depth<2 and a<b:
+                    m=(a+b)//2;page(direction,a,m,depth+1);page(direction,m+1,b,depth+1)
+                else:raise RuntimeError("log page unavailable "+str(e))
+        for direction in ("in","out"):
+            for a in range(first,last+1,width):page(direction,a,min(last,a+width-1))
+        ev={}
+        for direction in ("in","out"):
+            cursor=first
+            for p in sorted((p for p in pages if p["direction"]==direction),key=lambda p:p["first"]):
+                assert p["first"]==cursor;cursor=p["last"]+1
+                for l in p["logs"]:
+                    e=parse_log(l,asset);assert p["first"]<=e["block"]<=p["last"] and e["src" if direction=="out" else "dst"]==wallet
+                    k=(e["hash"],e["index"]);assert k not in ev or ev[k]==e;ev[k]=e
+            assert cursor==last+1
+        seq=sorted(ev.values(),key=lambda e:(e["block"],e["index"]))
+        assert len(seq)<=160,"high-activity lot requires larger verification budget"
+        for h in {e["hash"] for e in seq}:
+            data,status,refs=evm_receipt(c,ch,h)
+            if status=="verified":r,ts=data
+            else:r=rpc.receipt(h);ts=bt(int(r["blockNumber"],16))
+            assert r["transactionHash"].lower()==h and int(r["status"],16)==1
+            b=block(int(r["blockNumber"],16));assert r["blockHash"].lower()==b["hash"].lower()
+            actual={}
+            for l in r["logs"]:
+                if l["address"].lower()!=asset or len(l.get("topics",[]))!=3 or l["topics"][0].lower()!=TRANSFER:continue
+                e=parse_log(l,asset)
+                if wallet in (e["src"],e["dst"]):actual[(h,e["index"])]=e
+            expected={k:e for k,e in ev.items() if k[0]==h}
+            assert actual==expected,"receipt log scope mismatch"
+            receipts[h]=r
+        anchors={(a["hash"],a["index"]):a for a in spec["anchors"]}
+        for k,a in anchors.items():
+            e=ev[k];assert all(e[v]==a[v] for v in ("hash","index","block","src","dst","raw"))
+        def balance(n):return int(archive.call("eth_call",[{"to":asset,"data":"0x70a08231"+wallet[2:].rjust(64,"0")},hex(n)]),16)
+        op,cl=balance(first-1),balance(last)
+        inc=sum(int(e["raw"]) for e in seq if e["dst"]==wallet and e["src"]!=wallet)
+        sent=sum(int(e["raw"]) for e in seq if e["src"]==wallet and e["dst"]!=wallet)
+        assert op+inc-sent==cl,"historical balance residual"
+        s.update(balance_reconciled=True,opening_raw=str(op),incoming_raw=str(inc),outgoing_raw=str(sent),closing_raw=str(cl))
+        entries=[];frontier=[]
+        for e in seq:
+            e["timestamp"]=bt(e["block"]);assert start<=e["timestamp"]<=end
+            if e["src"]==e["dst"] or int(e["raw"])==0:continue
+            delta=int(e["raw"])*(1 if e["dst"]==wallet else -1)
+            entries.append((e["block"],e["index"],delta,(e["hash"],e["index"]) in anchors))
+            if delta<0:frontier.append({"hash":e["hash"],"index":e["index"],"recipient":e["dst"],"raw":e["raw"],"timestamp":e["timestamp"],"status":"observed_exit_provenance_and_destination_open"})
+        total=sum(int(a["raw"]) for a in anchors.values())
+        m=first_exit_bounds(entries,op,total);assert int(m["closing_raw"])==cl
+        timed(m,bt,start,end-start)
+        s.update(status="reconciled",metric_eligible=True,metric=m,anchor_raw=str(total),frontier=frontier)
+    except Exception as e:s["error"]=type(e).__name__+": "+str(e)[:350]
+    finally:
+        c.close()
+        s.update(events=len(seq),pages=len(pages),seconds=round(time.perf_counter()-t0,3))
+        dump(out/"windows"/(spec["id"]+".json"),{"window":s,"pages":pages,"events":seq})
+    return s
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--db",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--limit",type=int,default=20);p.add_argument("--workers",type=int,default=3);a=p.parse_args()
+    a.out.mkdir(parents=True,exist_ok=True);start=time.perf_counter();c=connect(a.db)
+    baseline=[tuple(x) for x in c.execute("SELECT row,chain,hash,status,payload FROM tx ORDER BY row,chain,hash")]
+    jobs=plan(c)
+    c.executescript("""CREATE TABLE IF NOT EXISTS token_window(id TEXT PRIMARY KEY,row TEXT,chain TEXT,status TEXT,payload TEXT);
+    CREATE TABLE IF NOT EXISTS token_window_event(window_id TEXT NOT NULL REFERENCES token_window(id),hash TEXT NOT NULL,log_index INTEGER NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(window_id,hash,log_index));""")
+    completed={x[0] for x in c.execute("SELECT id FROM token_window WHERE status='reconciled'")};c.close()
+    # Round-robin incidents before additional lots, so large cases cannot
+    # consume the entire budget.
+    byrow=defaultdict(list)
+    for j in jobs:
+        if j["id"] not in completed:byrow[j["row"]].append(j)
+    pending=[]
+    while any(byrow.values()):
+        for row in sorted(byrow):
+            if byrow[row]:pending.append(byrow[row].pop(0))
+    selected=pending[:a.limit];dump(a.out/"window-plan.json",{"all":jobs,"selected":selected})
+    print("WINDOW_PLAN "+encode({"eligible":len(jobs),"selected":len(selected),"incidents":len({j["row"] for j in selected})}),flush=True)
+    with ThreadPoolExecutor(max_workers=a.workers) as pool:
+        results=list(pool.map(lambda s:run(s,a.db,a.out),selected))
+    c=connect(a.db)
+    for r in results:
+        i=r["id"];v=json.loads((a.out/"windows"/(i+".json")).read_text())
+        c.execute("DELETE FROM token_window_event WHERE window_id=?",(i,))
+        c.execute("INSERT OR REPLACE INTO token_window VALUES(?,?,?,?,?)",(i,r["row"],r["chain"],r["status"],encode(r)))
+        for e in v["events"]:c.execute("INSERT INTO token_window_event VALUES(?,?,?,?)",(i,e["hash"],e["index"],encode(e)))
+    # Import all successful raw calls, including incomplete windows.
+    for f in sorted((a.out/"raw").glob("*/*/*.json")):
+        obj=json.loads(f.read_text());ch=f.relative_to(a.out/"raw").parts[0];method=obj["method"]
+        payload=encode(obj);sha=digest(payload);ident=identity(method,obj["result"],obj.get("params",[]))
+        c.execute("INSERT OR IGNORE INTO raw_blob VALUES(?,?)",(sha,payload))
+        c.execute("INSERT OR IGNORE INTO raw_call VALUES(?,?,?,?,?)",(ch,method,ident,sha,"window-engine/"+sha))
+    assert baseline==[tuple(x) for x in c.execute("SELECT row,chain,hash,status,payload FROM tx ORDER BY row,chain,hash")]
+    c.commit();assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok";assert not list(c.execute("PRAGMA foreign_key_check"))
+    good=[r for r in results if r["status"]=="reconciled"]
+    info={"eligible_lots":len(jobs),"attempted":len(results),"statuses":dict(Counter(r["status"] for r in results)),"new_reconciled_windows":len(good),"new_metric_lots":sum(r["metric_eligible"] for r in good),"new_window_incidents":len({r["row"] for r in good}),"events_reconciled":sum(r["events"] for r in good),"observed_exit_events":sum(len(r["frontier"]) for r in good),"new_economic_promotions":0,"seconds":round(time.perf_counter()-start,3)}
+    dump(a.out/"window-summary.json",info);dump(a.out/"window-results.json",results)
+    print("WINDOW_SUMMARY "+encode(info));print("WINDOW_CASES "+encode([{k:r.get(k) for k in ("row","asset","status","events","error","anchor_raw","metric","seconds")} for r in results]));c.close()
+if __name__=="__main__":main()
