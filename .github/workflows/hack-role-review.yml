@@ -1,0 +1,34 @@
+name: Historical role review
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - 'collectors/hack_role_review.py'
+      - '.github/workflows/hack-role-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-attribution-consolidated
+          run-id: 48250628071
+          github-token: ${{ github.token }}
+          path: input/prior
+      - run: python -m collectors.hack_role_review
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-role-review
+          path: output/role-review/
+          if-no-files-found: warn
