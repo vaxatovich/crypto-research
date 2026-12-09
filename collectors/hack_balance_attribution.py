@@ -103,8 +103,10 @@ def audit(w,rec,prior,review,src,branch_anchors):
         if not known:
             result["reason"]="reconciled_but_no_exact_documented_credit";return result
         # Minimum proven contribution, without assuming FIFO or wallet ownership.
-        # Unknown opening balance and unrelated credits are consumed first when
-        # computing the lower bound; stop if the running balance is inconsistent.
+        # Compute each event's lower bound using the maximum possible unknown
+        # balance before it. For the next event, the minimum remaining known
+        # balance assumes this outgoing could have consumed known funds first.
+        # Do not sum overlapping marginal lower bounds as a distinct route total.
         total=opening;minimum=0;staged=[]
         for e in seq:
             h,idx,_,f,t,q=e
@@ -115,9 +117,9 @@ def audit(w,rec,prior,review,src,branch_anchors):
             elif f==wallet:
                 if q>total:raise ValueError("negative running balance")
                 guaranteed=max(0,q-(total-minimum))
-                minimum-=guaranteed;total-=q
+                minimum=max(0,minimum-q);total-=q
                 if guaranteed>0:
-                    staged.append({"transaction_id":h,"log_index":idx,"scope":"documented_token_branch","proof":"positive_lower_bound_from_reconciled_window","prior_receipt_record":(row,"ethereum",h) in prior,"role":"post_event_transfer","fully_attributable_event":guaranteed==q})
+                    staged.append({"transaction_id":h,"log_index":idx,"scope":"documented_token_branch","proof":"positive_lower_bound_from_reconciled_window","token":token,"sender":f,"recipient":t,"amount_raw":str(q),"block":e[2],"guaranteed_raw":str(guaranteed),"prior_receipt_record":(row,"ethereum",h) in prior,"role":"post_event_transfer","fully_attributable_event":guaranteed==q})
         if total!=closing:raise ValueError("running balance mismatch")
         result["matched_events"]=staged
         result["status"]="reconciled_with_provenance_bound"
