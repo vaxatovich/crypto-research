@@ -121,6 +121,65 @@ def check_window(rec,w,prior,anchor,rpc):
         x.update(metric_status="not_eligible",reason=type(exc).__name__+": "+str(exc)[:200])
         return x
 
+
+# Explicitly sourced exploit-proceeds credits, not automatically victim debits.
+# The role is corroborated by incident reports; the exact amount and event
+# identity must also match a freshly fetched successful canonical receipt.
+REVIEWED_CREDITS = {
+    "popsicle_usdc": ("0xcd7dae143a4c0223349c16237ce4cd7696b1638d116a72755231ede872ab70fc", "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-08/Popsicle_exp.sol", "exploit_proceeds"),
+    "popsicle_usdt": ("0xcd7dae143a4c0223349c16237ce4cd7696b1638d116a72755231ede872ab70fc", "https://blocksec.com/blog/the-analysis-of-the-popsicle-finance-security-incident", "exploit_proceeds"),
+    "xtoken_snx": ("0x7cc7d935d895980cdd905b2a134597fb91004b5d551d6db0fb265e3d9840da22", "https://medium.com/xtoken/initial-report-on-xbnta-xsnxa-exploit-d6e784387f8e", "exploit_proceeds"),
+    "xtoken_bnt": ("0x7cc7d935d895980cdd905b2a134597fb91004b5d551d6db0fb265e3d9840da22", "https://www.theblock.co/news/regulation/2021-05-12-defi-protocol-xtoken-exploit-attack-104667", "exploit_proceeds"),
+    "ftx_usdt": ("0x885235d062281fe6505a964d9824173dd218f485f735e8d5c5f92e865b251a50", "https://www.elliptic.co/insights/477-million-in-unauthorized-transfers-from-ftx/", "initial_credit"),
+}
+def reviewed_credit_window(x, rec, w, rpc):
+    """Calculate only a zero-opening, independently sourced, isolated lot.
+    A later inflow ends isolation; it cannot be included in the denominator.
+    Preserve old balance checks and do not promote an incident-wide metric.
+    """
+    name=rec["branch"]
+    h,source,role=REVIEWED_CREDITS[name]
+    x.update(review_source=source,reviewed_credit_hash=h,reviewed_credit_role=role)
+    if x["balance_status"]!="saved_window_reconciled": return x
+    try:
+        seq,stamps=events(w)
+        wallet=w["address"].lower()
+        ins=[e for e in seq if e[4]==wallet and e[3]!=wallet and e[5]>0]
+        outs=[e for e in seq if e[3]==wallet and e[4]!=wallet and e[5]>0]
+        if not ins or ins[0][0]!=h or exact(x["opening_raw"])!=0:raise ValueError("first credit or opening balance mismatch")
+        credit=ins[0];q=credit[5];order=lambda e:(e[2],e[1])
+        receipt=rpc.receipt(h)
+        block=rpc.block(credit[2])
+        if receipt["transactionHash"].lower()!=h or exact(receipt["status"])!=1 or exact(receipt["blockNumber"])!=credit[2] or receipt["blockHash"].lower()!=block["hash"].lower():raise ValueError("canonical receipt mismatch")
+        matches=[log(v,w["token"].lower()) for v in receipt["logs"] if v.get("address","").lower()==w["token"].lower() and len(v.get("topics",[]))==3 and v["topics"][0].lower()==TOPIC]
+        if matches.count(credit)!=1:raise ValueError("exact credit event missing")
+        if [e for e in matches if e[4]==wallet and e[3]!=wallet and e[5]>0]!=[credit]:raise ValueError("additional receipt credits")
+        if any(order(e)<order(credit) for e in outs):raise ValueError("outflow before credit")
+        isolated=[e for e in outs if len(ins)==1 or order(e)<order(ins[1])]
+        if sum(e[5] for e in isolated)!=q:raise ValueError("full isolated lot exit not proven")
+        start=exact(block["timestamp"])
+        end=exact(w["ends_utc"])
+        if end<start or end-start>259200:raise ValueError("invalid observation horizon")
+        def bt(n):
+            t=exact(rpc.block(n)["timestamp"])
+            if n in stamps and stamps[n]!=t:raise ValueError("saved timestamp mismatch")
+            if not start<=t<=end:raise ValueError("event timestamp outside window")
+            return t
+        cum=0;crossings={};thresholds={"first":1,**{"t"+str(p):(q*p+99)//100 for p in (70,80,90,100)}}
+        for e in isolated:
+            cum+=e[5]
+            for label,threshold in thresholds.items():
+                if cum>=threshold and label not in crossings:crossings[label]=e
+        if set(crossings)!=set(thresholds):raise ValueError("missing threshold")
+        fields={}
+        for label,e in crossings.items():
+            t=bt(e[2])-start
+            fields.update({label+"_earliest_seconds":t,label+"_latest_seconds":t,label+"_status":"same_block" if e[2]==credit[2] else "block_timestamp_exact"})
+        x.update(fields,metric_status="branch_only",reason="",scope="isolated_exploit_proceeds_lot_not_incident",anchor_raw=str(q),anchor_hash=h,anchor_credit_count=1,anchor_hashes=h,anchor_block=credit[2],anchor_timestamp=start,anchor_time_evidence="canonical_rpc_block",observed_seconds=end-start,distinct_exit_lower_raw=str(q),distinct_exit_upper_raw=str(q),reviewed_credit_log_index=credit[1],reviewed_credit_sender=credit[3],reviewed_credit_receiver=credit[4],isolated_outgoing_events=len(isolated),later_credits_excluded=len(ins)-1)
+    except Exception as exc:
+        x.update(metric_status="not_eligible",reason=type(exc).__name__+": "+str(exc)[:200])
+    return x
+
 def main():
     out=Path("output/branch-metric-audit");out.mkdir(parents=True,exist_ok=True)
     d=read("input/prior/result.json")
@@ -147,7 +206,10 @@ def main():
         v=cache[file]
         ws=v if isinstance(v,list) else v.get("windows",[v.get("window")])
         w=next(w for w in ws if w and w["name"]==name)
-        results.append(check_window(rec,w,prior,anchors.get(name),rpc))
+        x=check_window(rec,w,prior,anchors.get(name),rpc)
+        if name in REVIEWED_CREDITS:
+            x=reviewed_credit_window(x,rec,w,rpc)
+        results.append(x)
     # Separate audit of group arithmetic, not a fresh completeness claim.
     rr=read_csv(BASE/"ronin-eth-group-72h.csv")[0]
     group_ok=exact(rr["opening_wei"])+exact(rr["theft_eth_wei"])+exact(rr["swap_proceeds_wei"])-exact(rr["external_outgoing_wei"])-exact(rr["fees_wei"])==exact(rr["closing_wei"])
