@@ -59,10 +59,13 @@ def run(spec,db,out):
     rpc=CachedRPC(urls,cid,root,timeout=7);archive=CachedRPC(archives,cid,root,timeout=8)
     wallet,asset=spec["wallet"],spec["asset"];topic="0x"+wallet[2:].rjust(64,"0")
     pages=[];seq=[];blocks={};receipts={}
+    for v in c.execute("SELECT DISTINCT b.payload FROM raw_call q JOIN raw_blob b ON b.sha=q.sha WHERE q.chain=? AND q.method='eth_getBlockByNumber'",(ch,)):
+        b=json.loads(v["payload"])["result"];n=int(b["number"],16)
+        if n in blocks and blocks[n]["hash"]!=b["hash"]:raise ValueError("conflicting block cache")
+        blocks[n]=b
     def block(n):
         if n not in blocks:
             # Reuse exact canonical cached blocks, including other lots.
-            v=list(c.execute("SELECT DISTINCT b.payload FROM raw_call q JOIN raw_blob b ON b.sha=q.sha WHERE q.chain=? AND q.method='eth_getBlockByNumber' AND q.identity IN (SELECT identity FROM raw_call WHERE chain=? AND method='eth_getBlockByNumber')",(ch,ch))) if False else []
             blocks[n]=rpc.block(n)
         return blocks[n]
     def bt(n):return int(block(n)["timestamp"],16)
