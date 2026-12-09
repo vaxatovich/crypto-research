@@ -1,0 +1,152 @@
+name: Historical Infini and Indexed evidence reconciliation
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - '.github/workflows/hack-infini-indexed-qc.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-role-review
+          run-id: 48251379649
+          github-token: ${{ github.token }}
+          path: input/prior
+      - name: Reconcile documented historical asset components
+        run: |
+          python - <<'PY'
+          import json,csv
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from concurrent.futures import ThreadPoolExecutor
+          from collectors.hack_seed_inventory import R,COHORT,read_csv
+          from collectors.hack_balance_attribution import log,addr,covers,TOPIC
+          from onchain.rpc import CachedRPC
+          out=Path('output/infini-indexed-qc');out.mkdir(parents=True,exist_ok=True)
+          read=lambda p:json.loads(Path(p).read_text())
+          prior=read('input/prior/result.json')
+          cohort={r['snapshot_row']:r for r in read_csv(COHORT)}
+          rows={(str(t['row']),t['chain'],t['transaction_id'].lower() if t['transaction_id'].startswith('0x') else t['transaction_id']):t for t in prior['transactions']}
+          assert len(rows)==437 and len(cohort)==145
+          base=R/'final-audit'
+          d=read(base/'final-evidence/infini-token-windows.json')
+          # All quantities are exact integers. Archived page scope and balance
+          # reconciliation are checked before fresh receipt comparisons.
+          def window(w):
+              a,b=w['first_block'],w['last_block']; wallet=w['address'].lower();token=w['token'].lower()
+              ev={};ranges=defaultdict(list)
+              for p in w['pages']:
+                  ts=p['topics'];assert ts[0]==TOPIC
+                  side='out' if len(ts)>1 and ts[1] and addr(ts[1])==wallet else 'in' if len(ts)>2 and ts[2] and addr(ts[2])==wallet else None
+                  assert side
+                  ranges[side].append((p['first'],p['last']))
+                  for v in p['logs']:
+                      e=log(v,token);k=e[:2]
+                      assert p['first']<=e[2]<=p['last'] and e[3 if side=='out' else 4]==wallet
+                      assert k not in ev or ev[k]==e
+                      ev[k]=e
+              assert all(covers(ranges[s],a,b) for s in ('in','out'))
+              seq=sorted(ev.values(),key=lambda e:(e[2],e[1]))
+              opening=int(w['balances'][str(a-1)]);closing=int(w['balances'][str(b)])
+              n=opening
+              for e in seq:
+                  if e[3]!=e[4]:n+=e[5] if e[4]==wallet else -e[5]
+                  assert n>=0
+              assert n==closing
+              return seq,opening,closing,wallet,token
+          us,uo,uc,wallet,ut=window(d['windows'][0]);ds,do,dc,w2,dt=window(d['windows'][1])
+          assert wallet==w2 and uo==do==dc==0
+          source={r['transactionHash'].lower() for r in d['source_receipts']}
+          psm=d['first_receipt']['transactionHash'].lower()
+          events=defaultdict(list)
+          for token,seq in ((ut,us),(dt,ds)):
+              for e in seq:
+                  if e[5]>0:events[e[0]].append((token,e))
+          indexed=read(R/'synthesis-dec07/indexed-2021-72h.json')
+          indexed_success={t['hash']:t for t in indexed['post_outflow_transactions'] if t['status']==1 and t['value_wei']==0}
+          endpoints=['https://gateway.tenderly.co/public/mainnet','https://ethereum-rpc.publicnode.com','https://eth.drpc.org']
+          def verify(h):
+              try:
+                  rpc=CachedRPC(endpoints,1,out/'raw',timeout=8)
+                  r=rpc.receipt(h)
+                  assert r['transactionHash'].lower()==h and int(r['status'],16)==1
+                  b=rpc.block(int(r['blockNumber'],16));assert b['hash'].lower()==r['blockHash'].lower()
+                  lm={(x['address'].lower(),int(x['logIndex'],16)):x for x in r['logs'] if len(x.get('topics',[]))==3 and x['topics'][0].lower()==TOPIC and not x.get('removed')}
+                  for token,e in events.get(h,[]):
+                      assert log(lm[(token,e[1])],token)==e
+                  if h in indexed_success:assert int(r['blockNumber'],16)==indexed_success[h]['block'] and len(r['logs'])==indexed_success[h]['log_count']
+                  return {'status':'verified','block':int(r['blockNumber'],16),'timestamp':int(b['timestamp'],16),'events':len(events.get(h,[]))}
+              except Exception as exc:return {'status':'unresolved','error':str(exc)[:200]}
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              hashes=sorted(set(events)|set(indexed_success));checks=dict(zip(hashes,pool.map(verify,hashes)))
+          # Unknown credits are never tagged. Marginal minimum remaining
+          # provenance is recomputed for every event, not summed across stages.
+          total=uo;minimum=0;bound=0
+          for h,i,b,f,t,q in us:
+              if f==t or not q:continue
+              if t==wallet:
+                  total+=q
+                  if h in source and checks[h]['status']=='verified':minimum+=q
+              else:
+                  if h==psm and checks[h]['status']=='verified':bound=max(0,q-(total-minimum))
+                  minimum=max(0,minimum-q);total-=q
+          psm_out=sum(e[5] for e in us if e[0]==psm and e[3]==wallet)
+          dai_in=sum(e[5] for e in ds if e[0]==psm and e[4]==wallet)
+          assert psm_out*10**12==dai_in
+          assert total==uc
+          total=do;minimum=0;attributed=defaultdict(list)
+          for e in ds:
+              h,i,b,f,t,q=e
+              if not q or f==t:continue
+              if t==wallet:
+                  total+=q
+                  if h==psm:minimum+=bound*10**12
+              else:
+                  guarantee=max(0,q-(total-minimum))
+                  minimum=max(0,minimum-q);total-=q
+                  if guarantee and checks[h]['status']=='verified':
+                      attributed[h].append({'log_index':i,'amount_raw':str(q),'minimum_attributed_raw':str(guarantee)})
+          assert total==dc
+          changes=Counter();held=[]
+          def apply(row,h,role,detail,movement=True):
+              k=(row,'ethereum',h)
+              if checks[h]['status']!='verified':return
+              if any(x[1:]==k[1:] and x[0]!=row for x in rows):held.append({'row':row,'reason':'cross_incident_hash_overlap'});return
+              if k not in rows:
+                  r=cohort[row];rows[k]={'row':row,'year':int(r['year']),'name':r['name'],'chain':'ethereum','transaction_id':h,'status':'role_unresolved','reviewed_roles':[],'receipt':checks[h]};changes['new_receipt_records']+=1
+              t=rows[k];t.setdefault('additional_review',[]).append({'role':role,'detail':detail})
+              if t['status']!='role_unresolved':return
+              t['status']='reviewed_movement' if movement else 'reviewed_separate_role'
+              t['reviewed_roles']=[role];changes['new_movement_roles' if movement else 'separate_roles']+=1
+          for h in source:apply('1365',h,'initial_debit',{'source':'final-evidence/infini-token-windows.json','scope':'reviewed USDC receipt'})
+          if bound:apply('1365',psm,'post_theft_psm',{'source':'final-evidence/infini-token-windows.json','minimum_usdc_raw':str(bound),'scope':'PSM conversion component, not incident-wide first'})
+          for h,ev in attributed.items():apply('1365',h,'post_event_transfer',{'source':'final-evidence/infini-token-windows.json','events':ev,'scope':'DAI branch; not a separate estimate of stolen USD'})
+          for h,t in indexed_success.items():apply('588',h,'no_observed_transfer_in_reconciled_assets',{'source':'synthesis-dec07/indexed-2021-72h.json','scope':'zero external ETH value and no outgoing logs for the ten tracked tokens; gas accounted separately; other internal activity unclassified'},False)
+          states=Counter(t['status'] for t in rows.values());movement={'reviewed_movement','branch_movement_bound_verified'}
+          summary={'cohort':len(cohort),'transactions':len(rows),'statuses':dict(states),'changes':dict(changes),'movement_records':sum(states[x] for x in movement),'movement_incidents':len({t['row'] for t in rows.values() if t['status'] in movement}),'receipt_checks':dict(Counter(c['status'] for c in checks.values())),'infini_dai_confirmed_transactions':len(attributed),'infini_dai_confirmed_events':sum(map(len,attributed.values())),'indexed_successful_zero_value_checked':sum(checks[h]['status']=='verified' for h in indexed_success),'missing_identifiers':len(prior['remaining_rows']),'collisions_held':len(held),'complete_routes':0}
+          missing=[{'row':r,'name':cohort[r]['name'],'year':cohort[r]['year']} for r in prior['remaining_rows']]
+          report={'summary':summary,'transactions':list(rows.values()),'checks':checks,'remaining_rows':prior['remaining_rows'],'missing_cases':missing,'held':held,'note':'Only exact historical event and reviewed branch provenance. Not incident-wide timing, full route, or total loss.'}
+          (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          with (out/'transactions.csv').open('w',encoding='utf-8-sig',newline='') as f:
+              fields=['row','year','name','chain','transaction_id','status','reviewed_roles'];w=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');w.writeheader()
+              for t in rows.values():w.writerow({**t,'name':cohort[t['row']]['name'],'reviewed_roles':'|'.join(t.get('reviewed_roles',[]))})
+          print(json.dumps(summary,indent=2));print('MISSING '+json.dumps(missing,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-infini-indexed-qc
+          path: output/infini-indexed-qc/
+          if-no-files-found: warn
