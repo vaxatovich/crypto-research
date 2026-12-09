@@ -13,6 +13,12 @@ def report(c):
     historical=json.loads(c.execute("SELECT payload FROM source_document WHERE id='canonical'").fetchone()[0])
     reg=list(c.execute("SELECT * FROM metric_regression WHERE status='matched'"))
     roots=[json.loads(r["payload"]) for r in c.execute("SELECT * FROM token_window WHERE status='reconciled'")]
+    # Include independently reconciled invariant-share positions, not the
+    # failed token-denominated representation of the same position.
+    if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='share_window'").fetchone():
+        shares=[json.loads(r["payload"]) for r in c.execute("SELECT * FROM share_window WHERE status='reconciled'")]
+        assert not {x["id"] for x in roots}&{x["id"] for x in shares}
+        roots+=shares
     downstream=[json.loads(r["payload"]) for r in c.execute("SELECT * FROM downstream_window WHERE status='reconciled'")]
     metric_rows={r["row"] for r in reg}|{r["row"] for r in roots if r.get("metric_eligible") and not any(e.get("kind")=="unwrap_weth" for e in r.get("frontier",[]))}
     window_rows={r["row"] for r in reg}|{r["row"] for r in roots}
