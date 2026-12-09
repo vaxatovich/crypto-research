@@ -6,3 +6,6 @@ year,row,seconds,time_basis,destination,source
 2025,343,,documented_after_withdrawal_time_unverified,Миксер,https://garden.finance/blog/garden-incident-report-october-30-2025
 2021,1224,,documented_after_withdrawal_time_unverified,DEX,../synthesis-dec07/large-hacks-2021-swaps.md
 2022,1170,,documented_after_withdrawal_time_unverified,DEX,https://www.elliptic.co/insights/477-million-in-unauthorized-transfers-from-ftx/
+2022,823,207,documented_from_unauthorized_issuance,Кредитный протокол,https://www.coinbase.com/en-sg/blog/bsc-token-hub-compromise-investigation-and-analysis-8
+2022,823,372,documented_from_unauthorized_issuance,Мост,https://www.coinbase.com/en-sg/blog/bsc-token-hub-compromise-investigation-and-analysis-8
+2022,823,1849,documented_from_unauthorized_issuance,DEX,https://www.coinbase.com/en-sg/blog/bsc-token-hub-compromise-investigation-and-analysis-8
