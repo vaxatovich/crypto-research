@@ -1,0 +1,73 @@
+name: Residual source evidence v3
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - '.github/workflows/hack-residual-source-v3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-coverage-ledger
+          run-id: 48236887012
+          github-token: ${{ github.token }}
+          path: input/coverage
+      - name: Verify source candidates and flag cross-incident collisions
+        run: |
+          python - <<'PY'
+          import json
+          from collections import defaultdict,Counter
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          from collectors.hack_incremental_qc import retry
+          from collectors.hack_seed_inventory import read_csv,COHORT
+          prior=json.loads(Path('input/coverage/coverage.json').read_text())
+          data=json.loads(Path('research/02-hack-flows/batch-input/residual-source-leads-dec09-v3.json').read_text())
+          rows={r['row']:r for r in prior['incidents']}
+          dates={r['snapshot_row']:r['date_utc'] for r in read_csv(COHORT)}
+          known=defaultdict(set)
+          for r in rows.values():
+              for t in r['validated_tx_records']:
+                  known[(t['chain'],(t.get('transaction_id') or t.get('hash')).lower())].add(r['row'])
+          missing={k for k,r in rows.items() if not r['candidate_identifiers']}
+          entries=data['entries']
+          assert len(entries)==len({r['row'] for r in entries})
+          for r in entries:
+              assert r['row'] in missing and rows[r['row']]['name']==r['name'],r['row']
+              r['validation']=[]
+          jobs=[(r,t) for r in entries for t in r.get('transactions',[])]
+          def work(job):
+              r,t=job
+              v=retry({**t,'source':r['source']},dates[r['row']])
+              v['existing_incident_rows']=sorted(known[(t['chain'],t['transaction_id'].lower())]-{r['row']})
+              v['economic_role']='source_reported_only'
+              return r,v
+          with ThreadPoolExecutor(max_workers=3) as p:
+              for r,v in p.map(work,jobs):r['validation'].append(v)
+          allv=[v for r in entries for v in r['validation']]
+          good={'confirmed_successful_receipt','confirmed_transaction'}
+          unique=[v for v in allv if v['verification'] in good and not v['existing_incident_rows']]
+          unique_rows=sum(any(v['verification'] in good and not v['existing_incident_rows'] for v in r['validation']) for r in entries)
+          result={'new_source_rows':len(entries),'address_only_rows':sum(not r.get('transactions') for r in entries),'candidate_transactions':len(allv),'new_noncolliding_confirmed_transactions':len(unique),'new_noncolliding_confirmed_rows':unique_rows,'cross_incident_collision_candidates':sum(bool(v['existing_incident_rows']) for v in allv),'status':dict(Counter(v['verification'] for v in allv)),'remaining_without_source_identifiers':len(missing-{r['row'] for r in entries})}
+          out=Path('output/source-v3');out.mkdir(parents=True,exist_ok=True)
+          (out/'result.json').write_text(json.dumps({'summary':result,'entries':entries,'scope_conflicts':data['scope_conflicts']},ensure_ascii=False,indent=2))
+          print(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-residual-source-v3
+          path: output/source-v3/
+          if-no-files-found: warn
