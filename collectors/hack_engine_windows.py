@@ -17,7 +17,7 @@ CONFIG={
  "base":(8453,2,10000,["https://mainnet.base.org","https://base-rpc.publicnode.com","https://base.drpc.org"],["https://gateway.tenderly.co/public/base","https://base-rpc.publicnode.com","https://base.drpc.org"])}
 # Explicit selected component cases; the event still must match the
 # reviewed ledger, canonical receipt and simple transfer constraints.
-PILOT={"100","1059","1240","414","416","540","590","370","516","580","1243","337","188","902"}
+PILOT={"100","1059","1240","414","416","540","590","370","516","580","1243","337","188","902","1365","1201"}
 ZERO="0x"+"0"*40
 def plan(c):
     grouped=defaultdict(list)
@@ -40,6 +40,17 @@ def plan(c):
             events=[e for e in events if e["log_index"] in {32,33,34}]
             assert {(e["asset"],e["raw"]) for e in events}=={("0x6b175474e89094c44da98b954eedeac495271d0f","10895735615225072570402951"),("0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48","61350986336417"),("0xdac17f958d2ee523a2206206994597c13d831ec7","29461553771845")}
             assert all(e["src"]=="0x0248f752802b2cfb4373cc0c3bc3964429385c26" and e["dst"]=="0xe74b28c2eae8679e3ccc3a94d5d0de83ccb84705" for e in events)
+        elif row=="1365":
+            reviewed={"0xacf84c5944f662a4fcf783806993d713a150994932008e72e4e47a58d6665f7f":(15,"11455666712564"),"0xecb31ff694c0e6c5e5b225c261854c0749ecf5d53c698fcda61f2d8e3db8f9fc":(58,"38060996264534")}
+            assert h in reviewed
+            i,q=reviewed[h];events=[e for e in events if e["log_index"]==i]
+            assert len(events)==1 and (events[0]["asset"],events[0]["src"],events[0]["dst"],events[0]["raw"])==("0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48","0x9a79f4105a4e1a050ba0b42f25351d394fa7e1dc","0x3ac96134fb0e42a52d33045aee50b89790f05ed0",q)
+            evidence=evidence+[{"role":"initial_debit","source":"https://www.certik.com/blog/0xinfini-incident-analysis","scope":"two beneficiary credits, no repeated internal transfers"}]
+        elif row=="1201":
+            assert h=="0xb676d789bb8b66a08105c844a49c2bcffb400e5c1cfabd4bc30cca4bff3c9801"
+            events=[e for e in events if e["log_index"]==28]
+            assert len(events)==1 and (events[0]["asset"],events[0]["src"],events[0]["dst"],events[0]["raw"])==("0x0100546f2cd4c9d97f798ffc9755e47865ff7ee6","0xc4c319e2d4d66cca4464c0c2b32c9bd23ebe784e","0x30fb95794a2051abe30a67892b3a1fa73947aee5","4821550464760440887778")
+            evidence=evidence+[{"role":"initial_debit","source":"https://alchemixfi.medium.com/curve-exploit-post-mortem-7142e78bc339","scope":"alETH extracted, exclude returned 40000 WETH flash loan and LP issuance"}]
         elif row=="188":
             assert h=="0x8bf64bd802d039d03c63bf3614afc042f345e158ea0814c74be4b5b14436afb9"
             events=[e for e in events if e["log_index"] in {18,23}]
