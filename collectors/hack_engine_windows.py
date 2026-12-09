@@ -48,16 +48,32 @@ def plan(c):
         spec["id"]=digest(encode([row,ch,w,asset,[(a["hash"],a["index"]) for a in anchors]]))
         jobs.append(spec)
     return jobs
-def parse_log(l,asset):
-    assert l["address"].lower()==asset and len(l["topics"])==3 and l["topics"][0].lower()==TRANSFER and not l.get("removed")
+WETH="0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+DEPOSIT="0xe1fffcc4923d04b559f4d29a8bfc6cda04eb5b0d3c460751c2402c5c5cc9109c"
+WITHDRAWAL="0x7fcf532c15f0a6db0bd6d0e038bea71d30d808c7d98cb3bf7268a95bf5081b65"
+def parse_log(l,asset,wrapped=False):
+    assert l["address"].lower()==asset and not l.get("removed")
     assert len(l["data"])==66
-    return {"hash":l["transactionHash"].lower(),"index":int(l["logIndex"],16),"block":int(l["blockNumber"],16),"block_hash":l["blockHash"].lower(),"src":"0x"+l["topics"][1][-40:].lower(),"dst":"0x"+l["topics"][2][-40:].lower(),"raw":str(int(l["data"],16))}
+    sig=l["topics"][0].lower()
+    kind="token_transfer"
+    if sig==TRANSFER and len(l["topics"])==3:
+        src,dst=["0x"+v[-40:].lower() for v in l["topics"][1:]]
+    elif wrapped and len(l["topics"])==2 and sig in (DEPOSIT,WITHDRAWAL):
+        # Canonical WETH9 uses separate events instead of mint/burn
+        # Transfer logs for conversion. ZERO is an accounting sentinel,
+        # never interpreted as actual destination or destruction.
+        addr="0x"+l["topics"][1][-40:].lower()
+        src,dst,kind=(ZERO,addr,"wrap_eth") if sig==DEPOSIT else (addr,ZERO,"unwrap_weth")
+    else:raise ValueError("unexpected event shape")
+    return {"hash":l["transactionHash"].lower(),"index":int(l["logIndex"],16),"block":int(l["blockNumber"],16),"block_hash":l["blockHash"].lower(),"src":src,"dst":dst,"raw":str(int(l["data"],16)),"kind":kind}
 def run(spec,db,out):
     t0=time.perf_counter();s={**spec,"status":"incomplete","metric_eligible":False}
     ch=spec["chain"];cid,spacing,width,urls,archives=CONFIG[ch];root=out/"raw"/ch
     c=connect(db,True)
     rpc=CachedRPC(urls,cid,root,timeout=7);archive=CachedRPC(archives,cid,root,timeout=8)
     wallet,asset=spec["wallet"],spec["asset"];topic="0x"+wallet[2:].rjust(64,"0")
+    wrapped=ch=="ethereum" and asset==WETH
+    directions=["in","out"]+(["wrap","unwrap"] if wrapped else [])
     pages=[];seq=[];blocks={};receipts={}
     for v in c.execute("SELECT DISTINCT b.payload FROM raw_call q JOIN raw_blob b ON b.sha=q.sha WHERE q.chain=? AND q.method='eth_getBlockByNumber'",(ch,)):
         b=json.loads(v["payload"])["result"];n=int(b["number"],16)
@@ -91,7 +107,7 @@ def run(spec,db,out):
         # No unbounded recursive splitting: each failure can be retried with
         # narrower pages in a later pass without discarding successful data.
         def page(direction,a,b,depth=0):
-            topics=[TRANSFER,topic] if direction=="out" else [TRANSFER,None,topic]
+            topics={"out":[TRANSFER,topic],"in":[TRANSFER,None,topic],"wrap":[DEPOSIT,topic],"unwrap":[WITHDRAWAL,topic]}[direction]
             try:
                 logs=rpc.call("eth_getLogs",[{"fromBlock":hex(a),"toBlock":hex(b),"address":asset,"topics":topics}])
                 assert isinstance(logs,list) and len(logs)<10000
@@ -100,19 +116,20 @@ def run(spec,db,out):
                 if depth<2 and a<b:
                     m=(a+b)//2;page(direction,a,m,depth+1);page(direction,m+1,b,depth+1)
                 else:raise RuntimeError("log page unavailable "+str(e))
-        for direction in ("in","out"):
+        for direction in directions:
             for a in range(first,last+1,width):page(direction,a,min(last,a+width-1))
         ev={}
-        for direction in ("in","out"):
+        for direction in directions:
             cursor=first
             for p in sorted((p for p in pages if p["direction"]==direction),key=lambda p:p["first"]):
                 assert p["first"]==cursor;cursor=p["last"]+1
                 for l in p["logs"]:
-                    e=parse_log(l,asset);assert p["first"]<=e["block"]<=p["last"] and e["src" if direction=="out" else "dst"]==wallet
+                    e=parse_log(l,asset,wrapped);assert p["first"]<=e["block"]<=p["last"] and e["src" if direction in ("out","unwrap") else "dst"]==wallet
+                    assert e["kind"]=={"in":"token_transfer","out":"token_transfer","wrap":"wrap_eth","unwrap":"unwrap_weth"}[direction]
                     k=(e["hash"],e["index"]);assert k not in ev or ev[k]==e;ev[k]=e
             assert cursor==last+1
         seq=sorted(ev.values(),key=lambda e:(e["block"],e["index"]))
-        assert len(seq)<=160,"high-activity lot requires larger verification budget"
+        assert len(seq)<=int(spec.get("event_budget",160)),"high-activity lot requires larger verification budget"
         for h in {e["hash"] for e in seq}:
             data,status,refs=evm_receipt(c,ch,h)
             if status=="verified":r,ts=data
@@ -121,8 +138,10 @@ def run(spec,db,out):
             b=block(int(r["blockNumber"],16));assert r["blockHash"].lower()==b["hash"].lower()
             actual={}
             for l in r["logs"]:
-                if l["address"].lower()!=asset or len(l.get("topics",[]))!=3 or l["topics"][0].lower()!=TRANSFER:continue
-                e=parse_log(l,asset)
+                if l["address"].lower()!=asset or not l.get("topics"):continue
+                sig=l["topics"][0].lower()
+                if not (sig==TRANSFER and len(l["topics"])==3 or wrapped and sig in (DEPOSIT,WITHDRAWAL) and len(l["topics"])==2):continue
+                e=parse_log(l,asset,wrapped)
                 if wallet in (e["src"],e["dst"]):actual[(h,e["index"])]=e
             expected={k:e for k,e in ev.items() if k[0]==h}
             assert actual==expected,"receipt log scope mismatch"
@@ -134,6 +153,7 @@ def run(spec,db,out):
         op,cl=balance(first-1),balance(last)
         inc=sum(int(e["raw"]) for e in seq if e["dst"]==wallet and e["src"]!=wallet)
         sent=sum(int(e["raw"]) for e in seq if e["src"]==wallet and e["dst"]!=wallet)
+        s.update(opening_raw=str(op),incoming_raw=str(inc),outgoing_raw=str(sent),closing_raw=str(cl),balance_residual_raw=str(op+inc-sent-cl))
         assert op+inc-sent==cl,"historical balance residual"
         s.update(balance_reconciled=True,opening_raw=str(op),incoming_raw=str(inc),outgoing_raw=str(sent),closing_raw=str(cl))
         entries=[];frontier=[]
@@ -142,11 +162,11 @@ def run(spec,db,out):
             if e["src"]==e["dst"] or int(e["raw"])==0:continue
             delta=int(e["raw"])*(1 if e["dst"]==wallet else -1)
             entries.append((e["block"],e["index"],delta,(e["hash"],e["index"]) in anchors))
-            if delta<0:frontier.append({"hash":e["hash"],"index":e["index"],"recipient":e["dst"],"raw":e["raw"],"timestamp":e["timestamp"],"status":"observed_exit_provenance_and_destination_open"})
+            if delta<0:frontier.append({"hash":e["hash"],"index":e["index"],"recipient":None if e["kind"]=="unwrap_weth" else e["dst"],"kind":e["kind"],"raw":e["raw"],"timestamp":e["timestamp"],"status":"conversion_to_native_eth_trace_open" if e["kind"]=="unwrap_weth" else "observed_exit_provenance_and_destination_open"})
         total=sum(int(a["raw"]) for a in anchors.values())
         m=first_exit_bounds(entries,op,total);assert int(m["closing_raw"])==cl
         timed(m,bt,start,end-start)
-        s.update(status="reconciled",metric_eligible=True,metric=m,anchor_raw=str(total),frontier=frontier)
+        s.update(status="reconciled",metric_eligible=True,metric=m,anchor_raw=str(total),frontier=frontier,metric_scope="first exit from token position; WETH unwrapping is not necessarily exit from address" if wrapped else "first exit from token address balance",wrapped_accounting=wrapped)
     except Exception as e:s["error"]=type(e).__name__+": "+str(e)[:350]
     finally:
         c.close()
