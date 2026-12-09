@@ -1,0 +1,161 @@
+name: Priority historical transaction role audit
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-priority-role-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: gala-residual-audit
+          run-id: 48309221152
+          github-token: ${{ github.token }}
+          path: input/prior
+      - run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime,timezone
+          from collectors.hack_seed_inventory import COHORT,read_csv
+          from collectors.hack_priority_queue import key,MOVEMENT,make_queue,csv_write
+          from onchain.rpc import CachedRPC
+          out=Path("output/priority-role-audit");out.mkdir(parents=True,exist_ok=True)
+          p=Path("input/prior/result.json");d=json.loads(p.read_text())
+          cohort={r["snapshot_row"]:r for r in read_csv(COHORT)}
+          rows={key(t):t for t in d["transactions"]}
+          assert len(rows)==508 and len(cohort)==145
+          assert sum(t["status"]=="role_unresolved" for t in rows.values())==250
+          source="https://www.coinbase.com/blog/bsc-token-hub-compromise-investigation-and-analysis-8"
+          # Exact documentary transaction links (unique prefix matched against
+          # full ledger keys); no matching by timestamp alone.
+          mapping={
+            "1b7b6b151435":"preparation_test","538af30a9880":"preparation_test","63b66b148aef":"preparation_test",
+            "a4e9bb0ec4dc":"preparation_test","e83050fefadd":"preparation_test","b64a99866ba0":"preparation_test",
+            "07d6ce86197c":"post_event_swap","77eca75801b9":"post_event_swap",
+            "cc43c00a61c9":"post_event_bridge_credit","249aeb65b633":"post_event_swap",
+            "7973605ab261":"post_event_swap","16a3f3a1481d":"post_event_swap",
+            "849a45ea6d3b":"post_event_bridge_credit","3993af492073":"post_event_bridge_credit",
+            "df9eabfce8c5":"post_event_bridge_credit","fc2c03eaf74a":"post_event_bridge_credit",
+            "81f45296f6fc":"post_event_bridge_credit","925eed1d337a":"post_event_swap",
+            "3fa172611001":"post_event_bridge_credit","7b7a7cf74184":"post_event_bridge_credit","96be9e78a066":"post_event_bridge_credit",
+            "ab24bd674786":"post_event_bridge_debit","8136ffe1c4a2":"post_event_swap","6947c851f35c":"post_event_swap",
+            "e46427a6025e":"post_event_transfer","f9d911624b52":"post_event_collateral_deposit",
+            "bda0344dc9c9":"post_event_borrow","049ba44ab978":"post_event_borrow",
+            "79067c22ab23":"post_event_bridge_debit","b82cebece047":"post_event_bridge_debit",
+            "00a1be268634":"post_event_swap","9e45bfca3315":"post_event_bridge_debit",
+            "74701d8816a4":"post_event_transfer","ebf83628ba89":"unauthorized_bridge_issuance_not_realized_loss",
+          }
+          actor="0x489a8756c18c0b8b24ec2a2b9ff3d4d447f79bec"
+          bnb_actors={actor,"0xfa0a32e5c33b6123122b6b68099001d9371d14e9","0x4ad64fd7ca6d6150614179b9bce4094bc18f29cb"}
+          garden_actors={x.lower() for x in ["0x98BCc6c34A489CEfdD9DfA8d792CFEFb02Ea2D12","0x862f02fAEA46d8455a6784665d1424676ed99701","0xa9a166fEBace09fD620A3b85CBC6d40e535FBdF1","0x7D76Ee241512D1b2db5a7e09FD04F5dA71B31369"]}
+          garden_source="https://garden.finance/blog/garden-incident-report-october-30-2025"
+          drift_source="https://www.chainalysis.com/blog/lessons-from-the-drift-hack/"
+          drift={"2HvMSgDEfKhNryYZKhjowrBY55rUx5MWtcWkG9hqxZCFBaTiahPwfynP1dxBSRk9s5UTVc8LFeS4Btvkm9pc2C4H":"admin_takeover_proposal","4BKBmAJn6TdsENij7CsVbyMVLJU1tX27nfrMM1zgKv1bs2KJy6Am2NqdA3nJm4g9C6eC64UAf5sNs974ygB9RsN1":"admin_takeover_execution"}
+          cfg={"ethereum":(1,["https://gateway.tenderly.co/public/mainnet","https://ethereum-rpc.publicnode.com","https://eth.drpc.org"]),
+               "bsc":(56,["https://bsc-rpc.publicnode.com","https://bsc-dataseed.binance.org","https://bsc.drpc.org"]),
+               "arbitrum":(42161,["https://arbitrum-one-rpc.publicnode.com","https://arb1.arbitrum.io/rpc","https://arbitrum.drpc.org"]),
+               "polygon":(137,["https://polygon-bor-rpc.publicnode.com","https://polygon.drpc.org"])}
+          topic="0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+          jobs=[];changes=[];unmatched=[]
+          for prefix,role in mapping.items():
+              ks=[k for k,t in rows.items() if k[0]=="823" and k[2].removeprefix("0x").startswith(prefix)]
+              if len(ks)!=1:unmatched.append({"prefix":prefix,"matches":len(ks)});continue
+              k=ks[0]
+              if rows[k]["status"]=="role_unresolved":jobs.append((k,role,source))
+          for k,t in rows.items():
+              if k[0]=="343" and t["status"]=="role_unresolved" and k[1]=="ethereum":
+                  jobs.append((k,"actor_linked_observation",garden_source))
+          def check(job):
+              k,role,src=job;row,chain,h=k
+              a={"row":row,"chain":chain,"hash":h,"role":role,"source":src}
+              try:
+                  cid,urls=cfg[chain];rpc=CachedRPC(urls,cid,out/"raw"/chain,timeout=7)
+                  tx=rpc.transaction(h);r=rpc.receipt(h);b=rpc.block(int(r["blockNumber"],16))
+                  if tx["hash"].lower()!=h or r["transactionHash"].lower()!=h or int(r["status"],16)!=1 or tx["blockHash"].lower()!=r["blockHash"].lower() or b["hash"].lower()!=r["blockHash"].lower():raise ValueError("canonical identity or status")
+                  ts=int(b["timestamp"],16);day=datetime.fromtimestamp(ts,timezone.utc).date().isoformat()
+                  if row=="823" and not "2022-10-05"<=day<="2022-10-09":raise ValueError("date outside incident interval")
+                  if row=="343" and not "2025-10-30"<=day<="2025-11-02":raise ValueError("date outside incident interval")
+                  actors=bnb_actors if row=="823" else garden_actors
+                  tx_from=tx["from"].lower();tx_to=(tx.get("to") or "").lower()
+                  transfers=[]
+                  for v in r["logs"]:
+                      if len(v.get("topics",[]))!=3 or v["topics"][0].lower()!=topic or v.get("removed"):continue
+                      f="0x"+v["topics"][1][-40:].lower();t="0x"+v["topics"][2][-40:].lower();q=int(v["data"],16)
+                      if q>0 and f!=t and (f in actors or t in actors):
+                          transfers.append({"token":v["address"].lower(),"from":f,"to":t,"amount_raw":str(q),"log_index":int(v["logIndex"],16)})
+                  direct=int(tx["value"],16)>0 and (tx_from in actors or tx_to in actors)
+                  a.update(status="verified",timestamp=ts,block=int(r["blockNumber"],16),from_address=tx_from,to_address=tx_to,native_raw=str(int(tx["value"],16)),actor_transfer_logs=transfers,actor_direct_native=direct)
+                  if row=="823":
+                      if role.startswith("preparation") or role=="unauthorized_bridge_issuance_not_realized_loss":
+                          if tx_from!=actor:raise ValueError("actor mismatch")
+                          a["classification"]="reviewed_separate_role"
+                      elif transfers or direct:
+                          a["classification"]="reviewed_movement"
+                      else:
+                          a["classification"]="source_role_only"
+                  elif transfers or direct:
+                      # Address attribution alone cannot establish that all
+                      # credits are stolen funds or identify the protocol.
+                      a["classification"]="source_role_only"
+                  else:a["classification"]="role_unresolved"
+              except Exception as e:a.update(status="unresolved",error=type(e).__name__+": "+str(e)[:180])
+              return a
+          with ThreadPoolExecutor(max_workers=4) as pool: checks=list(pool.map(check,jobs))
+          for a in checks:
+              if a["status"]!="verified" or a["classification"]=="role_unresolved":continue
+              k=key({"row":a["row"],"chain":a["chain"],"transaction_id":a["hash"]})
+              t=rows[k];t["status"]=a["classification"];t["reviewed_roles"]=[a["role"]]
+              t.setdefault("additional_review",[]).append({"role":a["role"],"source":a["source"],"canonical_check":a,"scope":"specific receipt evidence; no complete route or incident amount claimed"})
+              changes.append({"row":k[0],"hash":k[2],"status":t["status"],"role":a["role"]})
+          # These two exact signature links already have successful finalized
+          # receipt evidence in the input ledger. Documentary role, not movement.
+          for h,role in drift.items():
+              k=("977","solana",h);t=rows.get(k)
+              if not t or t["status"]!="role_unresolved" or t.get("receipt",{}).get("verification")!="confirmed_successful_receipt":continue
+              expected="2026-04-01T16:05:18+00:00" if role.endswith("proposal") else "2026-04-01T16:05:19+00:00"
+              if t["receipt"].get("timestamp_utc")!=expected:continue
+              t["status"]="reviewed_separate_role";t["reviewed_roles"]=[role]
+              t.setdefault("additional_review",[]).append({"role":role,"source":drift_source,"scope":"exact signature and saved successful receipt; no fresh RPC check"})
+              changes.append({"row":k[0],"hash":k[2],"status":t["status"],"role":role})
+          missing=set(d["remaining_rows"]);candidates=set(d["remaining_without_any_candidate"])
+          byrow=defaultdict(list)
+          for k,t in rows.items():byrow[k[0]].append(t)
+          coverage=[]
+          for row,r in cohort.items():
+              tx=byrow[row];coverage.append({"row":row,"year":int(r["year"]),"name":r["name"],"records":len(tx),"movement_records":sum(t["status"] in MOVEMENT for t in tx),"role_unresolved":sum(t["status"]=="role_unresolved" for t in tx),"source_role_only":sum(t["status"]=="source_role_only" for t in tx),"candidate_present":row not in candidates,"prior_missing_identifier":row in missing})
+          annual=[]
+          for y in sorted({r["year"] for r in coverage}):
+              a=[r for r in coverage if r["year"]==y];annual.append({"year":y,"cohort":len(a),"candidate_coverage":sum(r["candidate_present"] for r in a),"receipt_coverage":sum(r["records"]>0 for r in a),"movement_incidents":sum(r["movement_records"]>0 for r in a),"unresolved_records":sum(r["role_unresolved"] for r in a)})
+          counts=Counter(t["status"] for t in rows.values());queue=make_queue(rows,cohort)
+          summary={"cohort":len(cohort),"transactions":len(rows),"statuses":dict(counts),"movement_records":sum(counts[x] for x in MOVEMENT),"movement_incidents":sum(r["movement_records"]>0 for r in coverage),"missing_candidates":len(candidates),"missing_identifiers":len(missing),"checks":dict(Counter(a["status"] for a in checks)),"changes":len(changes),"changes_by_row":dict(Counter(a["row"] for a in changes)),"changes_by_status":dict(Counter(a["status"] for a in changes)),"branch_metric_windows":15,"branch_metric_incidents":9,"complete_tool_classified_routes":0}
+          report={**d,"summary":summary,"transactions":list(rows.values()),"priority_role_checks":checks,"priority_role_changes":changes,"unmatched_documentary_links":unmatched,"annual_coverage":annual,"queue":queue,"input_sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+          (out/"result.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          csv_write(out/"incident-coverage.csv",coverage,list(coverage[0]))
+          csv_write(out/"annual-coverage.csv",annual,list(annual[0]))
+          csv_write(out/"priority-queue.csv",queue,["priority","reason","row","year","name","chain","transaction_id","status"])
+          print("PRIORITY_SUMMARY "+json.dumps(summary))
+          print("CHANGES "+json.dumps(changes))
+          print("UNMATCHED "+json.dumps(unmatched))
+          print("FAILURES "+json.dumps([a for a in checks if a["status"]!="verified"]))
+          print("REMAINING_TOP "+json.dumps(Counter(t["name"] for t in rows.values() if t["status"]=="role_unresolved").most_common(10)))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: priority-role-audit
+          path: output/priority-role-audit/
+          if-no-files-found: warn
