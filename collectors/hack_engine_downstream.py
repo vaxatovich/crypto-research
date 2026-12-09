@@ -44,7 +44,7 @@ def plan(c):
             anchors.append({**e,"asset":asset,"parent_frontier_id":f["id"],"receipt_refs":f["receipt_refs"]})
         anchors.sort(key=lambda e:(e["block"],e["index"]))
         job={"row":p["row"],"chain":ch,"wallet":w,"asset":asset,"anchors":anchors,
-             "parent_window":parent,"root_window":parent,"depth":2,"task_ids":sorted(t["id"] for t in ts),
+             "parent_window":parent,"root_window":parent,"depth":2,"event_budget":256,"task_ids":sorted(t["id"] for t in ts),
              "start":anchors[0]["timestamp"],"end":p["end"],
              "scope":"downstream same-asset lot; relative time from recipient credit, NOT additional root/incident metric"}
         assert 0<job["end"]-job["start"]<=259200
