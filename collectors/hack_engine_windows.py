@@ -17,7 +17,7 @@ CONFIG={
  "base":(8453,2,10000,["https://mainnet.base.org","https://base-rpc.publicnode.com","https://base.drpc.org"],["https://gateway.tenderly.co/public/base","https://base-rpc.publicnode.com","https://base.drpc.org"])}
 # Explicit selected component cases; the event still must match the
 # reviewed ledger, canonical receipt and simple transfer constraints.
-PILOT={"100","1059","1240","414","416","540","590","370","516","580","1243","337","188"}
+PILOT={"100","1059","1240","414","416","540","590","370","516","580","1243","337","188","902"}
 ZERO="0x"+"0"*40
 def plan(c):
     grouped=defaultdict(list)
@@ -35,6 +35,11 @@ def plan(c):
             assert len(events)==5 and {e["log_index"] for e in events}=={627,629,631,641,643}
             assert all(e["src"]=="0xba12222222228d8ba445958a75a0704d566bf2c8" and e["dst"]=="0xaa760d53541d8390074c61defeaba314675b8e3f" for e in events)
             assert len({e["asset"] for e in events})==5
+        elif row=="902":
+            assert h=="0xedd31e2a949b7957a786d44b071dbe1bc5abd5c57e269edb9ec2bf1af30e9ec4"
+            events=[e for e in events if e["log_index"] in {32,33,34}]
+            assert {(e["asset"],e["raw"]) for e in events}=={("0x6b175474e89094c44da98b954eedeac495271d0f","10895735615225072570402951"),("0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48","61350986336417"),("0xdac17f958d2ee523a2206206994597c13d831ec7","29461553771845")}
+            assert all(e["src"]=="0x0248f752802b2cfb4373cc0c3bc3964429385c26" and e["dst"]=="0xe74b28c2eae8679e3ccc3a94d5d0de83ccb84705" for e in events)
         elif row=="188":
             assert h=="0x8bf64bd802d039d03c63bf3614afc042f345e158ea0814c74be4b5b14436afb9"
             events=[e for e in events if e["log_index"] in {18,23}]
