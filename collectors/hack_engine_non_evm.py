@@ -13,7 +13,8 @@ BTC=["https://mempool.space/api","https://blockstream.info/api"]
 STELLAR=["https://horizon.stellar.org"]
 CARDANO=["https://api.koios.rest/api/v1","https://api.koios.rest/api/v0"]
 TRON=["https://api.trongrid.io"]
-SUPPORTED={"solana","bitcoin","stellar","cardano","tron"}
+SUPPORTED={"solana","bitcoin","stellar","cardano","tron","near"}
+NEAR=["https://archival-rpc.mainnet.near.org","https://archival-rpc.mainnet.fastnear.com"]
 def check(ok,reason):
     if not ok:raise ValueError(reason)
 def iso(s):return int(datetime.fromisoformat(s.replace("Z","+00:00")).timestamp())
@@ -153,7 +154,39 @@ def tron(client,t,h):
     tx,ss=client.rest("tron_solidified_tx",h,TRON,"/walletsolidity/gettransactionbyid",vt,{"value":h})
     success=all(v.get("contractRet")=="SUCCESS" for v in tx["ret"]) and r.get("result")!="FAILED"
     return {"status":"verified","execution_success":success,"timestamp":ts,"block":n,"operation":"tron_solidified_transaction","logs":r.get("log",[]),"contract_types":[x["type"] for x in tx["raw_data"]["contract"]],"evidence_sha256":[s,ss],"scope":"solidified transaction and receipt; no ownership attribution"}
-HANDLERS={"solana":solana,"bitcoin":bitcoin,"stellar":stellar,"cardano":cardano,"tron":tron}
+def near(client,t,h):
+    # Signer and receiver independently corroborated by the transaction
+    # explorer; prior reviewed source fixes the amount and timestamp.
+    proof=t["receipt"];n=int(proof["block"]);ns=int(proof["timestamp_ns"])
+    signer="31ac7a2705a0686ff427b1a52d3ffd1fcfaa4b1f3cb3e83a0f767494e724a540"
+    receiver="contract.main.burrow.near"
+    def req(method,ident,params,validate):
+        return client.get("near_"+method,ident,NEAR,lambda u:(u,{"jsonrpc":"2.0","id":1,"method":method,"params":params}),validate)
+    def vt(r):
+        tx=r["transaction"];o=r["transaction_outcome"]
+        check(tx["hash"]==h and o["id"]==h and tx["signer_id"]==signer and tx["receiver_id"]==receiver,"transaction identity mismatch")
+        check(len(tx["actions"])==1 and int(tx["actions"][0]["Transfer"]["deposit"])==int(proof["amount_yocto"]),"transfer amount mismatch")
+        check(r.get("final_execution_status") in {"FINAL","EXECUTED"} and "SuccessValue" in r["status"],"transaction execution not successful/final")
+        check(all("SuccessValue" in x["outcome"]["status"] or "SuccessReceiptId" in x["outcome"]["status"] for x in r["receipts_outcome"]),"receipt execution failure or unknown")
+        check(bool(r["receipts_outcome"]),"missing receipt outcomes")
+    r,s=req("tx",h,{"tx_hash":h,"sender_account_id":signer,"wait_until":"FINAL"},vt)
+    bh=r["transaction_outcome"]["block_hash"]
+    def vb(b):
+        z=b["header"];check(z["hash"]==bh and int(z["height"])==n and int(z["timestamp_nanosec"])==ns,"block identity/time mismatch")
+    b,bs=req("block",bh,{"block_id":bh},vb)
+    # Independently check transaction membership in a chunk from the block.
+    refs=[s,bs];matched=[]
+    for a in b["chunks"]:
+        if a.get("height_included")!=n:continue
+        if a.get("shard_id")!=10:continue
+        ch=a["chunk_hash"]
+        def vc(x):
+            check(x["header"]["chunk_hash"]==ch and x["header"]["height_included"]==n,"chunk identity mismatch")
+            check(any(tx["hash"]==h and tx["signer_id"]==signer and tx["receiver_id"]==receiver for tx in x["transactions"]),"chunk transaction missing")
+        chunk,cs=req("chunk",ch,{"chunk_id":ch},vc);refs.append(cs);matched.append(ch)
+    check(len(matched)==1,"transaction chunk not independently matched")
+    return {"status":"verified","execution_success":True,"timestamp":ns//10**9,"timestamp_ns":str(ns),"block":n,"block_hash":bh,"operation":"near_native_transfer","signer":signer,"receiver":receiver,"amount_yocto":proof["amount_yocto"],"evidence_sha256":refs,"scope":"archival transaction, final successful receipt outcomes and indexed block/chunk inclusion; not independent consensus replay or ownership"}
+HANDLERS={"solana":solana,"bitcoin":bitcoin,"stellar":stellar,"cardano":cardano,"tron":tron,"near":near}
 def run_chain(chain,tasks,db):
     start=time.perf_counter();c=connect(db,True);client=Client(c,chain);out=[]
     for t in tasks:
