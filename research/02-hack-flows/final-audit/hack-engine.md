@@ -1,6 +1,6 @@
 # Historical hack research engine v1
 
-Current authoritative evidence checkpoint: run [48327979504](https://github.com/vaxatovich/crypto-research/actions/runs/48327979504), artifact [16295973327](https://github.com/vaxatovich/crypto-research/actions/runs/48327979504/artifacts/16295973327), name `hack-engine-metric-store`. The previous EVM-only checkpoint is historical. Snapshot SHA-256: `1e00b69bca1d33adad90302d7ff489cfa6085b5f4fe3ceb1258c3e790f815214`. Scope remains 2020–2026 through 6 December 2026 UTC, working cohort 145; strict scope disputes remain open.
+Current authoritative evidence checkpoint: run [48329431461](https://github.com/vaxatovich/crypto-research/actions/runs/48329431461), artifact [16298062501](https://github.com/vaxatovich/crypto-research/actions/runs/48329431461/artifacts/16298062501), name `hack-engine-frontier-store`. The previous metric-only checkpoint is historical. The previous EVM-only checkpoint is historical. Snapshot SHA-256: `1e00b69bca1d33adad90302d7ff489cfa6085b5f4fe3ceb1258c3e790f815214`. Scope remains 2020–2026 through 6 December 2026 UTC, working cohort 145; strict scope disputes remain open.
 
 ## Pipeline
 
@@ -38,4 +38,13 @@ Next: add Solana/Bitcoin and remaining chain adapters (63 records), expand vette
 - Generic first-exit bounds regression: 16/16 eligible saved branches matched, 6/6 synthetic tests, 43 cached block timestamps, zero new block queries, 0.351 s compute. This is a reproducibility test, not 16 newly discovered branches. No new economic promotions.
 - Source ledger remains 533 transactions, 228 reviewed movements, 169 unresolved roles, 51 source-role-only. No fully classified routes.
 
-Resume from the current checkpoint above. Next: durable backup and checkpoint selection, NEAR adapter, generic window acquisition, event-level provenance graph expansion with reviewed seed lots, factory/deployment registry, and batch attribution. Artifact expires 2027-03-09 14:46:30 UTC; export before expiry. Avoid re-running initial migrations to resume current work.
+The metric-only artifact expires 2027-03-09 14:46:30 UTC. Do not resume this historical checkpoint when a newer verified checkpoint exists.
+
+
+## Parallel token-window and conservative frontier checkpoint
+
+- `collectors.hack_engine_windows`: selected 20 simple, previously reviewed debit-event lots across 11 incidents; full scoped logs, receipt/block agreement, exact opening and closing historical balances; 17/20 reconciled in 54.259 s script wall time (8 distinct incidents, none among the previously measured 10). The 17 newly measured components are disjoint from the previous 16 branches. Total: 40 reconciled windows, 33 metric-eligible branches, 18 distinct incidents with measured branches. The new lot windows start at the particular reviewed credit, not necessarily the start of an entire incident; do not aggregate their durations as incident-wide values.
+- 103 reconciled events, 28 outbound events. `collectors.hack_engine_frontier` computes conservative per-event first-exit bounds. Of 28 exits, 19 have exact full first-exit amounts, 8 have intervals, 1 cannot be a fresh exit. Fourteen simple direct transfer events become downstream window tasks pending destination review. Five exact exits require other operation classification. The downstream task retains the parent lot horizon; it does not start a new 72-hour period.
+- Exceptions: Matcha (Base log-page access failure), Bybit stETH and Portal WETH (balance residual; asset-specific accounting or data gap to be investigated). Failed windows and raw responses remain in the evidence store. Do not automatically treat residuals as explained.
+- Ledger still has 533 historical transaction rows, 228 economically reviewed movement records, 169 role-unresolved, 51 source-role-only, 532 chain-specific verified observations. New window events and frontier observations are in separate tables; no automatic economic promotions or claim of a complete multi-hop route.
+- Frontier checkpoint expiration: 2027-03-09 14:53:36 UTC. Next: execute 14 downstream tasks with original horizon and loop/duplicate guards, resolve three incomplete windows, classify exact exits, verify protocol identity, extend reviewed anchor selection to the remaining cohort. Durable backup and NEAR adapter remain open.
