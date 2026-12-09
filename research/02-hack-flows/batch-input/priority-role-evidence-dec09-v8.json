@@ -1,0 +1,45 @@
+{
+  "scope": "Historical preparation and mitigation evidence; no inference of theft, laundering, or route completeness. Exact source-linked hashes from Coinbase case report; explorer pages unavailable in browser, so receipt checks remain required.",
+  "entries": [
+    {
+      "row": "823",
+      "chain": "bsc",
+      "transaction_id": "0xa84f85e1afc3e1b8ed5111ba16e11325f8fc5d6081cb6958becd6a333f6d0d1d",
+      "role": "preparation_funding",
+      "date_utc": "2022-10-05",
+      "source": "https://www.coinbase.com/en-sg/blog/bsc-token-hub-compromise-investigation-and-analysis-8"
+    },
+    {
+      "row": "823",
+      "chain": "bsc",
+      "transaction_id": "0xaa6ce682daef66aa2bfc2741e5ec30ce93958fd86d2d4d256c416a58e2bc3ae4",
+      "role": "preparation_funding",
+      "date_utc": "2022-10-05",
+      "source": "https://www.coinbase.com/en-sg/blog/bsc-token-hub-compromise-investigation-and-analysis-8"
+    },
+    {
+      "row": "823",
+      "chain": "bsc",
+      "transaction_id": "0xe1fe5fef26e93e6389910545099303e4fee774427d9e628d2aab80f1b53396d6",
+      "role": "preparation_registration",
+      "date_utc": "2022-10-06",
+      "source": "https://www.coinbase.com/en-sg/blog/bsc-token-hub-compromise-investigation-and-analysis-8"
+    },
+    {
+      "row": "823",
+      "chain": "ethereum",
+      "transaction_id": "0xaafa4200c567b429a9ac2353162d551188d2bf01221ebbbcfe09e170dfdd8dc8",
+      "role": "mitigation_freeze",
+      "date_utc": "2022-10-06",
+      "source": "https://www.coinbase.com/en-sg/blog/bsc-token-hub-compromise-investigation-and-analysis-8"
+    },
+    {
+      "row": "823",
+      "chain": "ethereum",
+      "transaction_id": "0x5ea742c33f82662d8b68455abcf5605051a6ca24073b3bae84a00c1d38cd9f86",
+      "role": "mitigation_freeze",
+      "date_utc": "2022-10-07",
+      "source": "https://www.coinbase.com/en-sg/blog/bsc-token-hub-compromise-investigation-and-analysis-8"
+    }
+  ]
+}
