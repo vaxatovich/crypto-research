@@ -128,7 +128,7 @@ def check_window(rec,w,prior,anchor,rpc):
 REVIEWED_CREDITS = {
     "popsicle_usdc": ("0xcd7dae143a4c0223349c16237ce4cd7696b1638d116a72755231ede872ab70fc", "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-08/Popsicle_exp.sol", "exploit_proceeds"),
     "popsicle_usdt": ("0xcd7dae143a4c0223349c16237ce4cd7696b1638d116a72755231ede872ab70fc", "https://blocksec.com/blog/the-analysis-of-the-popsicle-finance-security-incident", "exploit_proceeds"),
-    "xtoken_snx": ("0x7cc7d935d895980cdd905b2a134597fb91004b5d551d6db0fb265e3d9840da22", "https://medium.com/xtoken/initial-report-on-xbnta-xsnxa-exploit-d6e784387f8e", "exploit_proceeds"),
+    "xtoken_snx": ("0x7cc7d935d895980cdd905b2a134597fb91004b5d551d6db0fb265e3d9840da22", "https://smartcontractshacking.com/hacks/xtoken-minting-hack-2021", "exploit_proceeds"),
     "xtoken_bnt": ("0x7cc7d935d895980cdd905b2a134597fb91004b5d551d6db0fb265e3d9840da22", "https://www.theblock.co/news/regulation/2021-05-12-defi-protocol-xtoken-exploit-attack-104667", "exploit_proceeds"),
     "ftx_usdt": ("0x885235d062281fe6505a964d9824173dd218f485f735e8d5c5f92e865b251a50", "https://www.elliptic.co/insights/477-million-in-unauthorized-transfers-from-ftx/", "initial_credit"),
 }
@@ -180,6 +180,47 @@ def reviewed_credit_window(x, rec, w, rpc):
         x.update(metric_status="not_eligible",reason=type(exc).__name__+": "+str(exc)[:200])
     return x
 
+
+def kucoin_lot(x,w,rpc):
+    """Two corroborated credits on a downstream address, not total theft.
+    An incomplete exit is right-censored, not a missing or zero duration."""
+    if x["balance_status"]!="saved_window_reconciled": return x
+    source="https://www.chainalysis.com/blog/kucoin-hack-2020-defi-uniswap/"
+    expected=["0xed4fbf571edbd1e51066148b29220e14163c69e20be72a1b26cd8bd51685b784","0xc6eb6440d4f2c8b649ee7e647e90ea3a354e0bb300540c95d2464553f6b6cff8"]
+    try:
+        seq,stamps=events(w);wallet=w["address"].lower()
+        ins=[e for e in seq if e[4]==wallet and e[3]!=wallet and e[5]>0]
+        outs=[e for e in seq if e[3]==wallet and e[4]!=wallet and e[5]>0]
+        if exact(x["opening_raw"])!=0 or [e[0] for e in ins]!=expected or [e[5] for e in ins]!=[1000000,50000000000] or len({e[3] for e in ins})!=1:raise ValueError("unexpected credit set")
+        if any((e[2],e[1])<=(ins[-1][2],ins[-1][1]) for e in outs):raise ValueError("interleaved credit and debit")
+        stamps={}
+        for e in ins+outs:
+            receipt=rpc.receipt(e[0]);block=rpc.block(e[2])
+            if receipt["transactionHash"].lower()!=e[0] or exact(receipt["status"])!=1 or exact(receipt["blockNumber"])!=e[2] or receipt["blockHash"].lower()!=block["hash"].lower():raise ValueError("canonical receipt mismatch")
+            matches=[log(v,w["token"].lower()) for v in receipt["logs"] if v.get("address","").lower()==w["token"].lower() and len(v.get("topics",[]))==3 and v["topics"][0].lower()==TOPIC]
+            if matches.count(e)!=1:raise ValueError("receipt event mismatch")
+            stamps[e[2]]=exact(block["timestamp"])
+        start=stamps[ins[0][2]];end=exact(w["ends_utc"])
+        if not 0<=end-start<=259200:raise ValueError("invalid horizon")
+        q=sum(e[5] for e in ins);cum=0;crossings={}
+        thresholds={"first":1,**{"t"+str(p):(q*p+99)//100 for p in (70,80,90,100)}}
+        for e in outs:
+            t=stamps[e[2]]-start
+            if not 0<=t<=end-start:raise ValueError("event outside horizon")
+            cum+=e[5]
+            for label,threshold in thresholds.items():
+                if cum>=threshold and label not in crossings:crossings[label]=t
+        fields={}
+        for label in thresholds:
+            if label in crossings:
+                t=crossings[label]
+                fields.update({label+"_earliest_seconds":t,label+"_latest_seconds":t,label+"_status":"block_timestamp_exact"})
+            else:fields[label+"_status"]="right_censored"
+        x.update(fields,metric_status="branch_only",reason="",scope="downstream_address_token_lot_not_incident",review_source=source,reviewed_credit_role="downstream_transfer",anchor_raw=str(q),anchor_hash=ins[0][0],anchor_credit_count=len(ins),anchor_hashes="|".join(expected),anchor_block=ins[0][2],anchor_timestamp=start,anchor_time_evidence="canonical_rpc_block",observed_seconds=end-start,distinct_exit_lower_raw=str(cum),distinct_exit_upper_raw=str(cum))
+    except Exception as exc:
+        x.update(metric_status="not_eligible",reason=type(exc).__name__+": "+str(exc)[:200])
+    return x
+
 def main():
     out=Path("output/branch-metric-audit");out.mkdir(parents=True,exist_ok=True)
     d=read("input/prior/result.json")
@@ -209,6 +250,14 @@ def main():
         x=check_window(rec,w,prior,anchors.get(name),rpc)
         if name in REVIEWED_CREDITS:
             x=reviewed_credit_window(x,rec,w,rpc)
+        if name=="kucoin_usdt":
+            x=kucoin_lot(x,w,rpc)
+        if name=="wintermute_3crv":
+            x.update(reason="derived_liquidity_position_not_original_stolen_value",scope="derived_asset_separate_accounting")
+        if name in {"lendf_imbtc","lendf_wbtc","harvest_usdc","harvest_usdt"}:
+            x.update(reason="recirculating_or_mixed_funds_require_net_source_reconstruction")
+        if name=="poloniex_usdt":
+            x.update(reason="opening_balance_provenance_missing_left_truncated")
         results.append(x)
     # Separate audit of group arithmetic, not a fresh completeness claim.
     rr=read_csv(BASE/"ronin-eth-group-72h.csv")[0]
