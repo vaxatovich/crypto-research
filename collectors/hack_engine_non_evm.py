@@ -32,20 +32,25 @@ def merkle_root(h,proof):
     return x[::-1].hex()
 class Client:
     def __init__(self,c,chain):
-        self.c=c;self.chain=chain;self.raw=[];self.http=0;self.errors=Counter();self.local={};self.cooldown={}
+        self.c=c;self.chain=chain;self.raw=[];self.http=0;self.errors=Counter();self.local={};self.cooldown={};self.next_request={}
     def get(self,method,ident,providers,request,validate=lambda r:None):
         k=(method,ident)
-        if k in self.local:return self.local[k]
+        if k in self.local:
+            r,sha=self.local[k];validate(r);return r,sha
         for sha,r in cached(self.c,self.chain,method,ident):
             try:validate(r);self.local[k]=(r,sha);return r,sha
             except Exception:pass
         last=[]
         for base in providers:
-            if time.monotonic()<self.cooldown.get(base,0):continue
+            delay=max(0,self.cooldown.get(base,0)-time.monotonic(),self.next_request.get(base,0)-time.monotonic())
+            if delay:
+                if self.chain!='solana' or delay>45:continue
+                time.sleep(delay)
             try:
                 url,body=request(base)
                 req=Request(url,data=None if body is None else encode(body).encode(),headers={"User-Agent":"historical-research/1.0","Content-Type":"application/json"})
                 self.http+=1
+                self.next_request[base]=time.monotonic()+(1.4 if self.chain=='solana' else 0.15)
                 with urlopen(req,timeout=10) as resp:r=json.load(resp)
                 if isinstance(r,dict) and "jsonrpc" in r:
                     check(not r.get("error") and r.get("result") is not None,"RPC result unavailable")
@@ -56,7 +61,10 @@ class Client:
                 self.local[k]=(r,sha);return r,sha
             except Exception as e:
                 code=getattr(e,"code",None)
-                if code==429:self.cooldown[base]=time.monotonic()+30
+                if code==429:
+                    try:retry=int(e.headers.get('Retry-After') or 12)
+                    except (TypeError,ValueError):retry=12
+                    self.cooldown[base]=time.monotonic()+min(45,max(12,retry))
                 self.errors[base+":"+type(e).__name__+(f":{code}" if code else "")]+=1
                 last.append(type(e).__name__+": "+str(e)[:120])
         raise ValueError(method+" unavailable: "+"; ".join(last))
@@ -71,7 +79,7 @@ def solana(client,t,h):
     r,s=client.sol("getTransaction",h,[h,{"encoding":"jsonParsed","maxSupportedTransactionVersion":0,"commitment":"finalized"}],valid)
     def vb(b):
         check(b["blockTime"]==ts and h in b["signatures"],"finalized block membership mismatch")
-    b,bs=client.sol("getBlockSignatures",str(slot),[],lambda x:None) if False else client.get("getBlockSignatures",str(slot),SOL,lambda u:(u,{"jsonrpc":"2.0","id":1,"method":"getBlock","params":[slot,{"commitment":"finalized","transactionDetails":"signatures","rewards":False,"maxSupportedTransactionVersion":0}]}),vb)
+    b,bs=client.get("getBlockSignatures",str(slot),SOL,lambda u:(u,{"jsonrpc":"2.0","id":1,"method":"getBlock","params":[slot,{"commitment":"finalized","transactionDetails":"signatures","rewards":False,"maxSupportedTransactionVersion":0}]}),vb)
     meta=r["meta"];keys=[a["pubkey"] if isinstance(a,dict) else a for a in r["transaction"]["message"]["accountKeys"]]
     pre,post=meta["preBalances"],meta["postBalances"]
     check(len(keys)==len(pre)==len(post),"account/native balance length mismatch")
@@ -151,7 +159,11 @@ def run_chain(chain,tasks,db):
     for t in tasks:
         a={k:t[k] for k in ("id","row","chain","hash","stage")}
         try:a.update(HANDLERS[chain](client,json.loads(t["payload"]),t["hash"]))
-        except Exception as e:a.update(status="non_evm_evidence_incomplete",error=type(e).__name__+": "+str(e)[:500])
+        except Exception as e:
+            if chain=="solana":
+                try:a.update(HANDLERS[chain](client,json.loads(t["payload"]),t["hash"]))
+                except Exception as e2:a.update(status="non_evm_evidence_incomplete",error=type(e2).__name__+": "+str(e2)[:500])
+            else:a.update(status="non_evm_evidence_incomplete",error=type(e).__name__+": "+str(e)[:500])
         out.append(a)
     c.close();return chain,out,client.raw,{"http":client.http,"errors":dict(client.errors),"seconds":round(time.perf_counter()-start,3)}
 def main():
