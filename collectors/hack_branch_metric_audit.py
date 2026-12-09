@@ -18,7 +18,7 @@ BASE=R/"final-audit"
 ROWS={"pickle":"1226","eminence":"736","popsicle_usdc":"1256","popsicle_usdt":"1256","xtoken_snx":"866","xtoken_bnt":"866","wintermute_3crv":"902","ftx_usdt":"1170","poloniex_usdt":"276","orbit_USDT":"430","orbit_DAI":"430","orbit_USDC":"430","orbit_WBTC":"430","wazirx_shib":"533","kelp_first_receiver":"1204","kelp_second_receiver":"1204","kucoin_usdt":"799","harvest_usdc":"319","harvest_usdt":"319","lendf_imbtc":"269","lendf_wbtc":"269","ronin_first_receiver_eth":"1059"}
 # Only expressly reviewed, single-credit branches; no automatic promotion
 # of every inflow to stolen money. Kelp second receiver is downstream.
-ALLOW_SINGLE={"pickle","popsicle_usdc","popsicle_usdt","xtoken_snx","xtoken_bnt","orbit_USDT","orbit_DAI","orbit_USDC","orbit_WBTC","wazirx_shib","kelp_first_receiver","kelp_second_receiver"}
+ALLOW_SINGLE={"eminence","pickle","popsicle_usdc","popsicle_usdt","xtoken_snx","xtoken_bnt","orbit_USDT","orbit_DAI","orbit_USDC","orbit_WBTC","wazirx_shib","kelp_first_receiver","kelp_second_receiver"}
 def read(p):return json.loads(Path(p).read_text())
 def timestamp(v):return int(datetime.fromisoformat(v.replace("Z","+00:00")).timestamp())
 
@@ -52,6 +52,11 @@ def check_window(rec,w,prior,anchor,rpc):
     x={"row":row,"year":int(rec["year"]),"branch":name,"source":rec["evidence"],"balance_status":"unverified","metric_status":"not_eligible","scope":"single_address_token_not_incident","reason":""}
     try:
         a,b=exact(w["first_block"]),exact(w["last_block"]);wallet=w["address"].lower()
+        if "token" not in w:
+            # Legacy DAI file has no token key; all actual logs must match the
+            # independently saved, explicit asset contract in the balance table.
+            if name not in {"pickle","eminence"} or not rec["evidence"].endswith("large-hacks-2020-dai-window.json") or rec["asset"].lower()!="0x6b175474e89094c44da98b954eedeac495271d0f":raise ValueError("missing explicit token contract")
+            w={**w,"token":rec["asset"].lower()}
         if (a,b)!=(exact(rec["start_block"]),exact(rec["end_block"])) or wallet!=rec["address"].lower() or w["token"].lower()!=rec["asset"].lower():raise ValueError("window identity mismatch")
         seq,stamps=events(w)
         opening,closing=exact(w["balances"][str(a-1)]),exact(w["balances"][str(b)])
@@ -66,7 +71,7 @@ def check_window(rec,w,prior,anchor,rpc):
             if total<0:raise ValueError("negative running balance")
         if total!=closing:raise ValueError("running balance mismatch")
         x.update(balance_status="saved_window_reconciled",opening_raw=str(opening),incoming_raw=str(i),outgoing_raw=str(o),closing_raw=str(closing),incoming_events=len(ins),outgoing_events=len(outs),catalog_event_count_match=(len(ins)==int(rec["incoming_events"]) and len(outs)==int(rec["outgoing_events"])))
-        if name not in ALLOW_SINGLE or len(ins)!=1:
+        if name not in ALLOW_SINGLE or (len(ins)!=1 and not (name=="eminence" and len(ins)==3)):
             x["reason"]="no_single_reviewed_credit_or_mixed_turnover";return x
         credit=ins[0];h=credit[0]
         t=prior.get((row,"ethereum",h),{})
@@ -76,13 +81,13 @@ def check_window(rec,w,prior,anchor,rpc):
             if anchor["receipt_tx"].lower()!=h or exact(anchor["inflow_raw"])!=credit[5]:raise ValueError("reviewed anchor mismatch")
             if t.get("status") not in MOVEMENT:
                 x["reason"]="anchor_role_not_in_verified_ledger";return x
-        elif "initial_debit" not in roles or t.get("status") not in MOVEMENT:
+        elif not all("initial_debit" in prior.get((row,"ethereum",e[0]),{}).get("reviewed_roles",[]) and prior.get((row,"ethereum",e[0]),{}).get("status") in MOVEMENT for e in ins):
             x["reason"]="no_reviewed_initial_debit";return x
-        if any(e[2:3]+e[1:2]<credit[2:3]+credit[1:2] for e in outs):
+        if any((e[2],e[1])<(ins[-1][2],ins[-1][1]) for e in outs):
             x["reason"]="outflow_precedes_credit";return x
         # No later incoming credit exists, so distinct original funds leaving
         # the scoped address are bounded by the opening unrelated balance.
-        q=credit[5];cum=0;thresholds={p:(q*p+99)//100 for p in (1,70,80,90,100)}
+        q=sum(e[5] for e in ins);cum=0;thresholds={p:(q*p+99)//100 for p in (1,70,80,90,100)}
         thresholds[1]=1
         possible={};guaranteed={}
         for e in outs:
@@ -98,7 +103,7 @@ def check_window(rec,w,prior,anchor,rpc):
         start,kind=bt(credit[2]);end=exact(w["ends_utc"])
         if anchor and start!=timestamp(anchor["receipt_utc"]):raise ValueError("anchor time mismatch")
         if end<start or end-start>259200:raise ValueError("invalid branch observation window")
-        x.update(metric_status="branch_only",reason="",anchor_raw=str(q),anchor_hash=h,anchor_block=credit[2],anchor_timestamp=start,anchor_time_evidence=kind,observed_seconds=end-start,distinct_exit_lower_raw=str(min(q,max(0,o-opening))),distinct_exit_upper_raw=str(min(q,o)))
+        x.update(metric_status="branch_only",reason="",anchor_raw=str(q),anchor_hash=h,anchor_credit_count=len(ins),anchor_hashes="|".join(e[0] for e in ins),anchor_block=credit[2],anchor_timestamp=start,anchor_time_evidence=kind,observed_seconds=end-start,distinct_exit_lower_raw=str(min(q,max(0,o-opening))),distinct_exit_upper_raw=str(min(q,o)))
         for p in thresholds:
             label="first" if p==1 else "t"+str(p)
             pb,gb=possible.get(p),guaranteed.get(p)
