@@ -17,7 +17,7 @@ CONFIG={
  "base":(8453,2,10000,["https://mainnet.base.org","https://base-rpc.publicnode.com","https://base.drpc.org"],["https://gateway.tenderly.co/public/base","https://base-rpc.publicnode.com","https://base.drpc.org"])}
 # Explicit selected component cases; the event still must match the
 # reviewed ledger, canonical receipt and simple transfer constraints.
-PILOT={"100","1059","1240","414","416","540","590","370","516","580","1243"}
+PILOT={"100","1059","1240","414","416","540","590","370","516","580","1243","337","188"}
 ZERO="0x"+"0"*40
 def plan(c):
     grouped=defaultdict(list)
@@ -26,10 +26,21 @@ def plan(c):
         if row not in PILOT or ch not in CONFIG or t["status"]!="reviewed_movement":continue
         p=json.loads(t["payload"])
         if "initial_debit" not in p.get("reviewed_roles",[]):continue
-        evidence=p.get("evidence",[])+p.get("additional_review",[])
+        evidence=(p.get("evidence") or [])+(p.get("additional_review") or [])
         if not any(v.get("role") in {"initial_debit","official_initial_exploit"} for v in evidence):continue
         events=list(c.execute("SELECT * FROM graph_event WHERE row=? AND chain=? AND hash=? ORDER BY log_index",(row,ch,h)))
-        if len(events)!=1 and not (row in {"416","1243"} and len(events)==2 and len({(e["src"],e["dst"]) for e in events})==1 and len({e["asset"] for e in events})==2):continue
+        # Explicit source-reviewed components in complex receipts.
+        if row=="337":
+            assert h=="0xd155207261712c35fa3d472ed1e51bfcd816e616dd4f517fa5959836f5b48569"
+            assert len(events)==5 and {e["log_index"] for e in events}=={627,629,631,641,643}
+            assert all(e["src"]=="0xba12222222228d8ba445958a75a0704d566bf2c8" and e["dst"]=="0xaa760d53541d8390074c61defeaba314675b8e3f" for e in events)
+            assert len({e["asset"] for e in events})==5
+        elif row=="188":
+            assert h=="0x8bf64bd802d039d03c63bf3614afc042f345e158ea0814c74be4b5b14436afb9"
+            events=[e for e in events if e["log_index"] in {18,23}]
+            assert {(e["asset"],e["raw"]) for e in events}=={("0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48","1739134492638"),("0x514910771af9ca656af840dff83e8264ecf986ca","43270327539946670956291")}
+            assert all(e["dst"]=="0xb624e2b10b84a41687caec94bdd484e48d76b212" for e in events)
+        elif len(events)!=1 and not (row in {"416","1243"} and len(events)==2 and len({(e["src"],e["dst"]) for e in events})==1 and len({e["asset"] for e in events})==2):continue
         if not all(e["kind"]=="token_transfer" for e in events):continue
         data,status,refs=evm_receipt(c,ch,h)
         if status!="verified":continue
