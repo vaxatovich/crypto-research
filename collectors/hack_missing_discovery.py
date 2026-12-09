@@ -103,6 +103,17 @@ def main():
     for key,url in ARCHIVES.items():
         try:
             b,ct,final=get(url);provenance[key]={"url":url,"sha256":hashlib.sha256(b).hexdigest(),"status":"read"}
+            if key=="zenodo":
+                for field in ("attack_transaction_hash","attack_transaction_hashes","attack_transactions","attack_tx","attack_txs","tx_hash","tx_hashes","transaction_hash","transaction_hashes","transactions","exploit_tx","exploit_txs"):
+                    value=d.get(field)
+                    for t in value if isinstance(value,list) else [value]:
+                        if not t:continue
+                        h=t.get("hash") or t.get("tx_hash") or t.get("transaction_hash") if isinstance(t,dict) else t
+                        ch=(t.get("chain") or t.get("network")) if isinstance(t,dict) else None
+                        ch=ch or d.get("chain") or d.get("network") or d.get("chains") or d.get("blockchain")
+                        if isinstance(ch,list):ch=ch[0] if len(ch)==1 else None
+                        if isinstance(h,str) and isinstance(ch,str) and re.fullmatch(r"0x[0-9a-fA-F]{64}",h):
+                            entry["candidates"].append({"chain":ch,"transaction_id":h.lower(),"source":source,"grade":"dataset_metadata_match"})
             if key=="chronicle":
                 with zipfile.ZipFile(io.BytesIO(b)) as z:
                     for f in z.namelist():
@@ -115,14 +126,16 @@ def main():
                 with zipfile.ZipFile(io.BytesIO(b)) as z:
                     provenance[key]["members"]=[f for f in z.namelist() if f.endswith((".csv",".json",".jsonl"))][:80]
                     for f in z.namelist():
-                        if not f.endswith(".csv") or "incident" not in f.lower():continue
+                        if not f.endswith((".csv","/incidents.jsonl")) or "incident" not in f.lower():continue
                         try:
-                            rr=list(csv.DictReader(io.StringIO(z.read(f).decode("utf-8-sig"))))
+                            raw=z.read(f).decode("utf-8-sig")
+                            rr=[json.loads(line) for line in raw.splitlines() if line.strip()] if f.endswith(".jsonl") else list(csv.DictReader(io.StringIO(raw)))
                             if not rr:continue
                             provenance[key].setdefault("schemas",{})[f]=list(rr[0])
+                            provenance[key].setdefault("record_counts",{})[f]=len(rr)
                             for d in rr:
-                                name=next((d.get(k) for k in ("protocol","protocol_name","project","project_name","name","incident_name") if d.get(k)),None)
-                                day=next((date_str(d.get(k)) for k in ("date","incident_date","attack_date","occurrence_date","hack_date") if date_str(d.get(k))),None)
+                                name=next((d.get(k) for k in ("protocol","protocol_name","project","project_name","name","incident_name","target","title") if d.get(k)),None)
+                                day=next((date_str(d.get(k)) for k in ("date","incident_date","attack_date","occurrence_date","hack_date","exploit_date","timestamp") if date_str(d.get(k))),None)
                                 if name and day:records.append((key,name,day,d,url+"#"+f))
                         except (ValueError,UnicodeError):continue
             else:
@@ -186,4 +199,6 @@ def main():
         w=csv.writer(f);w.writerow(["row","year","name","candidates","source_urls","catalog_matches","status"])
         for e in result.values():w.writerow([e["row"],e["year"],e["name"],len(e["candidates"]),len(e["source_urls"]),len(e["matches"]),"candidate" if e["candidates"] else "missing"])
     print(json.dumps({k:manifest[k] for k in ("summary","by_year","source_fetch_status","datasets")},indent=2))
+    print("MISSING_QUEUE "+json.dumps([{"row":e["row"],"year":e["year"],"name":e["name"],"date":e["catalog_date"],"chains":e["catalog_chains"]} for e in result.values() if not e["candidates"]],ensure_ascii=False))
+    print("CANDIDATE_ROWS "+json.dumps([{"row":e["row"],"year":e["year"],"name":e["name"],"count":len(e["candidates"])} for e in result.values() if e["candidates"]],ensure_ascii=False))
 if __name__=="__main__":main()
