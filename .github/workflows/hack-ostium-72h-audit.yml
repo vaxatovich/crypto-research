@@ -23,6 +23,12 @@ jobs:
           run-id: 48315880301
           github-token: ${{ github.token }}
           path: input/prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: ostium-72h-audit
+          run-id: 48316614914
+          github-token: ${{ github.token }}
+          path: output/ostium-72h
       - run: |
           python - <<'PY'
           import json,hashlib
@@ -101,7 +107,8 @@ jobs:
               actual=[event(v) for v in r["logs"] if v["address"].lower()==token and len(v.get("topics",[]))==3 and v["topics"][0].lower()==topic]
               assert { (v["hash"],v["index"]) for v in actual if wallet in (v["from"],v["to"])}=={(v["hash"],v["index"]) for v in seq if v["hash"]==h}
               assert all(events[(v["hash"],v["index"])]==v for v in actual if wallet in (v["from"],v["to"]))
-          def balance(n):return int(rpc.call("eth_call",[{"to":token,"data":"0x70a08231"+wallet[2:].rjust(64,"0")},hex(n)]),16)
+          archive=CachedRPC(["https://gateway.tenderly.co/public/arbitrum","https://arbitrum-one.public.blastapi.io","https://arbitrum-one-rpc.publicnode.com","https://rpc.ankr.com/arbitrum","https://arbitrum.drpc.org"],42161,out/"raw",timeout=10)
+          def balance(n):return int(archive.call("eth_call",[{"to":token,"data":"0x70a08231"+wallet[2:].rjust(64,"0")},hex(n)]),16)
           opening=balance(first-1);closing=balance(last)
           incoming=sum(e["raw"] for e in seq if e["to"]==wallet and e["from"]!=wallet)
           outgoing=sum(e["raw"] for e in seq if e["from"]==wallet and e["to"]!=wallet)
