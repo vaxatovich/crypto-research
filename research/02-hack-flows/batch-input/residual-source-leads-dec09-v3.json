@@ -1,0 +1,175 @@
+{
+  "source_run": 48242475363,
+  "scope": "six historical incident source leads; source reported only",
+  "entries": [
+    {
+      "row": "26",
+      "name": "FixedFloat",
+      "source": "https://www.theblock.co/news/ecosystems/2024-02-18-fixedfloat-appears-to-have-been-exploited-for-26-1-million-in-bitcoin-ether-277959",
+      "identifiers": [
+        {
+          "chain": "bitcoin",
+          "type": "address",
+          "reference": "https://www.blockchain.com/explorer/addresses/btc/bc1q2skp47p9f5mr4n4m27k66v0l68gh3xdd7ad4e5"
+        },
+        {
+          "chain": "ethereum",
+          "type": "address",
+          "reference": "https://etherscan.io/address/0x85c4ff99bf0ecb24e02921b0d4b5d336523fa085"
+        }
+      ],
+      "status": "source_reported_recipient_not_verified_ledger"
+    },
+    {
+      "row": "697",
+      "name": "BigONE",
+      "source": "https://hackenproof.com/programs/bigone-hack-bounty-program/",
+      "identifiers": [
+        {
+          "chain": "ethereum",
+          "type": "address",
+          "value": "0x9Bf7a4dDcA405929dba1FBB136F764F5892A8a7a"
+        },
+        {
+          "chain": "bsc",
+          "type": "address",
+          "value": "0x9Bf7a4dDcA405929dba1FBB136F764F5892A8a7a"
+        },
+        {
+          "chain": "solana",
+          "type": "address",
+          "value": "HSr1FNv266zCnVtUdZhfYrhgWx1a4LNEpMPDymQzPg4R"
+        },
+        {
+          "chain": "bitcoin",
+          "type": "address",
+          "value": "bc1qwxm53zya6cuflxhcxy84t4c4wrmgrwqzd07jxm"
+        },
+        {
+          "chain": "tron",
+          "type": "address",
+          "value": "TKKGH8bwmEEvyp3QkzDCbK61EwCHXdo17c"
+        }
+      ],
+      "status": "project_bounty_reported_recipients_not_verified_ledger",
+      "note": "July 15 UTC activity, July 16 disclosure; keep both dates."
+    },
+    {
+      "row": "961",
+      "name": "Phemex",
+      "source": "https://research.blockscope.co/the-phemex-heist-multichain-innovation-or-securit",
+      "corroboration": "https://phemex.com/announcements/phemex-hot-wallet-security-incident-update-and-timeline",
+      "identifiers": [
+        {
+          "chain": "ethereum",
+          "type": "address",
+          "reference": "https://etherscan.io/address/0x50be13b54f3eebbe415d20250598d81280e56772",
+          "reported_role": "hot wallet"
+        },
+        {
+          "chain": "ethereum",
+          "type": "address",
+          "reference": "https://etherscan.io/address/0x5b34414e95a8b8d0b16a39baf5b97cec1d517e22",
+          "reported_role": "recipient"
+        },
+        {
+          "chain": "solana",
+          "type": "address",
+          "reference": "https://solscan.io/account/3q38w9HpZcVGrKp43WSJa6KQpEfSDSoAyaebuARwbU8B",
+          "reported_role": "recipient"
+        },
+        {
+          "chain": "bitcoin",
+          "type": "address",
+          "reference": "https://mempool.space/address/bc1q7v5se5aq37g3lw8ccgre2laktpt6qrjvxqcz4p",
+          "reported_role": "recipient"
+        }
+      ],
+      "status": "source_reported_addresses_not_verified_ledger",
+      "note": "Partial source inventory; official timeline is Jan 23 UTC; analyst article has date inconsistency."
+    },
+    {
+      "row": "1155",
+      "name": "WOO X",
+      "source": "https://rekt.news/woox-rekt",
+      "corroboration": "https://woox.io/blog/july-24th-security-incident-post-mortem",
+      "identifiers": [
+        {
+          "chain": "ethereum",
+          "type": "address",
+          "reference": "https://etherscan.io/address/0x63DFE4e34A3bFC00eB0220786238a7C6cEF8Ffc4",
+          "reported_role": "hot wallet"
+        },
+        {
+          "chain": "ethereum",
+          "type": "address",
+          "reference": "https://etherscan.io/address/0x87aab7bac1308fAF2A0d59DA26b8379e18b26355",
+          "reported_role": "recipient"
+        }
+      ],
+      "status": "source_reported_addresses_not_verified_ledger",
+      "note": "Partial source inventory, not complete multi-network withdrawals."
+    },
+    {
+      "row": "509",
+      "name": "HTX",
+      "source": "https://www.certik.com/blog/heco-bridge-exploit",
+      "corroboration": "https://www.digibastion.com/threat-intel/a02ad5da-3370-4607-9837-e4434bcfa522",
+      "identifiers": [
+        {
+          "chain": "ethereum",
+          "type": "address",
+          "value": "0xb9F775179bcC7FcF4534700a48F09C590E390eAd",
+          "reported_role": "hot wallet"
+        },
+        {
+          "chain": "ethereum",
+          "type": "address",
+          "value": "0x5A22F867DFCb4F32d25a5Fa365b9D9D78D5515dC",
+          "reported_role": "recipient"
+        }
+      ],
+      "transactions": [
+        {
+          "chain": "ethereum",
+          "transaction_id": "0xd773f61db2bd693d15b09e790a7c257b48ec926865be68a5f88f451242edbeda",
+          "reported_role": "secondary report labels malicious transaction; check collision with HECO saved receipt"
+        }
+      ],
+      "status": "source_reported_debit_candidate",
+      "note": "Separate HTX exchange losses from HECO bridge; shared transaction cannot be counted twice."
+    },
+    {
+      "row": "773",
+      "name": "AFX Bridge",
+      "source": "https://rekt.news/afx-trade-rekt",
+      "transactions": [
+        {
+          "chain": "arbitrum",
+          "transaction_id": "0x217c45c1272550e0439e53243f2987b7fb3f58b1d33c222597bbb71851b93f74",
+          "reported_role": "withdrawal request, not release of funds"
+        },
+        {
+          "chain": "arbitrum",
+          "transaction_id": "0x50d0b3ec6c3f5fce0f10abf81540bbb508f421494aa2b3480c4a264b0436547b",
+          "reported_role": "reported finalized payout"
+        }
+      ],
+      "status": "source_reported_transactions_not_verified_ledger"
+    }
+  ],
+  "scope_conflicts": [
+    {
+      "row": "305",
+      "source": "https://cryptonist.co/data/hacks/2025/upcx/",
+      "status": "pending",
+      "reason": "reported project control of tokens; distinguish returned or never lost assets"
+    },
+    {
+      "row": "1027",
+      "source": "https://rekt.news/humanity-protocol-rekt",
+      "status": "pending",
+      "reason": "disagreement over insider versus external incident; do not count pre-incident transfers as stolen funds"
+    }
+  ]
+}
