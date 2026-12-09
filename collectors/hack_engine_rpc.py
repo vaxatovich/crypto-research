@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 from collectors.hack_engine import connect,encode,digest,dump,cached,process,identity
 
 CHAINS={
- "ethereum":(1,["https://gateway.tenderly.co/public/mainnet","https://ethereum-rpc.publicnode.com","https://eth.drpc.org"]),
+ "ethereum":(1,["https://gateway.tenderly.co/public/mainnet","https://ethereum-rpc.publicnode.com","https://eth.drpc.org","https://public.1rpc.io/eth","https://ethereum.public.blockpi.network/v1/rpc/public"]),
  "arbitrum":(42161,["https://arbitrum-one-rpc.publicnode.com","https://gateway.tenderly.co/public/arbitrum","https://arb1.arbitrum.io/rpc"]),
  "bsc":(56,["https://bsc-rpc.publicnode.com","https://bsc-dataseed.binance.org","https://bsc.drpc.org"]),
  "optimism":(10,["https://optimism-rpc.publicnode.com","https://mainnet.optimism.io","https://optimism.drpc.org"]),
@@ -39,7 +39,7 @@ class BatchRPC:
         try:
             with urlopen(req,timeout=9) as response:return json.load(response)
         except HTTPError as e:
-            if e.code in (401,403):self.disabled.add(url)
+            if e.code in (401,403) and not isinstance(body,list):self.disabled.add(url)
             if e.code==429:
                 try:retry=int(e.headers.get("Retry-After") or 20)
                 except ValueError:retry=20
@@ -58,43 +58,54 @@ class BatchRPC:
             try:self.ensure(url)
             except Exception as e:
                 self.failures[urlsplit(url).hostname+":chain_validation:"+type(e).__name__]+=1;continue
-            pending=[]
+            pending=[];cursor=0;fail_streak=0
             width=1 if url in self.no_batch else self.batch_size
-            for i in range(0,len(remaining),width):
-                chunk=remaining[i:i+width]
-                if url in self.disabled or self.cooldown.get(url,0)>time.monotonic():pending+=chunk;continue
+            while cursor<len(remaining):
+                if url in self.disabled or self.cooldown.get(url,0)>time.monotonic():
+                    pending+=remaining[cursor:];break
+                chunk=remaining[cursor:cursor+width]
                 body=[{"jsonrpc":"2.0","id":j+1,"method":method,"params":p} for j,p in chunk]
                 try:
                     response=self.send(url,body if len(body)>1 else body[0])
-                    if len(body)>1 and not isinstance(response,list):
-                        self.no_batch.add(url);raise ValueError("batch not supported")
+                    if len(body)>1 and not isinstance(response,list):raise ValueError("batch not supported")
                     rr=response if isinstance(response,list) else [response]
                     byid={}
                     for r in rr:
                         rid=r.get("id")
                         if rid in byid:raise ValueError("duplicate rpc id")
                         byid[rid]=r
+                    accepted=[]
                     for j,p in chunk:
                         r=byid.get(j+1,{})
-                        if r.get("error") or r.get("result") is None:pending.append((j,p));continue
-                        out[j]={"provider":urlsplit(url).hostname,"method":method,"params":p,"result":r["result"]}
+                        if not r.get("error") and r.get("result") is not None:
+                            accepted.append((j,p,r["result"]))
+                    if not accepted:
+                        if len(chunk)>1:
+                            width=max(1,width//2)
+                            if width==1:self.no_batch.add(url)
+                            self.stats["batch_reductions"]+=1
+                            continue
+                        fail_streak+=1
+                    else:fail_streak=0
+                    success={j for j,_,_ in accepted}
+                    for j,p,result in accepted:
+                        out[j]={"provider":urlsplit(url).hostname,"method":method,"params":p,"result":result}
                         self.stats["results"]+=1
+                    pending.extend((j,p) for j,p in chunk if j not in success)
+                    cursor+=len(chunk)
                 except Exception as e:
-                    self.failures[urlsplit(url).hostname+":"+method+":"+type(e).__name__]+=1
-                    pending+=chunk
-                    if len(body)>1 and isinstance(e,ValueError):self.no_batch.add(url)
+                    code=e.code if isinstance(e,HTTPError) else None
+                    self.failures[urlsplit(url).hostname+":"+method+":"+type(e).__name__+(":"+str(code) if code else "")]+=1
+                    if len(chunk)>1 and (isinstance(e,ValueError) or code in {400,403,405,413,415,422,500}):
+                        width=max(1,width//2)
+                        if width==1:self.no_batch.add(url)
+                        self.stats["batch_reductions"]+=1
+                        continue
+                    fail_streak+=1;pending+=chunk;cursor+=len(chunk)
+                if fail_streak>=3:
+                    self.cooldown[url]=time.monotonic()+30
+                    pending+=remaining[cursor:];break
             remaining=pending
-        # Bounded single-request fallback only for a provider known to reject
-        # batches; no repeated whole-batch calls on throttled providers.
-        for j,p in remaining[:30]:
-            for url in self.urls:
-                if url not in self.no_batch or url in self.disabled or self.cooldown.get(url,0)>time.monotonic():continue
-                try:
-                    self.ensure(url);r=self.send(url,{"jsonrpc":"2.0","id":j+1,"method":method,"params":p})
-                    if r.get("id")==j+1 and r.get("result") is not None and not r.get("error"):
-                        out[j]={"provider":urlsplit(url).hostname,"method":method,"params":p,"result":r["result"]}
-                        self.stats["results"]+=1;break
-                except Exception as e:self.failures[urlsplit(url).hostname+":single:"+type(e).__name__]+=1
         return out
 def fetch_chain(chain,hashes,db,batch_size):
     c=connect(db,True);rpc=BatchRPC(chain,batch_size);start=time.perf_counter()
