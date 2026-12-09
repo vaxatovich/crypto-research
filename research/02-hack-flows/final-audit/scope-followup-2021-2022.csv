@@ -1,0 +1,7 @@
+year,row,status,reason,source
+2021,371,below_threshold,Реализованный вывод около 2 000 ETH оценён примерно в $3 млн. Номинальная эмиссия PAID исключена.,https://www.theblock.co/news/ecosystems/2021-03-05-paid-network-token-minting-exploit-eth-97411
+2021,435,include,Хищение залога Mirror на Terra оценено в $90 млн. Октябрьский инцидент отделён от следующего взлома в мае 2022.,https://www.theblock.co/news/regulation/2022-05-30-a-90-million-defi-exploit-on-terra-went-unnoticed-for-seven-months-149342
+2021,442,below_threshold,Проект сообщил о потере 11 млн DAI из хранилища и об извлечении атакующим около 2.7 млн DAI. Порог применяется к похищенному объёму.,https://github.com/yearn/yearn-security/blob/master/disclosures/2021-02-04.md
+2022,959,include,Из казны выведено около $11.2 млн в BNB. Каталожные $22.2 млн требуют отдельной сверки и не используются как подтверждённое извлечение.,https://therecord.media/hackers-steal-more-than-11-million-from-elephant-money-defi-platform
+2022,1170,include,Ноябрьское хищение из кошельков FTX превышает порог. Защитные операции и итоговая многосетевая сумма требуют отдельной атрибуции.,https://www.elliptic.co/insights/477-million-in-unauthorized-transfers-from-ftx/
+2022,1346,include,Проект подтвердил хищение 165.2 млн существующих LMT. Опубликованная стоимость на момент взлома около $18.7 млн.,https://cointelegraph.com/news/animoca-brands-lympo-nft-platform-hacked-for-18-7-million

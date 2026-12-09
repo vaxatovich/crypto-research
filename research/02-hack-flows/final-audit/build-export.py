@@ -57,6 +57,10 @@ adjudications = {
     (int(r['year']), r['row']): (r['status'], r['reason'])
     for r in read(out / 'decisions-2021-2022.csv')
 }
+followup = {
+    (int(r['year']), r['row']): r
+    for r in read(out / 'scope-followup-2021-2022.csv')
+}
 assert not adjudications.keys() & reconciled.keys()
 rows = []
 for year in range(2020, 2027):
@@ -76,6 +80,10 @@ for year in range(2020, 2027):
         if (year, row) in adjudications:
             assert not status, (year, row, status)
             status, reason = adjudications[year, row]
+        if (year, row) in followup:
+            assert status == 'pending', (year, row, status)
+            update = followup[year, row]
+            status, reason, supplemental = update['status'], update['reason'], update['source']
         amount = item['catalog_loss_usd']
         screened = ('missing_catalog_amount' if not amount else
             'catalog_ge_10m' if float(amount) >= 10_000_000 else 'catalog_lt_10m')

@@ -12,6 +12,7 @@
 2021,227,Ooki,unknown,,,,unresolved,0,0,
 2021,257,ValueDefi,unknown,,,,unresolved,0,0,
 2021,370,Badger DAO,unknown,,,,unresolved,0,0,
+2021,435,Mirror,unknown,,,,unresolved,0,0,
 2021,436,CREAM Lending,unknown,,,,unresolved,0,0,
 2021,477,Vulcan Forged,unknown,,,,unresolved,0,0,
 2021,532,Bilaxy,unknown,,,,unresolved,0,0,
@@ -47,11 +48,14 @@
 2022,857,Cashio,unknown,,,,unresolved,0,0,
 2022,889,Team Finance,unknown,,,,unresolved,0,0,
 2022,902,Wintermute,observed_upper_bound,1656,as_documented_in_source,Пул ликвидности,unresolved,0,0,large-hacks-2022-followup.md
+2022,959,Elephant Money,unknown,,,,unresolved,0,0,
 2022,1059,Ronin Bridge,observed_upper_bound,1232,first_verified_incident_withdrawal,Следующий адрес,unresolved,0,0,2022-review.md
+2022,1170,FTX,observed_upper_bound,348,as_documented_in_source,Следующий адрес,unresolved,0,0,large-hacks-2022-followup.md
 2022,1184,IRA Financial / Gemini,unknown,,,,unresolved,0,0,
 2022,1193,Pando Rings,unknown,,,,unresolved,0,0,
 2022,1274,Nomad,unknown,,,,unresolved,0,1,
 2022,1305,Deribit,unknown,,,,unresolved,0,0,
+2022,1346,Lympo,unknown,,,,unresolved,0,0,
 2022,1359,DEUS Finance,unknown,,,,unresolved,0,0,
 2023,46,CoinsPaid,unknown,,,,unresolved,0,0,
 2023,100,Stake.com,observed_upper_bound,348,as_documented_in_source,Следующий адрес,unresolved,0,0,large-hacks-2023-start.md

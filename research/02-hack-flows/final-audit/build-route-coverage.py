@@ -10,7 +10,6 @@ def read(name):
         return list(csv.DictReader(f))
 
 cohort = {(int(r["year"]),r["snapshot_row"]) for r in read("crypto-hacks-strict-subset.csv")}
-assert len(cohort) == 139
 events = read("early-evidence.csv") + read("additional-route-evidence.csv")
 grouped = defaultdict(set)
 for event in events:
