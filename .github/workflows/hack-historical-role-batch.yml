@@ -1,0 +1,140 @@
+name: Historical source reconciliation batch 2022-2025
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-historical-role-batch.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-cross-network-qc-v2
+          run-id: 48268179333
+          github-token: ${{ github.token }}
+          path: input/prior
+      - name: Reconcile exact archived event identities with public receipts
+        run: |
+          python - <<'PY'
+          import csv,json
+          from pathlib import Path
+          from collections import Counter
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime
+          from collectors.hack_seed_inventory import R,COHORT,read_csv
+          from collectors.hack_balance_attribution import TOPIC
+          from onchain.rpc import CachedRPC
+          out=Path('output/historical-role-batch');out.mkdir(parents=True,exist_ok=True)
+          read=lambda p:json.loads(Path(p).read_text())
+          d=read('input/prior/result.json')
+          cohort={r['snapshot_row']:r for r in read_csv(COHORT)}
+          rows={(str(t['row']),t['chain'],t['transaction_id'].lower() if t['transaction_id'].startswith('0x') else t['transaction_id']):t for t in d['transactions']}
+          assert len(rows)==480 and len(cohort)==145
+          base=R/'synthesis-dec07'
+          jobs=[]
+          def add(row,chain,h,role,source,block,events=(),native=None,rawlogs=(),movement=False):
+              jobs.append(dict(row=row,chain=chain,h=h,role=role,source=source,block=block,events=list(events),native=native,rawlogs=list(rawlogs),movement=movement))
+          def norm(e):
+              return (int(e.get('index',e.get('log_index'))),e.get('asset',e.get('token')).lower(),e.get('sender',e.get('from')).lower(),e.get('recipient',e.get('to')).lower(),int(e.get('amount_raw',e.get('raw',e.get('units')))))
+          for t in read(base/'heco-htx-2023-withdrawals.json')['receipts']:
+              row='509' if t['hash']=='0xd773f61db2bd693d15b09e790a7c257b48ec926865be68a5f88f451242edbeda' else '414'
+              # Source archive labels both cases "heco". Correct the distinct HTX mapping.
+              if t['token_transfers']:
+                  add(row,'ethereum',t['hash'],'initial_debit','heco-htx-2023-withdrawals.json; 2023-onchain-closeout.md',t['block'],[norm(e) for e in t['token_transfers']],movement=True)
+              elif t['value_wei']>0:
+                  add(row,'ethereum',t['hash'],'initial_debit','heco-htx-2023-withdrawals.json; 2023-onchain-closeout.md',t['block'],native=(t['sender'],t['recipient'],t['value_wei']),movement=True)
+              else:
+                  add(row,'ethereum',t['hash'],'source_reported_native_debit_trace_open','heco-htx-2023-withdrawals.json',t['block'])
+          for t in read(base/'curve-alchemix-2023-evidence.json')['transactions']:
+              label=int(t['label'])
+              role={17:'protective_withdrawal',18:'initial_debit',19:'separate_arbitrage'}.get(label,'return_outside_72h')
+              add('1201','ethereum',t['hash'],role,'curve-alchemix-2023-evidence.json; 2023-onchain-closeout.md',t['block'],[norm(e) for e in t['transfers']],(t['sender'],t['recipient'],t['value_wei']) if t['value_wei'] else None,movement=label==18)
+          for t in read(base/'large-hacks-2022-bridge-receipts.json'):
+              for r in t.get('receipts',[t.get('receipt')]):
+                  if not r:continue
+                  label=t['label'];role='initial_debit' if label.startswith('wormhole') or label=='horizon_erc20' else 'source_reported_native_debit_trace_open'
+                  logs=t.get('weth_logs',[]) if label.startswith('wormhole') else [e for e in r['logs'] if e['address'].lower()=='0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2' and len(e['topics'])==3 and e['topics'][0]==TOPIC]
+                  add('580' if label.startswith('wormhole') else '516','ethereum',r['transactionHash'],role,'large-hacks-2022-bridge-receipts.json; large-hacks-2022-start.md',int(r['blockNumber'],16),rawlogs=logs,movement=role=='initial_debit' and bool(logs))
+          b=read(base/'large-hacks-2022-bridge-balances.json')
+          refill={}
+          for k,v in b.items():
+              if k.startswith('refill') and isinstance(v,dict) and isinstance(v.get('result'),list):
+                  for e in v['result']:
+                      if e['topics'][0]=='0xe1fffcc4923d04b559f4d29a8bfc6cda04eb5b0d3c460751c2402c5c5cc9109c':
+                          refill.setdefault(e['transactionHash'],{})[e['logIndex']]=e
+          for h,events in refill.items():
+              ev=list(events.values())
+              add('580','ethereum',h,'reserve_refill_separate','large-hacks-2022-bridge-balances.json',int(ev[0]['blockNumber'],16),rawlogs=ev)
+          cmap={'orbit':'430','prisma':'1122','kyber':'992','lifi':'590','bybit':'540'}
+          for t in read(base/'2023-2025-onchain-gaps.json')['transactions']:
+              if t['case'] not in cmap or t['status']!='ok':continue
+              role=t['source_role']; row=cmap[t['case']]
+              if role in ('USDT withdrawal','DAI withdrawal','USDC withdrawal','WBTC withdrawal','Ethereum pool withdrawal','first detected withdrawal','token withdrawal'):tag='initial_debit'
+              elif role=='ETH withdrawal':tag='source_reported_native_debit_trace_open'
+              elif role.startswith('pre-incident'):tag='preparation'
+              elif role.startswith('copycat'):tag='separate_copycat_withdrawal'
+              elif role=='recovery of locked assets':tag='recovery_outside_72h'
+              else:continue
+              add(row,{'eth':'ethereum','opt':'optimism'}[t['chain']],t['hash'],tag,'2023-2025-onchain-gaps.json; 2023-2025-onchain-followup.md',t['block_number'],[norm(e) for e in t['erc20_transfers']],(t['sender'],t['recipient'],int(t['top_level_value_wei'])) if int(t['top_level_value_wei'])>0 else None,movement=tag=='initial_debit')
+          assert len({(j['row'],j['chain'],j['h']) for j in jobs})==len(jobs)
+          def check(j):
+              try:
+                  cid=1 if j['chain']=='ethereum' else 10
+                  urls=['https://gateway.tenderly.co/public/mainnet','https://ethereum-rpc.publicnode.com','https://eth.drpc.org'] if cid==1 else ['https://mainnet.optimism.io','https://optimism-rpc.publicnode.com']
+                  rpc=CachedRPC(urls,cid,out/'raw'/j['chain'],timeout=8)
+                  r=rpc.receipt(j['h']);block=int(r['blockNumber'],16);b=rpc.block(block)
+                  assert r['transactionHash'].lower()==j['h'] and int(r['status'],16)==1 and block==int(j['block']) and b['hash'].lower()==r['blockHash'].lower()
+                  av={(int(x['logIndex'],16),x['address'].lower(),'0x'+x['topics'][1][-40:].lower(),'0x'+x['topics'][2][-40:].lower(),int(x['data'],16)) for x in r['logs'] if len(x.get('topics',[]))==3 and x['topics'][0].lower()==TOPIC and not x.get('removed')}
+                  assert set(j['events'])<=av
+                  for e in j['rawlogs']:
+                      assert any(int(x['logIndex'],16)==int(e['logIndex'],16) and x['address'].lower()==e['address'].lower() and x['topics']==e['topics'] and x['data']==e['data'] for x in r['logs'])
+                  if j['native']:
+                      f,t,q=j['native'];tx=rpc.transaction(j['h']);assert tx['from'].lower()==f.lower() and tx['to'].lower()==t.lower() and int(tx['value'],16)==q
+                  return {'status':'verified','block':block,'timestamp':int(b['timestamp'],16),'matched_events':len(j['events'])+len(j['rawlogs']),'native_checked':bool(j['native'])}
+              except Exception as e:return {'status':'unresolved','error':str(e)[:200]}
+          with ThreadPoolExecutor(max_workers=4) as pool:results=list(pool.map(check,jobs))
+          changes=Counter();held=[]
+          for j,c in zip(jobs,results):
+              if c['status']!='verified':continue
+              k=(j['row'],j['chain'],j['h'])
+              # Explicitly correct the archived HTX row mapping only when
+              # the duplicate exists and has no reviewed economic role.
+              wrong=('414',j['chain'],j['h'])
+              if j['row']=='509' and wrong in rows and rows[wrong]['status']=='role_unresolved':
+                  if k not in rows:
+                      t=rows.pop(wrong);t.update(row='509',name=cohort['509']['name']);rows[k]=t
+                  else:rows.pop(wrong)
+                  changes['incorrect_heco_mapping_corrected']+=1
+              if any(x[1:]==k[1:] and x[0]!=k[0] for x in rows):
+                  held.append({'row':k[0],'chain':k[1],'transaction_id':k[2]});continue
+              if k not in rows:
+                  rr=cohort[k[0]];rows[k]={'row':k[0],'year':int(rr['year']),'name':rr['name'],'chain':k[1],'transaction_id':k[2],'status':'role_unresolved','reviewed_roles':[],'receipt':c};changes['new_receipt_records']+=1
+              t=rows[k];t.setdefault('additional_review',[]).append({'role':j['role'],'source':j['source'],'check':c})
+              if t['status']!='role_unresolved':continue
+              if j['role']=='source_reported_native_debit_trace_open':continue
+              t['status']='reviewed_movement' if j['movement'] else 'reviewed_separate_role';t['reviewed_roles']=[j['role']];changes['new_movement_roles' if j['movement'] else 'separate_roles']+=1
+          states=Counter(t['status'] for t in rows.values());movement={'reviewed_movement','branch_movement_bound_verified'}
+          summary={'cohort':145,'transactions':len(rows),'statuses':dict(states),'changes':dict(changes),'movement_records':sum(states[x] for x in movement),'movement_incidents':len({t['row'] for t in rows.values() if t['status'] in movement}),'checks':dict(Counter(c['status'] for c in results)),'checked_cases':len({j['row'] for j in jobs}),'missing_identifiers':len(d['remaining_rows']),'missing_candidates':len(d['remaining_without_any_candidate']),'complete_tool_classified_routes':0,'collisions_held':len(held)}
+          report={**d,'summary':summary,'transactions':list(rows.values()),'checks':[{'row':j['row'],'chain':j['chain'],'transaction_id':j['h'],'role':j['role'],'source':j['source'],**c} for j,c in zip(jobs,results)],'held':held,'note':'Reconciliation of existing historical evidence. Separate rescue, recovery, refill and copycat roles. No full-route or exact first-use inference.'}
+          (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          with (out/'transactions.csv').open('w',encoding='utf-8-sig',newline='') as f:
+              fields=['row','year','name','chain','transaction_id','status','reviewed_roles'];w=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');w.writeheader()
+              for t in rows.values():w.writerow({**t,'name':cohort[t['row']]['name'],'reviewed_roles':'|'.join(t.get('reviewed_roles',[]))})
+          print(json.dumps(summary,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-historical-role-batch
+          path: output/historical-role-batch/
+          if-no-files-found: warn
