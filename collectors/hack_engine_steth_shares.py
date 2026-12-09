@@ -54,7 +54,8 @@ def main():
     e=parse(raw,SHARES)
     if wallet in (e["src"],e["dst"]):actual[(h,e["index"])]=e
    assert actual=={k:e for k,e in ev.items() if k[0]==h}
-   for e in actual.values():
+   for k in actual:
+    e=ev[k]
     assert e["block"]==b and e["block_hash"]==r["blockHash"].lower()
     prev=old_events[(h,e["index"]-1)];assert all(prev[k]==e[k] for k in ("hash","block","block_hash","src","dst"))
     e["token_raw"]=prev["raw"];e["token_log_index"]=prev["index"];e["timestamp"]=ts
