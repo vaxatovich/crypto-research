@@ -22,6 +22,11 @@ def report(c):
     downstream=[json.loads(r["payload"]) for r in c.execute("SELECT * FROM downstream_window WHERE status='reconciled'")]
     metric_rows={r["row"] for r in reg}|{r["row"] for r in roots if r.get("metric_eligible") and not any(e.get("kind")=="unwrap_weth" for e in r.get("frontier",[]))}
     window_rows={r["row"] for r in reg}|{r["row"] for r in roots}
+    # Exact spent-outpoint metrics are measured branches but not full
+    # address-history windows. Count incident once, do not inflate stage 3.
+    if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='utxo_metric'").fetchone():
+        utxo=[json.loads(r["payload"]) for r in c.execute("SELECT * FROM utxo_metric WHERE status='verified'")]
+        metric_rows|={r["row"] for r in utxo if r["metric_eligible"]}
     # Historical reconciled windows not captured by matched regressions are
     # excluded from this conservative incident coverage proxy.
     annual_final=sum(json.loads(r["payload"]).get("annual_inclusion") in {"include_final","exclude_final"} for r in cohort)
