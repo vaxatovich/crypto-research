@@ -1,0 +1,129 @@
+name: Historical priority diagnostics and role exclusions
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-priority-diagnostics.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt pycryptodome
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-priority-evidence-v2
+          run-id: 48273768064
+          github-token: ${{ github.token }}
+          path: input/prior
+      - name: Verify documented preparation and freeze events
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime,timezone
+          from Crypto.Hash import keccak
+          from collectors.hack_seed_inventory import R,COHORT,read_csv
+          from collectors.hack_priority_queue import key,make_queue,csv_write,MOVEMENT,CLOSED
+          from onchain.rpc import CachedRPC
+          out=Path('output/priority-diagnostics');out.mkdir(parents=True,exist_ok=True)
+          read=lambda p:json.loads(Path(p).read_text())
+          d=read('input/prior/result.json')
+          rows={key(t):t for t in d['transactions']}
+          cohort={r['snapshot_row']:r for r in read_csv(COHORT)}
+          assert len(rows)==499 and len(cohort)==145
+          targets={'823','799','343','1243','992','977'}
+          before=make_queue(rows,cohort)
+          old_errors=Counter(c.get('error','unspecified') for c in d['checks'] if c['row']=='343' and c['status']=='unresolved')
+          print('GARDEN_PRIOR_ERRORS '+json.dumps(dict(old_errors)))
+          seeds=read(R/'batch-input/priority-role-evidence-dec09-v8.json')['entries']
+          actor='0x489a8756c18c0b8b24ec2a2b9ff3d4d447f79bec'
+          usdt='0xdac17f958d2ee523a2206206994597c13d831ec7'
+          usdc='0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48'
+          topics={usdt:'0x'+keccak.new(digest_bits=256,data=b'AddedBlackList(address)').hexdigest(),usdc:'0x'+keccak.new(digest_bits=256,data=b'Blacklisted(address)').hexdigest()}
+          endpoints={'ethereum':['https://gateway.tenderly.co/public/mainnet','https://ethereum-rpc.publicnode.com','https://eth.drpc.org'],'bsc':['https://bsc-rpc.publicnode.com','https://bsc-dataseed.bnbchain.org','https://bsc.drpc.org']}
+          def check(s):
+              k=key(s);row,chain,h=k
+              try:
+                  rpc=CachedRPC(endpoints[chain],1 if chain=='ethereum' else 56,out/'raw'/chain,timeout=6)
+                  r=rpc.receipt(h);n=int(r['blockNumber'],16);b=rpc.block(n);tx=rpc.transaction(h)
+                  assert r['transactionHash'].lower()==h and tx['hash'].lower()==h and int(r['status'],16)==1 and r['blockHash'].lower()==b['hash'].lower()==tx['blockHash'].lower()
+                  day=datetime.fromtimestamp(int(b['timestamp'],16),timezone.utc).date().isoformat()
+                  assert day==s['date_utc']
+                  role=s['role']
+                  if role=='preparation_funding':
+                      assert tx['to'].lower()==actor and int(tx['value'],16)>0 and tx['input']=='0x'
+                  elif role=='preparation_registration':
+                      assert tx['from'].lower()==actor and tx['to'].lower()=='0x0000000000000000000000000000000000001006' and int(tx['value'],16)==100*10**18
+                  elif role=='mitigation_freeze':
+                      matches=[]
+                      for e in r['logs']:
+                          a=e['address'].lower()
+                          if a not in topics or not e['topics'] or e['topics'][0].lower()!=topics[a] or e.get('removed'):continue
+                          words=e['topics'][1:]+[e['data'][i:i+64] for i in range(2,len(e['data']),64)]
+                          if any(w.lower().removeprefix('0x')[-40:]==actor[2:] for w in words):
+                              matches.append(e)
+                      assert len(matches)==1
+                  else:raise ValueError('unrecognized role')
+                  return {'status':'verified','block':n,'block_hash':b['hash'],'date_utc':day,'role':role,'source':s['source'],'native_value_raw':str(int(tx['value'],16))}
+              except Exception as e:return {'status':'unresolved','error':type(e).__name__+': '+str(e)[:200]}
+          todo=[s for s in seeds if rows.get(key(s),{}).get('status') not in CLOSED]
+          with ThreadPoolExecutor(max_workers=3) as pool:results=list(pool.map(check,todo))
+          changes=Counter();held=[]
+          for s,c in zip(todo,results):
+              if c['status']!='verified':continue
+              k=key(s)
+              if any(x[1:]==k[1:] and x[0]!=k[0] for x in rows):
+                  held.append({'row':k[0],'chain':k[1],'transaction_id':k[2]});continue
+              if k not in rows:
+                  rr=cohort[k[0]];rows[k]={'row':k[0],'year':int(rr['year']),'name':rr['name'],'chain':k[1],'transaction_id':k[2],'status':'role_unresolved','reviewed_roles':[],'receipt':c};changes['new_records']+=1
+              else:changes['existing_queue_resolved']+=1
+              t=rows[k];t.setdefault('additional_review',[]).append({'role':s['role'],'proof':c});t['status']='reviewed_separate_role';t['reviewed_roles']=[s['role']];changes['separate_roles']+=1
+          # Diagnose prior Garden failure with a bounded sample of saved responses.
+          # No new target discovery and no re-fetch of the whole case.
+          garden_raw=Path('input/prior/raw/garden')
+          sample=[]
+          for f in sorted(garden_raw.glob('*.json'))[:2]:
+              p=read(f);items=p.get('items',[])
+              sample.append({'item_count':len(items),'fields':sorted(items[0].keys()) if items else [],'success_values':dict(Counter(str(x.get('success')) for x in items)),'type_values':dict(Counter(str(x.get('type')) for x in items))})
+          # If previous saved indexer responses exist, compare the fixed event
+          # identity including successful status, not just presence of an address.
+          # Do not promote anything on this diagnostic pass.
+          print('GARDEN_SAVED_INDEXER_SCHEMA '+json.dumps(sample))
+          queue=make_queue(rows,cohort)
+          states=Counter(t['status'] for t in rows.values())
+          byrow=defaultdict(list)
+          for t in rows.values():byrow[str(t['row'])].append(t)
+          cov=[]
+          for row,r in cohort.items():
+              ts=byrow[row];cov.append({'row':row,'year':int(r['year']),'name':r['name'],'records':len(ts),'movement_records':sum(t['status'] in MOVEMENT for t in ts),'role_unresolved':sum(t['status']=='role_unresolved' for t in ts),'source_role_only':sum(t['status']=='source_role_only' for t in ts),'candidate_present':row not in d['remaining_without_any_candidate'],'prior_missing_identifier':row in d['remaining_rows']})
+          annual=[]
+          for year in sorted({r['year'] for r in cov}):
+              a=[r for r in cov if r['year']==year]
+              annual.append({'year':year,'cohort':len(a),'candidate_coverage':sum(r['candidate_present'] for r in a),'receipt_coverage':sum(r['records']>0 for r in a),'movement_incidents':sum(r['movement_records']>0 for r in a),'unresolved_records':sum(r['role_unresolved'] for r in a)})
+          summary={'cohort':145,'transactions':len(rows),'statuses':dict(states),'changes':dict(changes),'movement_records':sum(states[x] for x in MOVEMENT),'movement_incidents':len({k[0] for k,t in rows.items() if t['status'] in MOVEMENT}),'queue_before':len(before),'queue_after':len(queue),'priority_before':sum(q['row'] in targets for q in before),'priority_after':sum(q['row'] in targets for q in queue),'new_checks':dict(Counter(c['status'] for c in results)),'skipped_closed':len(seeds)-len(todo),'missing_candidates':len(d['remaining_without_any_candidate']),'missing_identifiers':len(d['remaining_rows']),'collisions_held':len(held),'complete_tool_classified_routes':0}
+          report={**d,'summary':summary,'transactions':list(rows.values()),'queue':queue,'annual_coverage':annual,'checks':[{'row':s['row'],'chain':s['chain'],'transaction_id':s['transaction_id'],'expected_role':s['role'],**c} for s,c in zip(todo,results)],'garden_diagnostics':{'prior_errors':dict(old_errors),'saved_indexer_sample':sample},'held':held,'note':'Exact historical preparation and mitigation evidence excluded from theft-movement numerator. Garden diagnostics only, no additional movement attributed.'}
+          (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          csv_write(out/'priority-queue.csv',queue,['priority','reason','row','year','name','chain','transaction_id','status'])
+          csv_write(out/'incident-coverage.csv',cov,['row','year','name','records','movement_records','role_unresolved','source_role_only','candidate_present','prior_missing_identifier'])
+          csv_write(out/'annual-coverage.csv',annual,['year','cohort','candidate_coverage','receipt_coverage','movement_incidents','unresolved_records'])
+          csv_write(out/'transactions.csv',[{**t,'reviewed_roles':'|'.join(t.get('reviewed_roles',[]))} for t in rows.values()],['row','year','name','chain','transaction_id','status','reviewed_roles'])
+          print(json.dumps(summary,indent=2))
+          print('CHECKS '+json.dumps(Counter((s['role'],c['status']) for s,c in zip(todo,results)).most_common()))
+          print('FAILURES '+json.dumps([{'role':s['role'],'error':c.get('error')} for s,c in zip(todo,results) if c['status']!='verified']))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-priority-diagnostics
+          path: output/priority-diagnostics/
+          if-no-files-found: warn
