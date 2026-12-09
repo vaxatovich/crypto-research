@@ -69,6 +69,18 @@ def main():
         if e["time_basis"]!="within_withdrawal_transaction":
             r["route_status"]="partial_route"
         r["tool_observations"].append({"destination":e["destination"],"time_basis":e["time_basis"],"source":e["source"],"seconds":e["seconds"] or None,"scope":"observed_branch_or_event"})
+    for e in read_csv(R/"final-audit/additional-route-evidence.csv"):
+        if e["row"] not in rows:continue
+        r=rows[e["row"]]
+        basis=e["time_basis"]
+        # Preserve source-reported evidence, and keep issuance-relative observations
+        # separate from movements measured from an economically attributed theft.
+        scope="issuance_relative_not_withdrawal" if basis=="documented_from_unauthorized_issuance" else "observed_branch_or_event" if basis=="observed_after_withdrawal" else "source_reported_after_withdrawal"
+        r["tool_observations"].append({"destination":e["destination"],"time_basis":basis,"source":e["source"],"seconds":e["seconds"] or None,"scope":scope})
+        if scope=="observed_branch_or_event":
+            r["route_status"]="partial_route"
+        elif scope=="source_reported_after_withdrawal":
+            r.setdefault("source_reported_route",True)
     for e in read_csv(R/"final-audit/verified-token-branches.csv"):
         if e["row"] not in rows:continue
         r=rows[e["row"]];r["route_status"]="partial_route"
@@ -87,7 +99,7 @@ def main():
         r["validated_transaction_count"]=len(r["validated_tx_records"])
         r["validated_tx_records"]=list(r["validated_tx_records"].values())
     def summarize(rr):
-        return {"included":len(rr),"identifiers":sum(r["candidate_identifiers"] for r in rr),"with_validated_tx":sum(r["validated_transaction_count"]>0 for r in rr),"validated_tx_records":sum(r["validated_transaction_count"] for r in rr),"route_status":dict(Counter(r["route_status"] for r in rr)),"exact_first_movement_n":sum(r["exact_first_movement_eligible"] for r in rr),"incident_t80_n":sum(r["incident_t80_eligible"] for r in rr),"branch_t80_n":sum(bool(b["branch_t80_seconds"]) for r in rr for b in r["branch_windows"]),"branch_windows":sum(len(r["branch_windows"]) for r in rr)}
+        return {"included":len(rr),"identifiers":sum(r["candidate_identifiers"] for r in rr),"with_validated_tx":sum(r["validated_transaction_count"]>0 for r in rr),"validated_tx_records":sum(r["validated_transaction_count"] for r in rr),"route_status":dict(Counter(r["route_status"] for r in rr)),"exact_first_movement_n":sum(r["exact_first_movement_eligible"] for r in rr),"incident_t80_n":sum(r["incident_t80_eligible"] for r in rr),"branch_t80_n":sum(bool(b["branch_t80_seconds"]) for r in rr for b in r["branch_windows"]),"branch_windows":sum(len(r["branch_windows"]) for r in rr),"source_reported_route_n":sum(bool(r.get("source_reported_route")) for r in rr),"issuance_relative_observation_n":sum(any(t["scope"]=="issuance_relative_not_withdrawal" for t in r["tool_observations"]) for r in rr)}
     rr=list(rows.values());summary=summarize(rr);by_year={y:summarize([r for r in rr if r["year"]==y]) for y in sorted({r["year"] for r in rr})}
     assert len(rr)==145 and all(r["inclusion"]=="include" for r in rr)
     OUT.mkdir(parents=True,exist_ok=True)
