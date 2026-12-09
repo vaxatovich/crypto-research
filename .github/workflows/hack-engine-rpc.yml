@@ -1,18 +1,16 @@
 name: Historical hack engine RPC hydration
 on:
-  push:
-    branches: [feat/hack-flow-tracer]
-    paths: ['collectors/hack_engine_rpc.py', '.github/workflows/hack-engine-rpc.yml']
   workflow_dispatch:
     inputs:
       checkpoint_run_id:
         description: Previous engine or hydration checkpoint run
         type: string
         required: true
+        default: '48322883140'
       checkpoint_artifact:
         description: Name of the SQLite checkpoint artifact
         type: string
-        default: hack-engine-hydrated-store
+        default: hack-engine-merged-store
       budget:
         description: Max missing receipts (0 means all)
         type: number
@@ -35,8 +33,8 @@ jobs:
       - run: pip install -r requirements.txt
       - uses: actions/download-artifact@v4
         with:
-          name: ${{ inputs.checkpoint_artifact || 'hack-engine-hydrated-store' }}
-          run-id: ${{ inputs.checkpoint_run_id || '48322100196' }}
+          name: ${{ inputs.checkpoint_artifact || 'hack-engine-merged-store' }}
+          run-id: ${{ inputs.checkpoint_run_id || '48322883140' }}
           github-token: ${{ github.token }}
           path: output
       - name: Hydrate missing EVM evidence
