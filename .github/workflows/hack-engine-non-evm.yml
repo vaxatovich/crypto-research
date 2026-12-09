@@ -1,16 +1,13 @@
 name: Historical hack non EVM evidence
 on:
-  push:
-    branches: [feat/hack-flow-tracer]
-    paths: ['.github/workflows/hack-engine-non-evm.yml','collectors/hack_engine_non_evm.py']
   workflow_dispatch:
     inputs:
       checkpoint_run_id:
         type: string
-        default: '48322883140'
+        default: '48327058761'
       checkpoint_artifact:
         type: string
-        default: hack-engine-merged-store
+        default: hack-engine-graph-store
 permissions:
   contents: read
   actions: read
@@ -29,8 +26,8 @@ jobs:
       - run: pip install -r requirements.txt
       - uses: actions/download-artifact@v4
         with:
-          name: ${{ inputs.checkpoint_artifact || 'hack-engine-merged-store' }}
-          run-id: ${{ inputs.checkpoint_run_id || '48322883140' }}
+          name: ${{ inputs.checkpoint_artifact || 'hack-engine-graph-store' }}
+          run-id: ${{ inputs.checkpoint_run_id || '48327058761' }}
           github-token: ${{ github.token }}
           path: output
       - run: python -m collectors.hack_engine_non_evm --db output/store.sqlite --out output
