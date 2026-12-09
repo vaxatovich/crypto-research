@@ -174,7 +174,7 @@ def run(spec,db,out):
         dump(out/"windows"/(spec["id"]+".json"),{"window":s,"pages":pages,"events":seq})
     return s
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--db",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--limit",type=int,default=20);p.add_argument("--workers",type=int,default=3);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--db",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--limit",type=int,default=20);p.add_argument("--workers",type=int,default=3);p.add_argument("--rows",nargs="+");a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=True);start=time.perf_counter();c=connect(a.db)
     baseline=[tuple(x) for x in c.execute("SELECT row,chain,hash,status,payload FROM tx ORDER BY row,chain,hash")]
     jobs=plan(c)
@@ -185,7 +185,7 @@ def main():
     # consume the entire budget.
     byrow=defaultdict(list)
     for j in jobs:
-        if j["id"] not in completed:byrow[j["row"]].append(j)
+        if j["id"] not in completed and (not a.rows or j["row"] in a.rows):byrow[j["row"]].append(j)
     pending=[]
     while any(byrow.values()):
         for row in sorted(byrow):
