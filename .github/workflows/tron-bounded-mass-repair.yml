@@ -1,0 +1,47 @@
+name: TRON bounded pagination mass repair
+on:
+  pull_request:
+    branches: [research/tron-bounded-repair-dec10]
+    paths: ['collectors/tron_bounded_mass_repair.py','.github/workflows/tron-bounded-mass-repair.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '46586116032'
+          name: consolidated-tron-balances
+          path: input/consolidated
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '46153630034'
+          name: tron-history
+          path: input/history
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '48494246837'
+          name: tron-bounded-reverse-repair
+          path: input/pilot
+      - run: python collectors/tron_bounded_mass_repair.py --shard ${{ matrix.shard }} --shards 8
+        env:
+          TRONGRID_API_KEY: ${{ secrets.TRONGRID_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tron-bounded-mass-${{ matrix.shard }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 30
