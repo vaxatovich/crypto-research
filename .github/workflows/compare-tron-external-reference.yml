@@ -1,0 +1,39 @@
+name: TRON independent published reference comparison
+on:
+  pull_request:
+    branches: [main]
+    paths: ['collectors/compare_tron_external_reference.py','.github/workflows/compare-tron-external-reference.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '46586116032'
+          name: consolidated-tron-balances
+          path: input/consolidated
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '48494246837'
+          name: tron-bounded-reverse-repair
+          path: input/pilot
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '48496070068'
+          pattern: tron-bounded-mass-*
+          path: input/mass
+      - run: python collectors/compare_tron_external_reference.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tron-external-reference-comparison
+          path: output/
+          retention-days: 30
