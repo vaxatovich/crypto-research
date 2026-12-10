@@ -19,6 +19,8 @@ jobs:
           name: consolidated-tron-balances
           path: input
       - run: python3 collectors/tron_independent_empty_pilot.py
+        env:
+          TRONSCAN_API_KEY: ${{ secrets.TRONSCAN_API_KEY }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
