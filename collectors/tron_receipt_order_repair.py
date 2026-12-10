@@ -2,7 +2,7 @@
 Complete solidified freeze-block receipts resolve local ordering. Transfer-index
 completeness outside these blocks is still an assumption. No historical zero
 accepted solely from an empty index and zero current-state anchor."""
-import csv,json,random,sys
+import csv,json,random,sys,time
 from collections import Counter,defaultdict
 from pathlib import Path
 from reconstruct_tron_balances import call,address,norm,dump,verify,TOKEN,HEX,stamp,TOPICS
@@ -81,7 +81,7 @@ def main():
  targets=[r for r in rows if r["error"] in ("ambiguous duplicate transfer","ledger mismatch","negative ledger") or r["status"]=="ambiguous_freeze_boundary"]
  assert len(targets)==18
  controls=random.Random(7251).sample(sorted((r for r in rows if r["status"]=="candidate_ledger_reconciled" and r["year"]=="2026" and int(r["balance_raw"])>0 and int(r["transfer_count"])>2),key=lambda r:r["tx"]),4)
- sample=targets+controls;dump(OUT/"sample.json",sample)
+ sample=controls+targets;dump(OUT/"sample.json",sample)
  contract=call("/wallet/getcontract",body={"value":"41"+HEX,"visible":False});dump(OUT/"contract.json",contract)
  origin=address(contract["origin_address"]);h0=head()
  owners={origin,"0"*40,HEX,f'{constant(origin,"owner()"):040x}'}
@@ -92,6 +92,7 @@ def main():
   post[address(e["result"]["0"])].append((int(e["block_timestamp"]),int(e["result"]["1"])))
  results=[]
  for r in sample:
+  time.sleep(3)
   w=address(r["wallet"]);tx=norm(r["tx"]);idx=int(r["index"]);t=stamp(r["freeze_utc"]);b=int(r["block_number"])
   folder=OUT/"cases"/f"{tx}-{idx}"
   item={"wallet":r["wallet"],"tx":tx,"index":idx,"original_status":r["status"],"original_error":r["error"],"status":"unavailable"}
@@ -145,6 +146,8 @@ def main():
    if not index_rows and not boundary and anchor==0 and not burns:raise ValueError("empty zero snapshot is not evidence")
    item.update(status="conditional_receipt_order_candidate",balance_raw=str(running),duplicate_transactions=duplicates,duplicate_receipt_transfers=receipt_transfers,corrected_index_rows=corrected_rows,index_rows=index_rows,transfer_requests=n,control_match=(running==int(r["balance_raw"])) if r in controls else None)
   except Exception as e:item.update(status="unavailable",error=repr(e)[:300])
+  if '429' in item.get('error',''):
+   time.sleep(60)
   results.append(item);dump(OUT/"results.json",results);print("ORDER_CASE",json.dumps(item),flush=True)
  h1=head();governance=events("OwnershipTransferred",h0[1]+1,h1[1],OUT/"late_ownership")+events("Deprecate",h0[1]+1,h1[1],OUT/"late_deprecation")
  late=events("DestroyedBlackFunds",h0[1]+1,h1[1],OUT/"late_burns")
