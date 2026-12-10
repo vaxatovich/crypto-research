@@ -1,6 +1,8 @@
 """Independent TronScan index pilot; empty responses never prove zero."""
-import csv,json,time,urllib.request,urllib.parse,random
+import csv,json,time,urllib.request,urllib.parse,random,os
 from pathlib import Path
+key=os.environ.get('TRONSCAN_API_KEY','')
+if not key: raise SystemExit('TRONSCAN_API_KEY missing')
 rows=list(csv.DictReader(open('input/requires_validation.csv')))
 cohort=[r for r in rows if r['status']=='empty_history_unverified' and r['freeze_utc'].startswith('2025-07')]
 def b58(h):
@@ -21,7 +23,7 @@ for i,r in enumerate(sample):
    address=b58(r['wallet'])
    q=urllib.parse.urlencode({'limit':20,'start':0,'contract_address':'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t',direction:address,'sort':'block_timestamp'})
    url='https://apilist.tronscanapi.com/api/token_trc20/transfers?'+q
-   req=urllib.request.Request(url,headers={'User-Agent':'crypto-research/1.0','Accept':'application/json'})
+   req=urllib.request.Request(url,headers={'User-Agent':'crypto-research/1.0','Accept':'application/json','TRON-PRO-API-KEY':key})
    with urllib.request.urlopen(req,timeout=20) as f: data=json.load(f)
    result['checks'].append({'direction':direction,'url':url,'response':data})
   except Exception as e:result['checks'].append({'direction':direction,'error':str(e)})
