@@ -21,11 +21,12 @@ def main():
     incidents={str(r["row"]):r for r in read_rows(c,"incident")};assert len(incidents)==145
     close=json.loads((a.out/"closeout-ledger.json").read_text());units={(v["stage"],str(v["unit"])):v for v in close}
     assert len(units)==6*145+8 and all((s,k) in units for k in incidents for s in STAGES[:6])
-    tx=defaultdict(list);observed=defaultdict(set);arch=defaultdict(int);candidates=defaultdict(int);outside=defaultdict(set)
+    tx=defaultdict(list);observed=defaultdict(set);arch=defaultdict(int);linked=defaultdict(int);candidates=defaultdict(int);outside=defaultdict(set)
     for r in read_rows(c,"tx"):tx[r["row"]].append(r)
     for r in read_rows(c,"task","stage='decode_receipt' AND state='verified'"):observed[r["row"]].add((r["chain"],r["hash"]))
     for r in read_rows(c,"candidate"):candidates[r["row"]]+=1
     for r in read_rows(c,"archived_identifier_evidence","status='archive_identifier_verified'"):arch[r["row"]]+=1
+    for r in read_rows(c,"source_linked_identifier_evidence","status='verified_source_linked_identifier'"):linked[r["row"]]+=1
     for r in read_rows(c,"research_time_scope","status='definitely_after_72h'"):outside[r["row"]].add((r["chain"],r["hash"]))
     evidence=defaultdict(Counter);metric_status=defaultdict(Counter);checks=Counter();failures=[]
     for table,status in [("metric_regression","matched"),("token_window","reconciled"),("share_window","reconciled"),("utxo_metric","verified"),("downstream_window","reconciled")]:
@@ -59,7 +60,7 @@ def main():
         win=evidence[k]["metric_regression_matched"]+evidence[k]["token_window_reconciled"]+evidence[k]["share_window_reconciled"]
         row={"row":k,"year":r["year"],"name":r["name"],"scope":scope,
             "scope_closeout":units["scope",k]["status"],"identifier_closeout":units["identifiers",k]["status"],
-            "canonical_verified_records":len(observed[k]),"archive_verified_identifiers":arch[k],
+            "canonical_verified_records":len(observed[k]),"archive_verified_identifiers":arch[k],"source_linked_verified_identifiers":linked[k],
             "candidate_records":candidates[k],"ledger_records":len(known),"unresolved_relevant_roles":len(unresolved),
             "definitely_outside_window":len(outside[k]),"roles_closeout":units["roles",k]["status"],
             "window_observed":bool(win),"metric_observed":bool(evidence[k]["eligible_metric_records"]),
@@ -81,7 +82,7 @@ def main():
         rr=[r for r in details if r["year"]==year];primary=[r for r in rr if r["scope"]=="include_final"];n=len(primary)
         y={"year":year,"working_cases":len(rr),"primary_included":n,"scope_pending":sum(r["scope"]=="pending" for r in rr),"explicit_exclusion":sum(r["scope"]=="exclude_final" for r in rr),
         "identifier_supported":sum(r["identifier_closeout"]=="closed_supported" for r in primary),"identifier_limited":sum(r["identifier_closeout"]=="closed_limited" for r in primary),"identifier_open":sum(r["identifier_closeout"]=="open" for r in primary),
-        "canonical_verified_records":sum(r["canonical_verified_records"] for r in primary),"archive_verified_identifiers":sum(r["archive_verified_identifiers"] for r in primary),
+        "canonical_verified_records":sum(r["canonical_verified_records"] for r in primary),"archive_verified_identifiers":sum(r["archive_verified_identifiers"] for r in primary),"source_linked_verified_identifiers":sum(r["source_linked_verified_identifiers"] for r in primary),
         "role_supported":sum(r["roles_closeout"]=="closed_supported" for r in primary),"unresolved_relevant_roles":sum(r["unresolved_relevant_roles"] for r in primary),
         "cases_with_scoped_windows":sum(r["window_observed"] for r in primary),"cases_with_scoped_metrics":sum(r["metric_observed"] for r in primary),"cases_with_local_paired_swap":sum(r["local_pool_settlement_observed"] for r in primary),
         "incident_wide_timing_not_established_in_inventory":n,"comparative_trend_status":"not_approved"}
