@@ -38,14 +38,20 @@ def main():
             eligible=table=="metric_regression" or (v.get("metric_eligible") and not any(e.get("kind")=="unwrap_weth" for e in v.get("frontier",[])))
             if not eligible:continue
             evidence[k]["eligible_metric_records"]+=1
-            m=v.get("metric",{});cross=m.get("crossings",{}) if isinstance(m,dict) else {}
-            for label in ("first","t80"):
+            m=v if table=="utxo_metric" else v.get("metric",{});cross=m.get("crossings",{}) if isinstance(m,dict) else {}
+            for label in ("first","t70","t80","t90","t100"):
                 z=cross.get(label,{})
                 if not z:metric_status[k][label+"_not_in_standard_schema"]+=1;continue
                 st=z.get("status","unknown")
                 lo=z.get("earliest_seconds");hi=z.get("latest_seconds")
                 if (lo is not None and not 0<=lo<=259200) or (hi is not None and not 0<=hi<=259200) or (lo is not None and hi is not None and lo>hi):
                     failures.append({"row":k,"check":"invalid_branch_time_bound","table":table,"label":label});continue
+                if st in ("block_timestamp_exact","same_block") and (lo is None or lo!=hi):
+                    failures.append({"row":k,"check":"invalid_exact_time","table":table,"label":label});continue
+                if st=="interval" and (lo is None or hi is None or lo>=hi):
+                    failures.append({"row":k,"check":"invalid_interval_time","table":table,"label":label});continue
+                if st=="right_censored" and (lo is not None or hi is not None):
+                    failures.append({"row":k,"check":"censoring_encoded_as_exact_time","table":table,"label":label});continue
                 metric_status[k][label+"_"+st]+=1
                 checks["branch_time_bounds_checked"]+=1
     # Tool observations from paired settlement are only local branch evidence.
