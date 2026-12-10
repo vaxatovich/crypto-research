@@ -13,11 +13,12 @@ from collectors.hack_engine_metrics import first_exit_bounds,timed
 from onchain.rpc import CachedRPC
 
 CONFIG={
+ "bsc":(56,3,2000,["https://bsc-rpc.publicnode.com","https://bsc.drpc.org","https://gateway.tenderly.co/public/bnb"],["https://gateway.tenderly.co/public/bnb","https://bsc-rpc.publicnode.com","https://bsc.drpc.org"]),
  "ethereum":(1,12,4000,["https://gateway.tenderly.co/public/mainnet","https://ethereum-rpc.publicnode.com","https://eth.drpc.org"],["https://gateway.tenderly.co/public/mainnet","https://eth.drpc.org","https://ethereum-rpc.publicnode.com"]),
  "base":(8453,2,2000,["https://gateway.tenderly.co/public/base","https://mainnet.base.org","https://base-rpc.publicnode.com","https://base.drpc.org"],["https://gateway.tenderly.co/public/base","https://base-rpc.publicnode.com","https://base.drpc.org"])}
 # Explicit selected component cases; the event still must match the
 # reviewed ledger, canonical receipt and simple transfer constraints.
-PILOT={"100","1059","1240","414","416","540","590","370","516","580","1243","337","188","902","1365","1201","588","94","992"}
+PILOT={"1018","1289","100","1059","1240","414","416","540","590","370","516","580","1243","337","188","902","1365","1201","588","94","992"}
 ZERO="0x"+"0"*40
 def plan(c):
     grouped=defaultdict(list)
@@ -30,7 +31,15 @@ def plan(c):
         if not any(v.get("role") in {"initial_debit","official_initial_exploit"} for v in evidence):continue
         events=list(c.execute("SELECT * FROM graph_event WHERE row=? AND chain=? AND hash=? ORDER BY log_index",(row,ch,h)))
         # Explicit source-reviewed components in complex receipts.
-        if row=="337":
+        if row=="1018":
+            if h!="0x5a8b2152ec7d5538030b53347ac82e263c58fe7455695543055a2356f3ad4998":continue
+            assert len(events)==1 and (events[0]["log_index"],events[0]["asset"],events[0]["src"],events[0]["dst"],events[0]["raw"])==(474,"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48","0x250e76987d838a75310c34bf422ea9f1ac4cc906","0xc8a65fadf0e0ddaf421f28feab69bf6e2e589963","96389444229984")
+        elif row=="1289":
+            if h!="0xf0ba46c8a20e1e75ad382e42c509bf71393e1b3b90326165c747a5d3cc5d967c":continue
+            assert [(e["log_index"],e["raw"]) for e in events]==[(212,"8056507109393378705335851"),(213,"7230261657857865128342654"),(214,"7028946529054985512114762")]
+            assert {e["asset"] for e in events}=={"0x55d398326f99059ff775485246999027b3197955","0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d","0xe9e7cea3dedca5984780bafc599bd69add087d56"}
+            assert all(e["src"]=="0xb89e9365cb5bacfcf4a4b0386dfad45c3b4d3258" and e["dst"]=="0x8bea99d414c9c50beb456c3c971e8936b151cb39" for e in events)
+        elif row=="337":
             assert h=="0xd155207261712c35fa3d472ed1e51bfcd816e616dd4f517fa5959836f5b48569"
             assert len(events)==5 and {e["log_index"] for e in events}=={627,629,631,641,643}
             assert all(e["src"]=="0xba12222222228d8ba445958a75a0704d566bf2c8" and e["dst"]=="0xaa760d53541d8390074c61defeaba314675b8e3f" for e in events)
