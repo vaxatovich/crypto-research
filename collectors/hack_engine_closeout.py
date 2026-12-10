@@ -28,6 +28,10 @@ def units(c):
     if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='archived_identifier_evidence'").fetchone():
         for r in c.execute("SELECT row,chain,hash FROM archived_identifier_evidence WHERE status='archive_identifier_verified'"):
             archived[r["row"]].add((r["chain"],r["hash"]))
+    linked=defaultdict(set)
+    if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='source_linked_identifier_evidence'").fetchone():
+        for r in c.execute("SELECT row,chain,hash FROM source_linked_identifier_evidence WHERE status='verified_source_linked_identifier'"):
+            linked[r["row"]].add((r["chain"],r["hash"]))
     matched={r[0] for r in c.execute("SELECT DISTINCT row FROM metric_regression WHERE status='matched'")}
     window_rows=set(matched);metric_rows=set(matched)
     for table in ("token_window","share_window","utxo_metric"):
@@ -52,14 +56,14 @@ def units(c):
                 put(stage,k,"not_applicable","explicitly excluded by scope decision",["incident:"+k],name=r["name"],year=r["year"])
                 continue
             if stage=="identifiers":
-                ok=identified or bool(archived[k]);reason="verified linked registry record" if identified else "independently source-linked successful archived identifier; no new canonical receipt" if archived[k] else "identifier verification or documented limitation needed"
+                ok=identified or bool(archived[k]) or bool(linked[k]);reason="verified linked registry record" if identified else "source-linked identifier execution corroborated by two providers" if linked[k] else "independently source-linked successful archived identifier; no new canonical receipt" if archived[k] else "identifier verification or documented limitation needed"
             elif stage=="roles":
                 ok=identified and bool(known) and not unresolved_relevant and len(obs)==len(known)
                 reason="all known verified ledger roles relevant to 72h classified; proven later records archived" if ok else "unclassified relevant or time-unknown records or identifier gap; bounded review required"
             else:
                 ok=False
                 reason={"windows":"measured branch exists; review remaining branches and scope" if k in window_rows else "no reconciled scoped window in current metric registry","metrics":"measured branch exists; review metric eligibility and missing incident coverage" if k in metric_rows else "no eligible scoped metric in current registry","routes":"final route coverage classification and unknown remainder required"}[stage]
-            put(stage,k,"closed_supported" if ok else "open",reason,["incident:"+k]+(["research-time-scope.json"] if stage=="roles" and outside[k] else [])+(["archived-identifier-evidence.json"] if stage=="identifiers" and archived[k] else []),name=r["name"],year=r["year"],known_transactions=len(known),unresolved_transactions=len(unresolved),unresolved_relevant_transactions=len(unresolved_relevant),archive_verified_identifiers=len(archived[k]),verified_transactions=len(obs),window_observed=k in window_rows,metric_observed=k in metric_rows)
+            put(stage,k,"closed_supported" if ok else "open",reason,["incident:"+k]+(["research-time-scope.json"] if stage=="roles" and outside[k] else [])+(["archived-identifier-evidence.json"] if stage=="identifiers" and archived[k] else [])+(["final-identifier-provider-results.json"] if stage=="identifiers" and linked[k] else []),name=r["name"],year=r["year"],known_transactions=len(known),unresolved_transactions=len(unresolved),unresolved_relevant_transactions=len(unresolved_relevant),archive_verified_identifiers=len(archived[k]),source_linked_verified_identifiers=len(linked[k]),verified_transactions=len(obs),window_observed=k in window_rows,metric_observed=k in metric_rows)
     put("qc","study","open","catalog reconciliation, deduplication, revisions, denominators, censoring and bias checks required",[])
     for y in range(2020,2027):put("annual",str(y),"open","reproducible yearly tables, diagram and interpretation required",[])
     return out
