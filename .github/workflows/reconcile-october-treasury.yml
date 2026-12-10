@@ -1,0 +1,38 @@
+name: Ethereum October treasury reconciliation
+on:
+  pull_request:
+    branches: [main]
+    paths: ['collectors/reconcile_october_treasury.py','.github/workflows/reconcile-october-treasury.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '47904440718'
+          pattern: supply-2026-10-*
+          path: input/anchor
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '46148635424'
+          name: stablecoin-pilot
+          path: input/llama
+      - run: python collectors/reconcile_october_treasury.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: october-treasury-reconciliation
+          path: output/
+          if-no-files-found: warn
+          retention-days: 30
