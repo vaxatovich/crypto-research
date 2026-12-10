@@ -1,0 +1,16 @@
+# TRON residual receipt-order repair and empty-history audit — 2026-12-10
+
+## Empty-history cohort
+
+Offline joined all 848 empty_history_unverified rows from consolidation artifact 15456853370 to reconciled 17,397 event dataset and external reference comparison (run 48498552495). ZIP CRC checked. All 848 are distinct addresses; all have original indexed transfer count, forward ledger, and later snapshot equal to zero. Within the study event dataset each has exactly one freeze, no removal and no destruction, and no other candidate freeze. By freeze year: 2024 8, 2025 813 (679 on July 12), 2026 27. TrustSniffer returns zero for 829 and no matched row for 19; July 12 subset 675 zeros and four absent. This does not establish historical zero, given timing diagnostics and shared potential indexing limitations. No candidates promoted. Local output regulatory_analysis/tron_empty_history_cohort_audit.csv.
+
+## Residual repair
+
+[PR #28](https://github.com/vaxatovich/crypto-research/pull/28), [run 48507444114](https://github.com/vaxatovich/crypto-research/actions/runs/48507444114), head 1adda17abfdd5f80078043c334f8d175bf8efecb. Started; still in progress at this note. Targets all eight ambiguous duplicate transfers, five ledger mismatches, one negative ledger and four ambiguous freeze boundaries, plus four existing positive controls. Use solidified block body and full block receipt set; require identical transaction ID sets, correct timestamps, match original freeze identity and transaction-local log index; derive canonical ordering, resolve duplicate transfer multiplicity by actual receipt logs rather than deduplicate by identical value; reverse from persisted bracketed state snapshot with known burns; reject incomplete and ambiguous cases. Documentation: https://developers.tron.network/reference/gettransactioninfobyblocknum-1 and https://developers.tron.network/reference/getblockbynum. Transfer history outside validated blocks still dependent on index completeness. No exact historical state claimed. The 22 unresolved pagination cases and one special wallet remain separate.
+
+## Independent raw-log cross-check prepared
+
+Dune documents public TRON historical raw logs, including block-global log index and transaction index: https://docs.dune.com/data-catalog/tron/raw/logs. Prepared local SQL regulatory_analysis/tron_dune_empty_history_check.sql (959 rows: 848 missing +111 same-day controls); match freeze tx, block, decoded wallet; count/sum raw transfers and preceding destruction before freeze, compare against positive controls, return unknown when freeze cannot be uniquely identified. It is a draft against documented schema, not executed or verified in Dune. No connected Dune execution tool or credential verified; no paid services or new chain. A Dune execution/export or authorized read-only independent archive/index source is needed to test this alternative; a zero result would still require completeness and special-mutation checks.
+
+## Status
+8289/9178 conditional balance candidates (90.31%); 431 to 95% target; 889 unresolved. No newly accepted candidates yet in this cycle. Check run 48507444114 artifacts before updating totals. Do not restart completed runs or expand checklist. Independent supply and TRON validation remain outstanding.
