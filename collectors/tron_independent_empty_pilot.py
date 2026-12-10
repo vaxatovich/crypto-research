@@ -16,38 +16,41 @@ def b58(h):
  return s
 out=Path('output');out.mkdir(exist_ok=True)
 sample=random.Random(20261201).sample(sorted(cohort,key=lambda r:(r['tx'],r['index'])),30)
-# Positive control: USDT contract-wide transfer feed, then address filters derived from actual returned transfers.
+# Historical controls and bounded batch. Raw responses retained; no balance certification.
+from datetime import datetime,timezone
 base='https://apilist.tronscanapi.com/api/token_trc20/transfers?'
 def probe(params):
- url=base+urllib.parse.urlencode(params)
- req=urllib.request.Request(url,headers={'User-Agent':'crypto-research/1.0','Accept':'application/json','TRON-PRO-API-KEY':key})
+ req=urllib.request.Request(base+urllib.parse.urlencode(params),headers={'User-Agent':'crypto-research/1.0','Accept':'application/json','TRON-PRO-API-KEY':key})
  try:
-  with urllib.request.urlopen(req,timeout=20) as f: return {'params':params,'response':json.load(f)}
- except Exception as e: return {'params':params,'error':str(e)}
- finally: time.sleep(1)
+  with urllib.request.urlopen(req,timeout=20) as f:return {'params':params,'response':json.load(f)}
+ except Exception as e:return {'params':params,'error':str(e)}
+ finally:time.sleep(0.6)
 common={'limit':20,'start':0,'contract_address':'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t'}
-checks=[probe(common)]
-transfers=checks[0].get('response',{}).get('token_transfers',[])
-if transfers:
- t=transfers[0]
- for field in ('from_address','to_address'):
-  a=t.get(field)
-  if a:
-   for param in ('relatedAddress','fromAddress' if field=='from_address' else 'toAddress'):
-    checks.append(probe(dict(common,**{param:a})))
-(out/'positive-controls.json').write_text(json.dumps(checks,indent=2))
-if not transfers: raise SystemExit('Contract-wide positive control returned no transfers')
-for i,r in enumerate(sample[:5]):
- result={'event':r,'checks':[]}
- for direction in ('fromAddress','toAddress'):
-  try:
-   address=b58(r['wallet'])
-   q=urllib.parse.urlencode({'limit':20,'start':0,'contract_address':'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t',direction:address,'sort':'block_timestamp'})
-   url='https://apilist.tronscanapi.com/api/token_trc20/transfers?'+q
-   req=urllib.request.Request(url,headers={'User-Agent':'crypto-research/1.0','Accept':'application/json','TRON-PRO-API-KEY':key})
-   with urllib.request.urlopen(req,timeout=20) as f: data=json.load(f)
-   result['checks'].append({'direction':direction,'url':url,'response':data})
-  except Exception as e:result['checks'].append({'direction':direction,'error':str(e)})
-  time.sleep(1)
- (out/f'{i:02}.json').write_text(json.dumps(result,indent=2))
-print('Pilot only; no zero balances certified',len(sample))
+def ms(s):return int(datetime.fromisoformat(s).replace(tzinfo=timezone.utc).timestamp()*1000)
+def transfers(p):return p.get('response',{}).get('token_transfers',[])
+controls=[]
+for day in ('2025-07-12','2023-01-01','2020-06-01'):
+ start=ms(day)
+ window=dict(common,start_timestamp=start,end_timestamp=start+86400000-1)
+ p=probe(window);q=probe(dict(window,start=20))
+ a,b=transfers(p),transfers(q)
+ def ident(t):return (t.get('transaction_id'),t.get('from_address'),t.get('to_address'),t.get('quant'))
+ valid=bool(a and b and all(start<=int(t.get('block_ts',0))<start+86400000 for t in a+b) and not(set(map(ident,a))&set(map(ident,b))))
+ filtered=[]
+ if a:
+  t=a[0]
+  for field,param in [('from_address','fromAddress'),('to_address','toAddress')]:
+   if t.get(field):filtered.append(probe(dict(window,**{param:t[field]})))
+ controls.append({'day':day,'pages':[p,q],'filters':filtered,'pagination_valid':valid,'filter_match':bool(a and len(filtered)==2 and all(ident(a[0]) in set(map(ident,transfers(x))) for x in filtered))})
+(out/'historical-controls.json').write_text(json.dumps(controls,indent=2))
+if not all(c['pagination_valid'] and c['filter_match'] for c in controls):raise SystemExit('Historical control gate failed; batch not attempted')
+batch=random.Random(20261210).sample(sorted(cohort,key=lambda r:(r['tx'],r['index'])),min(120,len(cohort)))
+for i,r in enumerate(batch):
+ address=b58(r['wallet'])
+ pages=[]
+ for offset in range(0,200,20):
+  p=probe(dict(common,start=offset,relatedAddress=address))
+  pages.append(p)
+  if 'error' in p or len(transfers(p))<20:break
+ (out/f'batch-{i:03}.json').write_text(json.dumps({'event':r,'pages':pages,'status':'unverified_raw_history'},indent=2))
+print('Raw histories only; historical balances not certified',len(batch))
