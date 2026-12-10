@@ -18,7 +18,7 @@ CONFIG={
  "base":(8453,2,2000,["https://gateway.tenderly.co/public/base","https://mainnet.base.org","https://base-rpc.publicnode.com","https://base.drpc.org"],["https://gateway.tenderly.co/public/base","https://base-rpc.publicnode.com","https://base.drpc.org"])}
 # Explicit selected component cases; the event still must match the
 # reviewed ledger, canonical receipt and simple transfer constraints.
-PILOT={"1018","1289","100","1059","1240","414","416","540","590","370","516","580","1243","337","188","902","1365","1201","588","94","992"}
+PILOT={"1018","1289","100","1059","1240","414","416","540","590","370","516","580","1243","337","188","902","1365","1201","588","94","992","1038","1305","426"}
 ZERO="0x"+"0"*40
 def plan(c):
     grouped=defaultdict(list)
@@ -113,6 +113,8 @@ def plan(c):
         # silent truncation of a multi-credit lot.
         if anchors[-1]["timestamp"]-anchors[0]["timestamp"]>259200:continue
         spec={"row":row,"chain":ch,"wallet":w,"asset":asset,"anchors":anchors,"start":anchors[0]["timestamp"],"end":anchors[0]["timestamp"]+259200,"scope":"reviewed token-credit lot; not complete incident or destination ownership"}
+        if row in {"1038","1305","426"}:
+            spec["scope"]="selected source-linked initial token debit; branch-relative observation only; incident onset unresolved, no incident-wide timing or downstream expansion"
         spec["id"]=digest(encode([row,ch,w,asset,[(a["hash"],a["index"]) for a in anchors]]))
         jobs.append(spec)
     return jobs
