@@ -48,8 +48,11 @@ batch=random.Random(20261210).sample(sorted(cohort,key=lambda r:(r['tx'],r['inde
 for i,r in enumerate(batch):
  address=b58(r['wallet'])
  pages=[]
+ # Compare direction-specific queries with the related-address index.
+ for param in ('fromAddress','toAddress'):
+  pages.append(probe(dict(common,**{param:address},start_timestamp=ms('2020-01-01'),end_timestamp=ms('2026-11-01')-1)))
  for offset in range(0,200,20):
-  p=probe(dict(common,start=offset,relatedAddress=address))
+  p=probe(dict(common,start=offset,relatedAddress=address,start_timestamp=ms('2020-01-01'),end_timestamp=ms('2026-11-01')-1))
   pages.append(p)
   if 'error' in p or len(transfers(p))<20:break
  (out/f'batch-{i:03}.json').write_text(json.dumps({'event':r,'pages':pages,'status':'unverified_raw_history'},indent=2))
