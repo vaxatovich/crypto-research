@@ -1,0 +1,1055 @@
+{
+  "schema_version": 1,
+  "checkpoint_run": 48461189443,
+  "qualification": "27 remaining identifier units screened using existing archive and public sources. Six retrieval budgets exhausted; twenty-one remain for one targeted confirmation. Index snippets are explicitly identified, not full source reads. No new route searches or economic promotions.",
+  "packets": [
+    {
+      "unit": "596",
+      "name": "Exmo",
+      "legacy_records": 0,
+      "disposition": "source_link_unretrieved",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://exmo.com/blog/en/notifications/exmo-com-is-closing-please-initiate-withdrawal-from-your-account",
+          "result": "Operator search excerpt references specific historical recipient addresses; full page unavailable in this retrieval."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "86",
+      "name": "Uranium Finance",
+      "legacy_records": 1,
+      "disposition": "archive_identifier",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 1 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://dn.institute/research/cyberattacks/incidents/2021-04-28-uranium-finance/",
+          "result": "Independent incident chronology corroborates identity; one earlier transaction lead in inventory, not yet registry verified."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "227",
+      "name": "Ooki/bZx",
+      "legacy_records": 0,
+      "disposition": "technical_report",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://blocksec.com/blog/the-initial-analysis-of-the-b-zx-security-incident",
+          "result": "Independent technical analysis indexed; no exact chain-verified identifier established from retrieved excerpt."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "435",
+      "name": "Mirror",
+      "legacy_records": 0,
+      "disposition": "technical_report",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://www.theblock.co/news/regulation/2022-05-30-a-90-million-defi-exploit-on-terra-went-unnoticed-for-seven-months-149342",
+          "result": "Report cites specific exploit transaction analyzed by BlockSec. First and later exploit distinct; no independently verified record in current ledger."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "477",
+      "name": "Vulcan Forged",
+      "legacy_records": 0,
+      "disposition": "source_identifier",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://dn.institute/research/cyberattacks/incidents/2021-12-13-vulcan-forged/",
+          "result": "Opened incident dossier contains explorer link to a source-attributed Polygon address; retain source link, transaction verification still outstanding."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "592",
+      "name": "Grim Finance",
+      "legacy_records": 0,
+      "disposition": "source_identifier",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://medium.com/@grimfinance11/grim-finance-update-to-exploit-15226e6df736",
+          "result": "Operator report contains source-attributed address and links to incident evidence spreadsheet. Preserve link without inferring entire wallet history."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "730",
+      "name": "Spartan",
+      "legacy_records": 1,
+      "disposition": "archive_identifier",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 1 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://spartanprotocol.medium.com/dev-article-may-2021-813a272723ad?responsesOpen=true",
+          "result": "Operator corroborates May 2 incident and asset loss; one legacy transaction candidate, no verified registry record."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "1233",
+      "name": "Vee Finance",
+      "legacy_records": 0,
+      "disposition": "source_identifier",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://veefi.medium.com/vee-finance-attack-analysis-a4839724e085",
+          "result": "Operator's technical report contains incident-specific contract identifiers; differentiate preparation/reverted calls from actual extraction."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "835",
+      "name": "Transit Swap",
+      "legacy_records": 4,
+      "disposition": "archive_identifier",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 4 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://www.certik.com/blog/transit-swap-incident-report",
+          "result": "Independent incident analysis corroborates user-wallet debits; four existing archive leads with chain ambiguity, no automatic promotion."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "959",
+      "name": "Elephant Money",
+      "legacy_records": 2,
+      "disposition": "archive_identifier",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 2 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://medium.com/elephant-money/reserve-exploit-52fd36ccc7e8",
+          "result": "Operator confirms treasury incident; two existing BSC archive candidates; separate nominal ecosystem loss and actual extraction."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "1193",
+      "name": "Pando Rings",
+      "legacy_records": 0,
+      "disposition": "source_identifier",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://pando.im/news/2022/2022-11-06-alert-to-pando-community-hack-of-pando-rings/",
+          "result": "Opened primary report explicitly provides Mixin wallet IDs and public explorer links. Source-confirmed identifiers, not independently chain-verified here."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "1359",
+      "name": "DEUS Finance",
+      "legacy_records": 0,
+      "disposition": "source_identifier",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://beosin.com/resources/deus-finance-suffered-its-second-flashloan-attack-this-year",
+          "result": "Indexed technical report explicitly mentions transaction hash; April incident distinct from earlier event. Link available for bounded confirmation."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "26",
+      "name": "FixedFloat",
+      "legacy_records": 0,
+      "disposition": "limited",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://ff.io/blog/news/ff-is-back",
+          "result": "Opened operator account confirms February theft and distinguishes subsequent incident. No linked verified registry transaction from this disclosure."
+        },
+        {
+          "method": "second_public_disclosure_review",
+          "source": "https://ff.io/blog/news/reasons-for-hacking",
+          "result": "Separate opened operator investigation explains infrastructure breach and later April incident; does not establish a registry-grade linked transaction in retrieved report."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "135",
+      "name": "M2 Exchange",
+      "legacy_records": 0,
+      "disposition": "limited",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://cryptoslate.com/uaes-m2-crypto-exchange-hacked-for-13-7m-assures-full-fund-recovery/",
+          "result": "Opened article quotes exchange and Cyvers; source-reported movement across three chains retained separately; no exact independently verified transaction retrieved."
+        },
+        {
+          "method": "second_public_disclosure_review",
+          "source": "https://bitminer.io/ledger/incident/m2-exchange-2024-10-31/",
+          "result": "Opened secondary incident entry (derived from public reporting, not independent blockchain verification) corroborates event and loss; no exact identifier in retrieved entry."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "157",
+      "name": "ThalaSwap",
+      "legacy_records": 0,
+      "disposition": "source_identifier",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://thalalabs.medium.com/thala-nov-15-post-mortem-5aea82bb3916",
+          "result": "Primary report indexed with transaction links. Need distinguish exploit, subsequent recovery, and prior deployment."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "185",
+      "name": "Munchables",
+      "legacy_records": 0,
+      "disposition": "technical_report",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://www.theblock.co/news/regulation/2024-03-27-munchables-recovers-62-million-taken-in-security-breach-284927",
+          "result": "Incident and recovery corroborated; technical report by Beosin also located but contains date discrepancy in indexed text. Source-specific transaction verification remains."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "1056",
+      "name": "BingX",
+      "legacy_records": 0,
+      "disposition": "technical_report",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://bingxservice.zendesk.com/hc/en-001/articles/11258512659471-Hot-Wallet-Incident-FAQ",
+          "result": "Opened operator FAQ confirms incident; independent reporting refers to attributed wallet. No independently verified registry record yet."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "1212",
+      "name": "Rain",
+      "legacy_records": 0,
+      "disposition": "technical_report",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://www.theblock.co/news/regulation/2024-05-13-crypto-exchange-rain-likely-exploited-for-14-8-million-zachxbt-294036",
+          "result": "Contemporaneous report confirms reported multi-chain outflows; underlying forfeiture document already linked in cohort, not reviewed in this pass."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "697",
+      "name": "BigONE",
+      "legacy_records": 0,
+      "disposition": "limited",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://bigone.zendesk.com/hc/en-us/articles/48906456010393-Announcement-Regarding-BigONE-Security-Incident-on-16-July-2025",
+          "result": "Official announcement indexed; full content not retrievable. No verified registry identifier from this attempt."
+        },
+        {
+          "method": "second_public_disclosure_review",
+          "source": "https://support.mixin.one/en/article/announcement-regarding-xin-trading-anomaly-and-temporary-suspension-jul-16-2025-r6suhp/",
+          "result": "Opened independent network announcement corroborates unauthorized asset transfer and reported disposal; no exact transaction identifier in retrieved disclosure."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "878",
+      "name": "SwissBorg",
+      "legacy_records": 0,
+      "disposition": "source_identifier",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://swissborg.com/blog/swissborg-security-update-kiln-breach",
+          "result": "Opened operator disclosure links directly to incident transaction on Solscan. Prior-day UTC date differs from catalog date; transaction-level verification required."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "961",
+      "name": "Phemex",
+      "legacy_records": 0,
+      "disposition": "limited",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://phemex.com/announcements/phemex-hot-wallet-security-incident-update-and-timeline",
+          "result": "Opened primary disclosure gives incident chronology and response; detection time not assumed theft time. No linked verified registry transaction obtained."
+        },
+        {
+          "method": "second_public_disclosure_review",
+          "source": "https://www.bleepingcomputer.com/news/security/hackers-steal-85-million-worth-of-cryptocurrency-from-phemex/amp/",
+          "result": "Opened independent news report confirms hot-wallet theft and dates but retrieved text contains no independently verified incident transaction identifier."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "1001",
+      "name": "BtcTurk",
+      "legacy_records": 0,
+      "disposition": "source_identifier",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://www.beosin.com/resources/fund-flow-analysis-of-btcturk-48-million-hack",
+          "result": "Opened independent incident report contains address identifiers; preserve link; separate August 2025 event from June 2024."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "1155",
+      "name": "WOO X",
+      "legacy_records": 0,
+      "disposition": "limited",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://woox.io/blog/july-24th-security-incident-post-mortem",
+          "result": "Opened primary report confirms unauthorized withdrawals and chains; no exact transaction identifier in retrieved chronology."
+        },
+        {
+          "method": "second_public_disclosure_review",
+          "source": "https://www.theblock.co/news/regulation/2025-07-24-centralized-exchange-woo-x-investigates-contained-incident-resulting-in-estimated-14-million-loss-364188",
+          "result": "Opened independent report cites monitoring provider observations. Source-reported tool evidence separate; no verified transaction identifier in retrieved text."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "1245",
+      "name": "Nobitex",
+      "legacy_records": 0,
+      "disposition": "technical_report",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://www.elliptic.co/insights/iranian-crypto-exchange-nobitex-hacked-pro-israel-group/",
+          "result": "Independent report corroborates theft and destination attribution issues. Exact recipient control and transaction proof not established by excerpt."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "1382",
+      "name": "Cetus",
+      "legacy_records": 1,
+      "disposition": "archive_identifier",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 1 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://cetusprotocol.notion.site/Cetus-Incident-Report-May-22-2025-Attack-Disclosure-1ff1dbf3ac8680d7a98de6158597d416",
+          "result": "Primary report indexed; archive already includes a Sui transaction digest and prior detail observation; reconcile existing archived evidence instead of new route retrieval."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "613",
+      "name": "Mercado Bitcoin",
+      "legacy_records": 0,
+      "disposition": "limited",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://www.chainalysis.com/blog/chainalysis-response-mercado-bitcoin/",
+          "result": "Opened incident-response report corroborates theft and defensive freezes; retrieved text provides no registry-grade transaction identifier. External estimates differ from catalog and must remain separate."
+        },
+        {
+          "method": "second_public_disclosure_review",
+          "source": "https://www.coindesk.com/business/2026/11/02/brazil-s-mercado-bitcoin-halts-withdrawals-after-usd40-million-drained-across-10-chains",
+          "result": "Independent report indexed; original initial loss estimate differs from investigator estimate. No verified transaction identifier obtained in this retrieval."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    },
+    {
+      "unit": "1391",
+      "name": "CoinDCX",
+      "legacy_records": 0,
+      "disposition": "technical_report",
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://coindcx.com/blog/coindcx-news/on-chain-wallet-activity-update-21-oct-2026",
+          "result": "Later operator disclosure indexed confirms 15.99m USDT loss from legacy wallets following earlier denial. Distinguish new compromise from exploitation of prior exposure; scope sensitivity flag, no denominator change in this pass."
+        }
+      ],
+      "source_reported_evidence_only": true,
+      "qualification": "Do not infer no movement, no tool use, or unobservability from identifier gaps."
+    }
+  ],
+  "attempt_log": [
+    {
+      "stage": "identifiers",
+      "unit": "596",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "596",
+      "method": "public_incident_source_review",
+      "source": "https://exmo.com/blog/en/notifications/exmo-com-is-closing-please-initiate-withdrawal-from-your-account",
+      "result": "Operator search excerpt references specific historical recipient addresses; full page unavailable in this retrieval."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "86",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 1 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "86",
+      "method": "public_incident_source_review",
+      "source": "https://dn.institute/research/cyberattacks/incidents/2021-04-28-uranium-finance/",
+      "result": "Independent incident chronology corroborates identity; one earlier transaction lead in inventory, not yet registry verified."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "227",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "227",
+      "method": "public_incident_source_review",
+      "source": "https://blocksec.com/blog/the-initial-analysis-of-the-b-zx-security-incident",
+      "result": "Independent technical analysis indexed; no exact chain-verified identifier established from retrieved excerpt."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "435",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "435",
+      "method": "public_incident_source_review",
+      "source": "https://www.theblock.co/news/regulation/2022-05-30-a-90-million-defi-exploit-on-terra-went-unnoticed-for-seven-months-149342",
+      "result": "Report cites specific exploit transaction analyzed by BlockSec. First and later exploit distinct; no independently verified record in current ledger."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "477",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "477",
+      "method": "public_incident_source_review",
+      "source": "https://dn.institute/research/cyberattacks/incidents/2021-12-13-vulcan-forged/",
+      "result": "Opened incident dossier contains explorer link to a source-attributed Polygon address; retain source link, transaction verification still outstanding."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "592",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "592",
+      "method": "public_incident_source_review",
+      "source": "https://medium.com/@grimfinance11/grim-finance-update-to-exploit-15226e6df736",
+      "result": "Operator report contains source-attributed address and links to incident evidence spreadsheet. Preserve link without inferring entire wallet history."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "730",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 1 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "730",
+      "method": "public_incident_source_review",
+      "source": "https://spartanprotocol.medium.com/dev-article-may-2021-813a272723ad?responsesOpen=true",
+      "result": "Operator corroborates May 2 incident and asset loss; one legacy transaction candidate, no verified registry record."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1233",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1233",
+      "method": "public_incident_source_review",
+      "source": "https://veefi.medium.com/vee-finance-attack-analysis-a4839724e085",
+      "result": "Operator's technical report contains incident-specific contract identifiers; differentiate preparation/reverted calls from actual extraction."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "835",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 4 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "835",
+      "method": "public_incident_source_review",
+      "source": "https://www.certik.com/blog/transit-swap-incident-report",
+      "result": "Independent incident analysis corroborates user-wallet debits; four existing archive leads with chain ambiguity, no automatic promotion."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "959",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 2 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "959",
+      "method": "public_incident_source_review",
+      "source": "https://medium.com/elephant-money/reserve-exploit-52fd36ccc7e8",
+      "result": "Operator confirms treasury incident; two existing BSC archive candidates; separate nominal ecosystem loss and actual extraction."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1193",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1193",
+      "method": "public_incident_source_review",
+      "source": "https://pando.im/news/2022/2022-11-06-alert-to-pando-community-hack-of-pando-rings/",
+      "result": "Opened primary report explicitly provides Mixin wallet IDs and public explorer links. Source-confirmed identifiers, not independently chain-verified here."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1359",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1359",
+      "method": "public_incident_source_review",
+      "source": "https://beosin.com/resources/deus-finance-suffered-its-second-flashloan-attack-this-year",
+      "result": "Indexed technical report explicitly mentions transaction hash; April incident distinct from earlier event. Link available for bounded confirmation."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "157",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "157",
+      "method": "public_incident_source_review",
+      "source": "https://thalalabs.medium.com/thala-nov-15-post-mortem-5aea82bb3916",
+      "result": "Primary report indexed with transaction links. Need distinguish exploit, subsequent recovery, and prior deployment."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "185",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "185",
+      "method": "public_incident_source_review",
+      "source": "https://www.theblock.co/news/regulation/2024-03-27-munchables-recovers-62-million-taken-in-security-breach-284927",
+      "result": "Incident and recovery corroborated; technical report by Beosin also located but contains date discrepancy in indexed text. Source-specific transaction verification remains."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1056",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1056",
+      "method": "public_incident_source_review",
+      "source": "https://bingxservice.zendesk.com/hc/en-001/articles/11258512659471-Hot-Wallet-Incident-FAQ",
+      "result": "Opened operator FAQ confirms incident; independent reporting refers to attributed wallet. No independently verified registry record yet."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1212",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1212",
+      "method": "public_incident_source_review",
+      "source": "https://www.theblock.co/news/regulation/2024-05-13-crypto-exchange-rain-likely-exploited-for-14-8-million-zachxbt-294036",
+      "result": "Contemporaneous report confirms reported multi-chain outflows; underlying forfeiture document already linked in cohort, not reviewed in this pass."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "878",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "878",
+      "method": "public_incident_source_review",
+      "source": "https://swissborg.com/blog/swissborg-security-update-kiln-breach",
+      "result": "Opened operator disclosure links directly to incident transaction on Solscan. Prior-day UTC date differs from catalog date; transaction-level verification required."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1001",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1001",
+      "method": "public_incident_source_review",
+      "source": "https://www.beosin.com/resources/fund-flow-analysis-of-btcturk-48-million-hack",
+      "result": "Opened independent incident report contains address identifiers; preserve link; separate August 2025 event from June 2024."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1245",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1245",
+      "method": "public_incident_source_review",
+      "source": "https://www.elliptic.co/insights/iranian-crypto-exchange-nobitex-hacked-pro-israel-group/",
+      "result": "Independent report corroborates theft and destination attribution issues. Exact recipient control and transaction proof not established by excerpt."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1382",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 1 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1382",
+      "method": "public_incident_source_review",
+      "source": "https://cetusprotocol.notion.site/Cetus-Incident-Report-May-22-2025-Attack-Disclosure-1ff1dbf3ac8680d7a98de6158597d416",
+      "result": "Primary report indexed; archive already includes a Sui transaction digest and prior detail observation; reconcile existing archived evidence instead of new route retrieval."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1391",
+      "method": "legacy_archive_crosswalk",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+      "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1391",
+      "method": "public_incident_source_review",
+      "source": "https://coindcx.com/blog/coindcx-news/on-chain-wallet-activity-update-21-oct-2026",
+      "result": "Later operator disclosure indexed confirms 15.99m USDT loss from legacy wallets following earlier denial. Distinguish new compromise from exploitation of prior exposure; scope sensitivity flag, no denominator change in this pass."
+    }
+  ],
+  "decisions": [
+    {
+      "stage": "identifiers",
+      "unit": "26",
+      "status": "closed_limited",
+      "reason": "Opened operator account confirms February theft and distinguishes subsequent incident. No linked verified registry transaction from this disclosure. Separate opened operator investigation explains infrastructure breach and later April incident; does not establish a registry-grade linked transaction in retrieved report.",
+      "impact": "Do not credit a verified registry identifier; retain publicly reported evidence separately and unknown tool observations where not established. Bounded retrieval exhausted; do not reopen without material evidence.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://ff.io/blog/news/ff-is-back",
+        "https://ff.io/blog/news/reasons-for-hacking",
+        "identifier-legacy-crosswalk.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://ff.io/blog/news/ff-is-back",
+          "result": "Opened operator account confirms February theft and distinguishes subsequent incident. No linked verified registry transaction from this disclosure."
+        },
+        {
+          "method": "second_public_disclosure_review",
+          "source": "https://ff.io/blog/news/reasons-for-hacking",
+          "result": "Separate opened operator investigation explains infrastructure breach and later April incident; does not establish a registry-grade linked transaction in retrieved report."
+        }
+      ]
+    },
+    {
+      "stage": "identifiers",
+      "unit": "135",
+      "status": "closed_limited",
+      "reason": "Opened article quotes exchange and Cyvers; source-reported movement across three chains retained separately; no exact independently verified transaction retrieved. Opened secondary incident entry (derived from public reporting, not independent blockchain verification) corroborates event and loss; no exact identifier in retrieved entry.",
+      "impact": "Do not credit a verified registry identifier; retain publicly reported evidence separately and unknown tool observations where not established. Bounded retrieval exhausted; do not reopen without material evidence.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://cryptoslate.com/uaes-m2-crypto-exchange-hacked-for-13-7m-assures-full-fund-recovery/",
+        "https://bitminer.io/ledger/incident/m2-exchange-2024-10-31/",
+        "identifier-legacy-crosswalk.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://cryptoslate.com/uaes-m2-crypto-exchange-hacked-for-13-7m-assures-full-fund-recovery/",
+          "result": "Opened article quotes exchange and Cyvers; source-reported movement across three chains retained separately; no exact independently verified transaction retrieved."
+        },
+        {
+          "method": "second_public_disclosure_review",
+          "source": "https://bitminer.io/ledger/incident/m2-exchange-2024-10-31/",
+          "result": "Opened secondary incident entry (derived from public reporting, not independent blockchain verification) corroborates event and loss; no exact identifier in retrieved entry."
+        }
+      ]
+    },
+    {
+      "stage": "identifiers",
+      "unit": "697",
+      "status": "closed_limited",
+      "reason": "Official announcement indexed; full content not retrievable. No verified registry identifier from this attempt. Opened independent network announcement corroborates unauthorized asset transfer and reported disposal; no exact transaction identifier in retrieved disclosure.",
+      "impact": "Do not credit a verified registry identifier; retain publicly reported evidence separately and unknown tool observations where not established. Bounded retrieval exhausted; do not reopen without material evidence.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://bigone.zendesk.com/hc/en-us/articles/48906456010393-Announcement-Regarding-BigONE-Security-Incident-on-16-July-2025",
+        "https://support.mixin.one/en/article/announcement-regarding-xin-trading-anomaly-and-temporary-suspension-jul-16-2025-r6suhp/",
+        "identifier-legacy-crosswalk.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://bigone.zendesk.com/hc/en-us/articles/48906456010393-Announcement-Regarding-BigONE-Security-Incident-on-16-July-2025",
+          "result": "Official announcement indexed; full content not retrievable. No verified registry identifier from this attempt."
+        },
+        {
+          "method": "second_public_disclosure_review",
+          "source": "https://support.mixin.one/en/article/announcement-regarding-xin-trading-anomaly-and-temporary-suspension-jul-16-2025-r6suhp/",
+          "result": "Opened independent network announcement corroborates unauthorized asset transfer and reported disposal; no exact transaction identifier in retrieved disclosure."
+        }
+      ]
+    },
+    {
+      "stage": "identifiers",
+      "unit": "961",
+      "status": "closed_limited",
+      "reason": "Opened primary disclosure gives incident chronology and response; detection time not assumed theft time. No linked verified registry transaction obtained. Opened independent news report confirms hot-wallet theft and dates but retrieved text contains no independently verified incident transaction identifier.",
+      "impact": "Do not credit a verified registry identifier; retain publicly reported evidence separately and unknown tool observations where not established. Bounded retrieval exhausted; do not reopen without material evidence.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://phemex.com/announcements/phemex-hot-wallet-security-incident-update-and-timeline",
+        "https://www.bleepingcomputer.com/news/security/hackers-steal-85-million-worth-of-cryptocurrency-from-phemex/amp/",
+        "identifier-legacy-crosswalk.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://phemex.com/announcements/phemex-hot-wallet-security-incident-update-and-timeline",
+          "result": "Opened primary disclosure gives incident chronology and response; detection time not assumed theft time. No linked verified registry transaction obtained."
+        },
+        {
+          "method": "second_public_disclosure_review",
+          "source": "https://www.bleepingcomputer.com/news/security/hackers-steal-85-million-worth-of-cryptocurrency-from-phemex/amp/",
+          "result": "Opened independent news report confirms hot-wallet theft and dates but retrieved text contains no independently verified incident transaction identifier."
+        }
+      ]
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1155",
+      "status": "closed_limited",
+      "reason": "Opened primary report confirms unauthorized withdrawals and chains; no exact transaction identifier in retrieved chronology. Opened independent report cites monitoring provider observations. Source-reported tool evidence separate; no verified transaction identifier in retrieved text.",
+      "impact": "Do not credit a verified registry identifier; retain publicly reported evidence separately and unknown tool observations where not established. Bounded retrieval exhausted; do not reopen without material evidence.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://woox.io/blog/july-24th-security-incident-post-mortem",
+        "https://www.theblock.co/news/regulation/2025-07-24-centralized-exchange-woo-x-investigates-contained-incident-resulting-in-estimated-14-million-loss-364188",
+        "identifier-legacy-crosswalk.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://woox.io/blog/july-24th-security-incident-post-mortem",
+          "result": "Opened primary report confirms unauthorized withdrawals and chains; no exact transaction identifier in retrieved chronology."
+        },
+        {
+          "method": "second_public_disclosure_review",
+          "source": "https://www.theblock.co/news/regulation/2025-07-24-centralized-exchange-woo-x-investigates-contained-incident-resulting-in-estimated-14-million-loss-364188",
+          "result": "Opened independent report cites monitoring provider observations. Source-reported tool evidence separate; no verified transaction identifier in retrieved text."
+        }
+      ]
+    },
+    {
+      "stage": "identifiers",
+      "unit": "613",
+      "status": "closed_limited",
+      "reason": "Opened incident-response report corroborates theft and defensive freezes; retrieved text provides no registry-grade transaction identifier. External estimates differ from catalog and must remain separate. Independent report indexed; original initial loss estimate differs from investigator estimate. No verified transaction identifier obtained in this retrieval.",
+      "impact": "Do not credit a verified registry identifier; retain publicly reported evidence separately and unknown tool observations where not established. Bounded retrieval exhausted; do not reopen without material evidence.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://www.chainalysis.com/blog/chainalysis-response-mercado-bitcoin/",
+        "https://www.coindesk.com/business/2026/11/02/brazil-s-mercado-bitcoin-halts-withdrawals-after-usd40-million-drained-across-10-chains",
+        "identifier-legacy-crosswalk.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://www.chainalysis.com/blog/chainalysis-response-mercado-bitcoin/",
+          "result": "Opened incident-response report corroborates theft and defensive freezes; retrieved text provides no registry-grade transaction identifier. External estimates differ from catalog and must remain separate."
+        },
+        {
+          "method": "second_public_disclosure_review",
+          "source": "https://www.coindesk.com/business/2026/11/02/brazil-s-mercado-bitcoin-halts-withdrawals-after-usd40-million-drained-across-10-chains",
+          "result": "Independent report indexed; original initial loss estimate differs from investigator estimate. No verified transaction identifier obtained in this retrieval."
+        }
+      ]
+    }
+  ]
+}
