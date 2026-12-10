@@ -24,7 +24,22 @@ def main():
     tx=defaultdict(list);observed=defaultdict(set);arch=defaultdict(int);linked=defaultdict(int);candidates=defaultdict(int);outside=defaultdict(set)
     for r in read_rows(c,"tx"):tx[r["row"]].append(r)
     for r in read_rows(c,"task","stage='decode_receipt' AND state='verified'"):observed[r["row"]].add((r["chain"],r["hash"]))
-    for r in read_rows(c,"candidate"):candidates[r["row"]]+=1
+    candidate_identity=defaultdict(Counter)
+    # Candidate rows may retain valuable source/role evidence even when the
+    # transaction identifier is already in the verified execution ledger.
+    # Do not delete, promote, or treat a matching identifier as a verified role.
+    for r in read_rows(c,"candidate"):
+        k=r["row"];candidates[k]+=1
+        v=json.loads(r["payload"])
+        h=v.get("hash",v.get("transaction_id"))
+        if h and (v.get("chain"),h) in observed[k]:
+            cat="identity_already_in_verified_ledger"
+        elif h:
+            cat="unmatched_transaction_identifier"
+        else:
+            cat="non_transaction_candidate"
+        candidate_identity[k][cat]+=1
+    assert sum(sum(v.values()) for v in candidate_identity.values())==sum(candidates.values())
     for r in read_rows(c,"archived_identifier_evidence","status='archive_identifier_verified'"):arch[r["row"]]+=1
     for r in read_rows(c,"source_linked_identifier_evidence","status='verified_source_linked_identifier'"):linked[r["row"]]+=1
     for r in read_rows(c,"research_time_scope","status='definitely_after_72h'"):outside[r["row"]].add((r["chain"],r["hash"]))
@@ -67,7 +82,12 @@ def main():
         row={"row":k,"year":r["year"],"name":r["name"],"scope":scope,
             "scope_closeout":units["scope",k]["status"],"identifier_closeout":units["identifiers",k]["status"],
             "canonical_verified_records":len(observed[k]),"archive_verified_identifiers":arch[k],"source_linked_verified_identifiers":linked[k],
-            "candidate_records":candidates[k],"ledger_records":len(known),"unresolved_relevant_roles":len(unresolved),
+            "candidate_records":candidates[k],
+            "candidate_identity_already_verified":candidate_identity[k]["identity_already_in_verified_ledger"],
+            "candidate_unmatched_transaction_identifiers":candidate_identity[k]["unmatched_transaction_identifier"],
+            "candidate_non_transaction_records":candidate_identity[k]["non_transaction_candidate"],
+            "candidate_identity_qualification":"Exact same incident/chain/identifier execution match only. Role and original asset attribution remain independently reviewed.",
+            "ledger_records":len(known),"unresolved_relevant_roles":len(unresolved),
             "definitely_outside_window":len(outside[k]),"roles_closeout":units["roles",k]["status"],
             "window_observed":bool(win),"metric_observed":bool(evidence[k]["eligible_metric_records"]),
             "local_pool_settlement_observed":bool(evidence[k]["paired_swap_settlements"]),
@@ -103,6 +123,9 @@ def main():
     csvout(a.out/"annual-coverage-draft.csv",years);dump(a.out/"annual-coverage-draft.json",years)
     quality={"integrity":integrity,"foreign_key_violations":len(fk),"cross_incident_transaction_collisions":collisions,"coverage_checks":dict(checks),"issues":failures,"catalog_completeness":"not_checked_by_this_pass","manual_source_claims":"not independently reverified by this pass","final_qa_approved":False}
     dump(a.out/"unified-qa-draft.json",quality)
-    stats={"incidents":len(details),"years":len(years),"open_identifier_cases":len(pending),"cases_with_scoped_windows":sum(r["window_observed"] for r in details),"cases_with_scoped_metrics":sum(r["metric_observed"] for r in details),"cases_with_local_paired_swaps":sum(r["local_pool_settlement_observed"] for r in details),"primary_included":sum(y["primary_included"] for y in years),"qa_issues":len(failures),"cross_incident_collisions":collisions,"rpc_requests":0,"seconds":round(time.perf_counter()-start,3),"new_terminal_decisions":0}
+    stats={"incidents":len(details),"years":len(years),"open_identifier_cases":len(pending),"cases_with_scoped_windows":sum(r["window_observed"] for r in details),"cases_with_scoped_metrics":sum(r["metric_observed"] for r in details),"cases_with_local_paired_swaps":sum(r["local_pool_settlement_observed"] for r in details),"primary_included":sum(y["primary_included"] for y in years),"qa_issues":len(failures),"cross_incident_collisions":collisions,"rpc_requests":0,"seconds":round(time.perf_counter()-start,3),"new_terminal_decisions":0,
+        "candidate_identity_partition":dict(sum(candidate_identity.values(),Counter())),
+        "candidate_cases_with_identity_match":sum(v["identity_already_in_verified_ledger"]>0 for v in candidate_identity.values()),
+        "candidate_cases_with_unmatched_or_other_records":sum(v["unmatched_transaction_identifier"]+v["non_transaction_candidate"]>0 for v in candidate_identity.values())}
     dump(a.out/"unified-summary.json",stats);print("UNIFIED "+encode(stats));print("ANNUAL_COVERAGE "+encode(years));print("IDENTIFIER_QUEUE "+encode(pending));print("DRAFT_QA "+encode(quality));c.close()
 if __name__=="__main__":main()
