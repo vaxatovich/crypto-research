@@ -16,7 +16,28 @@ def b58(h):
  return s
 out=Path('output');out.mkdir(exist_ok=True)
 sample=random.Random(20261201).sample(sorted(cohort,key=lambda r:(r['tx'],r['index'])),30)
-for i,r in enumerate(sample):
+# Positive control: USDT contract-wide transfer feed, then address filters derived from actual returned transfers.
+base='https://apilist.tronscanapi.com/api/token_trc20/transfers?'
+def probe(params):
+ url=base+urllib.parse.urlencode(params)
+ req=urllib.request.Request(url,headers={'User-Agent':'crypto-research/1.0','Accept':'application/json','TRON-PRO-API-KEY':key})
+ try:
+  with urllib.request.urlopen(req,timeout=20) as f: return {'params':params,'response':json.load(f)}
+ except Exception as e: return {'params':params,'error':str(e)}
+ finally: time.sleep(1)
+common={'limit':20,'start':0,'contract_address':'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t'}
+checks=[probe(common)]
+transfers=checks[0].get('response',{}).get('token_transfers',[])
+if transfers:
+ t=transfers[0]
+ for field in ('from_address','to_address'):
+  a=t.get(field)
+  if a:
+   for param in ('relatedAddress','fromAddress' if field=='from_address' else 'toAddress'):
+    checks.append(probe(dict(common,**{param:a})))
+(out/'positive-controls.json').write_text(json.dumps(checks,indent=2))
+if not transfers: raise SystemExit('Contract-wide positive control returned no transfers')
+for i,r in enumerate(sample[:5]):
  result={'event':r,'checks':[]}
  for direction in ('fromAddress','toAddress'):
   try:
