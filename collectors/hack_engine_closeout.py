@@ -80,13 +80,24 @@ def main():
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);c=connect(a.db)
     u=units(c)
     c.execute("CREATE TABLE IF NOT EXISTS closeout_review(stage TEXT,unit TEXT,payload TEXT NOT NULL,PRIMARY KEY(stage,unit))")
+    c.execute("CREATE TABLE IF NOT EXISTS closeout_attempt(stage TEXT,unit TEXT,method TEXT,payload TEXT NOT NULL,PRIMARY KEY(stage,unit,method))")
+    def record_attempt(stage,unit,a):
+        k=(stage,str(unit));assert k in u
+        assert all(isinstance(a.get(x),str) and a[x].strip() for x in ("method","source","result"))
+        ident=(*k,a["method"]);v={x:a[x] for x in ("method","source","result")}
+        prior=c.execute("SELECT payload FROM closeout_attempt WHERE stage=? AND unit=? AND method=?",ident).fetchone()
+        assert not prior or json.loads(prior[0])==v,"attempt record is immutable"
+        c.execute("INSERT OR IGNORE INTO closeout_attempt VALUES(?,?,?,?)",(*ident,encode(v)))
+        assert c.execute("SELECT count(*) FROM closeout_attempt WHERE stage=? AND unit=?",k).fetchone()[0]<=3,"attempt budget exhausted"
     if a.decisions:
         data=json.loads(a.decisions.read_text())
+        for d in data.get("attempt_log",[]):record_attempt(d["stage"],d["unit"],d)
         seen=set()
-        for d in data["decisions"]:
+        for d in data.get("decisions",[]):
             validate(d);k=(d["stage"],str(d["unit"]))
             assert k in u and k not in seen
             seen.add(k)
+            for attempt in d.get("attempts",[]):record_attempt(*k,attempt)
             assert u[k]["status"]=="open","do not overwrite supported or excluded unit"
             prior=c.execute("SELECT payload FROM closeout_review WHERE stage=? AND unit=?",k).fetchone()
             assert not prior or json.loads(prior[0])==d,"reopening or replacing requires explicit revision"
@@ -95,6 +106,10 @@ def main():
         d=validate(json.loads(r["payload"]));k=(r["stage"],r["unit"]);assert k in u
         if u[k]["status"]=="open":u[k].update(d)
         else:u[k]["prior_closeout_review"]=d
+    for k,v in u.items():
+        logged=[json.loads(r[0]) for r in c.execute("SELECT payload FROM closeout_attempt WHERE stage=? AND unit=? ORDER BY method",k)]
+        v["attempts_logged"]=len(logged);v["attempts_remaining"]=3-len(logged);v["attempt_log"]=logged
+        if v["status"]=="open" and len(logged)==3:v["reason"]+="; attempt budget exhausted: terminal review required, no additional retrieval"
     # A final analytics or QA declaration must not bypass prior stages.
     for stage in ("qc","annual"):
         preceding=STAGES[:STAGES.index(stage)]
@@ -112,7 +127,7 @@ def main():
     rows=list(u.values());queue=[v for v in rows if v["status"] not in CLOSED]
     dump(a.out/"closeout-progress.json",result);dump(a.out/"closeout-ledger.json",rows);dump(a.out/"closeout-queue.json",queue)
     with (a.out/"closeout-queue.csv").open("w",newline="",encoding="utf-8") as f:
-        keys=["stage","unit","name","year","status","reason","known_transactions","unresolved_transactions","verified_transactions","window_observed","metric_observed"]
+        keys=["stage","unit","name","year","status","reason","known_transactions","unresolved_transactions","verified_transactions","window_observed","metric_observed","attempts_logged","attempts_remaining"]
         w=csv.DictWriter(f,fieldnames=keys,extrasaction="ignore");w.writeheader();w.writerows(queue)
     c.commit();assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok";assert not list(c.execute("PRAGMA foreign_key_check"))
     print("CLOSEOUT "+encode(result));c.close()
