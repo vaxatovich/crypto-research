@@ -1,0 +1,40 @@
+name: TRON receipt order residual repair
+on:
+  pull_request:
+    branches: [research/tron-bounded-mass-dec10]
+    paths: ['collectors/tron_receipt_order_repair.py','.github/workflows/tron-receipt-order-repair.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '46586116032'
+          name: consolidated-tron-balances
+          path: input/consolidated
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '46153630034'
+          name: tron-history
+          path: input/history
+      - run: python collectors/tron_receipt_order_repair.py
+        env:
+          TRONGRID_API_KEY: ${{ secrets.TRONGRID_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tron-receipt-order-repair
+          path: output/
+          if-no-files-found: warn
+          retention-days: 30
