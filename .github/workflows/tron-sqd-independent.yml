@@ -1,0 +1,31 @@
+name: TRON independent SQD balance diagnostic
+on:
+  pull_request:
+    branches: [main]
+    paths: ['collectors/probe_tron_sqd.py','.github/workflows/tron-sqd-independent.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '46586116032'
+          name: consolidated-tron-balances
+          path: input
+      - run: python collectors/probe_tron_sqd.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tron-sqd-independent-pilot
+          path: output/
+          retention-days: 30
