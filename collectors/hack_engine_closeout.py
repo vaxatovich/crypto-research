@@ -20,6 +20,10 @@ def units(c):
     verified=defaultdict(set)
     for r in c.execute("SELECT row,chain,hash FROM task WHERE stage='decode_receipt' AND state='verified'"):
         verified[r["row"]].add((r["chain"],r["hash"]))
+    outside=defaultdict(set)
+    if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='research_time_scope'").fetchone():
+        for r in c.execute("SELECT row,chain,hash FROM research_time_scope WHERE status='definitely_after_72h'"):
+            outside[r["row"]].add((r["chain"],r["hash"]))
     matched={r[0] for r in c.execute("SELECT DISTINCT row FROM metric_regression WHERE status='matched'")}
     window_rows=set(matched);metric_rows=set(matched)
     for table in ("token_window","share_window","utxo_metric"):
@@ -34,6 +38,7 @@ def units(c):
     for k,r in inc.items():
         p=json.loads(r["payload"]);scope=p.get("annual_inclusion");known=tx[k]
         unresolved=[v for v in known if v["status"] not in ROLE_OK]
+        unresolved_relevant=[v for v in unresolved if (v["chain"],v["hash"]) not in outside[k]]
         obs=[v for v in known if (v["chain"],v["hash"]) in verified[k]]
         identified=bool(obs) and not r["identifier_missing"]
         resolved=scope in ("include_final","exclude_final")
@@ -45,12 +50,12 @@ def units(c):
             if stage=="identifiers":
                 ok=identified;reason="verified linked registry record" if ok else "identifier verification or documented limitation needed"
             elif stage=="roles":
-                ok=identified and bool(known) and not unresolved and len(obs)==len(known)
-                reason="all known verified ledger roles classified" if ok else "unclassified records or identifier gap; final case review required"
+                ok=identified and bool(known) and not unresolved_relevant and len(obs)==len(known)
+                reason="all known verified ledger roles relevant to 72h classified; proven later records archived" if ok else "unclassified relevant or time-unknown records or identifier gap; bounded review required"
             else:
                 ok=False
                 reason={"windows":"measured branch exists; review remaining branches and scope" if k in window_rows else "no reconciled scoped window in current metric registry","metrics":"measured branch exists; review metric eligibility and missing incident coverage" if k in metric_rows else "no eligible scoped metric in current registry","routes":"final route coverage classification and unknown remainder required"}[stage]
-            put(stage,k,"closed_supported" if ok else "open",reason,["incident:"+k],name=r["name"],year=r["year"],known_transactions=len(known),unresolved_transactions=len(unresolved),verified_transactions=len(obs),window_observed=k in window_rows,metric_observed=k in metric_rows)
+            put(stage,k,"closed_supported" if ok else "open",reason,["incident:"+k]+(["research-time-scope.json"] if stage=="roles" and outside[k] else []),name=r["name"],year=r["year"],known_transactions=len(known),unresolved_transactions=len(unresolved),unresolved_relevant_transactions=len(unresolved_relevant),verified_transactions=len(obs),window_observed=k in window_rows,metric_observed=k in metric_rows)
     put("qc","study","open","catalog reconciliation, deduplication, revisions, denominators, censoring and bias checks required",[])
     for y in range(2020,2027):put("annual",str(y),"open","reproducible yearly tables, diagram and interpretation required",[])
     return out
@@ -127,7 +132,7 @@ def main():
     rows=list(u.values());queue=[v for v in rows if v["status"] not in CLOSED]
     dump(a.out/"closeout-progress.json",result);dump(a.out/"closeout-ledger.json",rows);dump(a.out/"closeout-queue.json",queue)
     with (a.out/"closeout-queue.csv").open("w",newline="",encoding="utf-8") as f:
-        keys=["stage","unit","name","year","status","reason","known_transactions","unresolved_transactions","verified_transactions","window_observed","metric_observed","attempts_logged","attempts_remaining"]
+        keys=["stage","unit","name","year","status","reason","known_transactions","unresolved_transactions","unresolved_relevant_transactions","verified_transactions","window_observed","metric_observed","attempts_logged","attempts_remaining"]
         w=csv.DictWriter(f,fieldnames=keys,extrasaction="ignore");w.writeheader();w.writerows(queue)
     c.commit();assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok";assert not list(c.execute("PRAGMA foreign_key_check"))
     print("CLOSEOUT "+encode(result));c.close()
