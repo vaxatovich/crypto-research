@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-10",
+  "baseline_run": 48580447781,
+  "qualification": "Current external source cross-check. Published quantities and historical market quotations are not complete independent onchain loss measurement. No change of fixed cohort, no new route attribution.",
+  "wanchain": {
+    "row": "1349",
+    "incident_date": "2026-07-20",
+    "operator_report": {
+      "url": "https://medium.com/%40wanchain_org/cardano-bnb-chain-bridge-incident-post-mortem-353e465276e7",
+      "published": "2026-07-28",
+      "finding": "Operator reports approximately 515 million NIGHT withdrawn."
+    },
+    "foundation": {
+      "url": "https://www.midnight.foundation/news/update-on-the-wanchain-cardano-bnb-bridge-incident",
+      "published": "2026-07-21",
+      "finding": "Foundation confirms theft from third-party Wanchain bridge, not new issuance on Midnight."
+    },
+    "daily_references": [
+      {
+        "url": "https://chartexchange.com/symbol/crypto-nightusdt/historical?exchange=binance",
+        "date": "2026-07-19",
+        "quote": "USDT",
+        "low": "0.0264",
+        "close": "0.0268"
+      },
+      {
+        "url": "https://equibles.com/crypto/night/history/page/2",
+        "date": "2026-07-19",
+        "low": "0.02641",
+        "close": "0.02679"
+      },
+      {
+        "url": "https://chartexchange.com/symbol/crypto-nightusd/historical/",
+        "date": "2026-07-19",
+        "quote": "USD",
+        "low": "0.0264",
+        "close": "0.0268"
+      }
+    ],
+    "finding": "Current retrieved excerpts substantiate the prior-day price proxy; exact event-time valuation remains unverified. Prior CoinPaprika row is not independently reverified in this pass. Preserve scope sensitivity, not an exact loss estimate."
+  },
+  "flash_sx": {
+    "row": "520",
+    "incident_date": "2021-05-14",
+    "sources": [
+      {
+        "url": "https://eosnation.io/retrospective/",
+        "published": "2021-05-19",
+        "finding": "Retrospective reports approximately 1.18 million EOS and 462,000 USDT stolen. Contrary to earlier note, the retrospective was retrievable through current search."
+      },
+      {
+        "url": "https://eosnetwork.com/resources/detect-respond-recover-a-novel-response-to-security-on-eos-with-recover-2/",
+        "finding": "Ecosystem retrospective corroborates original theft quantities; not independent measurement."
+      },
+      {
+        "url": "https://bitminer.io/ledger/incident/flash-sx-vaults-sx-2021-05-14/",
+        "finding": "Reported estimate USD 13 million, derived from DefiLlama; not an independent price reconstruction."
+      }
+    ],
+    "finding": "Material potential omission, strongly supported by original incident retrospective and catalog estimate. Keep explicit scope-revision candidate rather than silently change denominator."
+  },
+  "publication_gate": {
+    "raw_source_integrity_is_not_source_validity": true,
+    "source_document_contents_not_fully_reverified": true,
+    "annual_trend_claims_approved": false,
+    "scope_coverage_complete": false
+  }
+}
