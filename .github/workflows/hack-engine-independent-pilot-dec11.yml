@@ -1,0 +1,134 @@
+name: Independent endpoint pilot v1 with frozen stratified sample
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-independent-pilot-dec11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-final-annual-dec11-store
+          run-id: 48775267222
+          github-token: ${{ github.token }}
+          path: output
+      - name: Screen frozen evidence and test independent endpoints
+        run: |
+          python - <<'PY'
+          import csv,json,hashlib
+          from collections import Counter,defaultdict
+          from pathlib import Path
+          from collectors.hack_engine import connect,dump,encode
+          from collectors.hack_engine_tool_observation_audit import ROLE_MAP
+          o=Path("output")
+          def read(n):return json.loads((o/n).read_text())
+          inv={v["row"]:v for v in read("unified-case-inventory.json")}
+          primary={k for k,v in inv.items() if v["scope"]=="include_final"}
+          identified={k for k in primary if inv[k]["identifier_closeout"]=="closed_supported"}
+          targets={k for k in identified if not inv[k]["metric_observed"]}
+          assert len(primary)==139 and len(identified)==101 and len(targets)==66
+          assert read("closeout-progress.json")["completion_percent"]==100
+          # Fix sampling independently of timestamps, tool labels and outcomes.
+          SEED="hack-independent-endpoints-pilot-v1-2026-12-11"
+          def rank(k):return hashlib.sha256((SEED+":"+k).encode()).hexdigest()
+          selected=[]
+          for y in range(2020,2027):
+              pool=sorted((k for k in targets if inv[k]["year"]==y),key=rank)
+              ids=pool[:3]
+              controls=sorted((k for k in identified-targets if inv[k]["year"]==y),key=rank)
+              for k in controls:
+                  if len(ids)==3:break
+                  ids.append(k)
+              assert len(ids)==3
+              selected.extend(ids)
+          assert len(set(selected))==21 and len(set(selected)&targets)==20
+          manifest=[{"row":k,"year":inv[k]["year"],"name":inv[k]["name"],"target_without_prior_scoped_metrics":k in targets,"selection_rank":rank(k)} for k in selected]
+          # Gate locked before reading transactions. A useful *scoped proxy* is
+          # different from an approved incident-onset or strict tool measure.
+          protocol={"seed":SEED,"sample":manifest,"baseline_run":48775267222,"gate":{"minimum_target_cases_with_reviewed_distinct_extraction_and_post_event_pair":5,"minimum_years_with_such_target_cases":3,"zero_guard_violations":True},"endpoint":"Time relationship between independently retained reviewed extraction and later reviewed movement, observed only in saved records. Not incident onset, complete first event, tool-use frequency, or same-asset lineage. No public operational sequences or exact times emitted. Strict endpoints remain unapproved until transaction-specific role and timing sources are independently adjudicated."}
+          dump(o/"independent-pilot-v1-protocol.json",protocol)
+          c=connect(o/"store.sqlite",True)
+          obs={(r["row"],r["chain"],r["hash"]):json.loads(r["payload"]) for r in c.execute("SELECT q.row,q.chain,q.hash,o.payload FROM task q JOIN observation o ON q.id=o.task_id WHERE q.stage='decode_receipt' AND q.state='verified' AND o.status='verified'")}
+          tx=list(c.execute("SELECT row,chain,hash,status,payload FROM tx"))
+          assert len(tx)==len(obs)==537
+          assert {(r["row"],r["chain"],r["hash"]) for r in tx}==set(obs)
+          # No new economic promotion; exclude scope-conflicted and multiwave cases.
+          scope_hold={"200","435","252","1242","1289","413","1349","823","1274"}
+          anchors={"initial_debit","initial_extraction_swap","initial_pegout_release"}
+          post={"post_theft_transfer","post_event_transfer",*ROLE_MAP}
+          excluded_fragments=("return","refund","recovery","whitehat","white_hat","protective","arbitrage","preparation","unresolved","role_open","scope_disputed","not_realized_loss","conflict","candidate")
+          movement={"reviewed_movement","branch_movement_bound_verified"}
+          data=defaultdict(list); inventory=Counter(); labelcounts=Counter(); refs=set()
+          for r in tx:
+              key=(r["row"],r["chain"],r["hash"]); p=json.loads(r["payload"]); z=obs[key]
+              roles=set(p.get("reviewed_roles") or [])
+              labelcounts.update(roles)
+              stamp=z.get("timestamp")
+              rr=z.get("evidence_sha256") or []
+              refs.update(rr)
+              # Exact review record must name the accepted role and a source; generic
+              # reported role or a transaction id alone is not sufficient.
+              es=[v for f in ("evidence","additional_review") for v in (p.get(f) or []) if isinstance(v,dict)]
+              backed={v.get("role") for v in es if v.get("source") and v.get("role") in roles and (v.get("review") or v.get("evidence") or v.get("receipt_refs") or v.get("qualification") or v.get("source_note") or v.get("grade"))}
+              bad=any(w in role.lower() for role in roles for w in excluded_fragments)
+              valid=(r["row"] in primary and r["row"] not in scope_hold and r["status"] in movement and type(stamp) is int and stamp>0 and bool(rr) and z.get("execution_success") is not False and z.get("operation")!="failed_transaction" and not bad)
+              a=valid and bool(roles&backed&anchors) and not bool(roles&post)
+              b=valid and bool(roles&backed&post) and not bool(roles&anchors)
+              cats=sorted({ROLE_MAP[s] for s in roles&backed if s in ROLE_MAP}) if b else []
+              inventory["records_screened"]+=1
+              if a:inventory["retained_reviewed_extraction_records"]+=1
+              if b:inventory["retained_reviewed_post_event_records"]+=1
+              if r["status"] not in movement:inventory["not_promoted_from_unresolved_or_separate_role"]+=1
+              data[r["row"]].append({"key":key,"ts":stamp,"a":a,"b":b,"cats":cats})
+          for h in refs:
+              q=c.execute("SELECT payload FROM raw_blob WHERE sha=?",(h,)).fetchone()
+              assert q and hashlib.sha256(q[0].encode()).hexdigest()==h
+          assert len(refs)==1099
+          assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok" and not list(c.execute("PRAGMA foreign_key_check"))
+          c.close()
+          results=[]
+          for k in selected:
+              rows=data[k]; aa=[z for z in rows if z["a"]]; bb=[z for z in rows if z["b"]]
+              # Earliest retained reviewed extraction, not proven incident onset.
+              start=min((z["ts"] for z in aa),default=None)
+              pairs=[z for z in bb if start is not None and 0<z["ts"]-start<=259200]
+              # A strictly later block timestamp, and distinct transaction identities.
+              assert not {z["key"] for z in aa}&{z["key"] for z in bb}
+              assert all(z["b"] for z in pairs)
+              category_count=len({cat for z in pairs for cat in z["cats"]})
+              status="retained_reviewed_pair" if pairs else "no_eligible_pair_in_retained_data"
+              results.append({"row":k,"year":inv[k]["year"],"name":inv[k]["name"],"target_without_prior_scoped_metrics":k in targets,"verified_execution_records":len(rows),"retained_extraction_records":len(aa),"retained_post_event_records":len(bb),"paired_post_event_records":len(pairs),"retained_reviewed_pair":bool(pairs),"retained_candidate_category_count":category_count,"status":status,"strict_incident_metric_approved":False,"strict_tool_occurrence_approved":False})
+          new=[v for v in results if v["target_without_prior_scoped_metrics"] and v["retained_reviewed_pair"]]
+          yrs={v["year"] for v in new}
+          gate=len(new)>=5 and len(yrs)>=3
+          summary={"pilot_cases":21,"target_cases":20,"control_cases":1,"baseline_targets_with_scoped_metrics":0,"new_proxy_candidate_cases":len(new),"candidate_years":len(yrs),"target_cases_with_category_candidate":sum(v["retained_candidate_category_count"]>0 for v in new),"pilot_execution_records":sum(v["verified_execution_records"] for v in results),"corpus_records_screened":len(tx),"unique_raw_references_rehashed":len(refs),"guard_violations":0,"new_strict_incident_metrics":0,"new_strict_tool_occurrences":0,"new_chain_data":0,"pilot_candidate_gate_pass":gate,"scale_decision":"source-adjudication-before-expansion" if gate else "do-not-scale-unchanged; examine bottlenecks and exact source evidence"}
+          annual=[]
+          for y in range(2020,2027):
+              z=[v for v in results if v["year"]==y]; w=[v for v in z if v["target_without_prior_scoped_metrics"]]
+              annual.append({"year":y,"pilot_cases":len(z),"target_cases":len(w),"target_with_retained_extraction":sum(v["retained_extraction_records"]>0 for v in w),"target_with_retained_post_event":sum(v["retained_post_event_records"]>0 for v in w),"target_with_pair":sum(v["retained_reviewed_pair"] for v in w),"target_with_category_candidate":sum(v["retained_candidate_category_count"]>0 for v in w)})
+          report={"summary":summary,"annual":annual,"cases":results,"corpus_screen":dict(inventory),"role_label_counts":dict(labelcounts),"qualification":protocol["endpoint"]}
+          dump(o/"independent-pilot-v1-results.json",report)
+          with (o/"independent-pilot-v1-cases.csv").open("w",encoding="utf-8-sig",newline="") as f:
+              w=csv.DictWriter(f,fieldnames=list(results[0]));w.writeheader();w.writerows(results)
+          print("PILOT_SUMMARY "+encode(summary))
+          print("PILOT_ANNUAL "+encode(annual))
+          print("PILOT_CASES "+encode(results))
+          print("PILOT_CORPUS "+encode(dict(inventory)))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-engine-independent-pilot-dec11-store
+          path: output/
+          if-no-files-found: error
