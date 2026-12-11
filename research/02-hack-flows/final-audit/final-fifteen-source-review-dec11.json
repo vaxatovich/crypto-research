@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "baseline_run": 48702332172,
+  "scope": "Aggregate retrospective review of the final 15 open cases. The public sources were actually read via indexed excerpts in this session; no original report-body bytes were archived. No new chain data, role mutation or route expansion.",
+  "sources": [
+    {
+      "row": "799",
+      "url": "https://www.kucoin.com/blog/kucoin-security-incident-update",
+      "finding": "Operator confirms multi-asset hot-wallet theft; catalog date differs from incident chronology."
+    },
+    {
+      "row": "880",
+      "url": "https://medium.com/easify-network/easyfi-security-incident-66c02a277a91",
+      "finding": "Operator reports $6m of user deposits drained; other asset losses separate."
+    },
+    {
+      "row": "1289",
+      "url": "https://www.halborn.com/blog/post/explained-the-stablemagnet-rugpull-june-2021",
+      "finding": "Security report classifies as rug pull; scope criterion requires consistent review."
+    },
+    {
+      "row": "306",
+      "url": "https://bean.money/blog/beanstalk-governance-exploit",
+      "finding": "Operator reports approximately $77m in non-Bean assets stolen."
+    },
+    {
+      "row": "823",
+      "url": "https://www.bnbchain.org/en/blog/bnb-chain-ecosystem-update?ed4932d4_page=6&f849dd29_page=9",
+      "finding": "Operator confirms bridge exploit; issuance and realized loss distinct."
+    },
+    {
+      "row": "857",
+      "url": "https://www.theblock.co/news/defi/2022-03-23-stablecoin-cashio-on-solana-exploited-for-28-million-in-infinite-mint-glitch-138934",
+      "finding": "Contemporaneous report estimates $52.8m loss; nominal issuance separate."
+    },
+    {
+      "row": "1274",
+      "url": "https://www.theblock.co/news/regulation/2022-08-03-nomad-hack-ethical-hackers-return-9-million-to-exploited-crypto-bridge-platform-161175",
+      "finding": "Reports multiple participants and recovery; recipient roles not uniform."
+    },
+    {
+      "row": "252",
+      "url": "https://ct.com/news/lykke-crypto-exchange-acknowledges-hack-halting-withdrawals",
+      "finding": "Operator acknowledgment of June 4 event and reported $22m."
+    },
+    {
+      "row": "590",
+      "url": "https://li.fi/knowledge-hub/incident-report-16th-july?s=09",
+      "finding": "Operator estimates $11.6m stolen, versus lower original catalog figure."
+    },
+    {
+      "row": "623",
+      "url": "https://medium.com/hedgey/hedgey-exploit-post-mortem-784e9860fd8d",
+      "finding": "Approximately $45m notional value, not independently reconstructed liquid loss."
+    },
+    {
+      "row": "707",
+      "url": "https://www.theblock.co/news/business/2024-09-10-indodax-15-million-loss-exploits-peckshield-315744",
+      "finding": "Reported apparent exploit with estimated $20m loss."
+    },
+    {
+      "row": "1122",
+      "url": "https://www.llamarisk.com/research/risk-prisma-finance-incident-march-28-2024-post-mortem",
+      "finding": "Postmortem distinguishes principal and copycat exploiters, approximately $12m reported loss."
+    },
+    {
+      "row": "1242",
+      "url": "https://en.yna.co.kr/view/AEN20251127007652320",
+      "finding": "Revised operator estimate KRW 44.5bn, about $30.1m."
+    },
+    {
+      "row": "413",
+      "url": "https://www.theblock.co/news/ecosystems/2026-07-06-bonkdao-loses-20-million-following-malicious-governance-proposal-attack-407343",
+      "finding": "Reported operator statement estimates $20m treasury drain; scope criterion needs review."
+    },
+    {
+      "row": "1349",
+      "url": "https://medium.com/%40wanchain_org/cardano-bnb-chain-bridge-incident-post-mortem-353e465276e7",
+      "finding": "Operator reports approximately 515m NIGHT withdrawn on July 20; exact USD valuation unverified."
+    }
+  ],
+  "local_validation": {
+    "cases": 15,
+    "verified_execution_records": 113,
+    "evidence_refs": 232,
+    "limited_acceptance_candidates": [
+      "306",
+      "1122"
+    ],
+    "remaining_open_cases": 13,
+    "source_body_bytes_archived": 0,
+    "independent_source_quantities_not_reconstructed": true
+  },
+  "publication_gate": {
+    "scope_queue_rows": 79,
+    "annual_trend_approved": false,
+    "full_incident_timing_approved": false
+  }
+}
