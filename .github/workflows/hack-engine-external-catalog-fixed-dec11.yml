@@ -1,0 +1,92 @@
+name: Compare external catalog metadata with corrected CSV decoding
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-external-catalog-fixed-dec11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare metadata and inspect actual date coverage
+        run: |
+          python - <<'PY'
+          import csv,json,re,io,hashlib
+          from pathlib import Path
+          from datetime import date,datetime
+          from collections import Counter,defaultdict
+          from urllib.request import urlopen,Request
+          o=Path("output");o.mkdir(exist_ok=True)
+          base=list(csv.DictReader(Path("research/02-hack-flows/final-audit/crypto-hacks-strict-subset.csv").open(encoding="utf-8-sig",newline="")))
+          assert len(base)==145
+          def norm(x):return re.sub(r"[^a-z0-9]","",str(x).casefold())
+          def day(x):
+              s=str(x).strip()
+              for fmt in ("%Y-%m-%d","%Y-%m-%d %H:%M:%S","%d/%m/%Y","%m/%d/%Y","%d.%m.%Y","%d-%m-%Y","%d %B %Y","%B %d, %Y","%d-%b-%y","%d-%b-%Y","%m/%d/%y","%d/%m/%y"):
+                  try:return datetime.strptime(s,fmt).date()
+                  except ValueError:pass
+              try:return date.fromisoformat(s[:10])
+              except ValueError:return None
+          def col(fields, names):
+              d={norm(x):x for x in fields if x}
+              return next((d[norm(v)] for v in names if norm(v) in d),None)
+          specs=[
+          ("mapping-defi-crime-v2","https://zenodo.org/records/14706760/files/Dataset_OpenAccess_JofCyberSec_v2.csv?download=1","324a91f4c8e23488cd6316362e7280c8",["DeFi actor involved"],["Event date"],["Stolen amount USD"],date(2020,1,1),date(2022,12,31)),
+          ("ack3-current-csv","https://ack3.ai/research/defi-hacks-h1-2026/incidents.csv",None,["protocol"],["hack_date"],["amount_usd"],date(2026,1,1),date(2026,6,29))]
+          reports=[]
+          for sid,url,md5,ns,ds,ls,start,end in specs:
+              d={"source":sid,"url":url}
+              try:
+                  with urlopen(Request(url,headers={"User-Agent":"Mozilla/5.0 research-data-catalog/1.0","Accept":"text/csv,*/*"}),timeout=18) as r:b=r.read(8_000_001)
+                  assert 0<len(b)<=8_000_000
+                  d.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
+                  if md5:assert hashlib.md5(b).hexdigest()==md5;d["published_checksum_matches"]=True
+                  for enc in ("utf-8-sig","cp1252","latin1"):
+                      try:txt=b.decode(enc);break
+                      except UnicodeDecodeError:pass
+                  d["encoding"]=enc
+                  assert not txt.lstrip().startswith("<")
+                  try:dialect=csv.Sniffer().sniff(txt[:50000],delimiters=",;\t")
+                  except csv.Error:dialect=csv.excel
+                  reader=csv.DictReader(io.StringIO(txt),dialect=dialect)
+                  fields=reader.fieldnames or [];rr=list(reader)
+                  nm=col(fields,ns);dt=col(fields,ds);ls=col(fields,ls)
+                  d.update(rows=len(rr),columns=fields,field_mapping={"name":nm,"date":dt,"loss":ls})
+                  assert nm and dt,(nm,dt,fields)
+                  good=[(norm(r.get(nm,"")),day(r.get(dt,""))) for r in rr]
+                  good=[(n,t) for n,t in good if n and t]
+                  assert good
+                  lookup=defaultdict(set)
+                  for n,t in good:lookup[n].add(t)
+                  def compare(lo,hi):
+                      counts=Counter();per=defaultdict(Counter)
+                      for r in base:
+                          t=day(r["date_utc"])
+                          if not t or not lo<=t<=hi:continue
+                          ts=lookup.get(norm(r["name"]),set())
+                          outcome="exact_name_date" if t in ts else "exact_name_within_one_day" if any(abs((v-t).days)<=1 for v in ts) else "name_only" if ts else "no_exact_name"
+                          counts[outcome]+=1;per[t.year][outcome]+=1
+                      return {"start":lo.isoformat(),"end":hi.isoformat(),"working_rows":sum(counts.values()),"outcomes":dict(counts),"annual":{y:dict(c) for y,c in sorted(per.items())}}
+                  d.update(valid_name_date_rows=len(good),invalid_name_date_rows=len(rr)-len(good),first_date=min(t for n,t in good).isoformat(),last_date=max(t for n,t in good).isoformat(),year_counts=dict(Counter(t.year for n,t in good)),duplicate_name_date_rows=len(good)-len(set(good)),fixed_window_comparison=compare(start,end),status="comparison_complete")
+                  if sid=="ack3-current-csv":
+                      d["actual_window_comparison"]=compare(max(start,min(t for n,t in good)),min(date(2026,12,6),max(t for n,t in good)))
+                  if ls:d["nonblank_loss_fields"]=sum(bool(str(r.get(ls,"")).strip()) for r in rr)
+              except Exception as e:d.update(status="blocked",error=type(e).__name__+": "+str(e)[:250])
+              reports.append(d);print("EXTERNAL_FIXED "+json.dumps(d,ensure_ascii=False,sort_keys=True))
+          result={"working_rows":145,"sources":reports,"qualification":"Metadata-only conservative normalized-name matching; false negatives from aliases, date errors, exclusions or scope differences. No change to cohort, no new verified post-incident observations. Current external CSV may differ from landing-page version."}
+          (o/"external-catalog-comparison-dec11.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print("EXTERNAL_FIXED_SUMMARY "+json.dumps({"datasets_compared":sum(r["status"]=="comparison_complete" for r in reports),"new_chain_records":0,"new_strict_metrics":0}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-engine-external-catalog-comparison-dec11
+          path: output/external-catalog-comparison-dec11.json
+          if-no-files-found: error
