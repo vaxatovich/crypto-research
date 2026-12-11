@@ -1,0 +1,54 @@
+{
+  "review_date": "2026-12-11",
+  "baseline_run": 48768880602,
+  "qualification": "Actual public webpage retrieval and local retained-registry inspection, not independent new blockchain verification. No new address or route search. Full webpage bodies not archived; only editorial source findings and counts.",
+  "cases": [
+    {
+      "row": "252",
+      "name": "Lykke",
+      "incident_date": "2024-06-04",
+      "incident_sources": [
+        {
+          "url": "https://ct.com/news/lykke-crypto-exchange-acknowledges-hack-halting-withdrawals",
+          "finding": "Operator acknowledgement of June 4 theft and approximately USD 22m loss."
+        },
+        {
+          "url": "https://news.bitcoin.com/crypto-exchange-lykke-confirms-platform-breach-reports-theft-of-assets-valued-at-22-million/",
+          "finding": "Reports June 10 acknowledgement of June 4 breach and approximately USD 22m loss."
+        }
+      ],
+      "candidate_source": {
+        "url": "https://www.linkedin.com/posts/whitestream-blockchain-intelligence_crypto-cryptocurrency-exchange-activity-7275558248756170752-QRq3",
+        "finding": "Retrieved visible text, lines 22–26. All four unmatched candidate identifiers occur in the source. Two explicitly have an October 14 date; two do not have a separate execution date in the visible text. The report is about a later retrospective analysis, not a first-72h balance dataset.",
+        "candidate_mentions": 4,
+        "explicit_late_source_dates": 2,
+        "other_date_unverified": 2
+      },
+      "retained_execution_date": "2024-10-14",
+      "retained_execution_date_qualification": "Verified retained execution date is outside any reasonable 72h window following the independently reported June 4 incident. Canonical time_unresolved remains as historical field; publication overlay excludes this record from first-72h eligible observations."
+    },
+    {
+      "row": "1242",
+      "name": "Upbit",
+      "incident_date_local": "2025-11-27",
+      "incident_sources": [
+        {
+          "url": "https://en.yna.co.kr/view/AEN20251127007652320",
+          "finding": "Operator revised estimate from KRW 54bn to approximately KRW 44.5bn using incident-time prices."
+        },
+        {
+          "url": "https://www.koreajoongangdaily.com/korea/upbit-halts-transactions-after-hacking-of-30m-in-assets-detected/12240281",
+          "finding": "Corroborates revised loss estimate."
+        }
+      ],
+      "candidate_source": {
+        "url": "https://note.com/valuesharing/n/nbc47d5fa3c99?hl=en",
+        "finding": "Retrieved visible text and exact reference at lines 204–211. The author explicitly labels the candidate as a suspected unauthorized outflow. This is a documentary lead, not independently verified attribution.",
+        "candidate_mentions": 1,
+        "explicit_late_source_dates": 0,
+        "other_date_unverified": 1
+      },
+      "retained_execution_date_qualification": "All ten retained execution dates agree with the local incident calendar day when interpreted in Korea time. Calendar agreement does not establish original stolen-asset attribution or incident-window inclusion."
+    }
+  ]
+}
