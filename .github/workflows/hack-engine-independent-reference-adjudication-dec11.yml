@@ -1,0 +1,101 @@
+name: Adjudicate seven reproduced references and assess pilot yield
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-independent-reference-adjudication-dec11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-independent-reference-recheck-dec11-store
+          run-id: 48800870162
+          github-token: ${{ github.token }}
+          path: output
+      - name: Verify separate execution roles and assess cumulative yield
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from datetime import datetime,timezone
+          from collections import Counter
+          from collectors.hack_engine import connect,dump,encode,digest,evm_receipt,decode_evm
+          o=Path("output")
+          def read(n):return json.loads((o/n).read_text())
+          r=read("independent-alternative-reference-recheck-dec11.json")
+          a=read("independent-alternative-sources-dec11.json")
+          b=read("independent-role-reconciliation-dec11.json")
+          s=read("independent-semantic-adjudication-dec11.json")
+          n=read("independent-noexact-source-review-dec11.json")
+          def key(v):return v["row"],v["chain"],v["hash"]
+          prior_roles={key(v) for v in b["separate_role_overlay"]+s["new_separate_role_overlay"]+n["new_separate_role_overlay"]}
+          excluded={key(v) for v in s["preincident_scope_overlay"]+n["new_exclusions"]+a["new_exclusions"]}
+          assert len(prior_roles)==5 and len(excluded)==10
+          assert len(r["records"])==7
+          # Each claim was reviewed in the actual reproduced context. This is a
+          # source-supported execution-phase classification, not proof of net theft,
+          # subsequent tool use, or precise incident onset.
+          rules={
+          "1066":("immunefi.com","attack transaction",{"2021-10-27"}),
+          "1122":("certik.com","attack flow is based on the following",{"2024-03-28"}),
+          "1360":("certik.com","following attack flow is an analysis of transaction hash",{"2024-05-14","2024-05-15"}),
+          "756":("immunefi.com","root cause of the attack that occurred in this",{"2022-04-29","2022-04-30"})
+          }
+          c=connect(o/"store.sqlite",True)
+          new=[];out=[]
+          for v in r["records"]:
+              k=key(v);row,ch,h=k
+              assert k not in prior_roles|excluded
+              q=c.execute("SELECT o.payload FROM task t JOIN observation o ON o.task_id=t.id WHERE t.row=? AND t.chain=? AND t.hash=? AND t.stage='decode_receipt' AND t.state='verified' AND o.status='verified'",k).fetchone()
+              assert q;z=json.loads(q[0]);refs=z["evidence_sha256"]
+              assert refs and all(digest(c.execute("SELECT payload FROM raw_blob WHERE sha=?",(p,)).fetchone()[0])==p for p in refs)
+              rec={"row":row,"chain":ch,"hash":h,"status":"economic_role_unresolved","source_reproduced":any(p["same_context_hash"] for p in v["source_checks"])}
+              if row in rules:
+                  domain,phrase,days=rules[row]
+                  evidence=[p for p in v["source_checks"] if domain in p["url"] and p["same_context_hash"] and any(phrase in x.lower() for x in p["context"])]
+                  try:
+                      assert evidence,"source purpose not reproduced"
+                      receipt,state,rr=evm_receipt(c,ch,h);assert state=="verified" and rr
+                      raw,ts=receipt;assert int(raw["status"],16)==1 and ts==z["timestamp"]
+                      assert datetime.fromtimestamp(ts,timezone.utc).date().isoformat() in days
+                      assert decode_evm(ch,raw)["transfers"]
+                      rec.update(status="separate_exploit_phase_execution",role="source_supported_exploit_execution",source=evidence[0]["url"],qualification="Reproduced source identifies exploit execution and retained canonical receipt confirms successful execution on incident day. Not a net original-proceeds measurement or a subsequent movement.")
+                      new.append(rec.copy())
+                  except (AssertionError,KeyError,TypeError,ValueError) as e:
+                      rec["hold_reason"]=str(e) or "verification condition did not pass"
+              elif row=="1136":
+                  rec["hold_reason"]="Successful outer Stellar operation and exact source mention do not independently establish internal Soroban economic effect or proceeds lineage."
+              else:
+                  rec["hold_reason"]="Exact source mention does not independently establish original proceeds attribution."
+              out.append(rec)
+          newkeys={key(v) for v in new};assert len(newkeys)==len(new)
+          resolved=prior_roles|excluded|newkeys
+          # Independently reconcile frozen study denominators; no change to source
+          # database, baseline coverage proxy or strict publication release gates.
+          pilot=read("independent-pilot-v1-results.json")["summary"]
+          annual=read("final-annual-results-dec11.json")
+          assert annual["totals"]["included_incidents"]==139 and annual["totals"]["scoped_metric_cases"]==35
+          assert pilot["new_strict_incident_metrics"]==0
+          summary={"new_references_reviewed":len(out),"new_separate_execution_roles":len(new),"cumulative_separate_roles":len(prior_roles|newkeys),"cumulative_scope_exclusions":len(excluded),"resolved_union":len(resolved),"unresolved_of_116":116-len(resolved),"new_chain_records":0,"new_strict_metrics":0,"new_strict_tool_occurrences":0,"baseline_metric_cases":35,"baseline_N":139,"baseline_numeric_cases":31,"recommendation":"Stop repeated processing of the same archived records. New independent primary evidence required before original market-wide hypotheses can be reconsidered."}
+          assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok" and not list(c.execute("PRAGMA foreign_key_check"));c.close()
+          dump(o/"independent-reference-adjudication-dec11.json",{"summary":summary,"records":out,"new_separate_role_overlay":new})
+          print("REFERENCE_ADJUDICATION "+encode(summary))
+          print("REFERENCE_CASES "+encode([{"row":v["row"],"status":v["status"],"hold_reason":v.get("hold_reason")} for v in out]))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-engine-independent-reference-adjudication-dec11-store
+          path: output/
+          if-no-files-found: error
