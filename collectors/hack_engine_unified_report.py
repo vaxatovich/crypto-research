@@ -96,8 +96,14 @@ def main():
             "tool_absence":"unknown","evidence_counts":dict(evidence[k]),"branch_metric_status_counts":dict(metric_status[k])}
         # Only report coverage, no unverified timing or tool claims.
         assert len(observed[k])<=len(known)
-        if row["window_observed"]!=units["windows",k]["window_observed"]:failures.append({"row":k,"check":"window_coverage_mismatch"})
-        if row["metric_observed"]!=units["metrics",k]["metric_observed"]:failures.append({"row":k,"check":"metric_coverage_mismatch"})
+        # Explicit exclusions have no measurement obligation; historical
+        # observations remain visible, but must not be compared to N/A units.
+        for stage,field in (("windows","window_observed"),("metrics","metric_observed")):
+            unit=units[stage,k]
+            if unit["status"]=="not_applicable":
+                assert scope=="exclude_final"
+                continue
+            if row[field]!=unit[field]:failures.append({"row":k,"check":field+"_coverage_mismatch"})
         details.append(row)
         for s in STAGES[1:6]:
             u=units[s,k]
