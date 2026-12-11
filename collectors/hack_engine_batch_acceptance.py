@@ -106,9 +106,7 @@ def main():
      assert st in {"block_timestamp_exact","same_block","interval","right_censored","crossing_not_proven","fee_excluded_threshold_not_reached"}
      assert all(type(n)==int and 0<=n<=259200 for n in (lo,hi) if n is not None)
      assert lo is None or hi is None or lo<=hi
-     if legacy and lo is None and hi is None:
-      cs["legacy_status_only"]+=1
-     elif st in ("block_timestamp_exact","same_block"):
+     if st in ("block_timestamp_exact","same_block"):
       assert lo is not None and lo==hi
       cs["numeric_exact"]+=1
      elif st=="interval":
