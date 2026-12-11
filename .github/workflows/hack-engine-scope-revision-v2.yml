@@ -1,4 +1,4 @@
-name: Correct material scope decisions and recompute working denominators
+name: Correct material scope decisions and recompute working denominators (N/A-safe)
 on:
   push:
     branches: [feat/hack-flow-tracer]
