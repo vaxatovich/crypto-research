@@ -1,0 +1,68 @@
+{
+  "review_date": "2026-12-12",
+  "scope": "Documented network-name overlap only; working registry, not frozen primary cohort; no transaction retrieval or historical completeness assertion",
+  "working_rows": 145,
+  "network_counts": {
+    "ethereum": 88,
+    "bsc": 27,
+    "bitcoin": 20,
+    "solana": 18,
+    "arbitrum": 18,
+    "polygon": 16,
+    "tron": 12,
+    "optimism": 8,
+    "base": 8,
+    "avalanche": 6,
+    "xrp": 4,
+    "stellar": 3,
+    "fantom": 2,
+    "mixin": 2,
+    "bitcoincash": 2,
+    "zksync era": 2,
+    "sui": 2,
+    "multiple": 1,
+    "terra": 1,
+    "elrond": 1,
+    "kadena": 1,
+    "dagger": 1,
+    "aptos": 1,
+    "blast": 1,
+    "linea": 1,
+    "metis": 1,
+    "sonic": 1,
+    "mantle": 1,
+    "litecoin": 1,
+    "doge": 1,
+    "near": 1,
+    "liquid": 1,
+    "zcash": 1,
+    "xdc": 1,
+    "hyperliquid l1": 1,
+    "verus": 1,
+    "cronos": 1,
+    "cardano": 1
+  },
+  "documented_overlap": {
+    "google": {
+      "all": 90,
+      "partial": 22,
+      "none": 25,
+      "unknown": 8
+    },
+    "dune": {
+      "all": 125,
+      "partial": 5,
+      "none": 7,
+      "unknown": 8
+    }
+  },
+  "source_urls": [
+    "https://docs.cloud.google.com/blockchain-analytics/docs/supported-datasets",
+    "https://docs.cloud.google.com/blockchain-analytics/docs/schema",
+    "https://docs.cloud.google.com/blockchain-analytics/docs/known-issues",
+    "https://docs.dune.com/data-catalog/overview",
+    "https://docs.dune.com/api-reference/overview/authentication",
+    "https://docs.bitquery.io/docs/graphql/dataset/archive/"
+  ],
+  "qualification": "Conservative name mapping; raw schema depth, year range, data quality, and access entitlements not tested. Google set from supported-datasets list; Dune set from data catalog listing for networks relevant to this registry. No inference about attacker behavior, no new measurements."
+}
