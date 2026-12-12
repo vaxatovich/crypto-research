@@ -1,0 +1,372 @@
+{
+  "chain": "Ethereum",
+  "source": "https://eth.blockscout.com/api/v2/transactions/",
+  "project_report": "https://garden.finance/blog/garden-incident-report-october-30-2025",
+  "mayan_credits": [
+    {
+      "hash": "0x33cca79c6400efba7b96504554be786fed8ed998a2b78d021fa652ac5e85cd04",
+      "utc": "2025-10-30T16:33:47.000000Z",
+      "block": 23691419,
+      "value_wei": "4818242261824177780",
+      "sender": "0xC38e4e6A15593f908255214653d3D947CA1c2338",
+      "contract": "MayanSwift",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0x08af80efbd91e289d29cff57528522b42678d11bcfc0061eb9e41eb6510b3acc",
+      "utc": "2025-10-30T16:35:47.000000Z",
+      "block": 23691429,
+      "value_wei": "48143612024270099803",
+      "sender": "0x875d6d37EC55c8cF220B9E5080717549d8Aa8EcA",
+      "contract": "MayanCircle",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0x19d4fccd1b8947dd24e9e3f1900dffa2218d2dbfb61a399e7a62a4f9532e06f7",
+      "utc": "2025-10-30T16:37:59.000000Z",
+      "block": 23691440,
+      "value_wei": "24057583156083787513",
+      "sender": "0xC38e4e6A15593f908255214653d3D947CA1c2338",
+      "contract": "MayanSwift",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0x84e6743371d8e2df17651a124fcdccbdc3f2d816225b78ad2eb2f668b0a44012",
+      "utc": "2025-10-30T16:38:35.000000Z",
+      "block": 23691443,
+      "value_wei": "28859088307288468200",
+      "sender": "0xC38e4e6A15593f908255214653d3D947CA1c2338",
+      "contract": "MayanSwift",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0x179ffd640f9136f4cb22f2eea6a5d5e49d262a73231999b589f19b28fa8d2302",
+      "utc": "2025-10-30T16:39:59.000000Z",
+      "block": 23691449,
+      "value_wei": "31325113717787843172",
+      "sender": "0xC38e4e6A15593f908255214653d3D947CA1c2338",
+      "contract": "MayanSwift",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0x7847e5a348f1f3e8777da45a5a43bcb6596a151df8c922314df6adc0ef04f7a9",
+      "utc": "2025-10-30T16:41:11.000000Z",
+      "block": 23691455,
+      "value_wei": "31398908442823419281",
+      "sender": "0x875d6d37EC55c8cF220B9E5080717549d8Aa8EcA",
+      "contract": "MayanCircle",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0xc39679ac4b3402fcb018cc28a06d9af1e538c7b819f5e29e94d050f4271fd080",
+      "utc": "2025-10-30T16:42:47.000000Z",
+      "block": 23691463,
+      "value_wei": "24097569553787509422",
+      "sender": "0x875d6d37EC55c8cF220B9E5080717549d8Aa8EcA",
+      "contract": "MayanCircle",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0x2cb06acf911af047ffa178a827ae5578bd7b06b72a7df7bfd04e6b6e0bbcfad1",
+      "utc": "2025-10-30T16:45:59.000000Z",
+      "block": 23691479,
+      "value_wei": "36154592814875183303",
+      "sender": "0x875d6d37EC55c8cF220B9E5080717549d8Aa8EcA",
+      "contract": "MayanCircle",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0x7251730b2ddf87ae35d19d087de7a0292cee838f4deb11f25fad639467c1c192",
+      "utc": "2025-10-30T16:46:59.000000Z",
+      "block": 23691484,
+      "value_wei": "38469640764317156067",
+      "sender": "0xC38e4e6A15593f908255214653d3D947CA1c2338",
+      "contract": "MayanSwift",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0x56daf5dd6613ad83b94a5a4951b215eb82d6be035132d22f0d120e64da1d18df",
+      "utc": "2025-10-30T16:48:11.000000Z",
+      "block": 23691490,
+      "value_wei": "40867877805099749941",
+      "sender": "0xC38e4e6A15593f908255214653d3D947CA1c2338",
+      "contract": "MayanSwift",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0xfbe69a2c549c231edfc9ae11bb5c144a367094336d5002183039339fc3efdb48",
+      "utc": "2025-10-30T16:48:59.000000Z",
+      "block": 23691494,
+      "value_wei": "43293209777720975003",
+      "sender": "0xC38e4e6A15593f908255214653d3D947CA1c2338",
+      "contract": "MayanSwift",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0x2af5ded590de5f982fda5375170d78e7575f4c6879ce3c60cecdae28c25f11ea",
+      "utc": "2025-10-30T16:49:47.000000Z",
+      "block": 23691498,
+      "value_wei": "24036777454898625053",
+      "sender": "0xC38e4e6A15593f908255214653d3D947CA1c2338",
+      "contract": "MayanSwift",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0xb9b2b7bc8a6f65305a975e2dfc9eea036264000b9f97c3f49016bf0ca7155e6a",
+      "utc": "2025-10-30T16:50:59.000000Z",
+      "block": 23691504,
+      "value_wei": "28855269013847603385",
+      "sender": "0xC38e4e6A15593f908255214653d3D947CA1c2338",
+      "contract": "MayanSwift",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0x76dce6e6a1e6c5aef5ec580d31b802652f9b0ad5c0d12ca9bb607a99d24c3990",
+      "utc": "2025-10-30T16:51:59.000000Z",
+      "block": 23691509,
+      "value_wei": "28886092728325077426",
+      "sender": "0xC38e4e6A15593f908255214653d3D947CA1c2338",
+      "contract": "MayanSwift",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0xf05abdb67c332fe82b86b0aa479774b3ab4fe4a4144cd35c441b3382b1a0fa68",
+      "utc": "2025-10-30T16:54:35.000000Z",
+      "block": 23691522,
+      "value_wei": "28905762077873344108",
+      "sender": "0x875d6d37EC55c8cF220B9E5080717549d8Aa8EcA",
+      "contract": "MayanCircle",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0x8d37c2739fa7d3ed78b059dd07a20ffd4a6072b49f7d7dfa805ed144260421a3",
+      "utc": "2025-10-30T16:55:11.000000Z",
+      "block": 23691525,
+      "value_wei": "28939701603061140087",
+      "sender": "0xC38e4e6A15593f908255214653d3D947CA1c2338",
+      "contract": "MayanSwift",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0x7686e23ab5688fe8f1dcffc803419a677de2b879c0e7628d2d61bfa8f26cfd89",
+      "utc": "2025-10-30T16:56:59.000000Z",
+      "block": 23691534,
+      "value_wei": "28910958809900965713",
+      "sender": "0xC38e4e6A15593f908255214653d3D947CA1c2338",
+      "contract": "MayanSwift",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0x75ad627447b2368697d436cdd935f48b1cc514d6f1760626edad4d8a93cf6b30",
+      "utc": "2025-10-30T16:58:11.000000Z",
+      "block": 23691540,
+      "value_wei": "28935531181922927433",
+      "sender": "0xC38e4e6A15593f908255214653d3D947CA1c2338",
+      "contract": "MayanSwift",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0xd035a831eadbdbe1530747ae98dbf60386463e86054328d96c2b455e69eb6440",
+      "utc": "2025-10-30T16:59:59.000000Z",
+      "block": 23691549,
+      "value_wei": "28954023344818689977",
+      "sender": "0xC38e4e6A15593f908255214653d3D947CA1c2338",
+      "contract": "MayanSwift",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0x6f072905bac6a3fff6daf445cc8160a70c747d19c85e6886fd5ff3d7e8b61860",
+      "utc": "2025-10-30T17:01:23.000000Z",
+      "block": 23691556,
+      "value_wei": "31331413722362401369",
+      "sender": "0xC38e4e6A15593f908255214653d3D947CA1c2338",
+      "contract": "MayanSwift",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0x015fdbca88f0c3e8205158638140bd0e06724959336e6dc0bafa7bedd683768f",
+      "utc": "2025-10-30T17:03:47.000000Z",
+      "block": 23691568,
+      "value_wei": "48329504551820939768",
+      "sender": "0x875d6d37EC55c8cF220B9E5080717549d8Aa8EcA",
+      "contract": "MayanCircle",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0x6ff4950aa80d44bd05acd38dee5ec76753cee3e73e544a8835e71327c3983275",
+      "utc": "2025-10-30T17:05:23.000000Z",
+      "block": 23691576,
+      "value_wei": "40871337381626163539",
+      "sender": "0x875d6d37EC55c8cF220B9E5080717549d8Aa8EcA",
+      "contract": "MayanCircle",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0xb1d4f52f29df8896ae30f3c58c76cf31bd9aa55d0d2b1f4c82915db23a220053",
+      "utc": "2025-10-30T17:07:59.000000Z",
+      "block": 23691589,
+      "value_wei": "40809197523213065644",
+      "sender": "0x875d6d37EC55c8cF220B9E5080717549d8Aa8EcA",
+      "contract": "MayanCircle",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    },
+    {
+      "hash": "0xfee1b20ce59f74981d21129b5a81b24b9f180c94328e096d63ea333c25b3ca63",
+      "utc": "2025-10-30T17:10:11.000000Z",
+      "block": 23691600,
+      "value_wei": "40952418789164817213",
+      "sender": "0xC38e4e6A15593f908255214653d3D947CA1c2338",
+      "contract": "MayanSwift",
+      "receiver": "0x862f02fAEA46d8455a6784665d1424676ed99701"
+    }
+  ],
+  "total_credited_wei": "780203426808714130200",
+  "sweep": {
+    "hash": "0x5657f91bed4fa825837dbabcf593ebb40933a87bf62f202ba132a474922b0ec4",
+    "utc": "2025-10-30T17:32:47.000000Z",
+    "block": 23691712,
+    "sender": "0x862f02fAEA46d8455a6784665d1424676ed99701",
+    "receiver": "0x98BCc6c34A489CEfdD9DfA8d792CFEFb02Ea2D12",
+    "value_wei": "780203362128714130200",
+    "fee_wei": "31326482733000",
+    "reconciliation_difference_wei": "0",
+    "opening_block": 23691418,
+    "opening_balance_wei": "0",
+    "closing_balance_wei": "33353517267000"
+  },
+  "tornado_deposits": [
+    {
+      "hash": "0x01adb6d5685be813f3fe41d36fe50c3a3e7ec8bec6b1185c9a7632850b0e767f",
+      "block": 23780486,
+      "utc": "2025-11-12T03:32:59.000000Z",
+      "sender": "0xa9a166fEBace09fD620A3b85CBC6d40e535FBdF1",
+      "router": "0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b",
+      "pool": "0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+      "value_wei": "100000000000000000000",
+      "deposit_log_index": 1205,
+      "deposit_log_topic": "0xa945e51eec50ab98c161376f0db4cf2aeba3ec92755fe2fcd388bdbbb80ff196"
+    },
+    {
+      "hash": "0x1c0044fba94f329baa83edc109387c831286b770a17d3c470ceff68ae5b75aa4",
+      "block": 23780489,
+      "utc": "2025-11-12T03:33:35.000000Z",
+      "sender": "0xa9a166fEBace09fD620A3b85CBC6d40e535FBdF1",
+      "router": "0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b",
+      "pool": "0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+      "value_wei": "100000000000000000000",
+      "deposit_log_index": 103,
+      "deposit_log_topic": "0xa945e51eec50ab98c161376f0db4cf2aeba3ec92755fe2fcd388bdbbb80ff196"
+    },
+    {
+      "hash": "0x6cdd7cd9b82fadd580ecbecc2541c6aa564388da21f4d49d555b29a2766b91d2",
+      "block": 23780491,
+      "utc": "2025-11-12T03:33:59.000000Z",
+      "sender": "0xa9a166fEBace09fD620A3b85CBC6d40e535FBdF1",
+      "router": "0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b",
+      "pool": "0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+      "value_wei": "100000000000000000000",
+      "deposit_log_index": 576,
+      "deposit_log_topic": "0xa945e51eec50ab98c161376f0db4cf2aeba3ec92755fe2fcd388bdbbb80ff196"
+    },
+    {
+      "hash": "0x9e8f5ccd9b18d961c9a0bda2b27ce72414498d418b97773df125f5f8e1c11480",
+      "block": 23780494,
+      "utc": "2025-11-12T03:34:35.000000Z",
+      "sender": "0xa9a166fEBace09fD620A3b85CBC6d40e535FBdF1",
+      "router": "0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b",
+      "pool": "0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+      "value_wei": "100000000000000000000",
+      "deposit_log_index": 231,
+      "deposit_log_topic": "0xa945e51eec50ab98c161376f0db4cf2aeba3ec92755fe2fcd388bdbbb80ff196"
+    },
+    {
+      "hash": "0x4b39415ea94e377b717f999ad04975cfa97493b7a7102be125c2e1b9fe1d5707",
+      "block": 23780500,
+      "utc": "2025-11-12T03:35:47.000000Z",
+      "sender": "0xa9a166fEBace09fD620A3b85CBC6d40e535FBdF1",
+      "router": "0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b",
+      "pool": "0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+      "value_wei": "100000000000000000000",
+      "deposit_log_index": 161,
+      "deposit_log_topic": "0xa945e51eec50ab98c161376f0db4cf2aeba3ec92755fe2fcd388bdbbb80ff196"
+    },
+    {
+      "hash": "0xa2feecf55727479262164b9398aa3aebaf6161bff94f3723acc7666bb6859fb1",
+      "block": 23780504,
+      "utc": "2025-11-12T03:36:35.000000Z",
+      "sender": "0xa9a166fEBace09fD620A3b85CBC6d40e535FBdF1",
+      "router": "0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b",
+      "pool": "0x910Cbd523D972eb0a6f4cAe4618aD62622b39DbF",
+      "value_wei": "10000000000000000000",
+      "deposit_log_index": 200,
+      "deposit_log_topic": "0xa945e51eec50ab98c161376f0db4cf2aeba3ec92755fe2fcd388bdbbb80ff196"
+    },
+    {
+      "hash": "0x21b46f9168ff5c668c4be56e9c2418f3af83a1434a680778d54a4ba8dd2dcf5c",
+      "block": 23780507,
+      "utc": "2025-11-12T03:37:11.000000Z",
+      "sender": "0xa9a166fEBace09fD620A3b85CBC6d40e535FBdF1",
+      "router": "0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b",
+      "pool": "0x910Cbd523D972eb0a6f4cAe4618aD62622b39DbF",
+      "value_wei": "10000000000000000000",
+      "deposit_log_index": 140,
+      "deposit_log_topic": "0xa945e51eec50ab98c161376f0db4cf2aeba3ec92755fe2fcd388bdbbb80ff196"
+    },
+    {
+      "hash": "0xc123ecaa8d7f99a20bafc1e28871091c2ad60e9fd753072fbd2fdaca6b136c7b",
+      "block": 23780511,
+      "utc": "2025-11-12T03:37:59.000000Z",
+      "sender": "0xa9a166fEBace09fD620A3b85CBC6d40e535FBdF1",
+      "router": "0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b",
+      "pool": "0x47CE0C6eD5B0Ce3d3A51fdb1C52DC66a7c3c2936",
+      "value_wei": "1000000000000000000",
+      "deposit_log_index": 531,
+      "deposit_log_topic": "0xa945e51eec50ab98c161376f0db4cf2aeba3ec92755fe2fcd388bdbbb80ff196"
+    },
+    {
+      "hash": "0x5749ff722cc123d78cdd77dd11bcca6cb0db751f7c15976553ed6cc1bebcfe9b",
+      "block": 23780515,
+      "utc": "2025-11-12T03:38:47.000000Z",
+      "sender": "0xa9a166fEBace09fD620A3b85CBC6d40e535FBdF1",
+      "router": "0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b",
+      "pool": "0x47CE0C6eD5B0Ce3d3A51fdb1C52DC66a7c3c2936",
+      "value_wei": "1000000000000000000",
+      "deposit_log_index": 516,
+      "deposit_log_topic": "0xa945e51eec50ab98c161376f0db4cf2aeba3ec92755fe2fcd388bdbbb80ff196"
+    },
+    {
+      "hash": "0x619ded2dd530045bd49a52b034a1c808246a0636ab5c309ac2f871d15dd088c4",
+      "block": 23780517,
+      "utc": "2025-11-12T03:39:11.000000Z",
+      "sender": "0xa9a166fEBace09fD620A3b85CBC6d40e535FBdF1",
+      "router": "0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b",
+      "pool": "0x47CE0C6eD5B0Ce3d3A51fdb1C52DC66a7c3c2936",
+      "value_wei": "1000000000000000000",
+      "deposit_log_index": 94,
+      "deposit_log_topic": "0xa945e51eec50ab98c161376f0db4cf2aeba3ec92755fe2fcd388bdbbb80ff196"
+    },
+    {
+      "hash": "0xfc1089560be389c390354ea2a111fa3924fc3c87b651c43dc6c1422ae15fe606",
+      "block": 23791371,
+      "utc": "2025-11-13T16:07:11.000000Z",
+      "sender": "0xa9a166fEBace09fD620A3b85CBC6d40e535FBdF1",
+      "router": "0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b",
+      "pool": "0x47CE0C6eD5B0Ce3d3A51fdb1C52DC66a7c3c2936",
+      "value_wei": "1000000000000000000",
+      "deposit_log_index": 409,
+      "deposit_log_topic": "0xa945e51eec50ab98c161376f0db4cf2aeba3ec92755fe2fcd388bdbbb80ff196"
+    },
+    {
+      "hash": "0x591b9883bdfc61fdc36cd8f7d894e94b199b1d718bd4e669b55ec6cf59cbbfe5",
+      "block": 23791376,
+      "utc": "2025-11-13T16:08:11.000000Z",
+      "sender": "0xa9a166fEBace09fD620A3b85CBC6d40e535FBdF1",
+      "router": "0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b",
+      "pool": "0x47CE0C6eD5B0Ce3d3A51fdb1C52DC66a7c3c2936",
+      "value_wei": "1000000000000000000",
+      "deposit_log_index": 462,
+      "deposit_log_topic": "0xa945e51eec50ab98c161376f0db4cf2aeba3ec92755fe2fcd388bdbbb80ff196"
+    }
+  ],
+  "deposit_total_wei": "525000000000000000000"
+}

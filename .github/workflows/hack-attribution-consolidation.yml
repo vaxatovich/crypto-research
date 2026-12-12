@@ -1,0 +1,91 @@
+name: Historical attribution consolidation
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - '.github/workflows/hack-attribution-consolidation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  consolidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-balance-attribution
+          run-id: 48250246842
+          github-token: ${{ github.token }}
+          path: input/audit
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-saved-log-crosscheck
+          run-id: 48250363381
+          github-token: ${{ github.token }}
+          path: input/crosscheck
+      - name: Consolidate exact reviewed event records and validate source candidates
+        run: |
+          python - <<'PY'
+          import json,csv
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from urllib.parse import urlparse
+          from collectors.hack_seed_inventory import read_csv,COHORT
+          from collectors.hack_incremental_qc import retry
+          audit=json.loads(Path('input/audit/result.json').read_text())
+          cross=json.loads(Path('input/crosscheck/result.json').read_text())
+          leads=json.loads(Path('research/02-hack-flows/batch-input/residual-source-leads-dec09-v4.json').read_text())
+          cohort={r['snapshot_row']:r for r in read_csv(COHORT)}
+          missing=set(audit['missing_identifiers'])
+          rows={(t['row'],t['chain'],t['transaction_id']):t for t in audit['transactions']}
+          existing=defaultdict(set)
+          for row,chain,h in rows:existing[(chain,h)].add(row)
+          additions=[];collisions=[]
+          for t in cross['records']:
+              if t['status']!='receipt_and_exact_event_confirmed':continue
+              k=(t['row'],t['chain'],t['transaction_id'])
+              if k in rows:continue
+              if existing[k[1:]]-{k[0]}:collisions.append({'row':k[0],'other_rows':sorted(existing[k[1:]]-{k[0]})});continue
+              row=cohort[k[0]]
+              rows[k]={**t,'year':int(row['year']),'status':'branch_movement_bound_verified','reviewed_roles':['post_event_transfer'],'scope':'documented branch only, not tool or purpose','evidence_grade':'saved window reconciled; fresh receipt and exact event identity'}
+              existing[k[1:]].add(k[0]);additions.append(k)
+          checked=[]
+          for r in leads['entries']:
+              assert r['row'] in missing and r['row'] in cohort,r['row']
+              missing.remove(r['row'])
+              for lead in r['source_reported_identifiers']:
+                  if lead['type']!='transaction':continue
+                  h=urlparse(lead['reference']).path.rsplit('/',1)[-1]
+                  if lead['chain']=='bsc':
+                      v=retry({'chain':'bsc','transaction_id':h,'source':r['source']},r.get('source_event_date',cohort[r['row']]['date_utc']))
+                  else:v={'chain':lead['chain'],'transaction_id':h,'verification':'adapter_needed'}
+                  v['row']=r['row'];v['reported_role']=lead['role'];v['economic_role']='unresolved';checked.append(v)
+                  if v['verification'] not in ('confirmed_successful_receipt','confirmed_transaction'):continue
+                  k=(r['row'],v['chain'],v['transaction_id'])
+                  if k in rows:continue
+                  if existing[k[1:]]-{k[0]}:collisions.append({'row':k[0],'other_rows':sorted(existing[k[1:]]-{k[0]})});continue
+                  rows[k]={'row':r['row'],'year':int(cohort[r['row']]['year']),'name':r['name'],'chain':v['chain'],'transaction_id':v['transaction_id'],'status':'role_unresolved','reviewed_roles':[],'receipt':v,'source':r['source']}
+                  existing[k[1:]].add(k[0])
+          counts=Counter(t['status'] for t in rows.values())
+          reviewed=[t for t in rows.values() if t['status'] in ('reviewed_movement','branch_movement_bound_verified')]
+          summary={'cohort_rows':len(cohort),'rows_with_identifiers_or_source_leads':len(cohort)-len(missing),'rows_without_identifiers':len(missing),'transaction_records':len(rows),'statuses':dict(counts),'movement_records':len(reviewed),'movement_incidents':len({t['row'] for t in reviewed}),'new_exact_event_records':len(additions),'cross_case_collisions_held':len(collisions),'source_candidate_checks':dict(Counter(v['verification'] for v in checked)),'complete_incident_routes':0}
+          out=Path('output/consolidated-attribution');out.mkdir(parents=True,exist_ok=True)
+          (out/'result.json').write_text(json.dumps({'summary':summary,'transactions':list(rows.values()),'source_leads':leads,'candidate_checks':checked,'remaining_rows':sorted(missing),'collisions':collisions,'note':'Working cohort unchanged. Source-reported identifiers and reviewed branch transfers do not establish full incident routes.'},ensure_ascii=False,indent=2))
+          with (out/'transactions.csv').open('w',encoding='utf-8-sig',newline='') as f:
+              fields=['row','year','name','chain','transaction_id','status','reviewed_roles'];w=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');w.writeheader()
+              for t in rows.values():w.writerow({**t,'reviewed_roles':'|'.join(t.get('reviewed_roles',[]))})
+          print(json.dumps(summary,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-attribution-consolidated
+          path: output/consolidated-attribution/
+          if-no-files-found: warn

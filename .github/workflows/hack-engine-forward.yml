@@ -1,0 +1,33 @@
+name: Historical hack forward and Wintermute windows
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-forward.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-settlement-store
+          run-id: 48336611335
+          github-token: ${{ github.token }}
+          path: output
+      - run: python -m collectors.hack_engine_swap_forward --db output/store.sqlite --out output
+      - run: python -m collectors.hack_engine_windows --db output/store.sqlite --out output --rows 902 --workers 3
+      - run: python -m collectors.hack_engine_progress --db output/store.sqlite --out output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hack-engine-forward-store
+          path: output/
+          if-no-files-found: error

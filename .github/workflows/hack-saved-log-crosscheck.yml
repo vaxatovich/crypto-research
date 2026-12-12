@@ -1,0 +1,79 @@
+name: Historical saved log receipt crosscheck
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - '.github/workflows/hack-saved-log-crosscheck.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-balance-attribution
+          run-id: 48250246842
+          github-token: ${{ github.token }}
+          path: input/audit
+      - name: Check archived transfer events against transaction receipts
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from collections import defaultdict,Counter
+          from concurrent.futures import ThreadPoolExecutor
+          from collectors.hack_seed_inventory import read_csv,COHORT
+          from collectors.hack_flows import DEFAULT_RPC
+          from onchain.rpc import CachedRPC
+          d=json.loads(Path('input/audit/result.json').read_text())
+          dates={r['snapshot_row']:r for r in read_csv(COHORT)}
+          known={(t['row'],t['chain'],t['transaction_id'].lower()) for t in d['transactions']}
+          candidates=defaultdict(list)
+          for a in d['windows']:
+              if a['status']!='reconciled_with_provenance_bound':continue
+              for e in a['matched_events']:
+                  k=(a['row'],'ethereum',e['transaction_id'].lower())
+                  if k not in known:candidates[k].append({'window':a['window'],'source':a['source'],'log_index':e['log_index'],'fully_attributable_event':e['fully_attributable_event'],'token':e['token'],'sender':e['sender'],'recipient':e['recipient'],'amount_raw':e['amount_raw'],'block':e['block']})
+          assert len(candidates)==d['summary']['additional_saved_log_transactions_not_in_receipt_ledger']
+          rpc_urls=['https://gateway.tenderly.co/public/mainnet','https://ethereum-rpc.publicnode.com','https://eth.drpc.org']
+          out=Path('output/log-crosscheck');out.mkdir(parents=True,exist_ok=True)
+          def work(item):
+              (row,chain,h),events=item
+              t={'row':row,'name':dates[row]['name'],'chain':chain,'transaction_id':h,'events':events,'status':'unresolved'}
+              try:
+                  rpc=CachedRPC(rpc_urls,1,out/'raw',timeout=8)
+                  r=rpc.receipt(h)
+                  if r.get('transactionHash','').lower()!=h or int(r['status'],16)!=1:raise ValueError('receipt status or identity mismatch')
+                  b=rpc.block(int(r['blockNumber'],16))
+                  if b['hash'].lower()!=r['blockHash'].lower():raise ValueError('block mismatch')
+                  # Verify the saved event identity against the successful receipt.
+                  # The audited historical log content is not presumed identical.
+                  logs={int(x['logIndex'],16):x for x in r['logs'] if x.get('transactionHash',h).lower()==h and not x.get('removed') and len(x.get('topics',[]))==3 and x['topics'][0]=='0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef'}
+                  def same(e):
+                      x=logs.get(e['log_index'])
+                      return bool(x and x['address'].lower()==e['token'] and '0x'+x['topics'][1][-40:].lower()==e['sender'] and '0x'+x['topics'][2][-40:].lower()==e['recipient'] and int(x['data'],16)==int(e['amount_raw']) and int(r['blockNumber'],16)==e['block'])
+                  matched=[e for e in events if same(e)]
+                  t.update(status='receipt_and_exact_event_confirmed' if len(matched)==len(events) else 'receipt_event_mismatch',matched_event_indices=len(matched),receipt_block=int(r['blockNumber'],16))
+              except Exception as e:t['error']=str(e)[:200]
+              return t
+          with ThreadPoolExecutor(max_workers=4) as p:result=list(p.map(work,candidates.items()))
+          confirmed=[r for r in result if r['status']=='receipt_and_exact_event_confirmed']
+          summary={'candidates':len(result),'confirmed_receipt_and_exact_event':len(confirmed),'confirmed_incidents':len({r['row'] for r in confirmed}),'status':dict(Counter(r['status'] for r in result)),'matched_event_count':sum(r['matched_event_indices'] for r in confirmed)}
+          (out/'result.json').write_text(json.dumps({'summary':summary,'records':result,'note':'Receipt and exact token, sender, recipient, quantity, block and log index confirmed; economic interpretation is limited to the previously audited historical branch, not the full transaction or incident.'},indent=2))
+          print(json.dumps(summary,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-saved-log-crosscheck
+          path: output/log-crosscheck/
+          if-no-files-found: warn

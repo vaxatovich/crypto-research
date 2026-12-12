@@ -1,0 +1,71 @@
+name: Hack direct source evidence verification
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - '.github/workflows/hack-direct-source-verify.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-residual-verify
+          run-id: 48233286336
+          github-token: ${{ github.token }}
+          path: input/residual
+      - name: Validate directly cited historical transactions and reconcile coverage
+        run: |
+          python - <<'PY'
+          import json
+          from collections import Counter
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          from collectors.hack_residual_verify import verify, OUT
+          prior=json.loads(Path('input/residual/result.json').read_text())
+          data=json.loads(Path('research/02-hack-flows/batch-input/direct-source-leads-dec09.json').read_text())
+          rows={r['row']:r for r in prior['incidents']}
+          result=[]
+          jobs=[]
+          for entry in data['entries']:
+              r=rows[entry['row']]
+              assert r['name']==entry['name'], (r['name'],entry['name'])
+              assert not r['candidates'], entry['row']
+              assert not (r.get('manual_lead') or {}).get('addresses'), entry['row']
+              item={**entry,'catalog_date':r['catalog_date'],'year':r['year'],'validation':[]}
+              result.append(item)
+              for tx in entry.get('transactions',[]):
+                  jobs.append((item,{**tx,'source':entry['source'],'grade':'explicit_direct_source_candidate'}))
+          def run(job):
+              item,t=job
+              return item,verify(t,item['catalog_date'])
+          with ThreadPoolExecutor(max_workers=6) as pool:
+              for item,t in pool.map(run,jobs):
+                  item['validation'].append(t)
+          status=Counter(t['verification'] for r in result for t in r['validation'])
+          good={'confirmed_transaction','confirmed_successful_receipt'}
+          validated=[t for r in result for t in r['validation'] if t['verification'] in good]
+          validated_rows=[r for r in result if any(t['verification'] in good for t in r['validation'])]
+          near=[t for t in validated if t['date_status']=='within_3_days']
+          summary={'new_rows_with_identifiers':len(result),'new_rows_with_tx_candidates':sum(bool(r.get('transactions')) for r in result),'new_address_only_rows':sum(bool(r.get('addresses')) and not r.get('transactions') for r in result),'candidate_transactions':len(jobs),'confirmed_transactions':len(validated),'confirmed_rows':len(validated_rows),'confirmed_near_date':len(near),'confirmed_rows_near_date':sum(any(t['verification'] in good and t['date_status']=='within_3_days' for t in r['validation']) for r in result),'verification_status':dict(status),'by_year':dict(Counter(str(r['year']) for r in result)),'confirmed_rows_by_year':dict(Counter(str(r['year']) for r in validated_rows))}
+          report={'summary':summary,'incidents':result,'additional_source_pages':data['additional_source_pages'],'note':'Source attribution and date proximity are not proof of economic role. Addresses are source-attributed only.'}
+          OUT.mkdir(parents=True,exist_ok=True)
+          (OUT/'direct-source-result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(summary,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-direct-source-verify
+          path: output/hack-residual/
+          if-no-files-found: warn

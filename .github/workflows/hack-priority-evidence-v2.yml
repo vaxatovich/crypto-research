@@ -1,0 +1,173 @@
+name: Historical priority evidence reconciliation
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-priority-evidence-v2.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-priority-queue
+          run-id: 48271677144
+          github-token: ${{ github.token }}
+          path: input/prior
+      - name: Verify documented historical evidence and update unresolved queue
+        run: |
+          python - <<'PY'
+          import csv,json
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from concurrent.futures import ThreadPoolExecutor
+          from urllib.request import Request,urlopen
+          from collectors.hack_seed_inventory import R,COHORT,read_csv
+          from collectors.hack_balance_attribution import TOPIC,log,covers,addr
+          from collectors.hack_priority_queue import key,make_queue,csv_write,MOVEMENT
+          from onchain.rpc import CachedRPC
+          from datetime import datetime
+          out=Path('output/priority-evidence-v2');out.mkdir(parents=True,exist_ok=True)
+          read=lambda p:json.loads(Path(p).read_text())
+          d=read('input/prior/result.json')
+          cohort={r['snapshot_row']:r for r in read_csv(COHORT)}
+          rows={key(t):t for t in d['transactions']}
+          assert len(rows)==496 and len(cohort)==145
+          targets={'823','799','343','1243','992','977'}
+          before=make_queue(rows,cohort)
+          assert sum(q['row'] in targets for q in before)==132
+          changes=Counter();held=[];checks=[]
+          urls=['https://gateway.tenderly.co/public/mainnet','https://ethereum-rpc.publicnode.com','https://eth.drpc.org']
+          def get(url):
+              with urlopen(Request(url,headers={'User-Agent':'historical-research/1.0'}),timeout=12) as r:return json.load(r)
+          def apply(row,h,role,proof,movement=False):
+              k=(row,'ethereum',h)
+              if any(x[1:]==k[1:] and x[0]!=row for x in rows):
+                  held.append({'row':row,'transaction_id':h,'reason':'cross_incident_collision'});return
+              if k not in rows:
+                  rr=cohort[row];rows[k]={'row':row,'year':int(rr['year']),'name':rr['name'],'chain':'ethereum','transaction_id':h,'status':'role_unresolved','reviewed_roles':[],'receipt':proof};changes['new_records']+=1
+              t=rows[k]
+              if t['status'] not in ('role_unresolved','source_role_only'):return
+              t.setdefault('additional_review',[]).append({'role':role,'proof':proof})
+              t['status']='reviewed_movement' if movement else 'reviewed_separate_role'
+              t['reviewed_roles']=[role];changes['new_movement_roles' if movement else 'separate_roles']+=1
+          g=read(R/'final-audit/final-evidence/garden-ethereum-branches.json')
+          credits=g['mayan_credits'];sw=g['sweep']
+          assert len(credits)==24 and len({x['hash'] for x in credits})==24
+          assert sum(int(x['value_wei']) for x in credits)==int(g['total_credited_wei'])
+          assert int(sw['opening_balance_wei'])+int(g['total_credited_wei'])-int(sw['value_wei'])-int(sw['fee_wei'])==int(sw['closing_balance_wei'])
+          # The operator explicitly identifies the historical incident branch.
+          # Check exact value-bearing internal calls, not merely successful receipts.
+          def garden(t):
+              h=t['hash'].lower()
+              try:
+                  rpc=CachedRPC(urls,1,out/'raw'/'ethereum',timeout=8)
+                  r=rpc.receipt(h);b=rpc.block(t['block'])
+                  assert r['transactionHash'].lower()==h and int(r['status'],16)==1 and int(r['blockNumber'],16)==t['block'] and r['blockHash'].lower()==b['hash'].lower()
+                  assert int(b['timestamp'],16)==int(datetime.fromisoformat(t['utc'].replace('Z','+00:00')).timestamp())
+                  # An indexer supplies independent historical call evidence.
+                  u='https://eth.blockscout.com/api/v2/transactions/'+h+'/internal-transactions'
+                  page=get(u)
+                  (out/'raw'/'garden').mkdir(parents=True,exist_ok=True)
+                  (out/'raw'/'garden'/(h+'.json')).write_text(json.dumps(page))
+                  def match(x):
+                      f=x.get('from') or {};to=x.get('to') or {}
+                      return f.get('hash','').lower()==t['sender'].lower() and to.get('hash','').lower()==t['receiver'].lower() and int(x.get('value') or '0')==int(t['value_wei']) and x.get('success') is True and not x.get('error')
+                  found=[x for x in page.get('items',[]) if match(x)]
+                  if not found:
+                      trace=rpc.call_trace(h)
+                      def walk(x):
+                          if not isinstance(x,dict) or x.get('error'):return []
+                          a=[x] if x.get('from','').lower()==t['sender'].lower() and x.get('to','').lower()==t['receiver'].lower() and int(x.get('value','0x0'),16)==int(t['value_wei']) else []
+                          return a+[y for c in x.get('calls',[]) for y in walk(c)]
+                      assert trace and len(walk(trace))==1
+                      mode='rpc_call_trace'
+                  else:
+                      assert len(found)==1
+                      mode='indexed_internal_call'
+                  return {'status':'verified','block':t['block'],'timestamp':int(b['timestamp'],16),'amount_wei':t['value_wei'],'evidence_type':mode,'source':g['project_report'],'scope':'source-attributed historical branch, not full incident provenance'}
+              except Exception as e:return {'status':'unresolved','error':type(e).__name__+': '+str(e)[:200]}
+          # Restrict to unresolved or absent records: skip closed evidence.
+          todo=[t for t in credits if rows.get(('343','ethereum',t['hash'].lower()),{}).get('status') not in MOVEMENT]
+          with ThreadPoolExecutor(max_workers=4) as pool:gc=list(pool.map(garden,todo))
+          for t,c in zip(todo,gc):
+              checks.append({'row':'343','transaction_id':t['hash'],**c})
+              if c['status']=='verified':apply('343',t['hash'].lower(),'post_event_bridge_credit',c,True)
+          # Do not count a later sweep or deposits beyond the 72-hour interval
+          # as another independent loss. The sweep is one related component.
+          try:
+              rpc=CachedRPC(urls,1,out/'raw'/'ethereum',timeout=8);h=sw['hash'];r=rpc.receipt(h);tx=rpc.transaction(h);b=rpc.block(sw['block'])
+              assert int(r['status'],16)==1 and r['transactionHash'].lower()==h and r['blockHash'].lower()==b['hash'].lower()
+              assert int(r['blockNumber'],16)==sw['block'] and tx['from'].lower()==sw['sender'].lower() and tx['to'].lower()==sw['receiver'].lower() and int(tx['value'],16)==int(sw['value_wei'])
+              assert int(r['gasUsed'],16)*int(r['effectiveGasPrice'],16)==int(sw['fee_wei'])
+              proof={'status':'verified','source':g['project_report'],'block':sw['block'],'scope':'source-attributed transfer, not another theft amount'}
+              checks.append({'row':'343','transaction_id':h,**proof})
+              apply('343',h,'post_event_transfer',proof,True)
+          except Exception as e:checks.append({'row':'343','transaction_id':sw['hash'],'status':'unresolved','error':str(e)[:200]})
+          # KuCoin: archive scope is a single USDT window, NOT whole incident.
+          w=read(R/'synthesis-dec07/large-hacks-2020-resolved-kucoin-usdt.json')['window']
+          a,b=w['first_block'],w['last_block'];wallet=w['address'].lower();token=w['token'].lower()
+          ranges=defaultdict(list);events={}
+          for p in w['pages']:
+              ts=p['topics'];direction='out' if ts[1] and addr(ts[1])==wallet else 'in'
+              assert direction=='out' or len(ts)>2 and addr(ts[2])==wallet
+              ranges[direction].append((p['first'],p['last']))
+              for v in p['logs']:
+                  e=log(v,token);assert p['first']<=e[2]<=p['last'];assert (e[3] if direction=='out' else e[4])==wallet
+                  assert e[:2] not in events or events[e[:2]]==e
+                  events[e[:2]]=e
+          assert covers(ranges['in'],a,b) and covers(ranges['out'],a,b)
+          incoming=sum(e[5] for e in events.values() if e[4]==wallet)
+          outgoing=sum(e[5] for e in events.values() if e[3]==wallet)
+          assert incoming==50001000000 and outgoing==50000000000
+          assert int(w['balances'][str(a-1)])==0 and incoming-outgoing==int(w['balances'][str(b)])
+          def ku(e):
+              h,i,block,f,t,q=e
+              try:
+                  rpc=CachedRPC(urls,1,out/'raw'/'ethereum',timeout=8);r=rpc.receipt(h);bl=rpc.block(block)
+                  assert r['transactionHash'].lower()==h and int(r['status'],16)==1 and int(r['blockNumber'],16)==block and r['blockHash'].lower()==bl['hash'].lower()
+                  assert any(log(x,token)==e for x in r['logs'] if x['address'].lower()==token and len(x['topics'])==3 and x['topics'][0].lower()==TOPIC and not x.get('removed'))
+                  return {'status':'verified','block':block,'log_index':i,'amount_raw':str(q),'source':'large-hacks-2020-resolved-kucoin-usdt.json; https://www.chainalysis.com/blog/kucoin-hack-2020-defi-uniswap/','scope':'reconciled documented branch only; no destination service claim'}
+              except Exception as exc:return {'status':'unresolved','error':str(exc)[:200]}
+          es=list(events.values())
+          with ThreadPoolExecutor(max_workers=3) as pool:kc=list(pool.map(ku,es))
+          for e,c in zip(es,kc):
+              checks.append({'row':'799','transaction_id':e[0],**c})
+              if all(x['status']=='verified' for x in kc) and e[3]==wallet:
+                  apply('799',e[0],'post_event_transfer',c,True)
+          # Rebuild queue and coverage without manufacturing a route-completion metric.
+          queue=make_queue(rows,cohort);states=Counter(t['status'] for t in rows.values())
+          coverage=[]
+          byrow=defaultdict(list)
+          for t in rows.values():byrow[str(t['row'])].append(t)
+          for row,r in cohort.items():
+              ts=byrow[row];coverage.append({'row':row,'year':int(r['year']),'name':r['name'],'records':len(ts),'movement_records':sum(t['status'] in MOVEMENT for t in ts),'role_unresolved':sum(t['status']=='role_unresolved' for t in ts),'source_role_only':sum(t['status']=='source_role_only' for t in ts),'candidate_present':row not in d['remaining_without_any_candidate'],'prior_missing_identifier':row in d['remaining_rows']})
+          annual=[]
+          for year in sorted({r['year'] for r in coverage}):
+              rr=[r for r in coverage if r['year']==year]
+              annual.append({'year':year,'cohort':len(rr),'candidate_coverage':sum(r['candidate_present'] for r in rr),'receipt_coverage':sum(r['records']>0 for r in rr),'movement_incidents':sum(r['movement_records']>0 for r in rr),'unresolved_records':sum(r['role_unresolved'] for r in rr)})
+          summary={'cohort':145,'transactions':len(rows),'statuses':dict(states),'changes':dict(changes),'movement_records':sum(states[x] for x in MOVEMENT),'movement_incidents':len({k[0] for k,t in rows.items() if t['status'] in MOVEMENT}),'queue_before':len(before),'queue_after':len(queue),'priority_before':sum(t['row'] in targets for t in before),'priority_after':sum(t['row'] in targets for t in queue),'garden_credit_checks':dict(Counter(c['status'] for c in gc)),'kucoin_checks':dict(Counter(c['status'] for c in kc)),'garden_saved_balance_reconciled':True,'kucoin_saved_token_window_reconciled':True,'missing_identifiers':len(d['remaining_rows']),'missing_candidates':len(d['remaining_without_any_candidate']),'collisions_held':len(held),'complete_tool_classified_routes':0}
+          report={**d,'summary':summary,'transactions':list(rows.values()),'queue':queue,'annual_coverage':annual,'checks':checks,'held':held,'note':'Exact historical source-linked component evidence only. No new downstream discovery, service ownership inference, full-incident timing or route completeness.'}
+          (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          csv_write(out/'priority-queue.csv',queue,['priority','reason','row','year','name','chain','transaction_id','status'])
+          csv_write(out/'incident-coverage.csv',coverage,['row','year','name','records','movement_records','role_unresolved','source_role_only','candidate_present','prior_missing_identifier'])
+          csv_write(out/'annual-coverage.csv',annual,['year','cohort','candidate_coverage','receipt_coverage','movement_incidents','unresolved_records'])
+          csv_write(out/'transactions.csv',[{**t,'reviewed_roles':'|'.join(t.get('reviewed_roles',[]))} for t in rows.values()],['row','year','name','chain','transaction_id','status','reviewed_roles'])
+          print(json.dumps(summary,indent=2))
+          print('PRIORITY '+json.dumps(Counter(t['name'] for t in queue if t['row'] in targets),ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-priority-evidence-v2
+          path: output/priority-evidence-v2/
+          if-no-files-found: warn

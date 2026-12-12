@@ -1,0 +1,115 @@
+name: Integrated hack evidence and coverage audit
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-integrated-evidence-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-missing-seed-audit
+          run-id: 48294946942
+          github-token: ${{ github.token }}
+          path: input/prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-branch-metric-audit
+          run-id: 48293552605
+          github-token: ${{ github.token }}
+          path: input/metrics
+      - run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from collectors.hack_seed_inventory import COHORT,read_csv
+          from collectors.hack_priority_queue import key,MOVEMENT,make_queue,csv_write,verify_solana
+          out=Path("output/integrated-hack-audit");out.mkdir(parents=True,exist_ok=True)
+          p=Path("input/prior/result.json");m=Path("input/metrics/result.json")
+          d=json.loads(p.read_text());metrics=json.loads(m.read_text())["branch_metric_audit"]
+          cohort={r["snapshot_row"]:r for r in read_csv(COHORT)}
+          rows={key(t):t for t in d["transactions"]}
+          missing=set(d["remaining_rows"]); candidates=set(d["remaining_without_any_candidate"])
+          assert len(rows)==506 and len(candidates)==11 and len(cohort)==145
+          assert metrics["summary"]["branch_metric_windows"]==15
+          # Each candidate is documentary evidence only. No inferred ownership,
+          # no implicit initial theft time, no scope promotion.
+          leads=[
+            {"row":"384","chain":"avalanche","address":"0x327a81d0d128db8886d265be73c9fdda97194f30","role":"suspected_downstream_address","source":"https://t.me/s/investigations/137","corroboration":"https://bitcoinist.com/turkish-exchange-btcturk-falls-victim-to-hack/"},
+            {"row":"200","chain":"bitcoin","address":"bc1qzm5pauxyv7t7vqstzpumqcn066wfjsmev34mf3","role":"reported_single_wallet_sweep_destination_unverified_device_attribution","source":"https://cc-vuln.org/record/timeline/"},
+            {"row":"772","chain":"multiversx","address":"erd1pml9k2tsqsnvtmmalglt2su0sn3cguvr8e8jq0gy69zw2ldcej2qapml9a","role":"reported_recovery_wallet_not_attacker","source":"https://www.cryptotimes.io/2022/06/08/elrond-network-maiar-dex-exploit-gets-resolved/"},
+            {"row":"809","chain":"bsc","address":"0x70ae678b457c5e1b3fd7ad9537f234dfc1795c15","role":"reported_redirected_recipient","source":"https://thecryptoguardian.com/superfortune-investigating-security-incident-on-gua-token-multisig-transaction/"},
+            {"row":"413","chain":"solana","address":"9bxWkNf3BtJ6iehq9KbX9uCWMjem4TFiPZ19T2sYJHvQ","role":"reported_treasury_recipient_scope_disputed","source":"https://www.quillaudits.com/blog/hack-analysis/bonk-dao-governance-takeover-exploit"},
+          ]
+          assert {s["row"] for s in leads}<=candidates
+          candidates-={s["row"] for s in leads}
+          bonk={"row":"413","chain":"solana","transaction_id":"5tPU1srcRcnmibB7KJi2WQ7cK4zuq5iKTMrSCLjq7hvGjuK4KUTmaHfwicixkJa5jZJmp3y98T7r2qecKV5mWw8P","expected_dates":["2026-07-06"],"expected_sender":"F8FqZuUKfoy58aHLW6bfeEhfW9sTtJyqFTqnxVmGZ6dU","expected_receiver":"9bxWkNf3BtJ6iehq9KbX9uCWMjem4TFiPZ19T2sYJHvQ","source":leads[-1]["source"]}
+          check=verify_solana(bonk,out)
+          if check["status"]=="verified":
+              k=key(bonk);assert k not in rows
+              assert not any(q[1:]==k[1:] for q in rows)
+              rr=cohort[k[0]]
+              rows[k]={"row":k[0],"year":int(rr["year"]),"name":rr["name"],"chain":k[1],"transaction_id":k[2],"status":"source_role_only","reviewed_roles":["scope_disputed_governance_treasury_transfer"],"receipt":check,"additional_review":[{"source":bonk["source"],"role":"scope_disputed_governance_treasury_transfer"}]}
+              missing.discard(k[0])
+          # Transfer precisely audited anchor evidence, without counting two
+          # token windows in a single transaction twice. No blanket log promotion.
+          grouped=defaultdict(list)
+          for w in metrics["windows"]:
+              if w["metric_status"]!="branch_only":continue
+              if w["branch"] not in {"popsicle_usdc","popsicle_usdt","xtoken_snx","xtoken_bnt","kucoin_usdt"}:continue
+              if w.get("anchor_time_evidence")!="canonical_rpc_block":continue
+              for h in w["anchor_hashes"].split("|"):
+                  grouped[(w["row"],"ethereum",h)].append(w)
+          changes=[]
+          for k,ws in grouped.items():
+              t=rows.get(k)
+              if not t or t["status"] not in {"role_unresolved","source_role_only"}:continue
+              role="downstream_transfer" if ws[0]["branch"]=="kucoin_usdt" else "exploit_proceeds_credit"
+              # Receipt-backed single-address attribution only, not initial
+              # victim debit and not a tool classification.
+              t["status"]="branch_movement_bound_verified"
+              t["reviewed_roles"]=sorted(set(t.get("reviewed_roles",[])+[role]))
+              t.setdefault("additional_review",[]).append({"role":role,"source":"actions/runs/48293552605","branches":[w["branch"] for w in ws],"scope":"specific reviewed transfer logs only"})
+              changes.append({"row":k[0],"hash":k[2],"role":role,"branches":[w["branch"] for w in ws]})
+          # Regenerate all coverage from the integrated ledger.
+          byrow=defaultdict(list)
+          for k,t in rows.items():byrow[k[0]].append(t)
+          coverage=[]
+          for row,r in cohort.items():
+              tx=byrow[row]
+              coverage.append({"row":row,"year":int(r["year"]),"name":r["name"],"records":len(tx),"movement_records":sum(t["status"] in MOVEMENT for t in tx),"role_unresolved":sum(t["status"]=="role_unresolved" for t in tx),"source_role_only":sum(t["status"]=="source_role_only" for t in tx),"candidate_present":row not in candidates,"prior_missing_identifier":row in missing})
+          annual=[]
+          for y in sorted({r["year"] for r in coverage}):
+              a=[r for r in coverage if r["year"]==y]
+              annual.append({"year":y,"cohort":len(a),"candidate_coverage":sum(r["candidate_present"] for r in a),"receipt_coverage":sum(r["records"]>0 for r in a),"movement_incidents":sum(r["movement_records"]>0 for r in a),"unresolved_records":sum(r["role_unresolved"] for r in a)})
+          counts=Counter(t["status"] for t in rows.values());queue=make_queue(rows,cohort)
+          summary={"cohort":len(cohort),"transactions":len(rows),"statuses":dict(counts),"movement_records":sum(counts[x] for x in MOVEMENT),"movement_incidents":sum(r["movement_records"]>0 for r in coverage),"missing_candidates":len(candidates),"missing_identifiers":len(missing),"new_candidate_incidents":len(leads),"merged_branch_records":len(changes),"bonk_receipt_status":check["status"],"branch_metric_windows":15,"branch_metric_incidents":9,"complete_tool_classified_routes":0}
+          report={**d,"summary":summary,"transactions":list(rows.values()),"remaining_rows":sorted(missing),"remaining_without_any_candidate":sorted(candidates),"address_candidates":d.get("address_candidates",[])+leads,"branch_metric_audit":metrics,"branch_integrations":changes,"bonk_check":check,"annual_coverage":annual,"queue":queue,"input_sha256":{"prior":hashlib.sha256(p.read_bytes()).hexdigest(),"metrics":hashlib.sha256(m.read_bytes()).hexdigest()}}
+          (out/"result.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          csv_write(out/"incident-coverage.csv",coverage,list(coverage[0]))
+          csv_write(out/"annual-coverage.csv",annual,list(annual[0]))
+          csv_write(out/"priority-queue.csv",queue,["priority","reason","row","year","name","chain","transaction_id","status"])
+          print("INTEGRATED_SUMMARY "+json.dumps(summary))
+          print("BRANCH_CHANGES "+json.dumps(changes))
+          print("BONK_CHECK "+json.dumps(check))
+          print("ANNUAL "+json.dumps(annual))
+          print("REMAINING "+json.dumps([(r,cohort[r]["name"]) for r in sorted(candidates)]))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-hack-audit
+          path: output/integrated-hack-audit/
+          if-no-files-found: warn

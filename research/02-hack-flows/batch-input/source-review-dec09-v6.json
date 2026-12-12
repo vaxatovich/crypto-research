@@ -1,0 +1,45 @@
+{
+  "scope": "Residual source screening; no independent economic attribution. 2026-12-09.",
+  "entries": [
+    {
+      "row": "466",
+      "name": "Crypto-com",
+      "source": "https://www.theblock.co/news/regulation/2022-01-19-on-chain-analyst-claims-cryptocom-hack-was-closer-to-33-million-130793",
+      "identifier": {
+        "chain": "bitcoin",
+        "transaction_id": "06f7b6adac715ea7f30e2f23f52b3dfeed53e3413b96e84890d83c6b1e78e563",
+        "reference": "https://oxt.me/transaction/06f7b6adac715ea7f30e2f23f52b3dfeed53e3413b96e84890d83c6b1e78e563",
+        "role": "source-reported suspicious payout, not independently attributed"
+      },
+      "note": "Exact transaction ID from hyperlink to OXT; explorer links inaccessible in web review. Keep candidate separate from receipt-confirmed ledger."
+    },
+    {
+      "row": "657",
+      "name": "DEXX",
+      "source": "https://forklog.com/en/losses-from-dexx-hack-escalate-to-30-million/",
+      "corroboration": "https://slowmist.medium.com/slowmist-monthly-security-report-november-estimated-losses-at-86-24-million-7d974064f3fe",
+      "reference": "https://t.co/adMTiBkeyS",
+      "note": "SlowMist published an address list; shortlink inaccessible. No extracted identifier; retain missing status. Reported address count does not equal unique perpetrators."
+    },
+    {
+      "row": "707",
+      "name": "Indodax",
+      "source": "https://www.theblock.co/news/business/2024-09-10-indodax-15-million-loss-exploits-peckshield-315744",
+      "reference": "https://x.com/PeckShieldAlert/status/1833686247619055806",
+      "note": "Secondary report identifies multiple chains, but investigator's underlying post inaccessible. No extracted identifier."
+    },
+    {
+      "row": "1200",
+      "name": "SBI Crypto",
+      "source": "https://www.sbigroup.co.jp/news/2025/1002_15808.html",
+      "corroboration": "https://t.me/s/investigations/273",
+      "note": "Company disclosure and investigator report identified; no extracted identifier."
+    },
+    {
+      "row": "384",
+      "name": "BtcTurk",
+      "source": "https://www.euronews.com/next/2024/06/22/turkeys-biggest-crypto-exchange-btcturk-hacked",
+      "note": "June 2024 incident. Beosin August 2025 report is a separate incident and not a valid identifier source for this row."
+    }
+  ]
+}

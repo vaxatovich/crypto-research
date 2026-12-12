@@ -1,0 +1,19 @@
+{
+  "hash": "0x93a033917fcdbd5fe8ae24e9fe22f002949cba2f621a1c43a54f6519479caceb",
+  "label": "1053",
+  "block": 17649876,
+  "time": 1688829395,
+  "status": "0x1",
+  "sender": "0xbf9df575670c739d9bf1424d4913e7244ed3ff66",
+  "recipient": "0x1ae3929e1975043e5443868be91cac12d8cc25ec",
+  "value_wei": 0,
+  "transfers": [
+    {
+      "asset": "0x37fe0f067fa808ffbdd12891c0858532cfe7361d",
+      "sender": "0x512e9701d314b365921bcb3b8265658a152c9ffd",
+      "recipient": "0x1ae3929e1975043e5443868be91cac12d8cc25ec",
+      "raw": 89789154803441368766010,
+      "log_index": 110
+    }
+  ]
+}

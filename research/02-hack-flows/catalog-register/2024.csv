@@ -1,0 +1,218 @@
+snapshot_row,date_utc,name,chains,catalog_loss_usd,catalog_classification,catalog_source,network_access,same_key_rows,prior_review,pilot_candidate,route_case_ids,verified_withdrawal_anchor,related_rpc_seeds,annual_inclusion,open_checks
+7,2024-02-09,PlayDapp,Ethereum,290000000,Key Compromise,,configured,,2026-12-05-registry-crosswalk.md,PlayDapp:date_and_chain_overlap,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+19,2024-07-02,MintRisesPrices,BSC,59000,Reentrancy,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+22,2024-07-21,UtopiaSphere,BSC,521000,Oracle Manipulation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+24,2024-07-26,Solrise Finance,Casper,6700000,Access Control,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+26,2024-02-18,FixedFloat,Ethereum|Bitcoin,26100000,Frontend & Infrastructure,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+27,2024-10-18,Tapioca DAO,Arbitrum,4700000,Social Engineering,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+40,2024-03-15,MOBOX,Optimism,750000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+42,2024-07-23,dYdX V3,Ethereum,31000,Frontend & Infrastructure,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+43,2024-10-29,BUBAI,Ethereum,131000,Rugpull,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+45,2024-10-24,Cryptobottle,Polygon,490000,Oracle Manipulation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+48,2024-08-13,Vowcurrency,Ethereum,1200000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+51,2024-11-07,VRug,Ethereum,8400,Rugpull,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+52,2024-01-17,BasketDAO,Ethereum,1200000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+53,2024-01-25,Nebula Revelation,Optimism,180264,Reentrancy,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+57,2024-11-16,Polter Finance,Fantom,8700000,Oracle Manipulation,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+58,2024-01-16,Hector Network,Ethereum,2700000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+78,2024-11-20,MainnetSettler,Ethereum,66000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+83,2024-02-29,Shido,Ethereum,3300000,Key Compromise,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+92,2024-09-02,Pythia,Ethereum,53000,Reentrancy,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+93,2024-03-29,Lava,Arbitrum,340000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+97,2024-05-05,GeniusAI,Fantom|Ethereum,1270000,Social Engineering,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+103,2024-02-24,ZoomerCoin,Ethereum,41000,Governance,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+107,2024-01-27,Somesing,Ethereum,11580000,Token & Share Accounting,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+118,2024-04-30,Yield Protocol,Arbitrum,181000,Token & Share Accounting,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+135,2024-10-31,M2 Exchange,Ethereum|Solana|Bitcoin,13700000,Key Compromise,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+137,2024-12-01,Clipper,Optimism|Base,450000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+138,2024-03-29,Solareum,Solana,1400000,Social Engineering,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+154,2024-05-31,TLN Protocol,BNB,280000,Protocol Logic,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+155,2024-03-22,Super Sushi Samurai,Blast,4800000,Token & Share Accounting,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+157,2024-11-15,ThalaSwap,Aptos,25500000,Input Validation,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+165,2024-03-17,Remilia,Ethereum,6000000,Key Compromise,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+177,2024-01-06,CoinsPaid,Ethereum|Binance Smart Chain,7500000,Key Compromise,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+183,2024-07-05,DefiPlaza,Ethereum,200000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+185,2024-03-26,Munchables,Blast,62500000,Access Control,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+191,2024-10-31,1inch Swap,Avalanche,723000,Frontend & Infrastructure,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+192,2024-01-22,Concentric,Arbitrum,1720000,Social Engineering,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+202,2024-07-19,Rho Markets,Scroll,7600000,Oracle Manipulation,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+204,2024-02-22,Tectonic,Cronos,250000,Protocol Logic,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+205,2024-02-13,DuelBits,Ethereum,4600000,Social Engineering,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+212,2024-05-16,pump.fun,Solana,1900000,Key Compromise,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+213,2024-03-08,Unizen,Ethereum,2100000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+218,2024-05-10,Tsuru,Base,410000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+219,2024-10-30,SUNRAY·FINANCE,Arbitrum,2855000,Key Compromise,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+224,2024-11-24,Proxy_b7e1,BNB Chain,8500,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+247,2024-02-21,DeezNutz 404,Ethereum,170000,Token & Share Accounting,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+248,2024-06-10,UwU Lend,Ethereum,20000000,Oracle Manipulation,,configured,,2026-12-05-registry-crosswalk.md,UwU Lend:date_and_chain_overlap,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+252,2024-06-04,Lykke,Ethereum|Bitcoin,22400000,Key Compromise,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+266,2024-03-11,Blastoff,Blast,600000,Protocol Logic,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+273,2024-03-06,ALP,BSC,10000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+277,2024-06-10,JokInTheBox,Ethereum,34000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+278,2024-09-03,Penpie,Ethereum,27000000,Reentrancy,,configured,,2026-12-05-registry-crosswalk.md,Penpie:date_and_chain_overlap,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+288,2024-10-05,EigenLayer,Ethereum,5700000,Social Engineering,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+292,2024-05-14,Predy Finance,Arbitrum,464000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+298,2024-03-12,Polyhedra Network,BSC,760000,Key Compromise,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+302,2024-03-15,NFPrompt,Ethereum,3000000,Key Compromise,,configured,,2026-12-05-registry-crosswalk.md,NFPrompt:chain_conflict,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+312,2024-12-04,Vestra DAO,Ethereum,500000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+317,2024-08-07,Nexera,Ethereum,449000,Social Engineering,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+318,2024-03-07,GHT,Ethereum,,Protocol Logic,,configured,,2026-12-05-missing-loss-review-3.md,,,,,pending,verify_withdrawal_anchor|establish_comparable_loss|verify_route_coverage
+332,2024-12-03,BYC Token,Binance,100000,Token & Share Accounting,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+346,2024-07-12,Dough Finance,Ethereum,1960000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+353,2024-09-10,Caterpillar Coin,BSC,1400000,Oracle Manipulation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+356,2024-09-16,WXETA,Ethereum|BSC,110000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+363,2024-04-15,Grand Base,Base,1700000,Social Engineering,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+368,2024-06-14,AutoChain Global,BSC,113000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+376,2024-05-29,MetaDragon,BNB,181000,Access Control,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+380,2024-04-24,XBridge,Ethereum|BSC,1440000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+381,2024-05-31,DMM Bitcoin,Bitcoin,305000000,Social Engineering,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+384,2024-06-22,BtcTurk,,54000000,Key Compromise,,unknown,,,,,,,pending,verify_withdrawal_anchor|unknown|verify_route_coverage
+387,2024-11-10,BGM,BNB Chain,450000,Oracle Manipulation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+388,2024-04-27,BNBX,BSC,,Token & Share Accounting,,configured,,2026-12-05-missing-loss-review-3.md,,,,,pending,verify_withdrawal_anchor|establish_comparable_loss|verify_route_coverage
+404,2024-10-24,Ramses Exchange,Arbitrum,93000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+405,2024-01-25,Saga,Solana,65800,Key Compromise,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+417,2024-04-15,Chainge Finance,BSC,716000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+424,2024-01-04,Gamma,Arbitrum,4500000,Oracle Manipulation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+444,2024-04-25,FENGSHOU,BSC,191000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+448,2024-12-01,Spectral Labs,Ethereum,250000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+456,2024-12-17,GemPad,Ethereum|Base|BSC,1900000,Reentrancy,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+458,2024-11-14,vETH,Ethereum,447000,Oracle Manipulation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+460,2024-07-31,Monoswap,Blast,1300000,Social Engineering,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+461,2024-05-10,Galaxy Fox,Ethereum,330000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+464,2024-10-14,Kalax,Blast,350000,Rugpull,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+472,2024-09-20,OcelotDex,Ethereum,980000,Token & Share Accounting,,configured,958,2026-12-05-catalog-collisions.md,,,,,pending,resolve_collision|verify_withdrawal_anchor|verify_route_coverage
+474,2024-01-30,Abracadabra Spell,Ethereum,6500000,Token & Share Accounting,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+481,2024-12-10,LABUBU Token,Binance,12000,Token & Share Accounting,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+484,2024-06-20,OKX NFT Aggregator,BSC,14000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+500,2024-02-15,Miner,Ethereum,466000,Input Validation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+529,2024-06-07,SteamSwap,BSC,105000,Oracle Manipulation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+533,2024-07-18,WazirX: India,Ethereum,234900000,Social Engineering,,configured,,2026-12-05-registry-crosswalk.md,WazirX:date_and_chain_overlap,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+536,2024-11-05,RPP,BNB Chain,14100,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+553,2024-03-21,AirDAO,Ethereum,1050000,Social Engineering,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+556,2024-07-11,OPSEC,Ethereum,100000,Key Compromise,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+583,2024-05-26,NORMIE,Base,881686,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+586,2024-12-18,HarryPotterObamaSonic10Inu,Ethereum,243000,Oracle Manipulation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+590,2024-07-16,LiFi Finance,zkSync Era|Linea|Metis,9730000,Access Control,,needs_network_adapter,,2026-12-05-registry-crosswalk.md,LI.FI:chain_and_amount_conflict,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+595,2024-10-14,LeadBlock's Morpho Blue Market,Ethereum,250000,Oracle Manipulation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+598,2024-02-28,Smoofs,Polygon,,Reentrancy,,configured,,2026-12-05-missing-loss-review-3.md,,,,,pending,verify_withdrawal_anchor|establish_comparable_loss|verify_route_coverage
+609,2024-10-25,AARK (Aark Digital),Arbitrum,1900000,Token & Share Accounting,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+619,2024-04-23,Magpie Protocol,Ethereum|Polygon|BSC|Blast|Avalanche|Arbitrum|Optimism|Base|zkSync Era|Polygon zkEVM,129000,Input Validation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+623,2024-04-19,Hedgey,Arbitrum|Ethereum,44700000,Input Validation,,configured,,2026-12-05-registry-crosswalk.md,Hedgey:date_overlap_ethereum_subset,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+629,2024-05-28,EXcommunity,BNB,37000,Protocol Logic,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+630,2024-01-12,Wise Lending V1,Ethereum,464000,Token & Share Accounting,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+642,2024-05-09,Bloom,Blast,540000,Protocol Logic,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+643,2024-08-12,iVest,BSC,190000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+644,2024-03-15,Mozaic,Arbitrum,2000000,Key Compromise,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+657,2024-11-16,DEXX,Solana,21000000,Key Compromise,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+658,2024-08-12,PolyNetwork,PolyNetwork,5000000,Protocol Logic,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+659,2024-12-27,Bizness,Base,15700,Reentrancy,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+665,2024-07-15,Minterest,Mantle,1400000,Reentrancy,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+672,2024-02-22,Swarm Markets,Ethereum,472892,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+689,2024-05-31,MixedSwapRouter,Arbitrum,16000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+707,2024-09-10,Indodax,Ethereum|Polygon|Optimism,25200000,Frontend & Infrastructure,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+727,2024-01-28,Goledo,Conflux,1700000,Oracle Manipulation,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+731,2024-11-21,Matez,BNB Chain,80000,Token & Share Accounting,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+732,2024-04-09,xBlast,Ethereum,84500,Key Compromise,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+734,2024-01-16,Bungee,Ethereum,3300000,Input Validation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+737,2024-04-12,Sumer.money,Base,350000,Reentrancy,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+741,2024-03-09,Juice Finance,Ethereum,54000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+751,2024-07-22,ETHTrustFund,Base,2100000,Rugpull,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+764,2024-09-26,Onyx V2,Ethereum,3800000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+776,2024-07-31,Terra 2.0,Terra2,6400000,Reentrancy,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+779,2024-09-25,Truflation,,5200000,Social Engineering,,unknown,,,,,,,pending,verify_withdrawal_anchor|unknown|verify_route_coverage
+789,2024-02-24,BlueBerry,Ethereum,1340000,Oracle Manipulation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+791,2024-11-08,CoinPoker,Ethereum,2000000,Key Compromise,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+797,2024-04-20,Rico,Arbitrum,,Access Control,,configured,,2026-12-05-missing-loss-review-6.md,,,,,pending,verify_withdrawal_anchor|establish_comparable_loss|verify_route_coverage
+800,2024-10-01,FireToken,Ethereum,20000,Oracle Manipulation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+805,2024-10-22,Erc20transfer,Ethereum,14800,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+807,2024-10-24,US Government Crypto Wallet,Ethereum,20000000,Key Compromise,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+816,2024-02-21,Gain,Ethereum,3010000,Token & Share Accounting,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+833,2024-06-02,Velocore V2,Linea|zkSync Era,6800000,Token & Share Accounting,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+836,2024-10-25,Base Lending,Base,1000000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+837,2024-02-25,RiskOnBlast,Blast,1300000,Rugpull,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+839,2024-10-22,Vista Finance,BSC,28000,Token & Share Accounting,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+841,2024-02-16,ParticleTrade,Ethereum,140000,Input Validation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+843,2024-11-18,Tectonic,Cronos,,Protocol Logic,,needs_network_adapter,,2026-12-05-missing-loss-review-4.md,,,,,pending,verify_withdrawal_anchor|establish_comparable_loss|needs_network_adapter|verify_route_coverage
+859,2024-05-22,TonUP,TON,107600,Protocol Logic,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+864,2024-06-27,APEMAGA,Ethereum,32000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+865,2024-11-17,MFT,BNB Chain,33700,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+869,2024-05-08,GPU,BNB,32400,Token & Share Accounting,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+895,2024-03-20,ParaSwap,Ethereum,300000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+898,2024-04-30,Pike V1,Ethereum|Optimism|Arbitrum,1600000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+904,2024-11-11,DeltaPrime,Arbitrum|Avalanche,4800000,Input Validation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+906,2024-05-22,YON,BNB,118000,Access Control,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+907,2024-07-24,Spectra Finance,Ethereum,73000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+912,2024-05-28,Orion Protocol,BNB,645000,Access Control,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+914,2024-03-29,ETHFIN,BSC,1200,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+915,2024-03-20,LayerSwap,Ethereum,100000,Frontend & Infrastructure,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+922,2024-12-14,JHY Token,Binance,12000,Token & Share Accounting,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+926,2024-05-06,Perpy,Arbitrum,132000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+929,2024-12-18,SlurpyCoin,Binance,3000,Protocol Logic,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+934,2024-08-28,Aave,Ethereum,56000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+943,2024-01-02,Radiant V2,Arbitrum,4500000,Token & Share Accounting,,configured,,2026-12-05-registry-crosswalk.md,Radiant H-142:date_and_chain_overlap,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+946,2024-11-23,AK1111,BNB Chain,31500,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+958,2024-09-20,OcelotDex,Ethereum,4900000,Token & Share Accounting,,configured,472,2026-12-05-catalog-collisions.md,,,,,pending,resolve_collision|verify_withdrawal_anchor|verify_route_coverage
+971,2024-03-25,Curio,Ethereum,16000000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+974,2024-12-16,BTC24H,Polygon,85700,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+994,2024-10-30,Shoebill Finance,BOB,1520000,Oracle Manipulation,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+996,2024-04-12,Zest,Stacks,1000000,Oracle Manipulation,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+1013,2024-09-20,DOGGO,Ethereum,7000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1014,2024-02-08,Starlay Finance,Acala,2100000,Protocol Logic,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+1016,2024-05-20,Gala,Ethereum,22300000,Token & Share Accounting,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1017,2024-07-02,Bittensor,,8000000,Social Engineering,,unknown,,,,,,,pending,verify_withdrawal_anchor|unknown|verify_route_coverage
+1026,2024-12-29,Fegex,Ethereum|BSC|Base,1070000,Bridge & Cross-Chain,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1049,2024-02-15,DualPools,BSC,41000,Token & Share Accounting,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1051,2024-09-19,Banana Gun,Ethereum,3000000,Frontend & Infrastructure,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1055,2024-11-04,MetaWin,Ethereum|Solana,4400000,Frontend & Infrastructure,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1056,2024-09-20,BingX,Ethereum,43300000,Key Compromise,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1078,2024-09-13,OTSea,Ethereum,26000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1083,2024-11-09,X319,BNB Chain,12900,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1084,2024-03-25,ZongZiFa,BSC,229000,Oracle Manipulation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1085,2024-09-16,Rivus DAO,Ethereum,,Rugpull,,configured,,2026-12-05-missing-loss-review-4.md,,,,,pending,verify_withdrawal_anchor|establish_comparable_loss|verify_route_coverage
+1089,2024-01-07,MangoFarmSol,Solana,2000000,Rugpull,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+1090,2024-11-26,NFTG,BNB Chain,10000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1091,2024-12-10,Clober Liquidity Vault,Base,500000,Reentrancy,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1092,2024-11-11,zkFinance,zkSync Era,200000,Protocol Logic,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+1107,2024-12-07,MAAT Protocol,Binance,168173,Protocol Logic,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+1119,2024-09-11,Omnipus,Ethereum,30000,Input Validation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1121,2024-02-19,RuggedArt,Ethereum,,Reentrancy,,configured,,2026-12-05-missing-loss-review-6.md,,,,,pending,verify_withdrawal_anchor|establish_comparable_loss|verify_route_coverage
+1122,2024-03-28,PrismaLST,Ethereum,11600000,Input Validation,,configured,,2026-12-05-registry-crosswalk.md,Prisma Finance:likely_same_episode_name_alias,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1137,2024-08-01,Convergence,Ethereum,210000,Input Validation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1139,2024-11-07,ChiSale,Ethereum,16300,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1143,2024-02-28,Seneca,Ethereum|Arbitrum,6400000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1152,2024-06-11,YOLO Games,Blast,1500000,Access Control,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+1163,2024-09-26,uniBTC,Ethereum,2000000,Social Engineering,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1177,2024-08-16,Zenterest,Ethereum,21000,Oracle Manipulation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1179,2024-09-23,Bankroll Network,BSC,234800,Input Validation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1182,2024-09-26,ReHold,Ethereum,700000,Rugpull,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1186,2024-07-23,DeltaPrime,Arbitrum,1000000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1187,2024-01-27,Citadel.one,Arbitrum,93000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1189,2024-03-05,WOOFi Swap,Arbitrum,8750000,Oracle Manipulation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1196,2024-05-29,Scroll Token,Ethereum,,Token & Share Accounting,,configured,,2026-12-05-missing-loss-review-6.md,,,,,pending,verify_withdrawal_anchor|establish_comparable_loss|verify_route_coverage
+1202,2024-06-16,WIFCOIN,Ethereum,,Protocol Logic,,configured,,2026-12-05-missing-loss-review-6.md,,,,,pending,verify_withdrawal_anchor|establish_comparable_loss|verify_route_coverage
+1203,2024-04-08,SQUID,BSC,87000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1207,2024-06-13,Holograph,Ethereum,1200000,Token & Share Accounting,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1210,2024-02-01,Affine Protocol,Ethereum,88000,Input Validation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1212,2024-04-29,Rain,Bitcoin|Ethereum|XRP|Solana,14800000,Key Compromise,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1214,2024-12-12,BNBS,Binance,20300,Reentrancy,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+1216,2024-01-23,Gamee,Polygon,7000000,Frontend & Infrastructure,,configured,,2026-12-05-registry-crosswalk.md,GAMEE:date_catalog_one_day_later,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1223,2024-11-28,XT Exchange,Ethereum,1700000,Key Compromise,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1229,2024-04-01,OpenLeverage,BSC,236000,Protocol Logic,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1232,2024-07-12,CoinStats,,2200000,Social Engineering,,unknown,,,,,,,pending,verify_withdrawal_anchor|unknown|verify_route_coverage
+1237,2024-10-17,Ambient,Ethereum,,Frontend & Infrastructure,,configured,,2026-12-05-missing-loss-review-4.md,,,,,pending,verify_withdrawal_anchor|establish_comparable_loss|verify_route_coverage
+1253,2024-02-28,Serenity Shield,Ethereum,586000,Social Engineering,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1262,2024-11-07,CoW,Ethereum,59000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1264,2024-03-20,Dolomite,Ethereum,1800000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1284,2024-05-07,SATURN,BNB,9000,Oracle Manipulation,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+1301,2024-10-16,Radiant V2,BSC|Arbitrum,50000000,Social Engineering,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1310,2024-04-24,YIEDL,BSC,150000,Input Validation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1317,2024-06-13,UwU Lend,Ethereum,3700000,Oracle Manipulation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1328,2024-09-16,DeltaPrime,Arbitrum,5980000,Key Compromise,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1334,2024-03-31,FixedFloat,,3000000,Frontend & Infrastructure,,unknown,,,,,,,pending,verify_withdrawal_anchor|unknown|verify_route_coverage
+1338,2024-01-29,Barley Finance,Ethereum,130000,Token & Share Accounting,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1341,2024-06-09,Loopring,Loopring,5000000,Frontend & Infrastructure,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+1348,2024-04-22,Z123,BSC,136000,Oracle Manipulation,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1360,2024-05-15,Sonne Finance,Optimism,20000000,Token & Share Accounting,,configured,,2026-12-05-registry-crosswalk.md,Sonne:date_catalog_one_day_later,,,,pending,verify_withdrawal_anchor|verify_route_coverage
+1361,2024-03-12,BBT,Ethereum,,Protocol Logic,,configured,,2026-12-05-missing-loss-review-6.md,,,,,pending,verify_withdrawal_anchor|establish_comparable_loss|verify_route_coverage
+1367,2024-05-16,ALEX,Stacks,4300000,Social Engineering,,needs_network_adapter,,,,,,,pending,verify_withdrawal_anchor|needs_network_adapter|verify_route_coverage
+1390,2024-08-06,Ronin Bridge,Ethereum,12000000,Access Control,,configured,,,,,,,pending,verify_withdrawal_anchor|verify_route_coverage

@@ -1,0 +1,278 @@
+{
+  "transactions": [
+    {
+      "row": "305",
+      "chain": "ethereum",
+      "transaction_id": "0xca9321892a7c9948b5f46caa68eebd0f451236be4747586a84e9560cd3d5ab14",
+      "expected_date": "2025-04-01",
+      "expected_tokens": "10",
+      "stage": "management_withdrawal",
+      "reported_role": "observed transfer; malicious control and loss scope disputed",
+      "source": "https://cryptonist.co/data/hacks/2025/upcx/",
+      "explorer": "https://eth.blockscout.com/tx/0xca9321892a7c9948b5f46caa68eebd0f451236be4747586a84e9560cd3d5ab14"
+    },
+    {
+      "row": "305",
+      "chain": "ethereum",
+      "transaction_id": "0x33fa5e2ce6ccba986242165ac8ebd3effb34801bc24dfc8c2cda9930ff34dc40",
+      "expected_date": "2025-04-01",
+      "expected_tokens": "16225427",
+      "stage": "management_withdrawal",
+      "reported_role": "observed transfer; malicious control and loss scope disputed",
+      "source": "https://cryptonist.co/data/hacks/2025/upcx/",
+      "explorer": "https://eth.blockscout.com/tx/0x33fa5e2ce6ccba986242165ac8ebd3effb34801bc24dfc8c2cda9930ff34dc40"
+    },
+    {
+      "row": "305",
+      "chain": "ethereum",
+      "transaction_id": "0x56fc89a48985497c609a248dfbfe19eb4fe2f1bc3bc7f3671fe309c180b4046a",
+      "expected_date": "2025-04-01",
+      "expected_tokens": "1154602",
+      "stage": "management_withdrawal",
+      "reported_role": "observed transfer; malicious control and loss scope disputed",
+      "source": "https://cryptonist.co/data/hacks/2025/upcx/",
+      "explorer": "https://eth.blockscout.com/tx/0x56fc89a48985497c609a248dfbfe19eb4fe2f1bc3bc7f3671fe309c180b4046a"
+    },
+    {
+      "row": "305",
+      "chain": "ethereum",
+      "transaction_id": "0xb58be550d113531d721f3ce8198971d86467a0081b86ff599dc64f436a4042c4",
+      "expected_date": "2025-04-01",
+      "expected_tokens": "1093251",
+      "stage": "management_withdrawal",
+      "reported_role": "observed transfer; malicious control and loss scope disputed",
+      "source": "https://cryptonist.co/data/hacks/2025/upcx/",
+      "explorer": "https://eth.blockscout.com/tx/0xb58be550d113531d721f3ce8198971d86467a0081b86ff599dc64f436a4042c4"
+    },
+    {
+      "row": "305",
+      "chain": "ethereum",
+      "transaction_id": "0xe300dc256f5972953a64430cd093117c562737c0c62fb86b3caad7c3a701a6e8",
+      "expected_date": "2025-04-01",
+      "expected_tokens": "10",
+      "stage": "same_token_relocation",
+      "reported_role": "observed transfer; malicious control and loss scope disputed",
+      "source": "https://cryptonist.co/data/hacks/2025/upcx/",
+      "explorer": "https://eth.blockscout.com/tx/0xe300dc256f5972953a64430cd093117c562737c0c62fb86b3caad7c3a701a6e8"
+    },
+    {
+      "row": "305",
+      "chain": "ethereum",
+      "transaction_id": "0xdf860be36aed2d4aa27561e999efe7171d4dca7480e688cd3c85f4e66b5acfdf",
+      "expected_date": "2025-04-01",
+      "expected_tokens": "18473280",
+      "stage": "same_token_relocation",
+      "reported_role": "observed transfer; malicious control and loss scope disputed",
+      "source": "https://cryptonist.co/data/hacks/2025/upcx/",
+      "explorer": "https://eth.blockscout.com/tx/0xdf860be36aed2d4aa27561e999efe7171d4dca7480e688cd3c85f4e66b5acfdf"
+    },
+    {
+      "row": "305",
+      "chain": "ethereum",
+      "transaction_id": "0x9759d0df8a934952c23cd549b7cb845dfb82c31c88f107c0ccd670d90dbb311c",
+      "expected_date": "2025-04-04",
+      "expected_tokens": "10",
+      "stage": "reported_project_relocation",
+      "reported_role": "observed transfer; malicious control and loss scope disputed",
+      "source": "https://cryptonist.co/data/hacks/2025/upcx/",
+      "explorer": "https://eth.blockscout.com/tx/0x9759d0df8a934952c23cd549b7cb845dfb82c31c88f107c0ccd670d90dbb311c"
+    },
+    {
+      "row": "305",
+      "chain": "ethereum",
+      "transaction_id": "0x947f6a113070f633d19123a5690326a7123a8a610420381baacb5b20fe2a6a1b",
+      "expected_date": "2025-04-04",
+      "expected_tokens": "18473280",
+      "stage": "reported_project_relocation",
+      "reported_role": "observed transfer; malicious control and loss scope disputed",
+      "source": "https://cryptonist.co/data/hacks/2025/upcx/",
+      "explorer": "https://eth.blockscout.com/tx/0x947f6a113070f633d19123a5690326a7123a8a610420381baacb5b20fe2a6a1b"
+    },
+    {
+      "row": "1242",
+      "chain": "solana",
+      "transaction_id": "62ArFzkKbnYrgXc7tCCHGVgMH2PwbkQ7gv8MSeHytSaWpCbZgqJXMtr2KSFJK3ua6mQfocK5R95h2EsHFDJJ6Yvz",
+      "expected_dates": [
+        "2025-11-26",
+        "2025-11-27"
+      ],
+      "expected_sender": "6VGNcrNuhwCwWZDQoA9QoyJxKtb4FEGLnieScUnLbeKJ",
+      "expected_receiver": "2bhVZDJjRLTdJJZWtCC25t3bDY3iXQP7LXY2oQtRJJTA",
+      "reported_asset": "SOL",
+      "reported_role": "source-reported suspected unauthorized outflow; ownership not independently proven",
+      "source": "https://note.com/valuesharing/n/nbc47d5fa3c99?hl=en",
+      "official_incident": "https://upbit.com/service_center/notice?id=5800"
+    },
+    {
+      "row": "1242",
+      "chain": "solana",
+      "transaction_id": "AwgLN66YD6gFA4ydT15DwJFpjcobgyM13Fc6TfmCSAHXFPh8VWcT4dPZiogBom9DC8VicY8Fthjf1yxHRKtTmne",
+      "expected_dates": [
+        "2025-11-26",
+        "2025-11-27"
+      ],
+      "expected_sender": "5fHmDxde1b6MsCofCWVwGqGkXobatVM94YVBnbPhQx4o",
+      "expected_receiver": "2bhVZDJjRLTdJJZWtCC25t3bDY3iXQP7LXY2oQtRJJTA",
+      "reported_asset": "DRIFT",
+      "reported_role": "source-reported suspected unauthorized outflow; ownership not independently proven",
+      "source": "https://note.com/valuesharing/n/nbc47d5fa3c99?hl=en",
+      "official_incident": "https://upbit.com/service_center/notice?id=5800"
+    },
+    {
+      "row": "1242",
+      "chain": "solana",
+      "transaction_id": "4dkSoNewnFJnnWgGm9ddcM5rjVz3BD6vKdvUzxDUwYaCs96ketZo7BYPRFouFTHnixH5L6e6yHz6EnXhSWV6f3Ub",
+      "expected_dates": [
+        "2025-11-26",
+        "2025-11-27"
+      ],
+      "expected_sender": "6SGsWFHPDYb2CTjgteNfeif7e2gdcXk7KAmqfaPVx757",
+      "expected_receiver": "31DrVuUpacWvPRtB8gAbYM1H7rXCN8wBjeFkeFZdbXCk",
+      "reported_asset": "PYTH",
+      "reported_role": "source-reported suspected unauthorized outflow; ownership not independently proven",
+      "source": "https://note.com/valuesharing/n/nbc47d5fa3c99?hl=en",
+      "official_incident": "https://upbit.com/service_center/notice?id=5800"
+    },
+    {
+      "row": "1242",
+      "chain": "solana",
+      "transaction_id": "3aHg9bE5BxsLoUFRagttKLXL7gA1kkJcTmc9mxGWzrGci3oxyYHyY7SqmzAMhWqTVRnSMzo72RCC4B2bwYt6mys6",
+      "expected_dates": [
+        "2025-11-26",
+        "2025-11-27"
+      ],
+      "expected_sender": "HVPtXjwYzqAXaXPENUBXGuUK5fxBCRmLXqvaddwJHX9i",
+      "expected_receiver": "31DrVuUpacWvPRtB8gAbYM1H7rXCN8wBjeFkeFZdbXCk",
+      "reported_asset": "USDC",
+      "reported_role": "source-reported suspected unauthorized outflow; ownership not independently proven",
+      "source": "https://note.com/valuesharing/n/nbc47d5fa3c99?hl=en",
+      "official_incident": "https://upbit.com/service_center/notice?id=5800"
+    },
+    {
+      "row": "1242",
+      "chain": "solana",
+      "transaction_id": "628D3cLwnBGusirGfoeYtcDqJ86oZBFU1ifcfg9aKngSc5gKkbofSAfLkistX8HeRpnhL35QZXSY18EE9srdQjYc",
+      "expected_dates": [
+        "2025-11-26",
+        "2025-11-27"
+      ],
+      "expected_sender": "CwTRT328spHL6ka2U7Eeinmi7FkAE43k7ueZWiSNCTFd",
+      "expected_receiver": "8indGV1Bv9p5eWRs4761HUqpsUTFqTXMjkmRbvvtEN3C",
+      "reported_asset": "ACS",
+      "reported_role": "source-reported suspected unauthorized outflow; ownership not independently proven",
+      "source": "https://note.com/valuesharing/n/nbc47d5fa3c99?hl=en",
+      "official_incident": "https://upbit.com/service_center/notice?id=5800"
+    },
+    {
+      "row": "1242",
+      "chain": "solana",
+      "transaction_id": "BQsprHCgysktB1pwYGyTBsGsomqddx9etJDEvYqasxM6zowr8sjMM76MRjgMCHgQQ4ofMyaCxN7pKHiphVup7Rd",
+      "expected_dates": [
+        "2025-11-26",
+        "2025-11-27"
+      ],
+      "expected_sender": "JCyrTJPCrp798V538V1SnQtbCC29irAYoEAQ4kHUoJn1",
+      "expected_receiver": "H62sdpAruFwnCFFy1CdmztSeBgZJ8JKrJEkm183Cpbvz",
+      "reported_asset": "ACS",
+      "reported_role": "source-reported suspected unauthorized outflow; ownership not independently proven",
+      "source": "https://note.com/valuesharing/n/nbc47d5fa3c99?hl=en",
+      "official_incident": "https://upbit.com/service_center/notice?id=5800"
+    },
+    {
+      "row": "1242",
+      "chain": "solana",
+      "transaction_id": "5sjHTZxBV5AVpqdUErhb9LRcda2dYUG9UWwZFuJnmKH3C3eeTH8HcwyY49Vys4RXYubgLhh5qPffXF7h8ikUfPau",
+      "expected_dates": [
+        "2025-11-26",
+        "2025-11-27"
+      ],
+      "expected_sender": "HoegqUk7NB3W3B68L98h724u7nB94JABjhq6uk8Njwbj",
+      "expected_receiver": "778TsNF5a6hwYB4EEgY1AqF3c2C4sf8sAW69zSFA26Hm",
+      "reported_asset": "DOOD",
+      "reported_role": "source-reported suspected unauthorized outflow; ownership not independently proven",
+      "source": "https://note.com/valuesharing/n/nbc47d5fa3c99?hl=en",
+      "official_incident": "https://upbit.com/service_center/notice?id=5800"
+    },
+    {
+      "row": "1242",
+      "chain": "solana",
+      "transaction_id": "38j2W1eRqBYTwbWj37Zy5VmZn9Zhfkb213XsgLiBhkEou8AQxiJxetyfT4xTVx4KD271Z5VPNb51HBU43A772Uy2",
+      "expected_dates": [
+        "2025-11-26",
+        "2025-11-27"
+      ],
+      "expected_sender": "8LNNuKoFbRX64ov9uLmKrs6czztJwmidWArGjDk9kAJ",
+      "expected_receiver": "FKCSDn9aVc9GnZzRiL6NCujnfLCfZvJSAzoUDmZSVKAH",
+      "reported_asset": "DOOD",
+      "reported_role": "source-reported suspected unauthorized outflow; ownership not independently proven",
+      "source": "https://note.com/valuesharing/n/nbc47d5fa3c99?hl=en",
+      "official_incident": "https://upbit.com/service_center/notice?id=5800"
+    },
+    {
+      "row": "1242",
+      "chain": "solana",
+      "transaction_id": "2SdqoG1MWEMmotPuUfeX9QnM9DrU5uy8Ah9W2eJKMNXPe23RMAYhvtddm2przepTydM3wUf7xzxTDCrmxjFBnwvA",
+      "expected_dates": [
+        "2025-11-26",
+        "2025-11-27"
+      ],
+      "expected_sender": "7V43WztAom3CFuTzbamWzjvTX8oAPs3iwg1xbARbvwCq",
+      "expected_receiver": "HoQbLXUoYBU9cHghqm9iG3kJaCENJ6zrSwiPQm8qmcTH",
+      "reported_asset": "DOOD",
+      "reported_role": "source-reported suspected unauthorized outflow; ownership not independently proven",
+      "source": "https://note.com/valuesharing/n/nbc47d5fa3c99?hl=en",
+      "official_incident": "https://upbit.com/service_center/notice?id=5800"
+    },
+    {
+      "row": "1242",
+      "chain": "solana",
+      "transaction_id": "8WiFrqSAnrLuCf43hpA4fTuB5BQHCesdyT7VJ7AiujVQAovUMm57ms7pfButqRXXnn6p7pnXxmPZ3K5DipcEzAZ",
+      "expected_dates": [
+        "2025-11-26",
+        "2025-11-27"
+      ],
+      "expected_sender": "BYLe7wEg6bnZL3bgqTnh8HFzJ4xg2DcVPGeBg3nhvqYV",
+      "expected_receiver": "4hSNac6jjENHD7AbDsM95kdKVMzrrPs9tVuSm9svLrne",
+      "reported_asset": "RAY",
+      "reported_role": "source-reported suspected unauthorized outflow; ownership not independently proven",
+      "source": "https://note.com/valuesharing/n/nbc47d5fa3c99?hl=en",
+      "official_incident": "https://upbit.com/service_center/notice?id=5800"
+    },
+    {
+      "row": "1242",
+      "chain": "solana",
+      "transaction_id": "246YHf7JkC4ULPBBzvcXXH53WeJn8pJAvnegKTh8bweTnUHoFGtLsbv4d3qQVi46UmkDjPCSkQJ7W8i7zqo3bt1s",
+      "expected_dates": [
+        "2025-11-26",
+        "2025-11-27"
+      ],
+      "expected_sender": "3upGhmciwPBbE3KdfgUup1XACgjiZZ4YPMeK3vmq51T2",
+      "expected_receiver": "GoCVZSE3xyH7nocTWvLtvcJpBznD72HY6aiRJg4hvsL6",
+      "reported_asset": "RAY",
+      "reported_role": "source-reported suspected unauthorized outflow; ownership not independently proven",
+      "source": "https://note.com/valuesharing/n/nbc47d5fa3c99?hl=en",
+      "official_incident": "https://upbit.com/service_center/notice?id=5800"
+    }
+  ],
+  "scope_review": [
+    {
+      "row": "305",
+      "status": "disputed_keep_frozen",
+      "source": "https://x.com/Upcxofficial/status/1908081862742065574",
+      "corroboration": "https://cryptonist.co/data/hacks/2025/upcx/",
+      "note": "Project claimed 18,473,290 UPC remained under its control. Direct X post inaccessible during web review; secondary source provides explicit links. Do not count repeated token transfers as loss."
+    },
+    {
+      "row": "1289",
+      "status": "proposed_exclude_if_external_hacks_only",
+      "source": "https://revoke.cash/exploits/stablemagnet?chainId=56",
+      "note": "Reported developer rug pull. Preserve frozen cohort until scope decision."
+    },
+    {
+      "row": "107",
+      "status": "source_only",
+      "source": "https://singlovers.medium.com/official-statement-regarding-the-delisting-of-ssx-cb47dbc862b3",
+      "note": "Project reports 23 suspected wallet addresses sent privately to HTX; no exact attacker identifiers published in inspected notice. Token contract identifiers not equivalent to theft addresses."
+    }
+  ]
+}

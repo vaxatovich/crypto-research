@@ -1,0 +1,199 @@
+catalog_row,catalog_date,name,external_id,hash,rpc_status,timestamp_utc,same_date,economic_role_status
+56,2020-11-12,Akropolis,DEFI-0020,0xf15623567231c67df2b8bcc5540236fbda2c3ac11ecbec427048f11b582cb869,matched,2020-11-12T12:04:41+00:00,true,needs_asset_attribution
+109,2020-11-17,Origin Protocol,DEFI-0022,0x2c9d20292e5a0edccf9e5713819934161520db0b02aee90f719bd64899ba211f,matched,2020-11-17T01:01:08+00:00,true,needs_asset_attribution
+109,2020-11-17,Origin Protocol,DEFI-0022,0x47e515d55b4c52302c184cb9323a9e110f37d54ba79d6190756fd7c850847343,matched,2020-11-17T00:53:26+00:00,true,needs_asset_attribution
+109,2020-11-17,Origin Protocol,DEFI-0022,0x49d59b45031aa90aa6a096e3e2a6171fa7f5b4882ea9ac997fd64911b6f33aec,matched,2020-11-17T00:50:04+00:00,true,needs_asset_attribution
+109,2020-11-17,Origin Protocol,DEFI-0022,0x7db4e34811371ff2862fb2532d2d401904bd98917878c27828d4826027ffc45e,matched,2020-11-17T00:59:48+00:00,true,needs_asset_attribution
+109,2020-11-17,Origin Protocol,DEFI-0022,0x8a1907dbf0f687524e6e7869000e1ef5b34d937741a3160611d42e15c8d76b15,matched,2020-11-17T00:53:42+00:00,true,needs_asset_attribution
+109,2020-11-17,Origin Protocol,DEFI-0022,0x8c0459b68555129502a88619df3c89428ba89451f2758f388884192cbe84cd95,matched,2020-11-17T00:47:47+00:00,true,needs_asset_attribution
+109,2020-11-17,Origin Protocol,DEFI-0022,0x8eba96d3f5851f4d4f703c40fb58effaca1211660b2a96aafd50e3587f3a29e7,matched,2020-11-17T00:57:07+00:00,true,needs_asset_attribution
+109,2020-11-17,Origin Protocol,DEFI-0022,0x9a133457d88a79d539cda2353e24c45ed55817da244abe77fefbb0e0d6af0383,matched,2020-11-17T00:59:43+00:00,true,needs_asset_attribution
+109,2020-11-17,Origin Protocol,DEFI-0022,0xa990fe2c4ea7afd6497032a57f005a4d2ba2db1acb044ffa955615d6a126538f,matched,2020-11-17T00:49:23+00:00,true,needs_asset_attribution
+109,2020-11-17,Origin Protocol,DEFI-0022,0xae6bee2824afe1b0552f2127fb3f124b31adac554e04dba8231fffe4ea83f6bb,matched,2020-11-17T00:48:01+00:00,true,needs_asset_attribution
+109,2020-11-17,Origin Protocol,DEFI-0022,0xcff80ddd8576e19e23116aaacdf37147b9eaa69103bc8dc8b0602aee2fc089b4,matched,2020-11-17T00:51:43+00:00,true,needs_asset_attribution
+109,2020-11-17,Origin Protocol,DEFI-0022,0xe1c76241dda7c5fcf1988454c621142495640e708e3f8377982f55f8cf2a8401,matched,2020-11-17T00:47:19+00:00,true,needs_asset_attribution
+109,2020-11-17,Origin Protocol,DEFI-0022,0xe95b4d3df0a73728cd0d0c32dfb2b41625e6946ac466e055d2fd18fa62c14e55,matched,2020-11-17T00:49:47+00:00,true,needs_asset_attribution
+109,2020-11-17,Origin Protocol,DEFI-0022,0xf14f4158fcbb5ff1e32638bed7ea0d80848a34d4c228a5477113ab58913633d9,matched,2020-11-17T00:56:58+00:00,true,needs_asset_attribution
+319,2020-10-26,Harvest Finance,DEFI-0016,0x35f8d2f572fceaac9288e5d462117850ef2694786992a8c3f6d02612277b0877,matched,2020-10-26T02:53:58+00:00,true,needs_asset_attribution
+319,2020-10-26,Harvest Finance,DEFI-0016,0x9d093325272701d63fdafb0af2d89c7e23eaf18be1a51c580d9bce89987a2dc1,matched,2020-10-26T03:01:39+00:00,true,needs_asset_attribution
+983,2020-11-14,ValueDefi,DEFI-0021,0x46a03488247425f845e444b9c10b52ba3c14927c687d38287c0faddc7471150a,matched,2020-11-14T15:36:30+00:00,true,needs_asset_attribution
+1028,2020-04-18,Uniswap V1,DEFI-0005,0x32c83905db61047834f29385ff8ce8cb6f3d24f97e24e6101d8301619efee96e,matched,2020-04-18T03:59:24+00:00,true,needs_asset_attribution
+209,2021-08-29,xToken,DEFI-0087,0x7cc7d935d895980cdd905b2a134597fb91004b5d551d6db0fb265e3d9840da22,matched,2021-05-12T13:43:46+00:00,false,needs_asset_attribution
+236,2021-07-13,DeFiPie,DEFI-0069,0x45f6f792638d114f31f6608dca4c79b1216bd5c7c45218a5fd8f1c2e309c6d75,receipt_unavailable,,,receipt_unavailable
+241,2021-06-24,SharedStake,DEFI-0062,0x2dff7aa6b1f1f128b60504a5f195589597590765baf8d7607540fe3712328313,matched,2021-06-23T05:19:36+00:00,false,needs_asset_attribution
+241,2021-06-24,SharedStake,DEFI-0062,0x466bca01f2648ea855a018edce701d8bb9ca1b53853b076dfe15da7ea379cf39,matched,2021-06-23T05:10:41+00:00,false,needs_asset_attribution
+241,2021-06-24,SharedStake,DEFI-0062,0x68dcf70e021684c414ec7512fd58b84098a020d62459b23f690f76a6ca6f38c5,matched,2021-06-23T05:00:10+00:00,false,needs_asset_attribution
+241,2021-06-24,SharedStake,DEFI-0062,0x9400daa8711b4326e7b3bb7a4874099e5c7fe801c8b1488ff91bd6e5de332c9f,matched,2021-06-19T05:06:21+00:00,false,needs_asset_attribution
+371,2021-03-05,Paid Network,DEFI-0032,0x4bb10927ea7afc2336033574b74ebd6f73ef35ac0db1bb96229627c9d77555a0,matched,2021-03-05T18:03:09+00:00,true,needs_asset_attribution
+371,2021-03-05,Paid Network,DEFI-0032,0x733dd279b3d24f3415f3850b8eceafc651c1998163dcd0352b9e83c46e2b33d9,matched,2021-03-05T17:37:11+00:00,true,needs_asset_attribution
+442,2021-02-05,Yearn Finance,DEFI-0029,0x59faab5a1911618064f1ffa1e4649d85c99cfd9f0d64dcebbc1af7d7630da98b,matched,2021-02-04T21:12:40+00:00,false,needs_asset_attribution
+442,2021-02-05,Yearn Finance,DEFI-0029,0xf6022012b73770e7e2177129e648980a82aab555f9ac88b8a9cda3ec44b30779,matched,2021-02-04T21:31:21+00:00,false,victim_loss_operation_reported_by_yearn_not_first_withdrawal
+565,2021-07-02,ChainSwap,DEFI-0066,0x5c5688a9f981a07ed509481352f12f22a4bd7cea46a932c6d6bbe67cca3c54be,matched,2021-07-03T00:43:10+00:00,false,needs_asset_attribution
+588,2021-10-14,Indexed Finance,DEFI-0098,0x44aad3b853866468161735496a5d9cc961ce5aa872924c5d78673076b1cd95aa,matched,2021-10-14T18:37:43+00:00,true,needs_asset_attribution
+588,2021-10-14,Indexed Finance,DEFI-0098,0xbde4521c5ac08d0033019993b0e7e1d29b1457e80e7743d318a3c27649ca4417,matched,2021-10-14T18:39:49+00:00,true,needs_asset_attribution
+832,2021-05-08,Rari Capital,DEFI-0039,0x171072422efb5cd461546bfe986017d9b5aa427ff1c07ebe8acc064b13a7b7be,matched,2021-05-08T13:48:29+00:00,true,needs_asset_attribution
+866,2021-05-12,xToken,DEFI-0041,0x7cc7d935d895980cdd905b2a134597fb91004b5d551d6db0fb265e3d9840da22,matched,2021-05-12T13:43:46+00:00,true,needs_asset_attribution
+1018,2021-08-10,Poly Network,DEFI-0080,0x2465d4cf19d3bf557ea5eec8d57b1ad75c8378e68ba242139e7e186bf463c1a1,matched,2021-08-10T14:27:27+00:00,true,needs_asset_attribution
+1018,2021-08-10,Poly Network,DEFI-0080,0x4c6eaf4b0c5e080f3547160c39dca23fdd0533e1db849b1c096bf6df2cab1ba4,receipt_unavailable,,,receipt_unavailable
+1018,2021-08-10,Poly Network,DEFI-0080,0x5fe51028a73821777c2dcaa575d73add58cac79b9f68504b85c4281bf691fce8,receipt_unavailable,,,receipt_unavailable
+1018,2021-08-10,Poly Network,DEFI-0080,0x6768b4848b6713347195330a1a31326d3c060a9a828d5b5ec51bc6653bcc9b4e,receipt_unavailable,,,receipt_unavailable
+1018,2021-08-10,Poly Network,DEFI-0080,0x6c0b80ddb2d706a1e4bfcdb1815e6d5999443f863a7e96b37460bde75b99683d,matched,2021-08-10T13:40:08+00:00,true,needs_asset_attribution
+1018,2021-08-10,Poly Network,DEFI-0080,0xa51979f54f6c9a2883712f5e694d9c23cf11394982cce4119b70c254624b52ea,matched,2021-08-10T13:40:23+00:00,true,needs_asset_attribution
+1018,2021-08-10,Poly Network,DEFI-0080,0xb1f70464bd95b774c6ce60fc706eb5f9e35cb5f06e6cfe7c17dcda46ffd59581,matched,2021-08-10T09:48:40+00:00,true,needs_asset_attribution
+1018,2021-08-10,Poly Network,DEFI-0080,0xbc54deb446c8daa623611c062e2e49f374ef3a04ddb2a8f4b788c9e54eb14485,matched,2021-08-10T13:56:17+00:00,true,needs_asset_attribution
+1018,2021-08-10,Poly Network,DEFI-0080,0xe864536abe5440b56c9d0e600472519ed2eb84801507e24f8a6661f2c371be02,matched,2020-08-13T06:35:43+00:00,false,needs_asset_attribution
+1130,2021-12-30,SashimiSwap,DEFI-0119,0x713c2ce2cb424eb746083c25b7e48c368bb64f587c2d77b5c474a307a79bf069,matched,2021-12-30T09:08:32+00:00,true,needs_asset_attribution
+1130,2021-12-30,SashimiSwap,DEFI-0119,0xdf719d2535be32e302c1670a7453bdf648101a43b412e44d9e7e3e3754cc3387,receipt_unavailable,,,receipt_unavailable
+1130,2021-12-30,SashimiSwap,DEFI-0119,0xecde0b3821a8d250810db91d7ef82acced1eaf28324807bdbdfd755537366438,receipt_unavailable,,,receipt_unavailable
+1176,2021-04-04,Force DAO,DEFI-0034,0x03c84e3f7d9c117260a49bab6bd9cb1b2d7e1cbc6d9362e74c10ef6d48a987e6,matched,2021-04-04T07:17:33+00:00,true,needs_asset_attribution
+1176,2021-04-04,Force DAO,DEFI-0034,0x2616ae9fb59e2cbae848208daa3d0f63530b74a8a4e5c6099ee1b858fdc732a8,matched,2021-04-04T07:31:46+00:00,true,needs_asset_attribution
+1176,2021-04-04,Force DAO,DEFI-0034,0x37b44d5dbbe9c1dd75223e15977153234e8a4dbbbab2495cdcc531f44bf6e3d0,matched,2021-04-04T07:30:33+00:00,true,needs_asset_attribution
+1176,2021-04-04,Force DAO,DEFI-0034,0x3b60252b36d2de2930a64f360926bfcba44d12ff44719de3c6dd486b9dafe118,matched,2021-04-04T07:08:12+00:00,true,needs_asset_attribution
+1176,2021-04-04,Force DAO,DEFI-0034,0x4d535b8c68dd7f03e99a3a350d5df7ef0c6a3e0b2edd4f5601637711b960b793,matched,2021-04-08T23:36:54+00:00,false,needs_asset_attribution
+1176,2021-04-04,Force DAO,DEFI-0034,0x5a27ee4140741fce2dd21ae642a74e95bd3de0df17ba7ae5d9ffc475574135f8,matched,2021-04-04T07:29:36+00:00,true,needs_asset_attribution
+1176,2021-04-04,Force DAO,DEFI-0034,0x6202403f9fc418fcc464d714753ef49893c174a3da714784251ce03898b34f00,matched,2021-04-04T07:30:31+00:00,true,needs_asset_attribution
+1176,2021-04-04,Force DAO,DEFI-0034,0x7df2fe63dfb43676a13146060d36ded98779092e0f7c9fd46caf18b791d4b9fd,matched,2021-04-04T07:17:52+00:00,true,needs_asset_attribution
+1176,2021-04-04,Force DAO,DEFI-0034,0x8aedc3d1eaef0d63f026dec48d845dfcba2d74211998acb5d19929e4bc020317,matched,2021-04-04T07:20:56+00:00,true,needs_asset_attribution
+1176,2021-04-04,Force DAO,DEFI-0034,0xc4abacc3987280fcd97a4dad1459c7a811550589357a9c5ec36f6b783a898106,matched,2021-04-04T07:12:37+00:00,true,needs_asset_attribution
+1176,2021-04-04,Force DAO,DEFI-0034,0xdf05020d5d3c3a975627ce29f24b4eb8ccb8807f9f9c9aa05e644c61fe5f0141,matched,2021-04-04T07:06:58+00:00,true,needs_asset_attribution
+1176,2021-04-04,Force DAO,DEFI-0034,0xe7be5bf25b0ea9fad2fd51021f4a51e5099cf4c91c2ffef94547072fe25ca8d1,matched,2021-04-04T07:20:56+00:00,true,needs_asset_attribution
+1176,2021-04-04,Force DAO,DEFI-0034,0xef10be2cbb33ff810cf07bd9195596556485f767744afbb93dfeb5717775ebb6,matched,2021-04-04T07:16:57+00:00,true,needs_asset_attribution
+1176,2021-04-04,Force DAO,DEFI-0034,0xf8352e968503efbbd0ad24173c87d5d9b009adf74bdfdf5df4519be6e4911e39,matched,2021-04-04T07:13:45+00:00,true,needs_asset_attribution
+1256,2021-08-03,Popsicle Finance,DEFI-0078,0xcd7dae143a4c0223349c16237ce4cd7696b1638d116a72755231ede872ab70fc,matched,2021-08-03T22:53:42+00:00,true,needs_asset_attribution
+6,2022-09-02,Bad Guys by RPF,DEFI-0194,0xb613c68b00c532fe9b28a50a91c021d61a98d907d0217ab9b44cd8d6ae441d9f,matched,2022-09-02T16:01:35+00:00,true,needs_asset_attribution
+66,2022-10-11,TempleDAO,DEFI-0217,0x4b119a4f4ba1ad483e9851973719f310527b43f3fcc827b6d52db9f4c1ddb6a2,matched,2022-10-11T13:11:11+00:00,true,needs_asset_attribution
+66,2022-10-11,TempleDAO,DEFI-0217,0x8c3f442fc6d640a6ff3ea0b12be64f1d4609ea94edd2966f42c01cd9bdcf04b5,matched,2022-10-11T13:08:35+00:00,true,needs_asset_attribution
+111,2022-01-18,Multichain,DEFI-0122,0x2bbd6a6a0d4d56db0b231465f56c5fca9d11e874109277a576b69f2acf1ee7a9,matched,2022-01-20T03:13:14+00:00,false,needs_asset_attribution
+111,2022-01-18,Multichain,DEFI-0122,0xe50ed602bd916fc304d53c4fed236698b71691a95774ff0aeeb74b699c6227f7,matched,2022-01-19T17:12:38+00:00,false,needs_asset_attribution
+198,2022-03-05,Bacon Protocol,DEFI-0135,0x23ccdd965c1c376d229c121cc1ffe113a6dac1ecc6a6b16ae4af92d8428dc668,matched,2022-03-07T02:17:16+00:00,false,needs_asset_attribution
+198,2022-03-05,Bacon Protocol,DEFI-0135,0x7d2296bcb936aa5e2397ddf8ccba59f54a178c3901666b49291d880369dbcf31,matched,2022-03-05T12:46:23+00:00,true,needs_asset_attribution
+198,2022-03-05,Bacon Protocol,DEFI-0135,0xacfcaa8e1c482148f9f2d592c78ca7a27934c7333dab31978ed0aef333a28ab6,matched,2022-03-05T12:45:20+00:00,true,needs_asset_attribution
+198,2022-03-05,Bacon Protocol,DEFI-0135,0xf13823eccb9debdfc41cbd4a36430fa727271e74fca27caadadb967fd5bdcdc7,matched,2022-03-07T02:17:16+00:00,false,needs_asset_attribution
+402,2022-03-26,Auctus,DEFI-0141,0x2e7d7e7a6eb157b98974c8687fbd848d0158d37edc1302ea08ee5ddb376befea,matched,2022-03-26T07:55:27+00:00,true,needs_asset_attribution
+587,2022-08-10,XSTABLE Protocol,DEFI-0189,0x4e329c949703aac1e74588c6bc84c5f18296b68a988dbbe71bfbd0d75f74de28,matched,2021-01-25T02:59:09+00:00,false,needs_asset_attribution
+587,2022-08-10,XSTABLE Protocol,DEFI-0189,0x873f7c77d5489c1990f701e9bb312c103c5ebcdcf0a472db726730814bfd55f3,matched,2022-08-09T20:04:26+00:00,false,needs_asset_attribution
+601,2022-12-25,Rubic,DEFI-0258,0x30679e7b6b410fb78368f5fb6e4c203e44d81c66ae9014c797e40856be1bbe66,matched,2022-08-26T09:46:54+00:00,false,needs_asset_attribution
+601,2022-12-25,Rubic,DEFI-0258,0x6551b933b984342fd353d4b522aee7db500900e208dc1337b0c1f17647e36e56,matched,2022-12-25T08:39:35+00:00,true,needs_asset_attribution
+601,2022-12-25,Rubic,DEFI-0258,0x9a97d85642f956ad7a6b852cf7bed6f9669e2c2815f3279855acf7f1328e7d46,matched,2022-12-25T08:31:11+00:00,true,needs_asset_attribution
+618,2022-06-26,XCarnival,DEFI-0175,0x422e7b0a449deba30bfe922b5c34282efbdbf860205ff04b14fd8129c5b91433,matched,2022-06-26T11:55:31+00:00,true,needs_asset_attribution
+618,2022-06-26,XCarnival,DEFI-0175,0x51cbfd46f21afb44da4fa971f220bd28a14530e1d5da5009cfbdfee012e57e35,matched,2022-06-26T12:03:30+00:00,true,needs_asset_attribution
+618,2022-06-26,XCarnival,DEFI-0175,0x7687857bbb7501741bbe00ddabd6ee3f0a3a61fbc4260608a984e7f2862a2f49,matched,2022-06-26T17:12:29+00:00,true,needs_asset_attribution
+618,2022-06-26,XCarnival,DEFI-0175,0xabfcfaf3620bbb2d41a3ffea6e31e93b9b5f61c061b9cfc5a53c74ebe890294d,matched,2022-06-26T12:02:46+00:00,true,needs_asset_attribution
+618,2022-06-26,XCarnival,DEFI-0175,0xcc3fda1e5540486de15f707ccc82a6f9c8c78e0ef3ef02e4318b3bea24ace701,matched,2022-06-27T05:45:58+00:00,false,needs_asset_attribution
+618,2022-06-26,XCarnival,DEFI-0175,0xd6be8d7fead1a0901e70697ffbffa96ab687208f5eef986bc6e9e29415668a0d,matched,2022-06-27T12:19:37+00:00,false,needs_asset_attribution
+618,2022-06-26,XCarnival,DEFI-0175,0xe4f99b2fb86a317eb16f7f288fda74ab07f0ffcbf645fb3b1a6490ca23206d09,matched,2022-06-26T11:49:58+00:00,true,needs_asset_attribution
+618,2022-06-26,XCarnival,DEFI-0175,0xf6ffbc99369865d703b8b949b668123fef9ca3fcdb43919a6b524b39d401ca87,matched,2022-06-26T17:17:43+00:00,true,needs_asset_attribution
+618,2022-06-26,XCarnival,DEFI-0175,0xf8eb760b44ab8fff8fd385ed0fe013b776c10b47271335b754dbbdf5aab21eb0,matched,2022-06-26T17:17:02+00:00,true,needs_asset_attribution
+670,2022-11-09,Brahma Finance,DEFI-0236,0x4249331dd223230b701331a4ee36ec4bb37032435da51ec53368bc1d224181a0,matched,2022-11-09T17:00:11+00:00,true,needs_asset_attribution
+670,2022-11-09,Brahma Finance,DEFI-0236,0xeaef2831d4d6bca04e4e9035613be637ae3b0034977673c1c2f10903926f29c0,matched,2022-11-09T16:55:47+00:00,true,needs_asset_attribution
+756,2022-04-30,Saddle Finance,DEFI-0153,0x2b023d65485c4bb68d781960c2196588d03b871dc9eb1c054f596b7ca6f7da56,matched,2022-04-30T07:40:24+00:00,true,needs_asset_attribution
+756,2022-04-30,Saddle Finance,DEFI-0153,0xe7e0474793aad11875c131ebd7582c8b73499dd3c5a473b59e6762d4e373d7b8,matched,2022-04-30T08:24:23+00:00,true,needs_asset_attribution
+881,2022-12-13,ElasticSwap,DEFI-0254,0x782b2410fcc9449ead554a81f78184b6f9cca89f07ea346bc50cf11887cd9b18,receipt_unavailable,,,receipt_unavailable
+881,2022-12-13,ElasticSwap,DEFI-0254,0xb36486f032a450782d5d2fac118ea90a6d3b08cac3409d949c59b43bcd6dbb8f,matched,2022-12-13T02:32:47+00:00,true,needs_asset_attribution
+881,2022-12-13,ElasticSwap,DEFI-0254,0xc2d86035f20389088b4277de6f13ca3f8bb819381b95e58359a22d0ad6f5cbda,failed_transaction,2022-12-13T02:32:47+00:00,true,failed_transaction
+889,2022-10-27,Team Finance,DEFI-0231,0x2972f75d5926f8f948ab6a0cabc517a05f0da5b53e20f670591afbaa501aa436,matched,2022-10-27T08:29:23+00:00,true,needs_asset_attribution
+889,2022-10-27,Team Finance,DEFI-0231,0x51185fb580892706500d3b6eebb8698c27d900618021fb9b1797f4a774fffb04,matched,2022-10-27T08:29:23+00:00,true,needs_asset_attribution
+889,2022-10-27,Team Finance,DEFI-0231,0x79ec728612867b3d82c0e7401e6ee1c533b240720c749b3968dea1464e59b2c4,matched,2022-10-27T08:29:23+00:00,true,needs_asset_attribution
+889,2022-10-27,Team Finance,DEFI-0231,0xa3cbbdd2494f6d5452de8edc5c8c32f316abc40140a63769a22e04cd2549963b,matched,2022-10-27T07:22:35+00:00,true,needs_asset_attribution
+889,2022-10-27,Team Finance,DEFI-0231,0xb2e3ea72d353da43a2ac9a8f1670fd16463ab370e563b9b5b26119b2601277ce,matched,2022-10-27T08:29:23+00:00,true,needs_asset_attribution
+889,2022-10-27,Team Finance,DEFI-0231,0xe8f17ee00906cd0cfb61671937f11bd3d26cdc47c1534fedc43163a7e89edc6f,matched,2022-10-27T07:22:59+00:00,true,needs_asset_attribution
+889,2022-10-27,Team Finance,DEFI-0231,0xec75bb553f50af37f8dd8f4b1e2bfe4703b27f586187741b91db770ad9b230cb,matched,2022-10-27T08:29:23+00:00,true,needs_asset_attribution
+1206,2022-07-10,Omni,DEFI-0180,0x05d65e0adddc5d9ccfe6cd65be4a7899ebcb6e5ec7a39787971bcc3d6ba73996,matched,2022-07-10T10:20:26+00:00,true,needs_asset_attribution
+1206,2022-07-10,Omni,DEFI-0180,0x193016ce1ed6c7ec6377efd89309f7415c21190619b8e1fe625a6cdcca4f5ba5,matched,2022-07-10T10:13:36+00:00,true,needs_asset_attribution
+1273,2022-11-23,Numbers Protocol,DEFI-0242,0x8a8145ab28b5d2a2e61d74c02c12350731f479b3175893de2014124f998bff32,matched,2022-11-23T03:19:11+00:00,true,needs_asset_attribution
+1274,2022-08-01,Nomad,DEFI-0183,0x29b67e0701ddd910ff6a069aa039015eb78b1ee6d99ad8da5d0ef63916f3fd57,matched,2022-08-01T22:22:17+00:00,true,needs_asset_attribution
+1274,2022-08-01,Nomad,DEFI-0183,0x3dbed4a1ebb2289273370ce0ef10302882927abe946299cf2ca3073f1a3dcdd9,matched,2022-08-01T23:25:20+00:00,true,needs_asset_attribution
+1274,2022-08-01,Nomad,DEFI-0183,0x61497a1a8a8659a06358e130ea590e1eed8956edbd99dbb2048cfb46850a8f17,matched,2022-08-01T21:32:31+00:00,true,needs_asset_attribution
+1274,2022-08-01,Nomad,DEFI-0183,0xdf6bef0d8dee8b44863ac61092a711b877dcfe3d61da93d7289e0c6285af1b45,matched,2022-08-01T22:51:12+00:00,true,needs_asset_attribution
+30,2023-01-11,Roe Finance,DEFI-0264,0x927b784148b60d5233e57287671cdf67d38e3e69e5b6d0ecacc7c1aeaa98985b,matched,2023-01-11T15:28:59+00:00,true,needs_asset_attribution
+80,2023-06-17,Pawnfi,DEFI-0349,0x8d3036371ccf27579d3cb3d4b4b71e99334cae8d7e8088247517ec640c7a59a5,matched,2023-06-17T02:41:47+00:00,true,needs_asset_attribution
+80,2023-06-17,Pawnfi,DEFI-0349,0x94fbebf08af9e354cd9336e920165bff8b6086b709f4f8cdb4a56ddfd0705602,matched,2023-06-17T02:42:47+00:00,true,needs_asset_attribution
+80,2023-06-17,Pawnfi,DEFI-0349,0xc62899a98c44b822cee2da61935e3494dec9da57bab0f4ab61662d0a46056e7b,matched,2023-06-17T04:58:35+00:00,true,needs_asset_attribution
+80,2023-06-17,Pawnfi,DEFI-0349,0xe855cc3bad87933bf742fd474bd0ae0ec58d45e9c1a0643b9700dafe8faf0864,matched,2023-06-17T02:44:11+00:00,true,needs_asset_attribution
+80,2023-06-17,Pawnfi,DEFI-0349,0xf83afda6819542d03f7c3fd0dc1f68786f6df5db01723136649038ac14a05118,matched,2023-06-17T03:37:47+00:00,true,needs_asset_attribution
+95,2023-08-02,Uwerx,DEFI-0384,0x3b19e152943f31fe0830b67315ddc89be9a066dc89174256e17bc8c2d35b5af8,matched,2023-08-02T08:44:59+00:00,true,needs_asset_attribution
+96,2023-08-13,Zunami Protocol,DEFI-0387,0x0788ba222970c7c68a738b0e08fb197e669e61f9b226ceec4cab9b85abe8cceb,matched,2023-08-13T22:34:47+00:00,true,needs_asset_attribution
+96,2023-08-13,Zunami Protocol,DEFI-0387,0x2aec4fdb2a09ad4269a410f2c770737626fb62c54e0fa8ac25e8582d4b690cca,matched,2023-08-13T22:26:35+00:00,true,needs_asset_attribution
+96,2023-08-13,Zunami Protocol,DEFI-0387,0x507dcec54dcaa73187f3a28d76bd3a91be7161182bf311631fea95509236f5b7,matched,2023-08-13T22:43:35+00:00,true,needs_asset_attribution
+102,2023-05-20,Tornado Cash,DEFI-0328,0x3274b6090685b842aca80b304a4dcee0f61ef8b6afee10b7c7533c32fb75486d,matched,2023-05-20T07:25:11+00:00,true,needs_asset_attribution
+106,2023-10-18,HOPE Lend,DEFI-0420,0x1a7ee0a7efc70ed7429edef069a1dd001fbff378748d91f17ab1876dc6d10392,matched,2023-10-18T11:48:59+00:00,true,needs_asset_attribution
+238,2023-04-16,Swapos V2,DEFI-0309,0x4c37d83fa16994ce09fcb2425b9dcad36feb5cea48366880be0828b01843f624,matched,2023-04-16T05:53:23+00:00,true,needs_asset_attribution
+238,2023-04-16,Swapos V2,DEFI-0309,0x4c55ba0b403e63702a0358e66b5b20b79c3ff1d77804d4a887dc5c0d119f1966,matched,2023-04-16T05:33:23+00:00,true,needs_asset_attribution
+238,2023-04-16,Swapos V2,DEFI-0309,0x78edc292af51a93f89ac201a742bce9fa9c5d9a7007f034aa30535e35082d50a,matched,2023-04-16T05:37:23+00:00,true,needs_asset_attribution
+238,2023-04-16,Swapos V2,DEFI-0309,0xbe643ccdcae57181b9fef554d63029e0605b2e860172d442c37eaabffdb44575,matched,2023-04-16T05:32:47+00:00,true,needs_asset_attribution
+239,2023-12-16,GoodDollar,DEFI-0454,0x5b4f93f54fd503424cd75da18d9483288a7727e2ad2ab5fe4df9339fb7375491,matched,2023-12-17T01:18:47+00:00,false,needs_asset_attribution
+239,2023-12-16,GoodDollar,DEFI-0454,0x726459a46839c915ee2fb3d8de7f986e3c7391c605b7a622112161a84c7384d0,matched,2023-12-16T23:53:59+00:00,true,needs_asset_attribution
+397,2023-09-02,DAppSocial,DEFI-0395,0xbd72bccec6dd824f8cac5d9a3a2364794c9272d7f7348d074b580e3c6e44312e,matched,2023-09-02T12:58:59+00:00,true,needs_asset_attribution
+527,2023-08-09,Earning.Farm,DEFI-0386,0x25567821ea31a8efd395654b7fafbab8511e777420803b99b08ca8500dcc3e95,matched,2023-08-09T07:41:59+00:00,true,needs_asset_attribution
+527,2023-08-09,Earning.Farm,DEFI-0386,0x6e6e556a5685980317cb2afdb628ed4a845b3cbd1c98bdaffd0561cb2c4790fa,matched,2023-08-09T07:34:23+00:00,true,needs_asset_attribution
+527,2023-08-09,Earning.Farm,DEFI-0386,0x8454beb56ca22f710706c00ac4b969caa7b8848b4a45202cf52715f10a09fc0f,matched,2023-08-09T07:43:11+00:00,true,needs_asset_attribution
+527,2023-08-09,Earning.Farm,DEFI-0386,0x878d8986ed05ab32cc01e05663d27ea471576d2baff1081b15ed5fb550f9d81b,matched,2023-08-09T07:42:23+00:00,true,needs_asset_attribution
+546,2023-10-13,WiseLending,DEFI-0417,0x7ac4a98599596adbf12fffa2bd23e2a2d2ac7e8989b6ea043fcc412a29126555,matched,2023-10-13T14:39:23+00:00,true,needs_asset_attribution
+558,2023-04-13,Yearn Finance,DEFI-0307,0x055cec4fa4614836e54ea2e5cd3d14247ff3d61b85aa2a41f8cc876d131e0328,matched,2023-04-13T05:51:35+00:00,true,needs_asset_attribution
+558,2023-04-13,Yearn Finance,DEFI-0307,0x8db0ef33024c47200d47d8e97b0fcfc4b51de1820dfb4e911f0e3fb0a4053138,matched,2023-04-13T05:52:47+00:00,true,needs_asset_attribution
+558,2023-04-13,Yearn Finance,DEFI-0307,0xd55e43c1602b28d4fd4667ee445d570c8f298f5401cf04e62ec329759ecda95d,matched,2023-04-13T05:52:35+00:00,true,needs_asset_attribution
+755,2023-12-16,NFT Trader,DEFI-0455,0x11bb6c85f5dd58f1c68f591a4370e2e55dd808e52b54b6f183dd7c8a9813a3cc,matched,2023-12-16T08:29:11+00:00,true,needs_asset_attribution
+755,2023-12-16,NFT Trader,DEFI-0455,0x18f216480346a61707c7db9be831142cb9c1b683b5de6b1a6913254c887d9c39,matched,2023-12-16T08:50:59+00:00,true,needs_asset_attribution
+755,2023-12-16,NFT Trader,DEFI-0455,0x3d79e70d82615daff0ad767b8ee22c6130191affc367a8640d47d5f368f0526d,matched,2023-12-16T13:41:47+00:00,true,needs_asset_attribution
+755,2023-12-16,NFT Trader,DEFI-0455,0x7d64e9b4096bf7ca7b7d0336bcae9d7b9c9a934c23de6644d896410f2aa99222,matched,2023-12-17T07:39:35+00:00,false,needs_asset_attribution
+755,2023-12-16,NFT Trader,DEFI-0455,0xc2f91dbab46531732908a317290e18297670d0bb02bb66f94aa883ec448d9391,matched,2023-12-16T13:30:23+00:00,true,needs_asset_attribution
+755,2023-12-16,NFT Trader,DEFI-0455,0xec7523660f8b66d9e4a5931d97ad8b30acc679c973b20038ba4c15d4336b393d,matched,2023-12-16T15:22:59+00:00,true,needs_asset_attribution
+755,2023-12-16,NFT Trader,DEFI-0455,0xf31333bd23b34d41b2c8b6676e3569596201a633fe30dac5a1cab4837571112a,matched,2023-12-16T13:45:23+00:00,true,needs_asset_attribution
+761,2023-07-21,Conic Finance,DEFI-0376,0x37acd17a80a5f95728459bfea85cb2e1f64b4c75cf4a4c8dcb61964e26860882,matched,2023-07-21T19:01:35+00:00,true,needs_asset_attribution
+788,2023-12-06,TIME,DEFI-0449,0xecdd111a60debfadc6533de30fb7f55dc5ceed01dfadd30e4a7ebdb416d2f6b6,matched,2023-12-06T23:11:59+00:00,true,needs_asset_attribution
+838,2023-12-13,Peapods Finance,DEFI-0452,0x520728317cce64b1240730e0611e347538348531a75f451884f2a0173e2c29f4,matched,2023-12-15T12:20:11+00:00,false,needs_asset_attribution
+838,2023-12-13,Peapods Finance,DEFI-0452,0x762c510b1a707eb708e216ca3b98ad5664fc9429ace45457fd94fce9b3b48bd0,matched,2023-12-13T18:30:47+00:00,true,needs_asset_attribution
+838,2023-12-13,Peapods Finance,DEFI-0452,0x98d8237027797a51b1251aa239d1a85b7a209d15c9f7895b44b4ee7ee0c754fb,matched,2023-12-13T15:39:11+00:00,true,needs_asset_attribution
+852,2023-10-31,Unibot,DEFI-0426,0x30508db6cffcfd6572b7d3aa6f081567bf33e829b4304df1900261754622e308,matched,2023-10-31T07:05:23+00:00,true,needs_asset_attribution
+852,2023-10-31,Unibot,DEFI-0426,0xa571419f6428d2a1e40e3f0bcb31b1dcb678e260ab1dd0c076527d7d6d59b6a7,matched,2023-10-31T04:43:11+00:00,true,needs_asset_attribution
+852,2023-10-31,Unibot,DEFI-0426,0xcbe521aea28911fe9983030748028e12541e347b8b6b974d026fa5065c22f0cf,matched,2023-10-31T04:43:59+00:00,true,needs_asset_attribution
+872,2023-11-01,Onyx Protocol,DEFI-0428,0x17cc492fa63122df461f3cbc6f763cf1d5e95b71634b6aa4b317e27f0aac2ca4,matched,2023-11-01T11:13:11+00:00,true,needs_asset_attribution
+872,2023-11-01,Onyx Protocol,DEFI-0428,0x27a3788d504af542681436bfdecf1823f7a8a691d04309ad33e6d3825e899746,matched,2023-11-01T10:32:11+00:00,true,needs_asset_attribution
+872,2023-11-01,Onyx Protocol,DEFI-0428,0x3990b142c882c3b98447736d4f072cd726a1e6fb9de9e7b0619e11edbd675e3c,matched,2023-11-01T11:18:47+00:00,true,needs_asset_attribution
+872,2023-11-01,Onyx Protocol,DEFI-0428,0xf045dff0312d113d560f401b9fde3e126d06e6aef4294cb09170e03bbcffd33e,matched,2023-11-01T11:29:59+00:00,true,needs_asset_attribution
+872,2023-11-01,Onyx Protocol,DEFI-0428,0xf7c21600452939a81b599017ee24ee0dfd92aaaccd0a55d02819a7658a6ef635,matched,2023-11-01T09:58:47+00:00,true,needs_asset_attribution
+1021,2023-12-22,Pine Protocol,DEFI-0460,0x2f328016764ecf1f57fda0f5490087a5ddba83706b51cf518bdbd7e65ae2383b,matched,2023-12-21T16:02:35+00:00,false,needs_asset_attribution
+1021,2023-12-22,Pine Protocol,DEFI-0460,0xec7523660f8b66d9e4a5931d97ad8b30acc679c973b20038ba4c15d4336b393d,matched,2023-12-16T15:22:59+00:00,false,needs_asset_attribution
+1021,2023-12-22,Pine Protocol,DEFI-0460,0xf4f254c3c6b64ded778b5af292c6ab6ed886c1bdd8988510bdc0ca0cf7f9857e,matched,2023-12-21T16:03:59+00:00,false,needs_asset_attribution
+1022,2023-09-16,uniclyNFT,DEFI-0404,0xc42fe1ce2516e125a386d198703b2422aa0190b25ef6a7b0a1d3c6f5d199ffad,matched,2023-09-16T14:50:35+00:00,true,needs_asset_attribution
+1142,2023-07-22,Conic Finance,DEFI-0377,0x8b74995d1d61d3d7547575649136b8765acb22882960f0636941c44ec7bbe146,matched,2023-07-21T10:35:11+00:00,false,needs_asset_attribution
+1167,2023-09-05,Floor Dao,DEFI-0396,0x1274b32d4dfacd2703ad032e8bd669a83f012dde9d27ed92e4e7da0387adafe4,matched,2023-09-05T07:25:11+00:00,true,needs_asset_attribution
+1167,2023-09-05,Floor Dao,DEFI-0396,0x3d3f30f81016d654b8d9a61cbd4ca19c0402fee04e02b711cb343f8eb311f3ac,matched,2023-09-05T07:07:59+00:00,true,needs_asset_attribution
+1251,2023-02-07,CoWSwap,DEFI-0275,0x90b468608fbcc7faef46502b198471311baca3baab49242a4a85b73d4924379b,matched,2023-02-07T02:53:11+00:00,true,needs_asset_attribution
+1251,2023-02-07,CoWSwap,DEFI-0275,0x92f906bce94bab417cccc87ae046448d7fb8c2c0350b7ed911545577acb3bfc1,matched,2023-01-27T19:52:23+00:00,false,needs_asset_attribution
+1268,2023-11-25,TheNFTV2,DEFI-0444,0xd5b4d68432cbbd912130bbb5b93399031ddbb400d8f723c78050574de7533106,matched,2023-11-25T08:17:23+00:00,true,needs_asset_attribution
+52,2024-01-17,BasketDAO,DEFI-0468,0x1fb689f8481a842d9342cbb78d3395988015bd6b6ff5445c97a74ecf78033057,matched,2024-01-20T11:52:23+00:00,false,needs_asset_attribution
+52,2024-01-17,BasketDAO,DEFI-0468,0x97201900198d0054a2f7a914f5625591feb6a18e7fc6bb4f0c964b967a6c15f6,matched,2024-01-17T21:31:11+00:00,true,needs_asset_attribution
+52,2024-01-17,BasketDAO,DEFI-0468,0xa95ee3552623fe64915c10b1d4b6f060cd153105ca79fb4c584a8d46b51f4a7d,matched,2024-01-20T12:30:11+00:00,false,needs_asset_attribution
+78,2024-11-20,MainnetSettler,DEFI-0612,0xfab5912f858b3768b7b7d312abcc02b64af7b1e1b62c4f29a2c1a2d1568e9fa2,matched,2024-11-20T18:34:47+00:00,true,needs_asset_attribution
+183,2024-07-05,DefiPlaza,DEFI-0557,0xa245deda8553c6e4c575baff9b50ef35abf4c8f990f8f36897696f896f240e3a,matched,2024-07-05T13:15:35+00:00,true,needs_asset_attribution
+248,2024-06-10,UwU Lend,DEFI-0548,0x242a0fb4fde9de0dc2fd42e8db743cbc197ffa2bf6a036ba0bba303df296408b,matched,2024-06-10T12:05:59+00:00,true,needs_asset_attribution
+248,2024-06-10,UwU Lend,DEFI-0548,0x9235e0662e230bdfa94f56f4932fd09a95fea17e4b9b44a4f40a59449e216110,matched,2024-06-13T07:46:23+00:00,false,needs_asset_attribution
+248,2024-06-10,UwU Lend,DEFI-0548,0xb3f067618ce54bc26a960b660cfc28f9ea0315e2e9a1a855ede1508eb4017376,matched,2024-06-10T12:06:35+00:00,true,needs_asset_attribution
+248,2024-06-10,UwU Lend,DEFI-0548,0xca1bbf3b320662c89232006f1ec6624b56242850f07e0f1dadbe4f69ba0d6ac3,matched,2024-06-10T12:12:35+00:00,true,needs_asset_attribution
+312,2024-12-04,Vestra DAO,DEFI-0620,0xa0dcf9b177702c58c5d0353aff2caeab12589bce204fb2d0e62ccbf5717f1798,matched,2024-12-04T14:07:11+00:00,true,needs_asset_attribution
+346,2024-07-12,Dough Finance,DEFI-0561,0x3192b5c7a0650c459226bdb1de69e07fe84dad93d335e99ac5182a4c832a608f,matched,2024-07-12T06:36:35+00:00,true,needs_asset_attribution
+346,2024-07-12,Dough Finance,DEFI-0561,0x92cdcc732eebf47200ea56123716e337f6ef7d5ad714a2295794fdc6031ebb2e,matched,2024-07-12T06:26:11+00:00,true,needs_asset_attribution
+346,2024-07-12,Dough Finance,DEFI-0561,0xd5c9256919d6dc870c1799aafc678de04c14cfb66edcb280d8d59f554c3170e2,matched,2024-07-13T02:36:23+00:00,false,needs_asset_attribution
+672,2024-02-22,Swarm Markets,DEFI-0487,0xa4d7ee2ddb9db06961a17e2a5ae71743a266bcb720be138670f4a10e8dfc13e9,matched,2024-02-22T23:34:59+00:00,true,needs_asset_attribution
+800,2024-10-01,FireToken,DEFI-0593,0xd20b3b31a682322eb0698ecd67a6d8a040ccea653ba429ec73e3584fa176ff2b,matched,2024-10-01T08:13:23+00:00,true,needs_asset_attribution
+805,2024-10-22,Erc20transfer,DEFI-0599,0x7f2540af4a1f7b0172a46f5539ebf943dd5418422e4faa8150d3ae5337e92172,matched,2024-10-22T07:57:11+00:00,true,needs_asset_attribution
+864,2024-06-27,APEMAGA,DEFI-0555,0x6beb21b53f5b205c088570333ec875b720e333b49657f7026b01ed72b026851e,matched,2024-06-26T10:50:47+00:00,false,needs_asset_attribution
+1013,2024-09-20,DOGGO,DEFI-0586,0x9e074d70e4f9022cba33c1417a6f6338d8248b67d6141c9a32913ca567d0efca,matched,2024-09-20T22:32:11+00:00,true,needs_asset_attribution
+1078,2024-09-13,OTSea,DEFI-0583,0x90b4fcf583444d44efb8625e6f253cfcb786d2f4eda7198bdab67a54108cd5f4,matched,2024-09-13T00:45:11+00:00,true,needs_asset_attribution
+1121,2024-02-19,RuggedArt,DEFI-0485,0x5a63da39b5b83fccdd825fed0226f330f802e995b8e49e19fbdd246876c67e1f,matched,2024-02-19T14:00:23+00:00,true,needs_asset_attribution
+1139,2024-11-07,ChiSale,DEFI-0605,0x586a2a4368a1a45489a8a9b4273509b524b672c33e6c544d2682771b44f05e87,matched,2024-11-07T02:38:11+00:00,true,needs_asset_attribution
+1202,2024-06-16,WIFCOIN,DEFI-0553,0x58424115c6576b19cfb78b0b7ff00e0c13daa06d259f2a67210c112731519e09,matched,2024-06-16T08:35:35+00:00,true,needs_asset_attribution
+1202,2024-06-16,WIFCOIN,DEFI-0553,0xda8f6a4bed7e5689a343d111632d37480c0316f1d20b732803c4bd482823e284,matched,2024-06-16T08:34:47+00:00,true,needs_asset_attribution
+1207,2024-06-13,Holograph,DEFI-0551,0x0cc143ccf3316d47b36a2e45577922f4ebe2374966bb22c1e9cf49c747d46396,matched,2024-06-13T09:45:23+00:00,true,needs_asset_attribution
+1390,2024-08-06,Ronin Bridge,DEFI-0569,0x2619570088683e6cc3a38d93c3d98899e5783864e15525d5f5810c11189ba6cb,matched,2024-08-06T09:37:23+00:00,true,needs_asset_attribution
+1390,2024-08-06,Ronin Bridge,DEFI-0569,0x77bb83dd9b25a0af12c0092993ddf1a2f54b77fbcd1dbf1bf33a965ec707268b,matched,2024-08-06T10:00:11+00:00,true,needs_asset_attribution
+1390,2024-08-06,Ronin Bridge,DEFI-0569,0xbce5b8548db486c561948e8a177c8ccaa72810f972cee3909ea50af015a60ad8,matched,2024-08-06T10:11:47+00:00,true,needs_asset_attribution
+70,2025-07-28,SuperRare,DEFI-0708,0xd813751bfb98a51912b8394b5856ae4515be6a9c6e5583e06b41d9255ba6e3c1,matched,2025-07-28T08:21:59+00:00,true,needs_asset_attribution
+447,2025-11-10,DRLVaultV3,DEFI-0733,0xe3eab35b288c086afa9b86a97ab93c7bb61d21b1951a156d2a8f6f5d5715c475,matched,2025-11-10T14:14:11+00:00,true,needs_asset_attribution
+851,2025-06-17,Meta Pool,DEFI-0693,0x4f43fc6d674e85f7d306debb4a3d48e7688c2fe5a6332dd9ad57558a15c86ef9,matched,2025-06-17T06:18:59+00:00,true,needs_asset_attribution
+851,2025-06-17,Meta Pool,DEFI-0693,0x57ee419a001d85085478d04dd2a73daa91175b1d7c11d8a8fb5622c56fd1fa69,matched,2025-06-17T08:02:59+00:00,true,needs_asset_attribution
+1024,2025-08-13,Coinbase,DEFI-0712,0x33b2cb5bc3c0ccb97f0cc21e231ecb6457df242710dfce8d1b68935f0e05773b,matched,2025-08-13T19:35:35+00:00,true,needs_asset_attribution
+1024,2025-08-13,Coinbase,DEFI-0712,0x8df54ebe76c09cda530f1fccb591166c716000ec95ee5cb37dff997b2ee269f2,matched,2025-08-13T17:44:59+00:00,true,needs_asset_attribution
+1029,2025-03-28,Alkimiya,DEFI-0668,0x9b9a6dd05526a8a4b40e5e1a74a25df6ecccae6ee7bf045911ad89a1dd3f0814,matched,2025-03-28T15:34:47+00:00,true,needs_asset_attribution
+1164,2025-07-08,Peapods Finance,DEFI-0701,0xa8f560f76a9de51a0b5119bb128584055523f00f969172515ea8ea7eb23d5448,matched,2025-07-08T11:01:23+00:00,true,needs_asset_attribution

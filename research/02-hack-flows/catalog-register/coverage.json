@@ -1,0 +1,92 @@
+{
+  "2020": {
+    "rows": 46,
+    "missing_loss": 1,
+    "prior_review": 2,
+    "linked_rpc_case": 1,
+    "pilot_candidate": 0,
+    "linked_anchor": 0,
+    "network_access": {
+      "configured": 31,
+      "needs_network_adapter": 15
+    }
+  },
+  "2021": {
+    "rows": 127,
+    "missing_loss": 4,
+    "prior_review": 10,
+    "linked_rpc_case": 2,
+    "pilot_candidate": 0,
+    "linked_anchor": 2,
+    "network_access": {
+      "configured": 107,
+      "needs_network_adapter": 19,
+      "unknown": 1
+    }
+  },
+  "2022": {
+    "rows": 185,
+    "missing_loss": 9,
+    "prior_review": 11,
+    "linked_rpc_case": 1,
+    "pilot_candidate": 1,
+    "linked_anchor": 1,
+    "network_access": {
+      "configured": 142,
+      "needs_network_adapter": 41,
+      "unknown": 2
+    }
+  },
+  "2023": {
+    "rows": 197,
+    "missing_loss": 1,
+    "prior_review": 2,
+    "linked_rpc_case": 1,
+    "pilot_candidate": 0,
+    "linked_anchor": 1,
+    "network_access": {
+      "needs_network_adapter": 21,
+      "configured": 170,
+      "unknown": 6
+    }
+  },
+  "2024": {
+    "rows": 217,
+    "missing_loss": 11,
+    "prior_review": 24,
+    "linked_rpc_case": 0,
+    "pilot_candidate": 11,
+    "linked_anchor": 0,
+    "network_access": {
+      "configured": 165,
+      "needs_network_adapter": 47,
+      "unknown": 5
+    }
+  },
+  "2025": {
+    "rows": 148,
+    "missing_loss": 1,
+    "prior_review": 2,
+    "linked_rpc_case": 1,
+    "pilot_candidate": 0,
+    "linked_anchor": 1,
+    "network_access": {
+      "configured": 103,
+      "needs_network_adapter": 42,
+      "unknown": 3
+    }
+  },
+  "2026": {
+    "rows": 387,
+    "missing_loss": 30,
+    "prior_review": 30,
+    "linked_rpc_case": 1,
+    "pilot_candidate": 1,
+    "linked_anchor": 1,
+    "network_access": {
+      "needs_network_adapter": 131,
+      "configured": 250,
+      "unknown": 6
+    }
+  }
+}

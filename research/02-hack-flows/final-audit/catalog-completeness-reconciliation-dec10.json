@@ -1,0 +1,804 @@
+{
+  "schema_version": 1,
+  "source_files": [
+    {
+      "path": "research/02-hack-flows/final-audit/crypto-hacks-2020-2026.csv",
+      "blob_sha": "4d228e25bd26739c0caf77536b28f4d5ca022fbf"
+    },
+    {
+      "path": "research/02-hack-flows/final-audit/crypto-hacks-strict-subset.csv",
+      "blob_sha": "7571a1833f82d8f87bff65c47f4e8dd7f9497563"
+    }
+  ],
+  "working_cohort": 145,
+  "unique_catalog_identifiers": 1307,
+  "unique_cohort_identifiers": 145,
+  "catalog_rows": 1307,
+  "cohort_missing_from_catalog": 0,
+  "classification": {
+    "catalog_below_threshold_screen_only": 1069,
+    "missing_amount_not_adjudicated": 43,
+    "pending_scope_decision": 36,
+    "documented_exclusion": 10,
+    "working_cohort": 145,
+    "documented_below_threshold": 4
+  },
+  "annual": [
+    {
+      "year": 2020,
+      "catalog_rows": 46,
+      "catalog_below_threshold_screen_only": 37,
+      "missing_amount_not_adjudicated": 1,
+      "pending_scope_decision": 1,
+      "documented_exclusion": 1,
+      "working_cohort": 6
+    },
+    {
+      "year": 2021,
+      "catalog_rows": 127,
+      "catalog_below_threshold_screen_only": 84,
+      "working_cohort": 29,
+      "documented_exclusion": 2,
+      "documented_below_threshold": 3,
+      "pending_scope_decision": 9
+    },
+    {
+      "year": 2022,
+      "catalog_rows": 185,
+      "catalog_below_threshold_screen_only": 145,
+      "pending_scope_decision": 14,
+      "working_cohort": 25,
+      "documented_exclusion": 1
+    },
+    {
+      "year": 2023,
+      "catalog_rows": 197,
+      "catalog_below_threshold_screen_only": 173,
+      "working_cohort": 18,
+      "pending_scope_decision": 4,
+      "documented_exclusion": 2
+    },
+    {
+      "year": 2024,
+      "catalog_rows": 217,
+      "working_cohort": 22,
+      "catalog_below_threshold_screen_only": 181,
+      "missing_amount_not_adjudicated": 11,
+      "documented_exclusion": 2,
+      "pending_scope_decision": 1
+    },
+    {
+      "year": 2025,
+      "catalog_rows": 148,
+      "catalog_below_threshold_screen_only": 124,
+      "pending_scope_decision": 3,
+      "documented_exclusion": 1,
+      "missing_amount_not_adjudicated": 1,
+      "working_cohort": 19
+    },
+    {
+      "year": 2026,
+      "catalog_rows": 387,
+      "catalog_below_threshold_screen_only": 325,
+      "missing_amount_not_adjudicated": 30,
+      "documented_below_threshold": 1,
+      "working_cohort": 26,
+      "pending_scope_decision": 4,
+      "documented_exclusion": 1
+    }
+  ],
+  "unresolved_scope_queue": [
+    {
+      "row": "59",
+      "year": 2020,
+      "name": "Grin",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "documented_reorganization_without_victim_outflow_attribution",
+      "existing_source": "https://forum.grin.mw/t/grin-51-attack-technical-report-published/7946/"
+    },
+    {
+      "row": "110",
+      "year": 2020,
+      "name": "LuBian",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "LuBian: независимая атрибуция механизма открыта",
+      "existing_source": "https://arkm.com/announcements/arkham-uncovers"
+    },
+    {
+      "row": "454",
+      "year": 2021,
+      "name": "Compound V2",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Нужно отличить ошибочно начисленные награды от атрибутируемого хищения.",
+      "existing_source": "https://compound.substack.com/p/compound-treasury-updates-comp-bug"
+    },
+    {
+      "row": "520",
+      "year": 2021,
+      "name": "flash.sx / vaults.sx",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Нужно отличить выводы атакующего от возврата и защитных операций.",
+      "existing_source": "https://eosnation.io/retrospective/"
+    },
+    {
+      "row": "569",
+      "year": 2021,
+      "name": "ValueDefi",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Сумма близка к порогу. Нужно сверить стоимость похищенного на момент вывода 5 мая.",
+      "existing_source": "https://rekt.news/value-rekt2"
+    },
+    {
+      "row": "607",
+      "year": 2021,
+      "name": "Meerkat Finance",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Списания из хранилищ известны. Обстоятельства и роль оператора оспариваются.",
+      "existing_source": "https://www.theblockcrypto.com/linked/97082/rug-pull-defi-meerkat-31-million"
+    },
+    {
+      "row": "632",
+      "year": 2021,
+      "name": "PancakeSwap / Cream Finance",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "Подтверждён захват DNS. Нужны отдельные суммы списаний по двум проектам.",
+      "existing_source": "https://medium.com/pancakeswap/dns-incident-recap-36a183a2aee6"
+    },
+    {
+      "row": "663",
+      "year": 2021,
+      "name": "AnubisDAO",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Вывод из ликвидности подтверждён. Механизм компрометации и роль получателя открыты.",
+      "existing_source": "https://www.theblock.co/news/markets/2021-10-29-crypto-fork-uses-dog-meme-to-raise-60-million-then-the-money-goes-missing-122529"
+    },
+    {
+      "row": "812",
+      "year": 2021,
+      "name": "Coinbase",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "Есть уведомление о списаниях со счетов клиентов. Нужна сопоставимая совокупная сумма.",
+      "existing_source": "https://oag.ca.gov/system/files/09-24-2021%20Customer%20Notification.pdf"
+    },
+    {
+      "row": "1071",
+      "year": 2021,
+      "name": "Venus Protocol",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Ликвидации и плохой долг не дают сумму выведенных атакующим активов.",
+      "existing_source": "https://www.fsa.go.jp/policy/bgin/ResearchPaper_Summary_qunie_en.pdf#page=65"
+    },
+    {
+      "row": "1292",
+      "year": 2021,
+      "name": "Snowdog",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Нужно отделить заявленные потери от рыночного эффекта и проверить характер вывода.",
+      "existing_source": "https://bitminer.io/ledger/incident/snowdog-2021-11-25/"
+    },
+    {
+      "row": "1",
+      "year": 2022,
+      "name": "DefiChain",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "Нужна оценка реализованного вывода по инциденту атомарного обмена.",
+      "existing_source": "https://blog.defichain.com/2022/01/atomic-swap-post-mortem-further-steps.html"
+    },
+    {
+      "row": "6",
+      "year": 2022,
+      "name": "Bad Guys by RPF",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "Недостаёт подтверждённого списания и суммы для порога.",
+      "existing_source": "../2026-12-05-missing-loss-summary.md"
+    },
+    {
+      "row": "197",
+      "year": 2022,
+      "name": "3Commas",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Необходима сверка затронутых клиентов и суммы без двойного счёта.",
+      "existing_source": "https://3commas.io/blog/notice-on-api-data-disclosure-incident"
+    },
+    {
+      "row": "390",
+      "year": 2022,
+      "name": "Ratio Finance",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "Не подтверждены дебет и сумма.",
+      "existing_source": "../2026-12-05-missing-loss-review-2.md"
+    },
+    {
+      "row": "485",
+      "year": 2022,
+      "name": "Drift Trade",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Drift V1 2022: постмортем сообщает дефицит $5,18 млн",
+      "existing_source": "https://dfx.drift.trade/"
+    },
+    {
+      "row": "530",
+      "year": 2022,
+      "name": "Defrost",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Нужно подтвердить состав валового вывода и обстоятельства двух эпизодов.",
+      "existing_source": "https://www.coindesk.com/business/2022/12/26/defrost-finance-says-hacked-funds-have-been-returned/"
+    },
+    {
+      "row": "587",
+      "year": 2022,
+      "name": "XSTABLE Protocol",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "Не подтверждены дебет и сумма.",
+      "existing_source": "../2026-12-05-missing-loss-review-3.md"
+    },
+    {
+      "row": "666",
+      "year": 2022,
+      "name": "Overnight Finance",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "Дебет и оценка ущерба не сведены.",
+      "existing_source": "https://enterprise.defillama.com/protocol/overnight-finance"
+    },
+    {
+      "row": "783",
+      "year": 2022,
+      "name": "RFB",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "Нужны объём фактического списания и сравнимая оценка в USD.",
+      "existing_source": "https://thecryptoguardian.com/crypto-incidents/rfb-2022-12-05/"
+    },
+    {
+      "row": "877",
+      "year": 2022,
+      "name": "Xave Finance",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "Не подтверждены дебет и сумма.",
+      "existing_source": "../2026-12-05-missing-loss-review-4.md"
+    },
+    {
+      "row": "916",
+      "year": 2022,
+      "name": "Dego Finance",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Проект подтвердил списания. Каталожная оценка ровно на пороге требует независимой сверки.",
+      "existing_source": "https://degofinance.medium.com/to-dego-community-summary-of-the-event-after-a-thorough-investigation-and-efforts-5315a98d9984"
+    },
+    {
+      "row": "1102",
+      "year": 2022,
+      "name": "NOVAToken",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "Подтверждение выпуска требует отдельной сверки выведенных активов и стоимости.",
+      "existing_source": "https://0xzx.com/hacks/novatoken-2022-12"
+    },
+    {
+      "row": "1173",
+      "year": 2022,
+      "name": "Venus Protocol",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Плохой долг после сбоя цены LUNA следует отделить от атрибутированного вывода.",
+      "existing_source": "https://blockmetric.io/security/incidents/6"
+    },
+    {
+      "row": "1217",
+      "year": 2022,
+      "name": "BBOX",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "Не подтверждены дебет и сумма.",
+      "existing_source": "../2026-12-05-missing-loss-review-6.md"
+    },
+    {
+      "row": "131",
+      "year": 2023,
+      "name": "MetaLabz",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "Сумма и факт внешнего взлома остаются неподтверждёнными.",
+      "existing_source": "https://digitalassetdatabase.com/incidents?year=2023"
+    },
+    {
+      "row": "226",
+      "year": 2023,
+      "name": "MEV-Boost Relay",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Уязвимость релея подтверждена. Потери понесли операторы ботов. Проверить соответствие критерию взлома проекта.",
+      "existing_source": "https://collective.flashbots.net/t/post-mortem-april-3rd-2023-mev-boost-relay-incident-and-related-timing-issue/1540"
+    },
+    {
+      "row": "606",
+      "year": 2023,
+      "name": "Atomic Wallet",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Списания с пользовательских кошельков выше порога. Публичное сообщение проекта не устанавливает причину компрометации.",
+      "existing_source": "https://atomicwallet.io/blog/articles/june-3rd-event-statement"
+    },
+    {
+      "row": "688",
+      "year": 2023,
+      "name": "Multichain",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Суд описывает вывод активов из эскроу. Механизм и атрибуция остаются открытыми.",
+      "existing_source": "https://www.elitigation.sg/gd/s/2024_SGHC_173"
+    },
+    {
+      "row": "318",
+      "year": 2024,
+      "name": "GHT",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "targeted_search_did_not_establish_independent_victim_outflow",
+      "existing_source": "https://bitminer.io/ledger/failures/method/protocol-logic/"
+    },
+    {
+      "row": "388",
+      "year": 2024,
+      "name": "BNBX",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "reviewed_candidate_evidence_inadequate_for_victim_asset_debit",
+      "existing_source": "https://thecryptoguardian.com/crypto-incidents/bnbx-2024-04-27/"
+    },
+    {
+      "row": "598",
+      "year": 2024,
+      "name": "Smoofs",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "targeted_search_did_not_establish_independent_victim_outflow",
+      "existing_source": "https://digitalassetdatabase.com/incidents?images=studio&year=2024"
+    },
+    {
+      "row": "797",
+      "year": 2024,
+      "name": "Rico",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "revoke_reports_arbitrum_wallet_debits",
+      "existing_source": "https://revoke.cash/exploits/rico"
+    },
+    {
+      "row": "843",
+      "year": 2024,
+      "name": "Tectonic",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "search_hits_describe_unrelated_tectonic_incident_on_different_date",
+      "existing_source": "https://therecord.media/crypto-tectonic-hack-cronos"
+    },
+    {
+      "row": "971",
+      "year": 2024,
+      "name": "Curio",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Иммунефи даёт $16 млн. Открытые описания связывают эту цифру с номинальной оценкой выпуска 1 млрд CGT. Нужна независимая оценка выведенных активов.",
+      "existing_source": "https://www.theblock.co/news/regulation/2024-03-25-curio-exploit-16-million-usd-284405"
+    },
+    {
+      "row": "1085",
+      "year": 2024,
+      "name": "Rivus DAO",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "reported_rug_and_unknown_amount_independent_victim_outflow_unverified",
+      "existing_source": "https://www.rektautopsy.com/rekt/rivus-dao-ethereum-2024-09-16"
+    },
+    {
+      "row": "1121",
+      "year": 2024,
+      "name": "RuggedArt",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "targeted_search_did_not_establish_independent_victim_outflow",
+      "existing_source": "https://0xzx.com/en/hacks/ruggedart-2024-02"
+    },
+    {
+      "row": "1196",
+      "year": 2024,
+      "name": "Scroll Token",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "third_party_reports_ethereum_token_outflow_distinct_from_scroll_mainnet",
+      "existing_source": "https://fairyproof.substack.com/p/weekly-blockchain-security-watch-90a"
+    },
+    {
+      "row": "1202",
+      "year": 2024,
+      "name": "WIFCOIN",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "targeted_search_did_not_establish_independent_victim_outflow",
+      "existing_source": "https://digitalassetdatabase.com/incidents?images=studio&year=2024"
+    },
+    {
+      "row": "1237",
+      "year": 2024,
+      "name": "Ambient",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "frontend_compromise_verified_wallet_debits_unreconciled",
+      "existing_source": "https://cointelegraph.com/news/ambient-finance-frontend-hacked-team-warns-users-wait"
+    },
+    {
+      "row": "1361",
+      "year": 2024,
+      "name": "BBT",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "targeted_search_did_not_establish_independent_victim_outflow",
+      "existing_source": "https://monitoringroom.com/situation/crypto-hack/bbt"
+    },
+    {
+      "row": "280",
+      "year": 2025,
+      "name": "GMX V1 EVM",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Подтверждён вывод около $42 млн и последующий возврат. Публичная дискуссия GMX описывает раскрытие уязвимости участником. Разграничение защитного вывода и хищения остаётся открытым.",
+      "existing_source": "https://gov.gmx.io/t/discussion-resolve-the-distribution-plan-for-the-recovered-funds-from-arbitrum-glp/4678/1"
+    },
+    {
+      "row": "304",
+      "year": 2025,
+      "name": "Zapper",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "domain_hijack_reported_victim_debits_unconfirmed",
+      "existing_source": "https://thecryptoguardian.com/crypto-incidents/zapper-2025-04-01/"
+    },
+    {
+      "row": "311",
+      "year": 2025,
+      "name": "DogWifTools",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Компрометация ПО и потери пользователей описаны. Оценка около $10 млн на границе порога и требует сводки списаний.",
+      "existing_source": "https://www.bleepingcomputer.com/news/security/solana-pumpfun-tool-dogwiftool-compromised-to-drain-wallets/amp/"
+    },
+    {
+      "row": "921",
+      "year": 2025,
+      "name": "Astra Nova",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_lt_10m",
+      "existing_reason": "В снимке $9,09 млн, в публикации около $10 млн. Требуется свести реализованный вывод и оценку токенов.",
+      "existing_source": "https://www.theblock.co/news/ecosystems/2025-10-19-crypto-ai-project-astra-nova-blames-10-million-loss-on-market-maker-hack-pledges-to-buy-back-tokens-375215"
+    },
+    {
+      "row": "36",
+      "year": 2026,
+      "name": "UdonFi Lending",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-4.md"
+    },
+    {
+      "row": "39",
+      "year": 2026,
+      "name": "DeFiChain",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-5.md"
+    },
+    {
+      "row": "79",
+      "year": 2026,
+      "name": "Pirate Chain",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "unauthorized_issuance_on_discarded_fork_no_established_theft",
+      "existing_source": "2026-12-05-missing-loss-review-5.md"
+    },
+    {
+      "row": "126",
+      "year": 2026,
+      "name": "LNbits",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-5.md"
+    },
+    {
+      "row": "223",
+      "year": 2026,
+      "name": "KITE Foundation",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Фонд сообщил о компрометации кошельков и миграции. Каталог даёт $13,34 млн. Сверка оценки перемещённых токенов и последствий миграции открыта.",
+      "existing_source": "https://www.binance.com/en/square/post/357340693590626"
+    },
+    {
+      "row": "255",
+      "year": 2026,
+      "name": "Neutrl",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-4.md"
+    },
+    {
+      "row": "407",
+      "year": 2026,
+      "name": "VTSwapHook",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-6.md"
+    },
+    {
+      "row": "408",
+      "year": 2026,
+      "name": "Full Sail",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-5.md"
+    },
+    {
+      "row": "445",
+      "year": 2026,
+      "name": "BV-7X",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-6.md"
+    },
+    {
+      "row": "476",
+      "year": 2026,
+      "name": "Zilliqa X-Bridge",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-5.md"
+    },
+    {
+      "row": "531",
+      "year": 2026,
+      "name": "TokenWorks",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "catalog_reports_nft_theft_and_partial_recovery_amount_unavailable",
+      "existing_source": "https://defillama.com/protocol/tokenworks"
+    },
+    {
+      "row": "578",
+      "year": 2026,
+      "name": "Permapod",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-5.md"
+    },
+    {
+      "row": "593",
+      "year": 2026,
+      "name": "Peapods Finance",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-5.md"
+    },
+    {
+      "row": "634",
+      "year": 2026,
+      "name": "Hyprearn Perps",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-6.md"
+    },
+    {
+      "row": "648",
+      "year": 2026,
+      "name": "Ledger (Supply Chain)",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Требуется установить, чья инфраструктура скомпрометирована, и сверить сумму по связанным кошелькам.",
+      "existing_source": "https://www.theverge.com/tech/1009294/ledger-wallet-tampering-suspected-after-reports-of-crypto-thefts"
+    },
+    {
+      "row": "656",
+      "year": 2026,
+      "name": "Hyperliquid Malaysia",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-6.md"
+    },
+    {
+      "row": "682",
+      "year": 2026,
+      "name": "Permapod",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-5.md"
+    },
+    {
+      "row": "691",
+      "year": 2026,
+      "name": "Keplr Wallet (Web3Auth)",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-4.md"
+    },
+    {
+      "row": "699",
+      "year": 2026,
+      "name": "Meter",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-5.md"
+    },
+    {
+      "row": "715",
+      "year": 2026,
+      "name": "Ravencoin",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-5.md"
+    },
+    {
+      "row": "733",
+      "year": 2026,
+      "name": "Dominion",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-6.md"
+    },
+    {
+      "row": "762",
+      "year": 2026,
+      "name": "Swell",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-5.md"
+    },
+    {
+      "row": "804",
+      "year": 2026,
+      "name": "BTCPay Server",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-4.md"
+    },
+    {
+      "row": "814",
+      "year": 2026,
+      "name": "Moola Market",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "no_independent_case_attribution_in_register",
+      "existing_source": "https://api.llama.fi/hacks"
+    },
+    {
+      "row": "900",
+      "year": 2026,
+      "name": "Electrum-LTC",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-4.md"
+    },
+    {
+      "row": "988",
+      "year": 2026,
+      "name": "b14g",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-6.md"
+    },
+    {
+      "row": "1004",
+      "year": 2026,
+      "name": "Across",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-5.md"
+    },
+    {
+      "row": "1019",
+      "year": 2026,
+      "name": "Hifi Finance",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-5.md"
+    },
+    {
+      "row": "1185",
+      "year": 2026,
+      "name": "Nesa",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Нужен первичный отчёт или независимая привязка списаний к Nesa.",
+      "existing_source": "https://api.llama.fi/hacks"
+    },
+    {
+      "row": "1194",
+      "year": 2026,
+      "name": "Syscoin Bridge",
+      "classification": "pending_scope_decision",
+      "catalog_threshold_status": "catalog_ge_10m",
+      "existing_reason": "Нужно разделить номинально выпущенные SYS и существующие активы, которые удалось вывести.",
+      "existing_source": "https://syscoin.org/news/technical-postmortem-syscoin-bridge-incident-recovery-and-remediation"
+    },
+    {
+      "row": "1231",
+      "year": 2026,
+      "name": "Litecoin",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-4.md"
+    },
+    {
+      "row": "1364",
+      "year": 2026,
+      "name": "Luxor Commander",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-5.md"
+    },
+    {
+      "row": "1379",
+      "year": 2026,
+      "name": "GarudaDefi",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-6.md"
+    },
+    {
+      "row": "1388",
+      "year": 2026,
+      "name": "Loopscale Lending",
+      "classification": "missing_amount_not_adjudicated",
+      "catalog_threshold_status": "missing_catalog_amount",
+      "existing_reason": "prior_review_does_not_establish_eligibility",
+      "existing_source": "2026-12-05-missing-loss-review-4.md"
+    }
+  ],
+  "qualification": "Snapshot reconciliation only. The working cohort is not changed. Catalog below-threshold screening does not independently verify historical theft value. Pending and missing-amount cases are not new inclusions, do not establish unique additional incidents, and are not silently counted as zero. Full catalog completeness and source verification are not approved."
+}

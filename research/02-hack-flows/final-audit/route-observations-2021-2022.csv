@@ -1,0 +1,9 @@
+year,row,incident,route_event,elapsed_seconds,classification,source
+2021,188,Furucombo,DEX swap,1727,observed_branch,large-hacks-2021-followup.md
+2021,866,xToken,DEX swap,304,observed_branch,large-hacks-2021-swaps.md
+2021,1256,Popsicle Finance,DEX swap,451,observed_branch,large-hacks-2021-swaps.md
+2021,1018,Poly Network,Liquidity deposit,14715,observed_branch,large-hacks-study.md
+2021,1066,CREAM,Liquidity deposit,2121,observed_branch,large-hacks-study.md
+2022,902,Wintermute,Liquidity deposit,1656,observed_branch,large-hacks-2022-followup.md
+2022,1059,Ronin,DEX swap,1731,observed_branch,2022-review.md
+2022,1274,Nomad,DEX swap,0,within_withdrawal_transaction,2022-review.md

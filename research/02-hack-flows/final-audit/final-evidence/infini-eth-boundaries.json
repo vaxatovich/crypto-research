@@ -1,0 +1,18 @@
+{
+  "before_withdrawal": {
+    "block": 21913140,
+    "balance_wei": 993914317748600000
+  },
+  "before_dai_outflows": {
+    "block": 21913241,
+    "balance_wei": 903446388276189658
+  },
+  "after_dai_outflows": {
+    "block": 21913321,
+    "balance_wei": 17696156432800643628229
+  },
+  "end_72h": {
+    "block": 21934624,
+    "balance_wei": 111027268444000
+  }
+}

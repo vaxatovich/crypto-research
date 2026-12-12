@@ -1,0 +1,34 @@
+name: Hack residual discovery and verification
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - 'collectors/hack_residual_verify.py'
+      - '.github/workflows/hack-residual-verify.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-missing-discovery
+          run-id: 48232365518
+          github-token: ${{ github.token }}
+          path: input/discovery
+      - run: python -m collectors.hack_residual_verify --previous input/discovery/discovery.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-residual-verify
+          path: output/hack-residual/
+          if-no-files-found: warn

@@ -1,0 +1,33 @@
+name: Historical hack unified research pipeline
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-unified-report.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-archive-identifier-recovery-store
+          run-id: 48496387700
+          github-token: ${{ github.token }}
+          path: output
+      - run: python -m collectors.hack_engine_closeout --db output/store.sqlite --out output
+      - run: python -m collectors.hack_engine_unified_report --db output/store.sqlite --out output
+      - run: python -m collectors.hack_engine_progress --db output/store.sqlite --out output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hack-engine-unified-report-store
+          path: output/
+          if-no-files-found: error

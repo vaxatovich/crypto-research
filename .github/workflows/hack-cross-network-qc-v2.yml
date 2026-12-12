@@ -1,0 +1,159 @@
+name: Historical cross-network candidate and role reconciliation
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - '.github/workflows/hack-cross-network-qc-v2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-archive-network-qc
+          run-id: 48266563616
+          github-token: ${{ github.token }}
+          path: input/prior
+      - name: Independently verify fixed historical observations
+        run: |
+          python - <<'PY'
+          import json,csv
+          from pathlib import Path
+          from collections import Counter
+          from concurrent.futures import ThreadPoolExecutor
+          from urllib.request import Request,urlopen
+          from datetime import datetime,timezone
+          from collectors.hack_seed_inventory import R,COHORT,read_csv
+          from collectors.hack_balance_attribution import TOPIC
+          from onchain.rpc import CachedRPC
+          out=Path('output/cross-network-qc-v2');out.mkdir(parents=True,exist_ok=True)
+          read=lambda p:json.loads(Path(p).read_text())
+          d=read('input/prior/result.json')
+          cohort={r['snapshot_row']:r for r in read_csv(COHORT)}
+          rows={(str(t['row']),t['chain'],t['transaction_id'].lower() if t['transaction_id'].startswith('0x') else t['transaction_id']):t for t in d['transactions']}
+          assert len(rows)==469 and len(cohort)==145
+          missing=set(d['remaining_rows'])
+          candidate_missing=set(d['remaining_without_any_candidate'])
+          changes=Counter();checks=[];held=[]
+          def apply(row,chain,h,role,proof,movement=False):
+              k=(row,chain,h)
+              if any(x[1:]==k[1:] and x[0]!=row for x in rows):
+                  held.append({'row':row,'chain':chain,'transaction_id':h,'reason':'cross_incident_collision'});return False
+              if k not in rows:
+                  r=cohort[row];rows[k]={'row':row,'year':int(r['year']),'name':r['name'],'chain':chain,'transaction_id':h,'status':'role_unresolved','reviewed_roles':[],'receipt':proof};changes['new_receipt_records']+=1
+              t=rows[k];t.setdefault('additional_review',[]).append({'role':role,'proof':proof})
+              if t['status']=='role_unresolved' and role!='unresolved':
+                  t['status']='reviewed_movement' if movement else 'reviewed_separate_role';t['reviewed_roles']=[role];changes['new_movement_roles' if movement else 'separate_roles']+=1
+              return True
+          def get(url,body=None):
+              req=Request(url,data=json.dumps(body).encode() if body is not None else None,headers={'User-Agent':'historical-research/1.0','Content-Type':'application/json'})
+              with urlopen(req,timeout=8) as res:return json.load(res)
+          def near():
+              h='Fe4JXLSq8iBJFTVRvo6ye48G8JGofuG5xfwUgfn55Yca'
+              sender='31ac7a2705a0686ff427b1a52d3ffd1fcfaa4b1f3cb3e83a0f767494e724a540'
+              receiver='contract.main.burrow.near'
+              errors=[]
+              for endpoint in ('https://archival-rpc.mainnet.near.org','https://near.lava.build','https://rpc.mainnet.near.org'):
+                  try:
+                      x=get(endpoint,{'jsonrpc':'2.0','id':'qc','method':'tx','params':{'tx_hash':h,'sender_account_id':sender,'wait_until':'FINAL'}})
+                      r=x['result'];t=r['transaction']
+                      assert t['hash']==h and t['signer_id']==sender and t['receiver_id']==receiver
+                      assert 'SuccessValue' in r['status'] and r.get('final_execution_status','FINAL')=='FINAL'
+                      # No floats: preserve yoctoNEAR integer.
+                      amount=sum(int(a['Transfer']['deposit']) for a in t['actions'] if 'Transfer' in a)
+                      assert amount>0 and 1564704*10**24<=amount<1564705*10**24
+                      b=get(endpoint,{'jsonrpc':'2.0','id':'block','method':'block','params':{'block_id':r['transaction_outcome']['block_hash']}})['result']['header']
+                      assert datetime.fromtimestamp(int(b['timestamp_nanosec'])//10**9,timezone.utc).date().isoformat()=='2026-04-16'
+                      proof={'status':'verified','provider':endpoint,'block':b['height'],'timestamp_ns':b['timestamp_nanosec'],'amount_yocto':str(amount),'source':'https://t.me/s/rhea_announcement?before=786','corroboration':'https://nearblocks.io/txns/'+h}
+                      (out/'near-receipt.json').write_text(json.dumps(r,indent=2))
+                      return h,proof
+                  except Exception as e:errors.append(str(e)[:160])
+              return h,{'status':'unresolved','errors':errors}
+          def thor():
+              h='3f21c6876494e798d51e7f3bc546b5a882e348a9c54250eca8f6b3b2604a5804'
+              errors=[]
+              for endpoint in ('https://blockstream.info/api/tx/','https://mempool.space/api/tx/'):
+                  try:
+                      t=get(endpoint+h);assert t['txid']==h and t['status']['confirmed']
+                      assert datetime.fromtimestamp(t['status']['block_time'],timezone.utc).date().isoformat()=='2026-05-15'
+                      # Verify the specific historical output cited in the case report.
+                      q=sum(v['value'] for v in t['vout'] if v.get('scriptpubkey_address')=='bc1ql4u94klk265lnfur2ujk9p6uh52f2a8jhf6f37')
+                      assert q==3685350000
+                      assert sum(v['prevout']['value'] for v in t['vin'])==sum(v['value'] for v in t['vout'])+t['fee']
+                      (out/'thor-bitcoin.json').write_text(json.dumps(t,indent=2))
+                      return h,{'status':'verified','provider':endpoint,'block':t['status']['block_height'],'amount_sats':str(q),'source':'https://chainhint.com/hacks/thorchain-dex-2026-05-15','corroboration':'https://blog.thorchain.org/thorchain-exploit-report-1','scope':'specific reported debit; complete vault origin not established'}
+                  except Exception as e:errors.append(str(e)[:160])
+              return h,{'status':'unresolved','errors':errors}
+          endpoints=['https://gateway.tenderly.co/public/mainnet','https://ethereum-rpc.publicnode.com','https://eth.drpc.org']
+          base=R/'synthesis-dec07'
+          euler=read(base/'euler-2023-route-and-returns.json')
+          jobs=[]
+          for t in euler['transfers']:
+              role='third_party_refund_separate' if t['wei']==12*10**18 else 'return_outside_72h'
+              jobs.append(('962',t['hash'],role,t))
+          # Resolv: explicitly documented burns and blacklist operation are
+          # mitigation evidence, not inferred transfers to a new owner.
+          for h,role in [('0xecf1f05750038b13a60a3468f716cb130199f55d34917b96d4177748b1486bd7','burn'),('0x0d30bee89dd50d59cb3ff75ffbec69bb9e173b6053864cfe71345453601f9aba','burn'),('0x99c985c75e4453b0cb09b868d08510e5580f94d4c90bd3ff3d30177159dc83b1','burn'),('0xa1ef88d388b29cbc3e05e89004c992c50184dd8b7c0a748a37c76e7273217313','freeze_source_review')]:
+              jobs.append(('375',h,role,None))
+          def evm(job):
+              row,h,role,t=job
+              try:
+                  rpc=CachedRPC(endpoints,1,out/'raw',timeout=8);r=rpc.receipt(h);b=rpc.block(int(r['blockNumber'],16))
+                  assert r['transactionHash'].lower()==h and int(r['status'],16)==1 and b['hash'].lower()==r['blockHash'].lower()
+                  if t:
+                      assert int(r['blockNumber'],16)==t['block'] and int(b['timestamp'],16)==t['time']
+                      tx=rpc.transaction(h)
+                      assert tx['from'].lower()==t['sender'].lower() and tx['to'].lower()==t['recipient'].lower() and int(tx['value'],16)==int(t['wei'])
+                      for e in t['token_transfers']:
+                          assert any(x['address'].lower()==e['asset'].lower() and len(x['topics'])==3 and x['topics'][0]==TOPIC and '0x'+x['topics'][1][-40:].lower()==e['sender'].lower() and '0x'+x['topics'][2][-40:].lower()==e['recipient'].lower() and int(x['data'],16)==int(e['raw']) for x in r['logs'])
+                  elif role=='burn':
+                      assert any(len(x['topics'])==3 and x['topics'][0]==TOPIC and int(x['topics'][2],16)==0 and int(x['data'],16)>0 for x in r['logs'])
+                  else:
+                      # Receipt alone does not establish the freeze event:
+                      # retain source-reported role, not independent classification.
+                      return {'status':'source_role_only','block':int(r['blockNumber'],16)}
+                  return {'status':'verified','block':int(r['blockNumber'],16),'timestamp':int(b['timestamp'],16),'source':'synthesis-dec07/2023-review.md' if row=='962' else '2026-12-05-72-hour-reconciliation.md'}
+              except Exception as e:return {'status':'unresolved','error':str(e)[:180]}
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              f1=pool.submit(near);f2=pool.submit(thor);ec=list(pool.map(evm,jobs));nh,nc=f1.result();th,tc=f2.result()
+          for (row,h,role,t),c in zip(jobs,ec):
+              checks.append({'row':row,'chain':'ethereum','transaction_id':h,'role':role,**c})
+              if c['status']=='verified':apply(row,'ethereum',h,role,c)
+          checks.extend([{'row':'199','chain':'near','transaction_id':nh,**nc},{'row':'840','chain':'bitcoin','transaction_id':th,**tc}])
+          if nc['status']=='verified' and apply('199','near',nh,'return',nc,True):missing.discard('199')
+          if tc['status']=='verified' and apply('840','bitcoin',th,'source_linked_debit_origin_open',tc):missing.discard('840')
+          # BitoPro source-published address identifiers are a candidate, not a
+          # validated incident debit. Do not elevate them to receipt coverage.
+          source_candidates=[
+              {'row':'840','chain':'bitcoin','transaction_id':th,'source':'https://chainhint.com/hacks/thorchain-dex-2026-05-15'},
+              {'row':'765','kind':'published_address_set','source':'https://t.me/s/investigations/262','address_count':5,'chains':['ethereum','tron','solana','bitcoin'],'note':'Investigator published five addresses; exact incident linkage and independent receipts pending.'}
+          ]
+          candidate_missing.difference_update({'840','765'})
+          # Keep all historical source evidence, without converting candidates
+          # into independent receipts or changing the frozen cohort.
+          states=Counter(t['status'] for t in rows.values());movement={'reviewed_movement','branch_movement_bound_verified'}
+          summary={'cohort':145,'transactions':len(rows),'statuses':dict(states),'changes':dict(changes),'movement_records':sum(states[x] for x in movement),'movement_incidents':len({t['row'] for t in rows.values() if t['status'] in movement}),'evm_checks':dict(Counter(c['status'] for c in ec)),'rhea_status':nc['status'],'thorchain_status':tc['status'],'remaining_without_verified_new_identifier':len(missing),'remaining_without_any_candidate':len(candidate_missing),'dmm_72h_accounting_verified':d['summary']['dmm_72h_accounting_verified'],'complete_tool_classified_routes':0,'collisions_held':len(held)}
+          report={'summary':summary,'transactions':list(rows.values()),'checks':checks,'remaining_rows':sorted(missing),'remaining_without_any_candidate':sorted(candidate_missing),'source_candidates':d.get('source_candidates',[])+source_candidates,'dmm_accounting':d['dmm_accounting'],'note':'Post-window returns and mitigation operations separate from early movements. Candidate addresses do not establish theft or full routes.'}
+          (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          with (out/'transactions.csv').open('w',encoding='utf-8-sig',newline='') as f:
+              fields=['row','year','name','chain','transaction_id','status','reviewed_roles'];w=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');w.writeheader()
+              for t in rows.values():w.writerow({**t,'name':cohort[t['row']]['name'],'reviewed_roles':'|'.join(t.get('reviewed_roles',[]))})
+          print(json.dumps(summary,indent=2))
+          print('MISSING '+json.dumps([{'row':r,'name':cohort[r]['name'],'year':cohort[r]['year']} for r in sorted(candidate_missing)],ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-cross-network-qc-v2
+          path: output/cross-network-qc-v2/
+          if-no-files-found: warn

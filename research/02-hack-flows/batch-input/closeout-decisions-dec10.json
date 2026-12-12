@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "checkpoint_run": 48458148713,
+  "qualification": "Only terminal scope uncertainty decisions; does not change canonical inclusion flags or publish annual results. Historical documented attempts counted by question.",
+  "attempt_log": [
+    {
+      "stage": "identifiers",
+      "unit": "772",
+      "method": "public_source_identifier_screen",
+      "source": "https://smartcontractshacking.com/hacks/maiar-dex-hack-2022",
+      "result": "exact_transaction_candidate; Secondary search index retained exact explorer link; current rendered page does not display it. Verify API transaction, canonical status, timestamp, amount and incident provenance. Other shards open."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "765",
+      "method": "public_source_identifier_screen",
+      "source": "https://t.me/s/investigations/262",
+      "result": "address_candidates; Date reported May 8; operator local date may differ. No transaction or ownership verification yet. Do not assume every transfer on these addresses is stolen funds."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1267",
+      "method": "public_source_identifier_screen",
+      "source": "https://bitquery.io/investigations/tectonic-exploit-120-million",
+      "result": "exact_transaction_candidate; Reported rollback of affected history. Separate orphaned/pre-rollback evidence from canonical post-rollback history. Missing canonical receipt is not proof of non-occurrence. No inclusion or loss revision."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "657",
+      "method": "public_source_identifier_screen",
+      "source": "https://forklog.com/en/losses-from-dexx-hack-escalate-to-30-million/",
+      "result": "source_list_unretrieved; MistTrack announced a public list; both shortlinks could not be retrieved. No identifiers credited; acquire original list and deduplicate victim/recipient roles."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "46",
+      "method": "public_source_identifier_screen",
+      "source": "https://www.fbi.gov/news/press-releases/fbi-identifies-cryptocurrency-funds-stolen-by-dprk",
+      "result": "shared_cluster_only; FBI disclosed pooled BTC associated with multiple thefts. No incident-specific identifiers established; avoid copying cluster to multiple incidents."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "770",
+      "method": "public_source_identifier_screen",
+      "source": "https://0xzx.com/en/hacks/fortress-trust-2023-09",
+      "result": "no_exact_identifier; Source explicitly lists no verified on-chain addresses; no identifier found in this pass. Not proof of absence."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "305",
+      "method": "public_source_identifier_screen",
+      "source": "https://web3exploit.com/case-research/upcx-2025-proxyadmin-key-compromise-case-research",
+      "result": "partial_identifiers_only; Truncated addresses cannot be expanded by guessing. Earlier priority queue UPCX candidates need crosswalk against this latest checkpoint before fetching."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "840",
+      "method": "public_source_identifier_screen",
+      "source": "https://blog.thorchain.org/thorchain-exploit-report-1",
+      "result": "primary_report_no_exact_identifier_extracted; Operator and independent report confirm incident. No complete transaction ID extracted in this pass; do not treat node labels as addresses."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1313",
+      "method": "public_source_identifier_screen",
+      "source": "https://www.trmlabs.com/resources/blog/sanctioned-russian-exchange-grinex-and-kyrgyzstani-exchange-tokenspot-hit-in-usd-15-million-theft",
+      "result": "shared_cluster_only; Shared consolidation with TokenSpot; no full exact address extracted. Keep individual incident allocations separate."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "384",
+      "method": "public_source_identifier_screen",
+      "source": "https://www.theblock.co/news/regulation/2024-06-22-binance-freezes-5-million-in-funds-looted-from-btcturk-after-alleged-54-million-hack-of-turkish-exchange-301340",
+      "result": "no_exact_identifier; Separate 2024 event from August 2025. No exact address accepted in this pass."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1184",
+      "method": "public_source_identifier_screen",
+      "source": "https://docketnexus.com/document/202642957/",
+      "result": "no_exact_identifier; Complaint describes internal account consolidation and external withdrawals; no exact public transaction identifier retrieved. Allegations not judicial finding."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1306",
+      "method": "public_source_identifier_screen",
+      "source": "https://www.theblock.co/news/business/2023-06-14-crypto-fpg-halts-withdrawals-cyber-attack-234587",
+      "result": "no_exact_identifier; Operator incident confirmation; no exact identifier retrieved."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "107",
+      "method": "public_source_identifier_screen",
+      "source": "https://www.theblock.co/news/regulation/2024-01-28-south-koreas-crypto-karaoke-platform-hacked-for-over-11-5-million-274766",
+      "result": "no_exact_identifier; Reported reserve debit; no exact identifier retrieved."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "200",
+      "method": "public_source_identifier_screen",
+      "source": "https://bitquery.io/investigations/coldcard-wallet-hack",
+      "result": "source_analysis_only; Source reports multiple waves; rendered evidence tables omit full IDs. No single incident anchor; external aggregate not own reconstruction."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "809",
+      "method": "public_source_identifier_screen",
+      "source": "https://www.halborn.com/blog/post/explained-the-superfortune-ai-hack-may-2026",
+      "result": "address_candidates; Full intended and reported wrong destination addresses in report; chain not established from report, no transaction verified. Reported extraction vs realized proceeds must remain separate."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1267",
+      "method": "chain_specific_rpc_verification",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48457511300",
+      "result": "Both independent Cronos RPC endpoints returned no canonical transaction or receipt. Rollback means absence is not proof of historical nonoccurrence."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "305",
+      "method": "chain_specific_rpc_verification",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48457511300",
+      "result": "Four exact source-linked hashes are successful on two Ethereum RPCs; economic ownership and role unresolved."
+    },
+    {
+      "stage": "identifiers",
+      "unit": "772",
+      "method": "chain_specific_rpc_verification",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48457511300",
+      "result": "One MultiversX gateway indexed success on 2022-06-05; other API response schema failed. Incident provenance and full coverage remain open."
+    },
+    {
+      "stage": "windows",
+      "unit": "1289",
+      "method": "bsc_erc20_logs_archive_balance",
+      "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48458148713",
+      "result": "USDT 2093 events exceeds verification budget; USDC and BUSD 46 and 99 events but archive balance call unavailable. No reconciled window."
+    },
+    {
+      "stage": "scope",
+      "unit": "1349",
+      "method": "operator_and_indexed_quantity",
+      "source": "https://medium.com/%40wanchain_org/cardano-bnb-chain-bridge-incident-post-mortem-353e465276e7",
+      "result": "Existing NIGHT reserves debited; 515206545.426856 NIGHT independently reconciled in prior Cardano audit."
+    },
+    {
+      "stage": "scope",
+      "unit": "1349",
+      "method": "reported_event_valuation_range",
+      "source": "https://softstack.io/blog/july-2026-protocol-recap",
+      "result": "Reported event-time range 0.0175-0.0195 USD spans 0.019409691295 threshold; one final independent pre-event spot-trade check remains."
+    }
+  ],
+  "decisions": [
+    {
+      "stage": "scope",
+      "unit": "7",
+      "status": "closed_limited",
+      "reason": "Confirmed technical compromise, but independently supportable extraction of existing assets at or above USD 10m is not established. Published USD 290m value is nominal unauthorized issuance. Later forensic report identifies 489.75 ETH in actual funds, but total proceeds from PLA sales remain unknown; external amounts not independently replayed.",
+      "impact": "Keep incident in catalog and scope-sensitivity group, outside primary threshold-confirmed denominator. Do not use nominal issuance as stolen funds or infer zero loss.",
+      "evidence": [
+        "https://playdapp.medium.com/playdapp-post-mortem-on-the-hacking-incident-361b4ddfb5a1",
+        "https://www.elliptic.co/insights/crypto-gaming-platform-playdapp-suffers-290-million-breach/",
+        "https://thecryptoguardian.com/crypto-incidents/playdapp-2024-02-09/",
+        "scope-batch10-holds.json"
+      ],
+      "attempts": [
+        {
+          "method": "primary_incident_report",
+          "source": "https://playdapp.medium.com/playdapp-post-mortem-on-the-hacking-incident-361b4ddfb5a1",
+          "result": "200m and 1.59bn unauthorized PLA minting; second tranche exchange restrictions; no realized USD 10m extraction amount."
+        },
+        {
+          "method": "independent_nominal_valuation_review",
+          "source": "https://www.elliptic.co/insights/crypto-gaming-platform-playdapp-suffers-290-million-breach/",
+          "result": "USD 290m mark-to-market; excess supply relative to circulating float makes nominal valuation unsuitable as extracted value."
+        },
+        {
+          "method": "later_forensic_reconstruction",
+          "source": "https://thecryptoguardian.com/crypto-incidents/playdapp-2024-02-09/",
+          "result": "Reports 489.75 ETH in hard assets and unknown realized PLA sale proceeds. No corroborated USD 10m threshold for existing-asset extraction; external reconstruction not independently verified here."
+        }
+      ]
+    },
+    {
+      "stage": "scope",
+      "unit": "305",
+      "status": "closed_limited",
+      "reason": "Initial reports of suspicious management-account transfers and USD 70m nominal value conflict with subsequent project statement that 18,473,290 UPC remained under its control. Four source-linked successful transactions establish execution only; actual loss of control at threshold remains unresolved.",
+      "impact": "Preserve incident and source-linked observations. Exclude from threshold-confirmed primary denominator, report sensitivity; do not infer no theft or zero gross loss.",
+      "evidence": [
+        "https://crypto.news/upcx-halts-transactions-after-70m-security-breach/",
+        "https://hacked.slowmist.io/?c=Other&page=6",
+        "https://thecryptoguardian.com/crypto-incidents/upcx-2025-04-01/",
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48457511300",
+        "upcx-scope-revision.json"
+      ],
+      "attempts": [
+        {
+          "method": "initial_incident_estimate_review",
+          "source": "https://crypto.news/upcx-halts-transactions-after-70m-security-breach/",
+          "result": "USD 70m estimated suspicious management-account movement; control and economic loss not independently proven."
+        },
+        {
+          "method": "followup_control_claim_crosscheck",
+          "source": "https://thecryptoguardian.com/crypto-incidents/upcx-2025-04-01/",
+          "result": "Reports operator April 4 claim of retained 18,473,290 UPC and planned transfer. Original operator posts not directly retrieved; secondary corroboration cannot establish control throughout."
+        },
+        {
+          "method": "canonical_receipt_verification",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48457511300",
+          "result": "Four Ethereum transactions confirmed by two independent RPCs; execution alone does not settle stolen asset provenance or control."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "previous_commit": "d9d45eeb51553410072603c2c57c852b26935b61",
+  "ronin_trace_residual_wei": "70388519148156513411",
+  "status": "unknown",
+  "attempts": [
+    {
+      "http": 200,
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_transaction",
+        "params": [
+          "0x274e3a91c9af48d1e1ca9d643bf9895d185c95fba6808aad4bb3a50d6f9e4e71"
+        ]
+      },
+      "request_sha256": "98fcfded5672101434d09d7676ad78659043bc382d1f6578d80830c1d39be6c9",
+      "requested_utc": "2026-12-05T04:39:37.777318+00:00",
+      "response": {
+        "error": {
+          "code": -32601,
+          "message": "Method not available on this plan: trace_transaction. Upgrade your subscription at https://nodies.app/pricing for full method access."
+        },
+        "id": 1,
+        "jsonrpc": "2.0"
+      },
+      "source": "https://eth-pokt.nodies.app"
+    },
+    {
+      "http": 429,
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_transaction",
+        "params": [
+          "0x274e3a91c9af48d1e1ca9d643bf9895d185c95fba6808aad4bb3a50d6f9e4e71"
+        ]
+      },
+      "request_sha256": "c19a3628de65c7c00b0458ca8197cb08a93899abe7c9c63fbe28e6aa8e74c19e",
+      "requested_utc": "2026-12-05T04:39:37.779269+00:00",
+      "response": {
+        "error": {
+          "code": -32005,
+          "message": "Rate limit exceeded"
+        },
+        "id": null,
+        "jsonrpc": "2.0"
+      },
+      "source": "https://eth.merkle.io"
+    },
+    {
+      "http": 403,
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_transaction",
+        "params": [
+          "0x274e3a91c9af48d1e1ca9d643bf9895d185c95fba6808aad4bb3a50d6f9e4e71"
+        ]
+      },
+      "request_sha256": "91faf15b73535f77a0e2d86672e31f64d7d4ab4733143d2f90113a50e3e3b26b",
+      "requested_utc": "2026-12-05T04:39:37.780200+00:00",
+      "response": {
+        "error": {
+          "code": -32602,
+          "message": "Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"
+        },
+        "id": 1,
+        "jsonrpc": "2.0"
+      },
+      "source": "https://ethereum-rpc.publicnode.com"
+    }
+  ],
+  "pending": [
+    {
+      "source": "https://eth.merkle.io",
+      "request_sha256": "c19a3628de65c7c00b0458ca8197cb08a93899abe7c9c63fbe28e6aa8e74c19e",
+      "retry_allowed_at_utc": null
+    }
+  ],
+  "denominator_status": "Pilot cases available. No reconciled annual incident universe in published tree."
+}

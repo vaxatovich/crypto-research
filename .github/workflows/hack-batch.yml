@@ -1,0 +1,43 @@
+name: Hack cohort batch
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - '.github/workflows/hack-batch.yml'
+      - 'collectors/hack_batch.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        year: [2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Inventory
+        run: python -m collectors.hack_batch --inventory-only --year ${{ matrix.year }} --out output/hack-batch
+      - uses: actions/cache@v4
+        with:
+          path: output/hack-batch/raw
+          key: hack-batch-raw-${{ matrix.year }}-${{ github.run_id }}
+          restore-keys: |
+            hack-batch-raw-${{ matrix.year }}-
+      - name: Collect supplied transactions and explicit address histories
+        run: python -m collectors.hack_batch --year ${{ matrix.year }} --workers 2 --out output/hack-batch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-batch-${{ matrix.year }}
+          path: output/hack-batch/
+          if-no-files-found: warn

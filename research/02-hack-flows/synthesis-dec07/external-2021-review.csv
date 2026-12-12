@@ -1,0 +1,47 @@
+external_id,decision,catalog_row,basis,source
+DEFI-0028,matched,32,Alias or shifted date assigns candidate to catalog review row,https://rekt.news/badgers-digg-sushi
+DEFI-0031,matched,856,Alias or shifted date assigns candidate to catalog review row,https://cointelegraph.com/news/alpha-homora-loses-37-million-following-iron-bank-exploit
+DEFI-0033,matched,1270,Alias or shifted date assigns candidate to catalog review row,https://www.coindesk.com/dodo-dex-drained-of-3-8m-in-defi-exploit
+DEFI-0037,matched,730,Alias or shifted date assigns candidate to catalog review row,https://www.coindesk.com/binance-smart-chains-spartan-protocol-loses-30m-in-exploit
+DEFI-0040,insufficient,,External registry lead without independently attributed victim debit,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0043,matched,1385,Alias or shifted date assigns candidate to catalog review row,https://cointelegraph.com/news/pancakebunny-tanks-96-following-200m-flash-loan-exploit
+DEFI-0045,matched,1045,Alias or shifted date assigns candidate to catalog review row,https://coingape.com/autoshark-finance-is-the-latest-victim-to-the-third-flash-loan-attack-on-binance-smart-chain-in-a-week/
+DEFI-0046,matched,801,Alias or shifted date assigns candidate to catalog review row,https://rekt.news/merlinlabs-rekt
+DEFI-0047,confirmed_outside_snapshot,,Reported removal of 125585 BNT and later return,https://www.chainsec.io/defi-hacks
+DEFI-0048,insufficient,,SlowMist identifies the episode but route and comparable victim debit remain open,https://hacked.slowmist.io/?c=&page=95
+DEFI-0051,matched,603,Alias or shifted date assigns candidate to catalog review row,https://medium.com/hunnyfinance/pancakehunny-preliminary-incident-report-6da18bc3c0e6
+DEFI-0052,matched,662,Alias or shifted date assigns candidate to catalog review row,2026-12-05-missing-loss-review.md
+DEFI-0056,matched,1392,Alias or shifted date assigns candidate to catalog review row,https://forum.alchemix.fi/public/d/150-aleth-return-program
+DEFI-0065,matched,47,Alias or shifted date assigns candidate to catalog review row,https://rekt.news/merlin3-rekt
+DEFI-0072,matched,494,Alias or shifted date assigns candidate to catalog review row,https://www.runebase.org/news/thorchain-suffers-exploit
+DEFI-0073,matched,1221,Alias or shifted date assigns candidate to catalog review row,https://cryptoslate.com/bsc-defi-app-pancakebunny-releases-post-mortem-of-2-4-million-exploit/
+DEFI-0074,insufficient,,External registry lead without independently attributed victim debit,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0075,insufficient,,External registry lead without independently attributed victim debit,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0076,matched,1378,Alias or shifted date assigns candidate to catalog review row,https://www.theblockcrypto.com/post/112308/thorchain-suffers-8-million-loss-by-hacker-wanting-to-teach-lesson
+DEFI-0079,matched,1044,Alias or shifted date assigns candidate to catalog review row,https://0xzx.com/en/hacks/waultswap-2021-08
+DEFI-0082,matched,559,Alias or shifted date assigns candidate to catalog review row,https://medium.com/maze-protocol/neko-hacking-incident-report-e46cdf179fd9
+DEFI-0083,matched,1154,Alias or shifted date assigns candidate to catalog review row,https://0xzx.com/en/hacks/surgebnb-2021-08
+DEFI-0088,matched,436,Alias or shifted date assigns candidate to catalog review row,https://cointelegraph.com/news/cream-finance-defi-platform-loses-19m-in-a-flash-loan-hack
+DEFI-0089,matched,115,Alias or shifted date assigns candidate to catalog review row,https://twitter.com/Mudit__Gupta/status/1434059922774237185
+DEFI-0091,matched,400,Alias or shifted date assigns candidate to catalog review row,https://www.usenix.org/system/files/usenixsecurity23-zhang-zhuo-exploit.pdf#page=12
+DEFI-0092,insufficient,,External registry lead without independently attributed victim debit,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0093,confirmed_outside_snapshot,,Reported EOS vault extraction and distinct date,https://thecryptoguardian.com/crypto-incidents/defibox-2021-09-17/
+DEFI-0095,matched,454,Alias or shifted date assigns candidate to catalog review row,https://www.coindesk.com/tech/2021/09/30/defi-money-market-compound-overpays-15m-in-comp-rewards-in-possible-exploit/
+DEFI-0096,insufficient,,External registry lead without independently attributed victim debit,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0097,confirmed_outside_snapshot,,CertiK reports realized proceeds of 31000 BUSD from marketplace episode,https://www.certik.com/blog/revisiting-the-my-farm-pet-flashloan
+DEFI-0099,confirmed_outside_snapshot,,October Hunny vault episode distinct from June Hunny and July PancakeBunny,https://medium.com/pancakehunny/pancakehunny-incident-report-b5b74557b0ad
+DEFI-0100,matched,1174,Alias or shifted date assigns candidate to catalog review row,https://0xzx.com/en/hacks/alpha-homora-2021-10
+DEFI-0101,matched,1066,Alias or shifted date assigns candidate to catalog review row,https://www.coindesk.com/business/2021/10/27/cream-finance-exploited-in-flash-loan-attack-worth-over-100m/
+DEFI-0102,matched,1123,Alias or shifted date assigns candidate to catalog review row,https://www.chainsec.io/defi-hacks
+DEFI-0104,insufficient,,External registry lead without independently attributed victim debit,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0105,matched,645,Alias or shifted date assigns candidate to catalog review row,https://investors.defillama.com/protocol/nerve?dexVolume=true&events=false&tvl=false
+DEFI-0106,insufficient,,External registry lead without independently attributed victim debit,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0107,insufficient,,External registry lead without independently attributed victim debit,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0108,insufficient,,Reported discounted OHM allocation needs reconciliation of realized proceeds and victim loss,https://www.theblock.co/news/markets/2021-11-23-olympusdao-mistake-lets-user-spend-50000-to-buy-1-43-million-in-ohm-125170
+DEFI-0109,matched,1350,Alias or shifted date assigns candidate to catalog review row,https://www.chainsec.io/defi-hacks
+DEFI-0110,excluded,,Project reports defensive recovery of at-risk user funds,https://dydx.exchange/blog/deposit-proxy-post-mortem
+DEFI-0113,matched,94,Alias or shifted date assigns candidate to catalog review row,https://www.theblock.co/linked/125780/31-million-stolen-from-monox-on-polygon-and-ethereum-in-latest-defi-hack
+DEFI-0114,insufficient,,External registry lead without independently attributed victim debit,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0115,matched,834,Alias or shifted date assigns candidate to catalog review row,https://u.today/eos-defi-platform-hacked-5-million-in-users-funds-stolen
+DEFI-0116,excluded,,Reported defensive recovery of at-risk user funds,https://smartcontractshacking.com/hacks/gelato-hack-2021
+DEFI-0118,insufficient,,External registry lead without independently attributed victim debit,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0

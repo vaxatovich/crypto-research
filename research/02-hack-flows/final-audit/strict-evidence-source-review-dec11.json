@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-11",
+  "baseline_run": 48703819721,
+  "provenance": "Human-readable source review from retrieved web excerpts on the review date. Full source bodies not archived. Statements concern incident chronology and scope only, not transaction-specific attribution.",
+  "incident_days": [
+    {
+      "row": "100",
+      "day": "2023-09-04",
+      "sources": [
+        {
+          "url": "https://www.fbi.gov/news/press-releases/fbi-identifies-lazarus-group-cyber-actors-as-responsible-for-theft-of-41-million-from-stakecom",
+          "published": "2023-09-06",
+          "finding": "FBI dates the theft to approximately September 4."
+        }
+      ],
+      "qualification": "Approximate day; exact onset not established."
+    },
+    {
+      "row": "414",
+      "day": "2023-11-22",
+      "sources": [
+        {
+          "url": "https://www.certik.com/blog/heco-bridge-exploit",
+          "published": "2023-11-23",
+          "finding": "Security report dates the compromise to November 22."
+        },
+        {
+          "url": "https://www.theblock.co/news/regulation/2023-11-22-heco-bridge-appears-to-have-been-drained-for-86-6-million-264271",
+          "published": "2023-11-22",
+          "finding": "Contemporaneous report describes the bridge incident on November 22."
+        }
+      ],
+      "qualification": "Calendar day only; distinguish HTX and HECO losses."
+    },
+    {
+      "row": "1059",
+      "day": "2022-03-23",
+      "sources": [
+        {
+          "url": "https://www.theblock.co/news/defi/2022-03-29-axie-infinitys-ethereum-sidechain-ronin-hit-by-600-million-exploit-139761",
+          "published": "2022-03-29",
+          "finding": "Reports developer statement: event on March 23, discovered on March 29."
+        }
+      ],
+      "qualification": "Event date distinguished from disclosure."
+    },
+    {
+      "row": "1077",
+      "day": "2026-07-15",
+      "sources": [
+        {
+          "url": "https://www.theblock.co/news/ecosystems/2026-07-30-ostium-post-mortem-exploit-410122",
+          "published": "2026-07-30",
+          "finding": "Reports postmortem dating incident to July 15."
+        },
+        {
+          "url": "https://teapawt.net/Ostium/article/2082540358219747422",
+          "finding": "Archived operator postmortem names July 15 as the incident day."
+        }
+      ],
+      "qualification": "Postmortem date is not the date of incident."
+    }
+  ],
+  "remaining_scope_source_reviews": [
+    {
+      "row": "823",
+      "sources": [
+        {
+          "url": "https://www.bnbchain.org/en/blog/bnb-chain-a-decentralized-response",
+          "finding": "Operator distinguishes issuance from user losses."
+        },
+        {
+          "url": "https://www.binance.com/en/blog/ecosystem/8657700843018962092",
+          "finding": "Retrospective confirms extra BNB supply was minted."
+        }
+      ],
+      "qualification": "Nominal issuance is not independently reconciled theft of existing assets; no incident denominator promoted."
+    },
+    {
+      "row": "1274",
+      "sources": [
+        {
+          "url": "https://medium.com/nomad-xyz-blog/the-road-to-recovery-6abe5eec8ff1",
+          "finding": "Operator describes theft and separate recovery of assets by cooperating participants."
+        },
+        {
+          "url": "https://www.theblock.co/news/regulation/2022-08-03-nomad-hack-ethical-hackers-return-9-million-to-exploited-crypto-bridge-platform-161175",
+          "published": "2022-08-03",
+          "finding": "Contemporaneous report distinguishes protective participants and returns."
+        }
+      ],
+      "qualification": "All escrow debits must not be treated as malicious proceeds."
+    },
+    {
+      "row": "1289",
+      "sources": [
+        {
+          "url": "https://rekt.news/stablemagnet-rekt",
+          "published": "2021-06-24",
+          "finding": "Contemporaneous account raises rug-pull classification."
+        },
+        {
+          "url": "https://itokenly.com/hacks/stablemagnet",
+          "finding": "Secondary report categorizes as exit scam and alleges operator involvement."
+        }
+      ],
+      "qualification": "Material scope dispute; retain pending explicit scope revision."
+    },
+    {
+      "row": "413",
+      "sources": [
+        {
+          "url": "https://www.theblock.co/news/ecosystems/2026-07-06-bonkdao-loses-20-million-following-malicious-governance-proposal-attack-407343",
+          "published": "2026-07-06",
+          "finding": "Quotes project statement describing a malicious governance proposal."
+        },
+        {
+          "url": "https://www.coindesk.com/markets/2026/07/07/bonk-faces-usd20-million-treasury-drain-after-attacker-spends-usd4-million-to-pass-malicious-proposal",
+          "published": "2026-07-07",
+          "finding": "Reports confirmation of treasury drain by BonkDAO."
+        }
+      ],
+      "qualification": "Eligibility of governance actions requires a consistent criterion."
+    },
+    {
+      "row": "1349",
+      "sources": [
+        {
+          "url": "https://medium.com/%40wanchain_org/cardano-bnb-chain-bridge-incident-post-mortem-353e465276e7",
+          "published": "2026-07-28",
+          "finding": "Operator confirms July 20 incident and approximately 515 million NIGHT withdrawn."
+        },
+        {
+          "url": "https://softstack.io/blog/july-2026-protocol-recap",
+          "finding": "Reports materially differing USD estimates depending on reference price."
+        }
+      ],
+      "qualification": "Exact threshold valuation remains uncertain; prior-day proxy does not establish event-time value."
+    }
+  ]
+}

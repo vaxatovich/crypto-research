@@ -1,0 +1,132 @@
+name: Alternative public source reconciliation
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-independent-alternative-dec11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-independent-noexact-dec11-store
+          run-id: 48799194338
+          github-token: ${{ github.token }}
+          path: output
+      - name: Retrieve alternate public reports and reconcile calendar scope
+        run: |
+          python - <<'PY'
+          import json,hashlib
+          from collections import Counter,defaultdict
+          from datetime import datetime,timezone,date
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          from collectors.hack_engine import connect,dump,encode,digest
+          from collectors import hack_engine_source_role_reconciliation as sr
+          o=Path("output")
+          def read(n):return json.loads((o/n).read_text())
+          base=read("independent-role-reconciliation-dec11.json")
+          sem=read("independent-semantic-adjudication-dec11.json")
+          noex=read("independent-noexact-source-review-dec11.json")
+          def key(v):return v["row"],v["chain"],v["hash"]
+          prior_roles={key(v) for v in base["separate_role_overlay"]+sem["new_separate_role_overlay"]+noex["new_separate_role_overlay"]}
+          prior_ex={key(v) for v in sem["preincident_scope_overlay"]+noex["new_exclusions"]}
+          assert len(prior_roles)==5 and len(prior_ex)==10
+          assert len(base["records"])==116
+          records=[v for v in base["records"] if v["decision"] in ("prior_source_unavailable_or_incomplete","no_retained_record_specific_source_check")]
+          assert len(records)==48
+          target=[v for v in records if key(v) not in prior_roles|prior_ex]
+          assert len(target)==47
+          # Public-source editorial review. Dates are day-level, with conservative
+          # buffer for timezone uncertainty; no operational movement metrics.
+          sources={
+          "1058":("2021-05-16",["https://inspexco.medium.com/bearn-fi-incident-analysis-bvaults-improper-withdrawal-amount-c074ec8c29e7","https://www.coindesk.com/markets/2021/05/16/bearn-fi-loses-11m-in-latest-exploit-of-a-binance-smart-chain-defi-protocol"]),
+          "1066":("2021-10-27",["https://creamdotfinance.medium.com/moving-forward-post-exploit-next-steps-for-c-r-e-a-m-finance-1ad05e2066d5","https://immunefi.com/blog/bug-fix-reviews/hack-analysis-cream-finance-oct-2021/"]),
+          "1161":("2026-01-31",["https://www.theblock.co/news/ecosystems/2026-01-31-solana-defi-platform-step-finance-investigating-29-million-treasury-wallet-compromise-387919","https://www.coindesk.com/business/2026/02/24/step-finance-shuts-operations-after-usd27-million-january-hack"]),
+          "1224":("2021-12-04",["https://bitmart-exchange.medium.com/bitmart-bolster-security-and-restore-promptly-after-the-challenge-4e605f6d852d","https://bitmart.zendesk.com/hc/en-us/articles/4411998987419-BitMart-Security-Breach-Update"]),
+          "1242":("2025-11-27",["https://en.yna.co.kr/view/AEN20251127007652320","https://www.theblock.co/news/business/2025-11-26-upbit-suffers-37-million-hack-380664"]),
+          "1300":(None,["https://www.coindesk.com/tech/2021/11/01/139m-bxh-exchange-hack-was-the-result-of-leaked-admin-key"]),
+          "1323":("2025-07-19",["https://coindcx.com/blog/announcements/incident-report-july-19-2025","https://coindcx.com/blog/announcements/a-transparent-update-on-the-recent-security-incident-answering-all-your-questions"]),
+          "1360":("2024-05-14",["https://medium.com/@SonneFinance/post-mortem-sonne-finance-exploit-12f3daa82b06","https://www.certik.com/blog/sonne-finance-incident-analysis"]),
+          "1384":("2021-12-11",["https://ascendex.com/en/support/articles/62198","https://ascendex.com/en/support/articles/62137-ascendex-twitter-spaces-ama-with-george-cao-ceo-and-shane-molidor"]),
+          "215":("2021-09-19",["https://medium.com/pnetwork/pnetwork-post-mortem-pbtc-on-bsc-exploit-170890c58d5f","https://www.coindesk.com/business/2021/09/20/cross-chain-protocol-pnetwork-loses-12m-to-hack"]),
+          "276":("2023-11-10",["https://www.poloniex.com/announcement/18976674677911","https://dn.institute/research/cyberattacks/incidents/2023-11-10-poloniex/"]),
+          "373":("2022-04-30",["https://www.beosin.com/resources/loss-exceeds-80m-due-to-reentrancy-contract-vulnerability","https://www.theblock.co/news/defi/2022-04-30-hackers-steal-80-million-from-rari-capitals-lending-pools-144511"]),
+          "558":("2023-04-13",["https://www.certik.com/ko/blog/earnings-misconfigured-yearn-finance-exploit-explained","https://www.openzeppelin.com/news/openzeppelin-security-report-top-security-incidents-and-insights-from-april-june-2023"]),
+          "756":("2022-04-30",["https://immunefi.com/blog/bug-fix-reviews/hack-analysis-saddle-finance-april-2022/","https://www.theblock.co/news/regulation/2022-04-30-stablecoin-dex-saddle-finance-hacked-for-10-million-144491"]),
+          "832":("2021-05-08",["https://medium.com/rari-capital/5-8-2021-rari-ethereum-pool-post-mortem-60aab6a6f8f9"]),
+          "889":("2022-10-27",["https://beosin.com/resources/beosin%E2%80%99s-analysis-of-team-finance%E2%80%99s-13m-exploit?lang=en-US"]),
+          "1122":("2024-03-28",["https://www.certik.com/blog/prisma-finance-incident-analysis"]),
+          "1136":("2026-02-22",["https://blocksec.com/blog/yieldblox-dao-incident-on-stellar-oracle-misconfiguration-enabled-a-10m-drain"]),
+          "1198":("2025-09-22",["https://blog.uxlink.io/the-uxlink-security-incident-a-comprehensive-review-023eb2874aef","https://www.theblock.co/news/ecosystems/2025-09-23-uxlink-multisig-hack-371783"]),
+          "248":("2024-06-10",["https://therecord.media/uwu-lend-reimbursing-crypto-theft-customers","https://defillama.com/protocol/uwu-lend"]),
+          "269":("2020-04-19",["https://medium.com/dforcenet/dforce-ecosystem-update-april-2020-f2f620cfe5ed","https://www.quantstamp.com/blog/how-the-dforce-hacker-used-reentrancy-to-steal-25-million"]),
+          "466":("2022-01-17",["https://www.coindesk.com/business/2022/01/20/cryptocom-says-hackers-stole-nearly-34m-from-users","https://cointelegraph.com/news/crypto-com-finally-speaks-out-483-user-accounts-compromised"]),
+          "989":("2026-11-20",["https://www.bitquery.io/investigations/xmr1-hyperliquid-hack","https://onchainattack.org/document/examples/2026-11-wagyu-xmr1-deployer-key-hosting-provider-breach-order-book-dump/"])
+          }
+          assert {v["row"] for v in target}<=set(sources)
+          # Explicitly allow only the reviewed additional public hosts.
+          sr.PUBLIC_SUFFIXES=tuple(sr.PUBLIC_SUFFIXES)+("immunefi.com","bitmart.zendesk.com","en.yna.co.kr","coindcx.com","ascendex.com","poloniex.com","openzeppelin.com","blog.uxlink.io","defillama.com","quantstamp.com","bitquery.io","onchainattack.org")
+          previous=defaultdict(list)
+          for fn in ("source-role-reconciliation.json","remaining-role-source-audit.json","remaining-role-operator-source-audit.json"):
+              for v in read(fn):
+                  for field in ("source_results","prior_source_results","new_source_results","operator_domain_review"):
+                      for q in v.get(field,[]):
+                          if q.get("url"):previous[key(v)].append(q)
+          # Deduplicate within this cycle and do not repeat previously successful
+          # exact-record retrieval. A previously unavailable URL can be retried once.
+          urls=sorted({u for v in target for u in sources[v["row"]][1] if not any(q.get("url")==u and q.get("status")=="retrieved" for q in previous[key(v)])})
+          with ThreadPoolExecutor(max_workers=12) as pool:
+              fetched=dict(zip(urls,pool.map(sr.fetch,urls)))
+          c=connect(o/"store.sqlite",True)
+          inv={v["row"]:v for v in read("unified-case-inventory.json")}
+          obs={(r["row"],r["chain"],r["hash"]):json.loads(r["payload"]) for r in c.execute("SELECT q.row,q.chain,q.hash,o.payload FROM task q JOIN observation o ON q.id=o.task_id WHERE q.stage='decode_receipt' AND q.state='verified' AND o.status='verified'")}
+          results=[];ex=[]
+          for v in target:
+              k=key(v);z=obs[k];refs=z.get("evidence_sha256",[])
+              assert refs and all(digest(c.execute("SELECT payload FROM raw_blob WHERE sha=?",(h,)).fetchone()[0])==h for h in refs)
+              day,us=sources[k[0]]
+              matches=[];checked=[]
+              for u in us:
+                  if any(q.get("url")==u and q.get("status")=="retrieved" for q in previous[k]):
+                      checked.append({"url":u,"status":"prior_retrieved_not_repeated"});continue
+                  q=fetched[u]
+                  checked.append({f:q.get(f) for f in ("url","status","body_sha256","reason")})
+                  if q["status"]!="retrieved":continue
+                  sn=sr.locate(q["text"],k[2],k[1])
+                  if sn:
+                      matches.append({"url":u,"body_sha256":q["body_sha256"],"context_sha256":digest(encode(sn)),"mentions":len(sn),"qualification":"Identifier mention only, requires semantic role review."})
+              ts=z.get("timestamp");state="date_unresolved"
+              if day and type(ts) is int:
+                  diff=(datetime.fromtimestamp(ts,timezone.utc).date()-date.fromisoformat(day)).days
+                  state="preincident_excluded" if diff<=-2 else "late_excluded" if diff>=5 else "date_compatible_not_proof_of_window"
+              rec={"row":k[0],"chain":k[1],"hash":k[2],"prior_group":v["decision"],"sources_checked":checked,"exact_references":matches,"chronology":state}
+              if state in ("preincident_excluded","late_excluded"):
+                  ex.append({"row":k[0],"chain":k[1],"hash":k[2],"status":state,"sources":us,"qualification":"Conservative calendar exclusion only; no economic role inferred."})
+              results.append(rec)
+          assert len(results)==47
+          newex={key(v) for v in ex};assert not newex&(prior_roles|prior_ex)
+          resolved=prior_roles|prior_ex|newex
+          summary={"original_36_and_12":48,"already_excluded":1,"records_reviewed":47,"cases_reviewed":len({v["row"] for v in results}),"unique_urls_attempted":len(fetched),"retrieval_outcomes":dict(Counter(q["status"] for q in fetched.values())),"records_with_new_exact_reference":sum(bool(v["exact_references"]) for v in results),"new_exact_reference_cases":len({v["row"] for v in results if v["exact_references"]}),"date_counts":dict(Counter(v["chronology"] for v in results)),"new_chronology_exclusions":len(newex),"cumulative_role_observations":len(prior_roles),"cumulative_chronology_exclusions":len(prior_ex|newex),"role_or_scope_screened":len(resolved),"remaining_116":116-len(resolved),"new_strict_metrics":0,"new_chain_records":0,"new_strict_tool_occurrences":0}
+          assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok" and not list(c.execute("PRAGMA foreign_key_check"));c.close()
+          dump(o/"independent-alternative-sources-dec11.json",{"summary":summary,"source_manifest":sources,"results":results,"new_exclusions":ex,"qualification":"Newly attempted public sources and day-level editorial corroboration. Exact references are not proof of roles. No incident-wide timing, route reconstruction or new chain queries."})
+          print("ALT_SUMMARY "+encode(summary))
+          print("ALT_MATCH_CASES "+encode(dict(Counter(v["row"] for v in results if v["exact_references"]))))
+          print("ALT_EXCLUSION_CASES "+encode(dict(Counter(v["row"] for v in ex))))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-engine-independent-alternative-dec11-store
+          path: output/
+          if-no-files-found: error

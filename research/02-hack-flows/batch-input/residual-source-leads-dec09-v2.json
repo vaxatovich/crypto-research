@@ -1,0 +1,117 @@
+{
+  "source_run": 48234481056,
+  "scope": "publicly reported historical identifiers; source-attributed only",
+  "entries": [
+    {
+      "row": "1058",
+      "name": "BearnFi",
+      "source": "https://inspexco.medium.com/bearn-fi-incident-analysis-bvaults-improper-withdrawal-amount-c074ec8c29e7",
+      "source_date": "2021-05-16",
+      "transactions": [
+        {
+          "chain": "bsc",
+          "transaction_id": "0x6bf610ecaf2f89f41bcad7aca4646199430839e7cf979fbcafa896e5126361d1",
+          "reported_role": "documented exploit transaction"
+        }
+      ],
+      "note": "Source dates activity May 16 UTC; catalog date May 17. Inspex reports 24 transactions, so one transaction cannot establish total withdrawal."
+    },
+    {
+      "row": "1161",
+      "name": "Step Finance",
+      "source": "https://traceme.dev/cases/step-finance-treasury-jan-2026",
+      "transactions": [
+        {
+          "chain": "solana",
+          "transaction_id": "4Ly35PsVTBNPVibpDRww6FC43pU5Tuw6UtaKECzcLKXtWTPyyvw1dw8LoNRLBDMgQUP81nN69mhiAEDJvzL8X317",
+          "reported_role": "reported stake withdrawal, requires independent ledger verification"
+        },
+        {
+          "chain": "solana",
+          "transaction_id": "2w8sgATZwcmRMHEsG3nutmZJrskVkp74LAwTTEyxSMBJhnZ7Ux4ticeYAYnTb6K44m1XYziPvqonSkZeukAAFadZ",
+          "reported_role": "reported authority change, not withdrawal"
+        }
+      ],
+      "note": "Do not equate control change and withdrawal. Source reports different dates."
+    },
+    {
+      "row": "1001",
+      "name": "BtcTurk",
+      "source": "https://www.beosin.com/resources/fund-flow-analysis-of-btcturk-48-million-hack",
+      "addresses": [
+        {
+          "address": "0xde2faca4bbc0aca08ff04d387c39b6f6325bf82a",
+          "chain": "evm_unspecified",
+          "reported_role": "hot wallet associated with incident per Beosin"
+        },
+        {
+          "address": "0x2cea0297bfb1b55ff37126b677d78e2b1fd2e856",
+          "chain": "evm_unspecified",
+          "reported_role": "hot wallet associated with incident per Beosin"
+        },
+        {
+          "address": "0xb5a46bc8b76fd2825aeb43db9c9e89e89158ecde",
+          "chain": "evm_unspecified",
+          "reported_role": "hot wallet associated with incident per Beosin"
+        }
+      ],
+      "note": "No chain-specific attribution inferred."
+    },
+    {
+      "row": "1212",
+      "name": "Rain",
+      "source": "https://t.me/s/investigations/131",
+      "corroboration": "https://www.theblock.co/news/regulation/2024-05-13-crypto-exchange-rain-likely-exploited-for-14-8-million-zachxbt-294036",
+      "addresses": [
+        {
+          "chain": "bitcoin",
+          "address": "bc1q53aawrkpt5lvk2e30z36unvmhqqdru7q4rprp2",
+          "reported_role": "investigator-reported recipient"
+        },
+        {
+          "chain": "ethereum",
+          "address": "0x197bc094f990261fd6841342901c451858756c28",
+          "reported_role": "investigator-reported recipient"
+        }
+      ],
+      "note": "Source does not identify first withdrawal."
+    },
+    {
+      "row": "135",
+      "name": "M2 Exchange",
+      "source": "https://t.me/s/investigations?before=200",
+      "corroboration": "https://www.quadrigainitiative.com/hackfraudscam/m2exchangeaccesscontrolvulnerability.php",
+      "addresses": [
+        {
+          "chain": "ethereum",
+          "address": "0x968b6984cba14444f23ee51be90652408155e142",
+          "reported_role": "reported recipient"
+        },
+        {
+          "chain": "bitcoin",
+          "address": "bc1qu4kh7wa38xpkrp8frgxl4sak88wx0jug8n3vfj",
+          "reported_role": "reported recipient"
+        },
+        {
+          "chain": "solana",
+          "address": "EKko14NvgqdvNttUb8JjXkVGuUs6BTikjfN3hqW4LQoL",
+          "reported_role": "reported recipient"
+        }
+      ]
+    },
+    {
+      "row": "1056",
+      "name": "BingX",
+      "source": "https://rekt.news/bingx-rekt",
+      "corroboration": "https://bingxservice.zendesk.com/hc/en-001/articles/11258512659471-Hot-Wallet-Incident-FAQ",
+      "addresses": [
+        {
+          "chain": "evm_unspecified",
+          "address": "0x1Dd7dAf089C16856155FeFd7e2170966bb6b3AEE",
+          "reported_role": "source-reported incident address"
+        }
+      ],
+      "note": "Chain and economic role require validation; project dates detection Sept 20 UTC+8 (Sept 19 UTC)."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+name: Historical priority queue and new source batch
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - '.github/workflows/hack-priority-queue.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-historical-role-batch
+          run-id: 48269632639
+          github-token: ${{ github.token }}
+          path: input/prior
+      - name: Test incremental selection and verify only new source records
+        run: |
+          python -m collectors.hack_priority_queue --self-test --prior input/prior/result.json --seeds research/02-hack-flows/batch-input/source-candidates-dec09-v7.json --out output/priority-queue
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-priority-queue
+          path: output/priority-queue/
+          if-no-files-found: warn

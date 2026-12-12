@@ -1,0 +1,125 @@
+name: Final annual evidence tables and research conclusions
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-final-annual-dec11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  annual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-final-bounded-qa-dec11-store
+          run-id: 48774553318
+          github-token: ${{ github.token }}
+          path: output
+      - name: Reconcile annual evidence and hypotheses
+        run: |
+          python - <<'PY'
+          import csv,json,hashlib,html
+          from collections import Counter
+          from pathlib import Path
+          from collectors.hack_engine import connect,dump,encode
+          o=Path("output")
+          def read(n): return json.loads((o/n).read_text())
+          def csvout(n,rows):
+              with (o/n).open("w",encoding="utf-8-sig",newline="") as f:
+                  w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+          qa=read("final-bounded-qa-dec11.json")
+          s=qa["summary"]
+          assert s["raw_hash_failures"]==s["observations_without_raw_reference"]==0
+          assert s["primary_N"]==139 and s["verified_execution_records"]==537
+          assert s["unique_raw_references_rehashed"]==1099
+          ledger=read("closeout-ledger.json")
+          assert next(v for v in ledger if v["stage"]=="qc")["status"]=="closed_limited"
+          assert len([v for v in ledger if v["status"]=="open"])==7
+          inv=read("unified-case-inventory.json")
+          primary=[v for v in inv if v["scope"]=="include_final"]
+          assert len(primary)==139
+          m=qa["annual_missingness"]; tr=qa["annual_threshold_coverage"]
+          assert len(m)==7 and len(tr)==35
+          c=connect(o/"store.sqlite",True)
+          scope={r["row"]:json.loads(r["payload"])["annual_inclusion"] for r in c.execute("SELECT row,payload FROM incident")}
+          assert scope=={v["row"]:v["scope"] for v in inv}
+          assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok" and not list(c.execute("PRAGMA foreign_key_check"))
+          c.close()
+          annual=[]
+          for z in m:
+              y=z["year"]; n=z["primary_N"]; ident=z["verified_identifier_cases"]; measured=z["scoped_metric_cases"]; numeric=z["numeric_metric_cases"]; bal=z["scoped_balance_cases"]
+              rs=[v for v in tr if v["year"]==y]
+              assert len(rs)==5 and {r["threshold"] for r in rs}=={"first","t70","t80","t90","t100"}
+              branches=rs[0]["branch_records"]
+              assert all(r["N_primary"]==n and r["branch_records"]==branches for r in rs)
+              a=[v for v in primary if v["year"]==y]
+              assert len(a)==n and 0<=numeric<=measured<=ident<=n
+              assert sum(v["window_observed"] for v in a)==bal and sum(v["metric_observed"] for v in a)==measured
+              num=sum(r["numeric_branch_records"] for r in rs); cens=sum(r["right_censored_branch_records"] for r in rs); other=sum(r["other_branch_records"] for r in rs)
+              assert num+cens+other==5*branches
+              annual.append({"year":y,"partial_year":y==2026,"included_incidents":n,"supported_identifier_cases":ident,"scoped_balance_cases":bal,"scoped_metric_cases":measured,"numeric_metric_cases":numeric,"no_scoped_metric_cases":n-measured,"identified_without_metrics":ident-measured,"branch_records":branches,"threshold_entries":5*branches,"numeric_or_interval_entries":num,"right_censored_entries":cens,"other_non_numeric_entries":other,"metric_coverage_pct":round(100*measured/n,2),"numeric_coverage_pct":round(100*numeric/n,2),"coverage_among_supported_identifier_cases_pct":round(100*measured/ident,2),"pending_inside":z["pending_inside"],"unadjudicated_outside":z["unadjudicated_outside_rows"],"stress_metric_coverage_pct":z["scenario_metric_coverage_percent"],"incident_wide_timing_approved":0,"strict_tool_frequency_approved":False,"population_trend_approved":False})
+          keys=("included_incidents","supported_identifier_cases","scoped_balance_cases","scoped_metric_cases","numeric_metric_cases","no_scoped_metric_cases","identified_without_metrics","branch_records","threshold_entries","numeric_or_interval_entries","right_censored_entries","other_non_numeric_entries","pending_inside","unadjudicated_outside")
+          total={k:sum(v[k] for v in annual) for k in keys}
+          assert total==dict(zip(keys,(139,101,34,35,31,104,66,84,420,270,144,6,5,79)))
+          # Compare case-weighted coverage with observation concentration, not speed.
+          old=[r for r in annual if r["year"]<=2023]; recent=[r for r in annual if r["year"]>=2024]
+          def pool(rows):
+              n=sum(r["included_incidents"] for r in rows); m=sum(r["scoped_metric_cases"] for r in rows); b=sum(r["branch_records"] for r in rows)
+              return {"N":n,"metric_cases":m,"branches":b,"coverage_pct":round(100*m/n,2),"branch_records_per_measured_case":round(b/m,3)}
+          comparison={"2020_2023":pool(old),"2024_2026_partial":pool(recent),"qualification":"Coverage comparison only; the two groups have unequal calendar durations and 2026 is partial. No inference about attacker behavior."}
+          hypotheses=[
+           {"question":"Did prevalence of post-incident tool categories change across years?","verdict":"not_established","basis":"No approved strict incident-level tool positives or verified absences; provisional and unknown observations cannot form frequency trends."},
+           {"question":"Did incident-wide speed of asset movement or time to first tool use change?","verdict":"not_established","basis":"Selected positions have heterogeneous starting points and denominators. None establishes complete incident-wide speed or first-tool latency."},
+           {"question":"Can temporal measurements be generalized to the catalog or market?","verdict":"not_established","basis":"Only 35/139 cases have scoped metrics, 31 have numeric metrics; 84 unresolved scope rows and uneven yearly coverage. Nonrandom missingness is not ruled out."},
+           {"question":"Can archived execution and measured branch evidence be audited and described?","verdict":"supported_for_retained_corpus","basis":"537 execution records, 1099 distinct raw references rehashed, 84 branch records and 420 threshold entries reconciled; missing and censored observations explicitly separated."}]
+          qualification="Final bounded research report, 2020 through 2026-12-06 UTC. All annual assessments complete with limitations, not all incidents traced. Descriptive coverage and evidence quality only; no population trends, complete route claims, causal attribution, or incident-level timing statistics are approved. No new on-chain data."
+          report={"schema_version":1,"qa_run":48774553318,"cutoff":"2026-12-06 UTC","totals":total,"annual":annual,"coverage_comparison":comparison,"hypotheses":hypotheses,"evidence_coverage_index":55.28,"qualification":qualification}
+          dump(o/"final-annual-results-dec11.json",report)
+          csvout("final-annual-results-dec11.csv",annual)
+          csvout("final-annual-threshold-coverage-dec11.csv",tr)
+          # Simple stand-alone diagram of observed coverage, one bar per year.
+          svg=['<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">','<rect width="840" height="440" fill="white"/>','<g font-family="Arial,sans-serif" fill="#182230">','<text x="30" y="32" font-size="22" font-weight="bold">Coverage of scoped measurements, 2020–2026</text>','<text x="30" y="55" font-size="13">Observed incident counts; 2026 through December 6 UTC</text>']
+          for i,r in enumerate(annual):
+              y=88+i*45; n=r["included_incidents"]; mm=r["scoped_metric_cases"]; nn=r["numeric_metric_cases"]
+              svg += [f'<text x="30" y="{y+16}" font-size="16">{r["year"]}</text>',f'<rect x="100" y="{y}" width="560" height="23" rx="3" fill="#e4e9ef"/>',f'<rect x="100" y="{y}" width="{560*mm/n:.2f}" height="23" rx="3" fill="#7e9fbb"/>',f'<rect x="100" y="{y}" width="{560*nn/n:.2f}" height="23" rx="3" fill="#244b70"/>',f'<text x="675" y="{y+16}" font-size="14">{nn} / {mm} / {n}</text>']
+          svg+=['<text x="30" y="421" font-size="13">Dark: numeric metrics · light: any scoped metrics · gray: all included cases</text>','</g></svg>']
+          (o/"final-annual-coverage-dec11.svg").write_text("\n".join(svg),encoding="utf-8")
+          lines=["# Final bounded research results","",qualification,"","| Year | Included | Scoped metrics | Numeric metrics | Branch records | Coverage |","|---|---:|---:|---:|---:|---:|"]
+          for r in annual: lines.append(f'| {r["year"]} | {r["included_incidents"]} | {r["scoped_metric_cases"]} | {r["numeric_metric_cases"]} | {r["branch_records"]} | {r["metric_coverage_pct"]:.2f}% |')
+          lines+=["","35/139 cases have scoped metrics; 31/139 have numerical evidence. Of 101 cases with supported identifiers, 66 have no scoped metrics. The raw archive is structurally sound, but source and population completeness are not established.","","## Research questions"]
+          for h in hypotheses: lines+=["",f'**{h["question"]}** {h["verdict"]}. {h["basis"]}']
+          lines+=["","The 79 external and five internal unresolved scope rows are not silently excluded as irrelevant or counted as verified incidents. Treating all of them as distinct eligible unmeasured cases is a stress scenario, not a population estimate. 2026 is not a complete calendar year.","","Files: final-annual-results-dec11.csv, final-annual-threshold-coverage-dec11.csv, final-annual-coverage-dec11.svg, final-bounded-qa-dec11.json. The final task closure measures completion of a bounded assessment, not full empirical coverage."]
+          (o/"final-research-conclusions-dec11.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+          decisions=[]
+          for r in annual:
+              y=r["year"]
+              decisions.append({"stage":"annual","unit":str(y),"status":"closed_limited","reason":"Annual descriptive evidence table and diagram generated, denominators and censoring checked. Incident-wide tool and speed trends cannot be established from retained evidence.","impact":qualification,"evidence":["final-annual-results-dec11.json","final-annual-threshold-coverage-dec11.csv","final-annual-coverage-dec11.svg","final-research-conclusions-dec11.md"],"attempts":[{"method":"annual_denominator_and_coverage_reconciliation","source":"final-annual-results-dec11.csv; unified-case-inventory.json","result":f'{r["included_incidents"]} included incidents, {r["scoped_metric_cases"]} with scoped metrics; verified against frozen cohort.'},{"method":"threshold_state_and_unit_audit","source":"final-annual-threshold-coverage-dec11.csv; final-bounded-qa-dec11.json","result":f'{r["threshold_entries"]} branch/threshold entries reconciled; no incident-wide speed claim.'},{"method":"scope_sensitivity_and_hypothesis_review","source":"final-research-conclusions-dec11.md; final-annual-results-dec11.json","result":"Missing scope rows and incomplete observations retained; market trend hypotheses not established."}]})
+          dump(o/"final-annual-decisions-dec11.json",{"decisions":decisions})
+          print("FINAL_ANNUAL "+encode(report))
+          PY
+      - run: python -m collectors.hack_engine_closeout --db output/store.sqlite --out output --decisions output/final-annual-decisions-dec11.json
+      - name: Verify final task ledger
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("output")
+          v=json.loads((p/"closeout-progress.json").read_text())
+          assert v["completion_percent"]==100.0
+          assert json.loads((p/"closeout-queue.json").read_text())==[]
+          print("FINAL_TASK_LEDGER",v["completion_percent"])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-engine-final-annual-dec11-store
+          path: output/
+          if-no-files-found: error

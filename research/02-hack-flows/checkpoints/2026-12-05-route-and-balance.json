@@ -1,0 +1,955 @@
+{
+  "previous_commit": "62b71c83d4f85e70134e95f9d9ceb74b3ce44259",
+  "recorded_utc": "2026-12-05T03:39:36.510354+00:00",
+  "evidence": {
+    "gamee": {
+      "file": "2026-12-05-route-and-balance-gamee-evidence.json.gz",
+      "sha256": "e2c51774ba9b715b14caad74942495affff4bc6b4e384cbc52f189e7a121f043",
+      "response_count": 45
+    },
+    "radiant": {
+      "file": "2026-12-05-route-and-balance-radiant-evidence.json.gz",
+      "sha256": "2d647e375c6b39af332f4f6354f4e51160db6abb881694eda234d3f09c4c7ffb",
+      "response_count": 14
+    },
+    "nfprompt": {
+      "file": "2026-12-05-route-and-balance-nfprompt-evidence.json.gz",
+      "sha256": "ddb013aa6cf6b66b8c34fc85e8830d3b995d973483d99366aa62dbb74dec585d",
+      "response_count": 255
+    },
+    "ronin": {
+      "file": "2026-12-05-route-and-balance-ronin-evidence.json.gz",
+      "sha256": "87caf80a1b93f857f358e5e039484642a8ba5b920adf5a177a3e7614c763da81",
+      "response_count": 61
+    }
+  },
+  "yearly_shares": "pending universe, verified coverage and denominators",
+  "gamee": {
+    "address": "0x16afa519642c932b073cd21d82162bdc7a471b86",
+    "block_range": [
+      19064050,
+      19084987
+    ],
+    "archival_sources": [
+      "https://mainnet.gateway.tenderly.co",
+      "https://eth-pokt.nodies.app"
+    ],
+    "opening_wei": 0,
+    "pre_deposit_block": 19076277,
+    "pre_deposit_wei": 295693530418220527170,
+    "closing_wei": 44541596808414666,
+    "total_fees_wei": 576026495625472837,
+    "deposit_fees_wei": 548988821412112504,
+    "deposits_wei": 295100000000000000000,
+    "deposit_count": 17,
+    "checked_outgoing_receipt_count": 20,
+    "net_inbound_wei": 295720568092433887503,
+    "matched_internal_credits_wei": 294966469792433887503,
+    "unidentified_net_credit_wei": 754098300000000000,
+    "included_internal_credits": [
+      {
+        "hash": "0xf41c29d3e5670d73a2fd405610a2d93914fb705346e0358474d02ff7db117c22",
+        "value_wei": 136409420773186119104,
+        "block": 19064470
+      },
+      {
+        "hash": "0xd8f850d57ef21358315c16d8e788553b81dd02ba7d29366d003c121e56c8be7d",
+        "value_wei": 29357302700183982,
+        "block": 19064758
+      },
+      {
+        "hash": "0xed39c8d7a561c90288cd9cc6ff365c2fda8ef4d352bc95a53e373da57c25e7da",
+        "value_wei": 320613928537813188,
+        "block": 19064788
+      },
+      {
+        "hash": "0x396c0828217c4722c059c793a00193145c504de3aebb39acaa6493bfcc76738b",
+        "value_wei": 3226726227530574775,
+        "block": 19064812
+      },
+      {
+        "hash": "0x8cc56e682cd4a323887c610b510e6670a9f58ad71cfc214b3b419ba3fe868cdc",
+        "value_wei": 6434938469870914688,
+        "block": 19064835
+      },
+      {
+        "hash": "0x6b50905c799ca2b4f6b1da6e67bc64c91ad3707defc2aebe01303b6bb14a2693",
+        "value_wei": 9663196434820639727,
+        "block": 19064877
+      },
+      {
+        "hash": "0xc85c3eb0d9cb6ff8b89e7bb8ef40b312ee97600fa2c7835e9dcee2403922b8a1",
+        "value_wei": 9650797897022047604,
+        "block": 19064906
+      },
+      {
+        "hash": "0x1ccd1b561bfe66757f5255e6a698b0a8fef16fc5aa5292a0c8c014ab4d0f4ef9",
+        "value_wei": 9664037719631263881,
+        "block": 19064929
+      },
+      {
+        "hash": "0x90e69295afdaf96367ed9773a18d9e9ccbf18e323f23bad1930477314138003d",
+        "value_wei": 16068491314994484774,
+        "block": 19064949
+      },
+      {
+        "hash": "0x36e8b5b88ace47ae67142d14cdcae90b5f1f653f4863429d705e85c2bd292590",
+        "value_wei": 25890624353449885032,
+        "block": 19064975
+      },
+      {
+        "hash": "0x0eab09fce357947daddcf2348e8a9ef51f43211dc9399031420a0a91733ab963",
+        "value_wei": 24550387056636031308,
+        "block": 19064993
+      },
+      {
+        "hash": "0x9d388d88b33c22084c595d4ee08e3dab090623ae35ff901f4a38dce64e67c7b4",
+        "value_wei": 9675493646540775534,
+        "block": 19065126
+      },
+      {
+        "hash": "0x29ad9899ac066c8faced5a4873ac4dab069cb1bd13b59e0bdc2be846dac7d1f4",
+        "value_wei": 9680278933159229119,
+        "block": 19065191
+      },
+      {
+        "hash": "0x3eb5c4e8e96daf4c21e08a48c157087df348b53a7c91d9b3067567c85a0de6cf",
+        "value_wei": 9668582344990049074,
+        "block": 19065242
+      },
+      {
+        "hash": "0xb50761b4bc9b923b1cc58c7f25ac9b269dcf81c1917333a8a362131421d3cd34",
+        "value_wei": 8671584071125993286,
+        "block": 19065539
+      },
+      {
+        "hash": "0x373b114238e9eec767506168fd57b1b011010a16b2ed56365fc8499e43697c86",
+        "value_wei": 5735070241551922578,
+        "block": 19065793
+      },
+      {
+        "hash": "0xf80d63218d3ff8b01c2553998b9214d226dc95240491e63d2851d613b3b392db",
+        "value_wei": 9626869076685959849,
+        "block": 19068313
+      }
+    ],
+    "deposit_hashes": [
+      "0x01349e04e7df1937ebfae4dfe394a9e222bc4fd129db4d32b99c74de4b765890",
+      "0x0c9e4598e5355b48907e604e7271b18cb08380abe533aad5102100e23e65d932",
+      "0x183ac23a846ea073e1a0fd20ce778d38ec03d9907e02f436dca8c34777c9c7a2",
+      "0x2026508b751284d09a5ab79954210ce22b316980cfbe965db943f4b2f94aa9aa",
+      "0x49ffb9ee35ddf7047c0ff455825b61e9c9c3725818ee4971e017b25645b64975",
+      "0x4d39025485cd44d677fbee8bd2c19c0f8ee734b1b475cb9721b1a8f43937c68e",
+      "0x5756b1cdb5131d14f6fe0d80bd09539cc97106b32d6cdcdd42c8f928281abb3e",
+      "0x5a3ab94d8e71e3762b6d1e1010596c0e7eec7fb9264b03b16c6198f775b90c17",
+      "0x6c75c657cfbea0460863d824e491a1ac57ea0307e549f5f96c8a9592ba209c62",
+      "0x7ff28241768fb8476762bc8383abde8f2b33a6fc79653284866e6d1baa1906f4",
+      "0x8ca2c009d213af0263d98a82e409e627e35e8412c568a74599e6609075bc1950",
+      "0x8d7c5f8c86e33d210135205bb1c838ee790adc342923456d060cb20e776472f2",
+      "0xacd05693cbc6ad4ad6b183a3b41bc43f1e34aac63e510fe9843d3fbd49897fc5",
+      "0xb8e31799ba7d919b4a8ac7e38fb8908071d4d9c74d4a22cf53ea3303c3a0db81",
+      "0xe7c46b5d5e8cbc2078c5bff11c8a6ef1c50a4205ab953b245eba4cd2e28449aa",
+      "0xe8b5babbc9c182498340716acaad038db9b1266b141119d0c836f1837b95f426",
+      "0xf954a35702999380575c2fd13f6d431e9e03baffc600fa1817099ded202fff0b"
+    ],
+    "reused_evidence": "2026-12-04-gamee-radiant-and-registry-evidence.json"
+  },
+  "radiant": {
+    "chain_id": 42161,
+    "reviewed_hash": "0xf692467accec66b9272081dd3ceba60c9cc29d93d078f3b02cf0ea35674187d1",
+    "type": "RAILGUN Shield",
+    "block": 167382907,
+    "from": "0xeb994ba7f85c51f3c4eebbd418da8b0ee26ee4a2",
+    "contract": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+    "treasury": "0x3b374464a714525498e445ba050b91571937bfc8",
+    "asset": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+    "event_topic": "0x3a5b9dc26075a3801a6ddccf95fec485bb7500a91b44cec1add984c21ee6db3b",
+    "shielded_wei": 9975000000000000,
+    "fee_wei": 25000000000000,
+    "debit_wei": 10000000000000000,
+    "reused_evidence": "2026-12-05-asset-provenance-radiant-evidence.json.gz"
+  },
+  "nfprompt": {
+    "chain_id": 56,
+    "address": "0x0d27dcc4fbf785951078f82b8064c48f7d6567cf",
+    "old_token": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb",
+    "new_token": "0x551897f8203bd131b350601d3ac0679ba0fc0136",
+    "boundaries": [
+      37109015,
+      37360972
+    ],
+    "balance_raw": {
+      "old": [
+        10000000000000000000000000,
+        0
+      ],
+      "new": [
+        0,
+        0
+      ],
+      "usdt": [
+        0,
+        0
+      ]
+    },
+    "snapshot": {
+      "first_after": 37360973,
+      "last_included_utc": "2024-03-28T10:00:00+00:00",
+      "snapshot_block": 37360972,
+      "target_utc": "2024-03-28T10:00:00+00:00"
+    },
+    "outgoing_transfers": [
+      {
+        "block": 37241060,
+        "utc": "2024-03-24T05:51:16+00:00",
+        "hash": "0x1b6268a7ac1c1a255a0a37bd927ce81e1a98a128e00cdf6ac88f105ffe4f68dc",
+        "amount_raw": 5000000000000000000000000,
+        "sender_before_raw": 10000000000000000000000000,
+        "sender_after_raw": 5000000000000000000000000,
+        "token_from": "0x0d27dcc4fbf785951078f82b8064c48f7d6567cf",
+        "token_to": "0xbe9bf9ad3b1f54c4690f40328b2d6cb8ff2896a8",
+        "tx_from": "0xbe9bf9ad3b1f54c4690f40328b2d6cb8ff2896a8",
+        "tx_to": "0x0d27dcc4fbf785951078f82b8064c48f7d6567cf"
+      },
+      {
+        "block": 37328360,
+        "utc": "2024-03-27T06:46:16+00:00",
+        "hash": "0xec4d68f5a0370894933d07ddf35c9f73ad871f155048573ecd36e59813261e55",
+        "amount_raw": 5000000000000000000000000,
+        "sender_before_raw": 5000000000000000000000000,
+        "sender_after_raw": 0,
+        "token_from": "0x0d27dcc4fbf785951078f82b8064c48f7d6567cf",
+        "token_to": "0xbe9bf9ad3b1f54c4690f40328b2d6cb8ff2896a8",
+        "tx_from": "0xbe9bf9ad3b1f54c4690f40328b2d6cb8ff2896a8",
+        "tx_to": "0x0d27dcc4fbf785951078f82b8064c48f7d6567cf"
+      }
+    ],
+    "successful_extra_windows": {
+      "oldout": [
+        {
+          "from_block": 37109016,
+          "to_block": 37110015,
+          "events": 0
+        },
+        {
+          "from_block": 37110016,
+          "to_block": 37111015,
+          "events": 0
+        },
+        {
+          "from_block": 37111016,
+          "to_block": 37112015,
+          "events": 0
+        },
+        {
+          "from_block": 37112016,
+          "to_block": 37113015,
+          "events": 0
+        },
+        {
+          "from_block": 37113016,
+          "to_block": 37114015,
+          "events": 0
+        },
+        {
+          "from_block": 37114016,
+          "to_block": 37115015,
+          "events": 0
+        },
+        {
+          "from_block": 37115016,
+          "to_block": 37116015,
+          "events": 0
+        },
+        {
+          "from_block": 37116016,
+          "to_block": 37117015,
+          "events": 0
+        },
+        {
+          "from_block": 37117016,
+          "to_block": 37118015,
+          "events": 0
+        },
+        {
+          "from_block": 37118016,
+          "to_block": 37119015,
+          "events": 0
+        },
+        {
+          "from_block": 37119016,
+          "to_block": 37120015,
+          "events": 0
+        },
+        {
+          "from_block": 37120016,
+          "to_block": 37121015,
+          "events": 0
+        },
+        {
+          "from_block": 37121016,
+          "to_block": 37122015,
+          "events": 0
+        },
+        {
+          "from_block": 37122016,
+          "to_block": 37123015,
+          "events": 0
+        },
+        {
+          "from_block": 37123016,
+          "to_block": 37124015,
+          "events": 0
+        },
+        {
+          "from_block": 37124016,
+          "to_block": 37125015,
+          "events": 0
+        },
+        {
+          "from_block": 37125016,
+          "to_block": 37126015,
+          "events": 0
+        },
+        {
+          "from_block": 37126016,
+          "to_block": 37127015,
+          "events": 0
+        },
+        {
+          "from_block": 37127016,
+          "to_block": 37128015,
+          "events": 0
+        },
+        {
+          "from_block": 37128016,
+          "to_block": 37129015,
+          "events": 0
+        },
+        {
+          "from_block": 37129016,
+          "to_block": 37130015,
+          "events": 0
+        },
+        {
+          "from_block": 37130016,
+          "to_block": 37131015,
+          "events": 0
+        },
+        {
+          "from_block": 37131016,
+          "to_block": 37132015,
+          "events": 0
+        },
+        {
+          "from_block": 37132016,
+          "to_block": 37133015,
+          "events": 0
+        },
+        {
+          "from_block": 37133016,
+          "to_block": 37134015,
+          "events": 0
+        },
+        {
+          "from_block": 37134016,
+          "to_block": 37135015,
+          "events": 0
+        },
+        {
+          "from_block": 37135016,
+          "to_block": 37136015,
+          "events": 0
+        },
+        {
+          "from_block": 37136016,
+          "to_block": 37137015,
+          "events": 0
+        },
+        {
+          "from_block": 37137016,
+          "to_block": 37138015,
+          "events": 0
+        },
+        {
+          "from_block": 37138016,
+          "to_block": 37139015,
+          "events": 0
+        },
+        {
+          "from_block": 37139016,
+          "to_block": 37140015,
+          "events": 0
+        },
+        {
+          "from_block": 37140016,
+          "to_block": 37141015,
+          "events": 0
+        },
+        {
+          "from_block": 37141016,
+          "to_block": 37142015,
+          "events": 0
+        },
+        {
+          "from_block": 37142016,
+          "to_block": 37143015,
+          "events": 0
+        },
+        {
+          "from_block": 37143016,
+          "to_block": 37144015,
+          "events": 0
+        },
+        {
+          "from_block": 37144016,
+          "to_block": 37145015,
+          "events": 0
+        },
+        {
+          "from_block": 37145016,
+          "to_block": 37146015,
+          "events": 0
+        },
+        {
+          "from_block": 37146016,
+          "to_block": 37147015,
+          "events": 0
+        },
+        {
+          "from_block": 37147016,
+          "to_block": 37148015,
+          "events": 0
+        },
+        {
+          "from_block": 37148016,
+          "to_block": 37149015,
+          "events": 0
+        },
+        {
+          "from_block": 37149016,
+          "to_block": 37150015,
+          "events": 0
+        },
+        {
+          "from_block": 37150016,
+          "to_block": 37151015,
+          "events": 0
+        },
+        {
+          "from_block": 37151016,
+          "to_block": 37152015,
+          "events": 0
+        },
+        {
+          "from_block": 37152016,
+          "to_block": 37153015,
+          "events": 0
+        },
+        {
+          "from_block": 37153016,
+          "to_block": 37154015,
+          "events": 0
+        },
+        {
+          "from_block": 37154016,
+          "to_block": 37155015,
+          "events": 0
+        },
+        {
+          "from_block": 37155016,
+          "to_block": 37156015,
+          "events": 0
+        },
+        {
+          "from_block": 37156016,
+          "to_block": 37157015,
+          "events": 0
+        },
+        {
+          "from_block": 37157016,
+          "to_block": 37158015,
+          "events": 0
+        },
+        {
+          "from_block": 37158016,
+          "to_block": 37158999,
+          "events": 0
+        }
+      ]
+    },
+    "all_asset_activity_complete": false,
+    "recipient_balance_raw": {
+      "37241059": 0,
+      "37241060": 5000000000000000000000000,
+      "37328359": 2637976054003512550660224,
+      "37328360": 7637976054003512550660224,
+      "37360972": 3556150104558597945
+    },
+    "recipient_followup": {
+      "in": {
+        "successful_ranges": [
+          [
+            37328361,
+            37329360
+          ],
+          [
+            37329361,
+            37330360
+          ],
+          [
+            37330361,
+            37331360
+          ],
+          [
+            37331361,
+            37332360
+          ],
+          [
+            37332361,
+            37333360
+          ],
+          [
+            37333361,
+            37334360
+          ],
+          [
+            37334361,
+            37335360
+          ],
+          [
+            37335361,
+            37336360
+          ],
+          [
+            37336361,
+            37337360
+          ],
+          [
+            37337361,
+            37338360
+          ],
+          [
+            37338361,
+            37339360
+          ],
+          [
+            37339361,
+            37340360
+          ],
+          [
+            37340361,
+            37341360
+          ],
+          [
+            37341361,
+            37342360
+          ],
+          [
+            37342361,
+            37343360
+          ],
+          [
+            37343361,
+            37344360
+          ],
+          [
+            37344361,
+            37345360
+          ],
+          [
+            37345361,
+            37346360
+          ],
+          [
+            37346361,
+            37347360
+          ],
+          [
+            37347361,
+            37348360
+          ],
+          [
+            37348361,
+            37349360
+          ],
+          [
+            37349361,
+            37350360
+          ],
+          [
+            37350361,
+            37351360
+          ],
+          [
+            37351361,
+            37352360
+          ],
+          [
+            37352361,
+            37353360
+          ],
+          [
+            37353361,
+            37354360
+          ],
+          [
+            37354361,
+            37355360
+          ],
+          [
+            37355361,
+            37356360
+          ],
+          [
+            37356361,
+            37357360
+          ],
+          [
+            37357361,
+            37358360
+          ],
+          [
+            37358361,
+            37359360
+          ],
+          [
+            37359361,
+            37360360
+          ],
+          [
+            37360361,
+            37360972
+          ]
+        ],
+        "event_count": 1,
+        "amount_raw": 286361300882920984443463
+      },
+      "out": {
+        "successful_ranges": [
+          [
+            37328361,
+            37329360
+          ],
+          [
+            37329361,
+            37330360
+          ],
+          [
+            37330361,
+            37331360
+          ],
+          [
+            37331361,
+            37332360
+          ],
+          [
+            37332361,
+            37333360
+          ],
+          [
+            37333361,
+            37334360
+          ],
+          [
+            37334361,
+            37335360
+          ],
+          [
+            37335361,
+            37336360
+          ],
+          [
+            37336361,
+            37337360
+          ],
+          [
+            37337361,
+            37338360
+          ],
+          [
+            37338361,
+            37339360
+          ],
+          [
+            37339361,
+            37340360
+          ],
+          [
+            37340361,
+            37341360
+          ],
+          [
+            37341361,
+            37342360
+          ],
+          [
+            37342361,
+            37343360
+          ],
+          [
+            37343361,
+            37344360
+          ],
+          [
+            37344361,
+            37345360
+          ],
+          [
+            37345361,
+            37346360
+          ],
+          [
+            37346361,
+            37347360
+          ],
+          [
+            37347361,
+            37348360
+          ],
+          [
+            37348361,
+            37349360
+          ],
+          [
+            37349361,
+            37350360
+          ],
+          [
+            37350361,
+            37351360
+          ],
+          [
+            37351361,
+            37352360
+          ],
+          [
+            37352361,
+            37353360
+          ],
+          [
+            37353361,
+            37354360
+          ],
+          [
+            37354361,
+            37355360
+          ],
+          [
+            37355361,
+            37356360
+          ],
+          [
+            37356361,
+            37357360
+          ],
+          [
+            37357361,
+            37358360
+          ],
+          [
+            37358361,
+            37359360
+          ],
+          [
+            37359361,
+            37360360
+          ],
+          [
+            37360361,
+            37360972
+          ]
+        ],
+        "event_count": 767,
+        "amount_raw": 7924333798736328976505742
+      },
+      "opening_raw": 7637976054003512550660224,
+      "closing_raw": 3556150104558597945,
+      "balance_reconciles": true,
+      "checked_swap_receipts": [
+        {
+          "hash": "0x5d774ba771d6d88442c2ba9f8f56e6c2be566911834c292d7d7f2ceba3ef4e3c",
+          "block": 37336166,
+          "router": "0x00000000000ba9cd9f5175108141a82b6c24d727",
+          "nfp_raw": 92470644883431571756013,
+          "usdt_raw": 18494128976686313312845
+        },
+        {
+          "hash": "0x6b15c8409490d133c6580ae049affbaa1243a846337ff9a0d9bf464300beee90",
+          "block": 37331717,
+          "router": "0xdef171fe48cf0115b1d80b88dc8eab59176fee57",
+          "nfp_raw": 666666000000000000000000,
+          "usdt_raw": 100000000000000000000000
+        },
+        {
+          "hash": "0x70ac1c681d4b5054ebdfdab34a17c9635781261215c521ff68784e2a92d3ecfd",
+          "block": 37331897,
+          "router": "0xdef171fe48cf0115b1d80b88dc8eab59176fee57",
+          "nfp_raw": 666666000000000000000000,
+          "usdt_raw": 100000000000000000000000
+        },
+        {
+          "hash": "0x9a133c3ba0175f0e191e5ee47bdb536d1d3b19e6c425769be2fde6e5185b6f54",
+          "block": 37337754,
+          "router": "0xdef171fe48cf0115b1d80b88dc8eab59176fee57",
+          "nfp_raw": 1486375000000000000000000,
+          "usdt_raw": 252685000000000000000000
+        },
+        {
+          "hash": "0xaf35a7692e09a57ed69c3748bbbb420d8d6d1a2f658234492a6dbd45ad7ec6f1",
+          "block": 37335729,
+          "router": "0x00000000000ba9cd9f5175108141a82b6c24d727",
+          "nfp_raw": 92243682565164620935550,
+          "usdt_raw": 18448736513032923151301
+        },
+        {
+          "hash": "0xbd8c22f435bbf514e00a29cc9b9a3e154b445bc926d83f9a851825d202c7cf07",
+          "block": 37336323,
+          "router": "0x00000000000ba9cd9f5175108141a82b6c24d727",
+          "nfp_raw": 90212930456197650101148,
+          "usdt_raw": 18042586091239529007224
+        },
+        {
+          "hash": "0xc9cc44d03667c875787afc1849a0c6a08c5a10ea7ffb15cf8995a35194c21cfc",
+          "block": 37336085,
+          "router": "0x00000000000ba9cd9f5175108141a82b6c24d727",
+          "nfp_raw": 92403635160906690707266,
+          "usdt_raw": 18480727032181337103848
+        }
+      ]
+    }
+  },
+  "ronin": {
+    "chain_id": 1,
+    "from_block": 14442840,
+    "through_block": 14462092,
+    "usdc_exchanges": [
+      {
+        "from": "0x665660f65e94454a64b96693a67a41d440155617",
+        "first_usdc_recipient": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+        "hash": "0xbe0a102e13ce64035bb5d48f040b44e78cd972a7afa723504681aca3b23b64f4",
+        "block": 14442960,
+        "utc": "2022-03-23T13:58:00+00:00",
+        "usdc_raw": 1000000000000,
+        "weth_withdrawal_wei": 337997711709623087105,
+        "native_balance_delta_wei": 337990356985743126221,
+        "gas_cost_wei": 7354723879960884,
+        "unexplained_balance_delta_after_gas_wei": 0
+      },
+      {
+        "from": "0xe708f17240732bbfa1baa8513f66b665fbc7ce10",
+        "first_usdc_recipient": "0x220bda5c8994804ac96ebe4df184d25e5c2196d4",
+        "hash": "0x7f7a65ee49c3c390d77fa5852280c75d6b4a345f1d8102b43aa6073fafa5cbb0",
+        "block": 14442962,
+        "utc": "2022-03-23T13:58:22+00:00",
+        "usdc_raw": 1000000000000,
+        "weth_withdrawal_wei": 337875760904214655782,
+        "native_balance_delta_wei": 337859752787356758491,
+        "gas_cost_wei": 16008116857897291,
+        "unexplained_balance_delta_after_gas_wei": 0
+      },
+      {
+        "from": "0x665660f65e94454a64b96693a67a41d440155617",
+        "first_usdc_recipient": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+        "hash": "0xcedd0494d1be867e2a14022b4c25eb431cff2cfb5ab703c7210ead317ac6a7e4",
+        "block": 14442979,
+        "utc": "2022-03-23T14:01:23+00:00",
+        "usdc_raw": 10000000000000,
+        "weth_withdrawal_wei": 3360435695357697076794,
+        "native_balance_delta_wei": 3360421884574017595764,
+        "gas_cost_wei": 13810783679481030,
+        "unexplained_balance_delta_after_gas_wei": 0
+      },
+      {
+        "from": "0xe708f17240732bbfa1baa8513f66b665fbc7ce10",
+        "first_usdc_recipient": "0x2057cfb9fd11837d61b294d514c5bd03e5e7189a",
+        "hash": "0x4e40f0b17f8350a669a66898afbcc192c5d6430bc07955b5e0bf685c06c96c49",
+        "block": 14442997,
+        "utc": "2022-03-23T14:06:41+00:00",
+        "usdc_raw": 5000000000000,
+        "weth_withdrawal_wei": 1681618102125550732027,
+        "native_balance_delta_wei": 1681584297796453149415,
+        "gas_cost_wei": 33804329097582612,
+        "unexplained_balance_delta_after_gas_wei": 0
+      },
+      {
+        "from": "0x665660f65e94454a64b96693a67a41d440155617",
+        "first_usdc_recipient": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+        "hash": "0x4f529a6f464185cd8632f5b394203c693049a5c3f696759c9ed0c77e574420f7",
+        "block": 14443006,
+        "utc": "2022-03-23T14:08:17+00:00",
+        "usdc_raw": 3500000000000,
+        "weth_withdrawal_wei": 1170751679466790131230,
+        "native_balance_delta_wei": 1170741572013625312352,
+        "gas_cost_wei": 10107453164818878,
+        "unexplained_balance_delta_after_gas_wei": 0
+      },
+      {
+        "from": "0xe708f17240732bbfa1baa8513f66b665fbc7ce10",
+        "first_usdc_recipient": "0x2057cfb9fd11837d61b294d514c5bd03e5e7189a",
+        "hash": "0x274e3a91c9af48d1e1ca9d643bf9895d185c95fba6808aad4bb3a50d6f9e4e71",
+        "block": 14443007,
+        "utc": "2022-03-23T14:08:54+00:00",
+        "usdc_raw": 5000000000000,
+        "weth_withdrawal_wei": 1603792827139692084222,
+        "native_balance_delta_wei": 1674095146503611746401,
+        "gas_cost_wei": 86199784236851232,
+        "unexplained_balance_delta_after_gas_wei": 70388519148156513411
+      }
+    ],
+    "usdc_total_raw": 25500000000000,
+    "weth_withdrawal_total_wei": 8492471776703567767160,
+    "reconciled_native_credit_wei": 6888678949563875682938
+  },
+  "pending": [
+    {
+      "name": "ron_trace_last",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_transaction",
+        "params": [
+          "0x274e3a91c9af48d1e1ca9d643bf9895d185c95fba6808aad4bb3a50d6f9e4e71"
+        ]
+      },
+      "request_sha256": "566bd02fe5149c46f9fcf7146da7fa4508c15051cc0b118211693fa102a51249",
+      "retry_allowed_at_utc": null,
+      "source": "https://mainnet.gateway.tenderly.co"
+    },
+    {
+      "name": "ron_trace_last_debug",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "debug_traceTransaction",
+        "params": [
+          "0x274e3a91c9af48d1e1ca9d643bf9895d185c95fba6808aad4bb3a50d6f9e4e71",
+          {
+            "tracer": "callTracer"
+          }
+        ]
+      },
+      "request_sha256": "f8771df3b813c28a1ae3881c6d56c607183c711814c5781017316edd87bd22e0",
+      "retry_allowed_at_utc": null,
+      "source": "https://mainnet.gateway.tenderly.co"
+    },
+    {
+      "name": "nf_alt_4",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "data": "0x70a082310000000000000000000000000d27dcc4fbf785951078f82b8064c48f7d6567cf",
+            "to": "0x75e8ddb518bb757b4282cd5b83bb70d4101d12fb"
+          },
+          "0x23a154c"
+        ]
+      },
+      "request_sha256": "b73e72e2f642f32e5ec1bda829704a3ba108a8e10474de7029bfb414601ff76c",
+      "retry_allowed_at_utc": null,
+      "source": "https://bsc.drpc.org"
+    }
+  ]
+}

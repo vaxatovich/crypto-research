@@ -1,0 +1,167 @@
+name: Ostium 72h USDC reconciliation
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-ostium-72h-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: ostium-poly-furu-team-audit
+          run-id: 48315880301
+          github-token: ${{ github.token }}
+          path: input/prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: ostium-72h-audit
+          run-id: 48316614914
+          github-token: ${{ github.token }}
+          path: output/ostium-72h
+      - run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          from collections import Counter
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime,timezone
+          from onchain.rpc import CachedRPC
+          from collectors.hack_priority_queue import key,MOVEMENT,make_queue,csv_write
+          from collectors.hack_seed_inventory import COHORT,read_csv
+          out=Path("output/ostium-72h");out.mkdir(parents=True,exist_ok=True)
+          p=Path("input/prior/result.json");d=json.loads(p.read_text())
+          rows={key(t):t for t in d["transactions"]};cohort={r["snapshot_row"]:r for r in read_csv(COHORT)}
+          assert len(rows)==526
+          token="0xaf88d065e77c8cc2239327c5edb3a432268e5831"
+          wallet="0x321df194646029e7a6193ea05573d4b9c398bfd9"
+          topic="0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+          address_topic="0x"+wallet[2:].rjust(64,"0")
+          urls=["https://arbitrum-one-rpc.publicnode.com","https://arb1.arbitrum.io/rpc","https://arbitrum.drpc.org"]
+          rpc=CachedRPC(urls,42161,out/"raw",timeout=8)
+          anchors=[a for a in d["ostium_poly_furu_team_checks"] if a["row"]=="1077"]
+          assert len(anchors)==8 and all(a["status"]=="verified" and a["success"] for a in anchors)
+          hashes={a["hash"] for a in anchors}
+          start=min(int(datetime.fromisoformat(a["timestamp_utc"]).timestamp()) for a in anchors)
+          finish=start+72*3600
+          def bt(n):return int(rpc.block(n)["timestamp"],16)
+          def lower_bound(t,lo,hi):
+              while lo<hi:
+                  mid=(lo+hi)//2
+                  if bt(mid)<t:lo=mid+1
+                  else:hi=mid
+              return lo
+          receipts={h:rpc.receipt(h) for h in hashes}
+          blocks=[int(r["blockNumber"],16) for r in receipts.values()]
+          first=lower_bound(start,max(0,min(blocks)-10000),min(blocks))
+          lo=max(blocks);hi=lo+1500000
+          while bt(hi)<finish:hi+=1500000
+          last=lower_bound(finish+1,lo,hi)-1
+          assert bt(first-1)<start<=bt(first) and bt(last)<=finish<bt(last+1)
+          pages=[];errors=[]
+          def fetch(args):
+              direction,a,b=args
+              topics=[topic,address_topic] if direction=="out" else [topic,None,address_topic]
+              try:
+                  logs=rpc.call("eth_getLogs",[{"fromBlock":hex(a),"toBlock":hex(b),"address":token,"topics":topics}])
+                  if not isinstance(logs,list) or len(logs)>=10000:raise ValueError("response size not trustworthy")
+                  return [{"direction":direction,"first":a,"last":b,"logs":logs}]
+              except Exception as exc:
+                  if a==b:return [{"direction":direction,"first":a,"last":b,"error":str(exc)}]
+                  mid=(a+b)//2
+                  return fetch((direction,a,mid))+fetch((direction,mid+1,b))
+          jobs=[(direction,a,min(last,a+19999)) for direction in ("in","out") for a in range(first,last+1,20000)]
+          with ThreadPoolExecutor(max_workers=5) as pool:
+              for batch in pool.map(fetch,jobs):pages.extend(batch)
+          (out/"log-pages.json").write_text(json.dumps(pages))
+          assert not any("error" in q for q in pages),"incomplete log coverage"
+          for direction in ("in","out"):
+              cursor=first
+              for q in sorted((p for p in pages if p["direction"]==direction),key=lambda q:q["first"]):
+                  assert q["first"]==cursor;cursor=q["last"]+1
+              assert cursor==last+1
+          def event(v):
+              assert v["address"].lower()==token and v["topics"][0].lower()==topic and len(v["topics"])==3 and not v.get("removed")
+              return {"hash":v["transactionHash"].lower(),"index":int(v["logIndex"],16),"block":int(v["blockNumber"],16),"from":"0x"+v["topics"][1][-40:].lower(),"to":"0x"+v["topics"][2][-40:].lower(),"raw":int(v["data"],16)}
+          events={}
+          for page in pages:
+              for v in page["logs"]:
+                  e=event(v);assert page["first"]<=e["block"]<=page["last"]
+                  assert e["from" if page["direction"]=="out" else "to"]==wallet
+                  k=(e["hash"],e["index"]);assert k not in events or events[k]==e;events[k]=e
+          seq=sorted(events.values(),key=lambda e:(e["block"],e["index"]))
+          for h in {e["hash"] for e in seq}|hashes:
+              r=receipts.get(h) or rpc.receipt(h)
+              assert int(r["status"],16)==1 and r["transactionHash"].lower()==h
+              assert r["blockHash"].lower()==rpc.block(int(r["blockNumber"],16))["hash"].lower()
+              actual=[event(v) for v in r["logs"] if v["address"].lower()==token and len(v.get("topics",[]))==3 and v["topics"][0].lower()==topic]
+              assert { (v["hash"],v["index"]) for v in actual if wallet in (v["from"],v["to"])}=={(v["hash"],v["index"]) for v in seq if v["hash"]==h}
+              assert all(events[(v["hash"],v["index"])]==v for v in actual if wallet in (v["from"],v["to"]))
+          archive=CachedRPC(["https://gateway.tenderly.co/public/arbitrum","https://arbitrum-one.public.blastapi.io","https://arbitrum-one-rpc.publicnode.com","https://rpc.ankr.com/arbitrum","https://arbitrum.drpc.org"],42161,out/"raw",timeout=10)
+          def balance(n):return int(archive.call("eth_call",[{"to":token,"data":"0x70a08231"+wallet[2:].rjust(64,"0")},hex(n)]),16)
+          opening=balance(first-1);closing=balance(last)
+          incoming=sum(e["raw"] for e in seq if e["to"]==wallet and e["from"]!=wallet)
+          outgoing=sum(e["raw"] for e in seq if e["from"]==wallet and e["to"]!=wallet)
+          assert opening+incoming-outgoing==closing,"balance mismatch"
+          bal=opening
+          for e in seq:
+              e["timestamp"]=bt(e["block"])
+              if e["from"]!=e["to"]:bal+=e["raw"] if e["to"]==wallet else -e["raw"]
+              assert bal>=0
+              e["balance_raw"]=str(bal)
+          assert bal==closing
+          last_anchor=max((e["block"],e["index"]) for e in seq if e["hash"] in hashes)
+          pre=[e for e in seq if (e["block"],e["index"])<=last_anchor]
+          after=[e for e in seq if (e["block"],e["index"])>last_anchor]
+          def delta(e):return 0 if e["from"]==e["to"] else e["raw"] if e["to"]==wallet else -e["raw"]
+          net=sum(delta(e) for e in pre if e["hash"] in hashes)
+          expected=int(d["ostium_initial_reconciliation"]["net_beneficiary_raw"])
+          assert net==expected
+          baseline=opening+sum(delta(e) for e in pre)
+          # Treat non-anchor inflows and opening balance as unrelated.
+          # If there is any non-anchor debit before completion, do not
+          # assume that the net proceeds are all still held at that point.
+          safe=not any(delta(e)<0 and e["hash"] not in hashes for e in pre) and 0<net<=baseline
+          lower=upper=0;unrelated=baseline-net;gross=0;thresholds={"first":1,**{"t"+str(i):(net*i+99)//100 for i in (70,80,90,100)}}
+          times={}
+          for e in after:
+              x=delta(e)
+              if x>0:unrelated+=x
+              elif x<0:
+                  gross-=x
+                  lower=max(lower,min(net,max(0,gross-unrelated)))
+                  upper=min(net,gross)
+                  for name,q in thresholds.items():
+                      if upper>=q:times.setdefault(name,{}).setdefault("earliest_seconds",e["timestamp"]-start)
+                      if lower>=q:times.setdefault(name,{}).setdefault("latest_seconds",e["timestamp"]-start)
+          for name in thresholds:
+              t=times.setdefault(name,{})
+              t["status"]="not_eligible" if not safe else "right_censored" if "earliest_seconds" not in t else "crossing_not_proven" if "latest_seconds" not in t else "block_timestamp_exact" if t["earliest_seconds"]==t["latest_seconds"] else "interval"
+          result={"row":"1077","scope":"beneficiary USDC net proceeds, post-final anchor exits only; not incident-wide or destination classification","first_block":first,"last_block":last,"start":start,"end":finish,"opening_raw":str(opening),"incoming_raw":str(incoming),"outgoing_raw":str(outgoing),"closing_raw":str(closing),"anchor_net_raw":str(net),"balance_after_last_anchor_raw":str(baseline),"metric_eligible":safe,"post_anchor_outgoing_raw":str(gross),"distinct_exit_lower_raw":str(lower) if safe else None,"distinct_exit_upper_raw":str(upper) if safe else None,"metrics":times,"events":len(seq),"pages":len(pages),"recipient_count":len({e["to"] for e in after if delta(e)<0}),"balance_reconciled":True}
+          # Preserve event-level evidence, but do not promote later transfers
+          # to tool categories solely on the basis of their recipient.
+          csv_write(out/"events.csv",seq,["hash","index","block","timestamp","from","to","raw","balance_raw"])
+          (out/"window.json").write_text(json.dumps(result,indent=2))
+          summary={**d["summary"],"ostium_window_reconciled":True,"ostium_branch_metric_eligible":safe,"branch_metric_windows":15+int(safe),"branch_metric_incidents":9+int(safe)}
+          report={**d,"summary":summary,"ostium_72h_window":result,"input_sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+          (out/"result.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print("OSTIUM_WINDOW "+json.dumps(result))
+          print("OUTBOUND "+json.dumps([e for e in after if delta(e)<0][:30]))
+          print("SUMMARY "+json.dumps(summary))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ostium-72h-audit
+          path: output/ostium-72h/
+          if-no-files-found: warn

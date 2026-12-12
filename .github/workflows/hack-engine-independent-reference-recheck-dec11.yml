@@ -1,0 +1,76 @@
+name: Reproduce seven new public source references
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-independent-reference-recheck-dec11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-independent-alternative-dec11-store
+          run-id: 48800546284
+          github-token: ${{ github.token }}
+          path: output
+      - name: Reproduce references and confirm retained evidence
+        run: |
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from concurrent.futures import ThreadPoolExecutor
+          from collectors.hack_engine import connect,dump,encode,digest,evm_receipt,decode_evm
+          from collectors import hack_engine_source_role_reconciliation as sr
+          o=Path("output")
+          def read(n):return json.loads((o/n).read_text())
+          a=read("independent-alternative-sources-dec11.json")
+          rows=[r for r in a["results"] if r["exact_references"]]
+          assert len(rows)==7
+          sr.PUBLIC_SUFFIXES=tuple(sr.PUBLIC_SUFFIXES)+("immunefi.com","bitquery.io","onchainattack.org")
+          urls=sorted({q["url"] for r in rows for q in r["exact_references"]})
+          with ThreadPoolExecutor(max_workers=7) as p:fetched=dict(zip(urls,p.map(sr.fetch,urls)))
+          c=connect(o/"store.sqlite",True)
+          def key(v):return v["row"],v["chain"],v["hash"]
+          def obs(k):
+              v=c.execute("SELECT o.payload FROM task q JOIN observation o ON q.id=o.task_id WHERE q.row=? AND q.chain=? AND q.hash=? AND q.stage='decode_receipt' AND q.state='verified' AND o.status='verified'",k).fetchone()
+              assert v;return json.loads(v[0])
+          out=[]
+          for i,r in enumerate(rows,1):
+              k=key(r);z=obs(k);refs=z["evidence_sha256"]
+              assert refs and all(digest(c.execute("SELECT payload FROM raw_blob WHERE sha=?",(h,)).fetchone()[0])==h for h in refs)
+              checks=[]
+              for q in r["exact_references"]:
+                  f=fetched[q["url"]]; sn=sr.locate(f.get("text",""),k[2],k[1]) if f["status"]=="retrieved" else []
+                  checks.append({"url":q["url"],"retrieval":f["status"],"body_sha256":f.get("body_sha256"),"same_body_hash":f.get("body_sha256")==q["body_sha256"],"exact_reference_reproduced":bool(sn),"same_context_hash":bool(sn) and digest(encode(sn))==q["context_sha256"],"context":sn})
+              rec={"id":i,"row":k[0],"chain":k[1],"hash":k[2],"source_checks":checks,"operation":z.get("operation"),"execution_success":z.get("execution_success"),"transfer_events":len(z.get("transfers",[])),"economic_role":"unresolved"}
+              out.append(rec)
+              # Only show redacted source context to permit review; identifiers,
+              # addresses, times, amounts and route information excluded from logs.
+              def redact(s):
+                  s=re.sub(r'https?://[^\s<>"\]]+','[URL]',s)
+                  s=re.sub(r'0x[0-9a-fA-F]+|[A-Za-z0-9]{24,}','[ID]',s)
+                  s=re.sub(r'\d+(?:[.,:\-]\d+)*','[N]',s)
+                  return ' '.join(s.split())[:430]
+              print("ALT_RECHECK "+encode({k:rec[k] for k in ("id","row","chain","operation","execution_success","transfer_events")}|{"sources":[{"url":q["url"],"same_body":q["same_body_hash"],"same_context":q["same_context_hash"],"exact":q["exact_reference_reproduced"],"context":[redact(s) for s in q["context"][:2]]} for q in checks]}))
+          assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok";c.close()
+          summary={"records":len(out),"cases":len({r["row"] for r in out}),"urls":len(urls),"reproduced_reference_records":sum(any(q["exact_reference_reproduced"] for q in r["source_checks"]) for r in out),"reproduced_context_records":sum(any(q["same_context_hash"] for q in r["source_checks"]) for r in out),"identical_body_records":sum(any(q["same_body_hash"] for q in r["source_checks"]) for r in out),"new_economic_roles":0,"new_chain_records":0}
+          dump(o/"independent-alternative-reference-recheck-dec11.json",{"summary":summary,"records":out})
+          print("ALT_RECHECK_SUMMARY "+encode(summary))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-engine-independent-reference-recheck-dec11-store
+          path: output/
+          if-no-files-found: error

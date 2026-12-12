@@ -1,0 +1,31 @@
+name: Rebuild current publication coverage from revised cohort
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-current-publication-coverage.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-scope-revision-v2-store
+          run-id: 48708897262
+          github-token: ${{ github.token }}
+          path: output
+      - run: python -m collectors.hack_engine_current_publication_coverage --db output/store.sqlite --out output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hack-engine-current-publication-coverage-store
+          path: output/
+          if-no-files-found: error

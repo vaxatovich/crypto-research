@@ -1,0 +1,10 @@
+row,observation,elapsed_seconds,source
+665,bridge_send_observed,186,2024-2025-verified-routes.md
+27,bridge_send_observed,159,2023-2025-onchain-followup.md
+1059,dex_swap_observed,1731,2022-review.md
+1066,pool_liquidity_observed,2121,2026-12-07-batch-audit.md
+1018,pool_liquidity_observed,14715,2026-12-07-poly-curve.md
+962,privacy_pool_observed,6432,2026-12-06-euler-timing.md
+1204,lending_deposit_observed,192,2026-12-07-route-batch.md
+291,t80_post_withdrawal_bitcoin,50779,cashaa-72h-evidence.json
+381,t80_same_bitcoin_block,,route-audit-dec07/README.md

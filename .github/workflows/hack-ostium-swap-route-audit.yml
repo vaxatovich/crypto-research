@@ -1,0 +1,133 @@
+name: Ostium first-exit tool classification
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-ostium-swap-route-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: ostium-sequential-metrics
+          run-id: 48317430365
+          github-token: ${{ github.token }}
+          path: input/prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: ostium-72h-audit
+          run-id: 48316967283
+          github-token: ${{ github.token }}
+          path: input/window
+      - run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from concurrent.futures import ThreadPoolExecutor
+          from collectors.hack_priority_queue import key,MOVEMENT,make_queue,csv_write
+          from collectors.hack_seed_inventory import COHORT,read_csv
+          from onchain.rpc import CachedRPC
+          out=Path("output/ostium-swap-route");out.mkdir(parents=True,exist_ok=True)
+          p=Path("input/prior/result.json");d=json.loads(p.read_text());m=d["ostium_sequential_metrics"]
+          rows={key(t):t for t in d["transactions"]};cohort={r["snapshot_row"]:r for r in read_csv(COHORT)}
+          assert len(rows)==533 and len(m["moves"])==7
+          wallet="0x321df194646029e7a6193ea05573d4b9c398bfd9"
+          token="0xaf88d065e77c8cc2239327c5edb3a432268e5831"
+          weth="0x82af49447d8a07e3bd95bd0d56f35241523fbab1"
+          router="0x6131b5fae19ea4f9d964eac0408e4408b66337b5"
+          executor="0x8f10b468b06c6fd214b65f87778827f7d113f996"
+          native="0x"+"ee"*20
+          zero="0x"+"0"*40
+          transfer="0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+          swapped="0xd6d4f5681c246c9f42c203e287975af1601f8df8035a9251f79aab5c8f09e2f8"
+          source="https://docs.kyberswap.com/developer-guide/aggregator-api/contracts"
+          receipts={};blocks={}
+          for f in Path("input/window/raw/eth_getTransactionReceipt").glob("*.json"):
+              r=json.loads(f.read_text())["result"];receipts[r["transactionHash"].lower()]=r
+          for f in Path("input/window/raw/eth_getBlockByNumber").glob("*.json"):
+              r=json.loads(f.read_text())["result"];blocks[int(r["number"],16)]=r
+          checks=[]
+          for mv in m["moves"]:
+              h=mv["hash"];r=receipts[h];b=blocks[int(r["blockNumber"],16)]
+              assert int(r["status"],16)==1 and r["blockHash"].lower()==b["hash"].lower()
+              assert int(b["timestamp"],16)-d["ostium_72h_window"]["start"]==mv["seconds"]
+              assert r["from"].lower()==wallet
+              net=defaultdict(Counter)
+              events=[]
+              for l in r["logs"]:
+                  if len(l["topics"])!=3 or l["topics"][0].lower()!=transfer or l.get("removed"):continue
+                  f,t=["0x"+x[-40:].lower() for x in l["topics"][1:]];q=int(l["data"],16);asset=l["address"].lower()
+                  net[f][asset]-=q;net[t][asset]+=q
+                  events.append({"asset":asset,"from":f,"to":t,"raw":str(q),"index":int(l["logIndex"],16)})
+              spent=int(mv["outgoing_raw"]);assert net[wallet][token]==-spent
+              logs=[l for l in r["logs"] if l["address"].lower()==router and l["topics"]==[swapped]]
+              a={"hash":h,"seconds":mv["seconds"],"spent_usdc_raw":str(spent),"block":int(r["blockNumber"],16)}
+              if logs:
+                  assert len(logs)==1 and r["to"].lower()==router
+                  l=logs[0];s=l["data"][2:];assert len(s)==64*6
+                  vals=[s[i:i+64] for i in range(0,len(s),64)]
+                  assert all(v[:24]=="0"*24 for v in vals[:4])
+                  sender,src,dst,receiver=["0x"+v[-40:].lower() for v in vals[:4]]
+                  actual_spent,returned=[int(v,16) for v in vals[4:]]
+                  assert (sender,src,dst,receiver,actual_spent)==(wallet,token,native,wallet,spent)
+                  assert returned>0 and net[zero][weth]==returned
+                  assert all(q==0 for q in net[executor].values())
+                  assert any(e["asset"]==token and e["from"]==wallet and e["to"]==executor and int(e["raw"])==spent for e in events)
+                  a.update(role="dex_aggregator_swap_usdc_to_native_eth",tool="KyberSwap",return_eth_raw=str(returned),router=router,executor=executor,receiver=receiver,swap_log_index=int(l["logIndex"],16),source=source,output_evidence="router Swapped event and WETH net burn; native internal call not yet independently verified")
+              else:
+                  assert r["to"].lower()==token and len(events)==1
+                  e=events[0];assert e["from"]==wallet and e["asset"]==token and int(e["raw"])==spent and net[e["to"]][token]==spent
+                  a.update(role="direct_erc20_transfer_destination_unclassified",recipient=e["to"],transfer_log_index=e["index"])
+              checks.append(a)
+              k=("1077","arbitrum",h);t=rows[k];assert t["status"] in MOVEMENT
+              t["reviewed_roles"]=sorted(set(t["reviewed_roles"]+[a["role"]]))
+              t.setdefault("additional_review",[]).append({"source":"actions/runs/48316967283","role":a["role"],"evidence":a})
+          swaps=[a for a in checks if a["role"].startswith("dex_")];direct=[a for a in checks if a not in swaps]
+          assert len(swaps)==6 and len(direct)==1
+          gross=sum(int(a["spent_usdc_raw"]) for a in swaps);direct_raw=sum(int(a["spent_usdc_raw"]) for a in direct)
+          opening=int(m["opening_unrelated_raw"]);original=int(m["anchor_net_raw"])
+          assert gross+direct_raw==original+opening
+          metrics={"scope":"first exit operations of beneficiary USDC only, not subsequent route or incident-wide tool coverage","swaps":len(swaps),"direct_transfers":len(direct),"first_swap_seconds":min(a["seconds"] for a in swaps),"swap_input_gross_raw":str(gross),"swap_input_original_lower_raw":str(max(0,gross-opening)),"swap_input_original_upper_raw":str(min(original,gross)),"direct_input_gross_raw":str(direct_raw),"direct_original_lower_raw":str(max(0,direct_raw-opening)),"direct_original_upper_raw":str(min(original,direct_raw)),"swap_output_reported_eth_raw":str(sum(int(a["return_eth_raw"]) for a in swaps)),"original_proceeds_raw":str(original),"all_first_exits_operation_classified":True,"complete_tool_classified_route":False,"checks":checks}
+          # Check native execution via call traces if supported. Absence is
+          # explicitly recorded; never equate an event with native cash flow.
+          rpc=CachedRPC(["https://gateway.tenderly.co/public/arbitrum","https://arbitrum-one-rpc.publicnode.com","https://arbitrum.drpc.org"],42161,out/"raw",timeout=6)
+          def native_check(a):
+              try:
+                  tr=rpc.call_trace(a["hash"])
+                  if not isinstance(tr,dict):return {"hash":a["hash"],"status":"trace_unavailable"}
+                  total=0
+                  def walk(x):
+                      nonlocal total
+                      if x.get("error"):return
+                      if x.get("type","").upper() in {"CALL","SELFDESTRUCT"} and x.get("to","").lower()==wallet:
+                          total+=int(x.get("value","0x0"),16)
+                      for y in x.get("calls",[]):walk(y)
+                  walk(tr)
+                  return {"hash":a["hash"],"status":"matched" if total==int(a["return_eth_raw"]) else "mismatch","trace_credit_raw":str(total)}
+              except Exception as e:return {"hash":a["hash"],"status":"trace_unavailable","error":str(e)[:160]}
+          with ThreadPoolExecutor(max_workers=3) as pool:traces=list(pool.map(native_check,swaps))
+          metrics["native_trace_checks"]=traces
+          summary={**d["summary"],"ostium_first_exit_tools_classified":7,"ostium_native_output_trace_matched":sum(a["status"]=="matched" for a in traces),"complete_tool_classified_routes":0}
+          report={**d,"summary":summary,"transactions":list(rows.values()),"ostium_first_exit_tool_audit":metrics,"queue":make_queue(rows,cohort),"input_sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+          (out/"result.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          (out/"tool-audit.json").write_text(json.dumps(metrics,indent=2))
+          print("TOOL_METRICS "+json.dumps({k:v for k,v in metrics.items() if k!="checks"}))
+          print("SUMMARY "+json.dumps(summary))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ostium-swap-route-audit
+          path: output/ostium-swap-route/
+          if-no-files-found: warn

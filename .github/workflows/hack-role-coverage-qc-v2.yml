@@ -1,0 +1,136 @@
+name: Historical receipt role and coverage QC pass 2
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - '.github/workflows/hack-role-coverage-qc-v2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-infini-indexed-qc
+          run-id: 48252417094
+          github-token: ${{ github.token }}
+          path: input/prior
+      - name: Reconcile archived historical evidence and verify exact receipt records
+        run: |
+          python - <<'PY'
+          import json,csv
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from concurrent.futures import ThreadPoolExecutor
+          from collectors.hack_seed_inventory import R,COHORT,read_csv
+          from collectors.hack_balance_attribution import TOPIC,log
+          from collectors.hack_residual_verify import verify
+          from onchain.rpc import CachedRPC
+          out=Path('output/role-coverage-qc-v2');out.mkdir(parents=True,exist_ok=True)
+          read=lambda p:json.loads(Path(p).read_text())
+          d=read('input/prior/result.json')
+          cohort={r['snapshot_row']:r for r in read_csv(COHORT)}
+          rows={(str(t['row']),t['chain'],t['transaction_id'].lower() if t['transaction_id'].startswith('0x') else t['transaction_id']):t for t in d['transactions']}
+          assert len(rows)==440 and len(cohort)==145
+          missing=set(d['remaining_rows'])
+          base=R/'synthesis-dec07'
+          nomad=read_csv(base/'nomad-2022-72h-ledger.csv')
+          n=defaultdict(list)
+          for t in nomad:
+              if t['role']=='matched_project_receive_event':n[t['transaction_hash'].lower()].append(t)
+          assert len(n)==960 and sum(map(len,n.values()))==1175
+          # Audit intersection only. Do not let the large archived event dataset
+          # inflate receipt counts or count ambiguous recipients as perpetrators.
+          work={}
+          for k,t in rows.items():
+              if k[0]=='1274' and k[1]=='ethereum' and k[2] in n and t['status']=='role_unresolved':
+                  work[k]=('escrow_debit_recipient_role_open',n[k[2]],False)
+          ronin=read(base/'ronin-2022-72h.json')
+          usdc='0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48'
+          sender=ronin['address'].lower(); recipients=set(ronin['secondary_addresses'])
+          credits=[x for x in ronin['main']['history']['tokentx'] if x['contractAddress'].lower()==usdc and x['to'].lower()==sender]
+          transfers=[x for x in ronin['main']['history']['tokentx'] if x['contractAddress'].lower()==usdc and x['from'].lower()==sender and x['to'].lower() in recipients]
+          assert len(credits)==1 and len(transfers)==5
+          assert sum(int(t['value']) for t in transfers)==int(credits[0]['value'])==25500000000000
+          assert all(int(x,16)==0 for x in ronin['usdc_archive_boundaries'])
+          # Check all five archived USDC events and the original USDC credit.
+          for t in credits+transfers:
+              k=('1059','ethereum',t['hash'].lower())
+              work[k]=('initial_debit' if t in credits else 'post_event_transfer',[t],True)
+          # The ETH source receipt proves execution but not the native internal
+          # payout without trace evidence; it remains separately classified.
+          endpoints=['https://gateway.tenderly.co/public/mainnet','https://ethereum-rpc.publicnode.com','https://eth.drpc.org']
+          def check(item):
+              k,(role,events,movement)=item
+              row,chain,h=k
+              try:
+                  rpc=CachedRPC(endpoints,1,out/'raw',timeout=8)
+                  r=rpc.receipt(h)
+                  assert r['transactionHash'].lower()==h and int(r['status'],16)==1
+                  block=int(r['blockNumber'],16)
+                  b=rpc.block(block);assert b['hash'].lower()==r['blockHash'].lower()
+                  logs=[log(x,x['address'].lower()) for x in r['logs'] if len(x.get('topics',[]))==3 and x['topics'][0].lower()==TOPIC and not x.get('removed')]
+                  available=Counter((x['address'].lower(),int(x['logIndex'],16),int(x.get('blockNumber',r['blockNumber']),16),'0x'+x['topics'][1][-40:].lower(),'0x'+x['topics'][2][-40:].lower(),int(x['data'],16)) for x in r['logs'] if len(x.get('topics',[]))==3 and x['topics'][0].lower()==TOPIC and not x.get('removed'))
+                  if row=='1274':
+                      expected=Counter((e['asset'].lower(),int(e['log_or_trace_index']),int(e['block']),e['sender'].lower(),e['recipient'].lower(),int(e['amount_raw'])) for e in events)
+                      assert not (expected-available)
+                  else:
+                      for e in events:
+                          assert block==int(e['blockNumber']) and b['hash'].lower()==e['blockHash'].lower()
+                          assert sum(v for (token,i,blk,f,t,q),v in available.items() if (token,blk,f,t,q)==(usdc,block,e['from'].lower(),e['to'].lower(),int(e['value'])))==1
+                  return k,{'status':'verified','block':block,'timestamp':int(b['timestamp'],16),'role':role,'movement':movement,'matched_events':len(events)}
+              except Exception as exc:return k,{'status':'unresolved','error':str(exc)[:200]}
+          with ThreadPoolExecutor(max_workers=4) as pool: checks=dict(pool.map(check,work.items()))
+          changes=Counter()
+          for k,c in checks.items():
+              if c['status']!='verified':continue
+              # A newly observed hash already attributed to another case is held.
+              if any(x[1:]==k[1:] and x[0]!=k[0] for x in rows):
+                  changes['cross_incident_collision']+=1;continue
+              if k[0]=='1059' and not all(checks[x]['status']=='verified' for x in work if x[0]=='1059'):
+                  changes['ronin_incomplete_credit_chain']+=1;continue
+              if k not in rows:
+                  rr=cohort[k[0]]
+                  rows[k]={'row':k[0],'year':int(rr['year']),'name':rr['name'],'chain':k[1],'transaction_id':k[2],'status':'role_unresolved','reviewed_roles':[],'receipt':c}
+                  changes['new_receipt_records']+=1
+              t=rows[k];t.setdefault('additional_review',[]).append({'role':c['role'],'source':'nomad-2022-72h-ledger.csv' if k[0]=='1274' else 'ronin-2022-72h.json','check':c})
+              if t['status']!='role_unresolved':continue
+              t['status']='reviewed_movement' if c['movement'] else 'reviewed_separate_role'
+              t['reviewed_roles']=[c['role']]
+              changes['new_movement_roles' if c['movement'] else 'separate_roles']+=1
+          # Source-reported Crypto.com BTC candidate: verify only existence/date.
+          leads=read(R/'batch-input/source-review-dec09-v6.json')['entries']
+          lead=next(x for x in leads if x['row']=='466')['identifier']
+          v=verify(lead,cohort['466']['date_utc'])
+          if v['verification']=='confirmed_transaction' and v['date_status']=='within_3_days':
+              k=('466','bitcoin',lead['transaction_id'])
+              if not any(x[1:]==k[1:] and x[0]!=k[0] for x in rows):
+                  if k not in rows:
+                      rows[k]={'row':'466','year':int(cohort['466']['year']),'name':cohort['466']['name'],'chain':'bitcoin','transaction_id':k[2],'status':'role_unresolved','reviewed_roles':[],'receipt':v}
+                      changes['new_receipt_records']+=1
+                  missing.discard('466')
+          # Do not infer incident-wide metrics from verified components.
+          states=Counter(t['status'] for t in rows.values())
+          movement={'reviewed_movement','branch_movement_bound_verified'}
+          summary={'cohort':len(cohort),'transactions':len(rows),'statuses':dict(states),'changes':dict(changes),'movement_records':sum(states[x] for x in movement),'movement_incidents':len({t['row'] for t in rows.values() if t['status'] in movement}),'nomad_archive_matched_transactions':len(n),'nomad_existing_receipt_intersection':sum(k[0]=='1274' and k[1]=='ethereum' and k[2] in n for k in rows),'nomad_unresolved_intersection_checked':sum(k[0]=='1274' for k in checks),'nomad_exact_event_checks_passed':sum(k[0]=='1274' and c['status']=='verified' for k,c in checks.items()),'ronin_checks_passed':sum(k[0]=='1059' and c['status']=='verified' for k,c in checks.items()),'cryptocom_candidate_status':v['verification'],'cryptocom_date_status':v.get('date_status'),'missing_identifiers':len(missing),'complete_routes':0}
+          (out/'result.json').write_text(json.dumps({'summary':summary,'transactions':list(rows.values()),'checks':[{'row':k[0],'chain':k[1],'transaction_id':k[2],**c} for k,c in checks.items()],'cryptocom_candidate':v,'remaining_rows':sorted(missing),'note':'Nomad role-ambiguous escrow debits remain excluded from attributed movement; archive is not imported into receipt denominator.'},ensure_ascii=False,indent=2))
+          with (out/'transactions.csv').open('w',encoding='utf-8-sig',newline='') as f:
+              fields=['row','year','name','chain','transaction_id','status','reviewed_roles'];w=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');w.writeheader()
+              for t in rows.values():w.writerow({**t,'name':cohort[t['row']]['name'],'reviewed_roles':'|'.join(t.get('reviewed_roles',[]))})
+          print(json.dumps(summary,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-role-coverage-qc-v2
+          path: output/role-coverage-qc-v2/
+          if-no-files-found: warn

@@ -1,0 +1,90 @@
+name: Consolidate final evidence assessment
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-consolidated-evidence-dec12.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  consolidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-independent-reference-adjudication-dec11-store
+          run-id: 48801064185
+          github-token: ${{ github.token }}
+          path: baseline
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-independent-final-assessment-dec12
+          run-id: 48943808817
+          github-token: ${{ github.token }}
+          path: assessment
+      - name: Verify and consolidate aggregate evidence
+        run: |
+          python - <<'PY'
+          import csv,json,hashlib
+          from pathlib import Path
+          from collections import Counter
+          o=Path("release");o.mkdir(exist_ok=True)
+          b=Path("baseline");a=Path("assessment")
+          p=Path("research/02-hack-flows/final-audit")
+          def read(path):return json.loads(path.read_text())
+          annual=read(b/"final-annual-results-dec11.json")
+          qa=read(b/"final-bounded-qa-dec11.json")["summary"]
+          inv=read(b/"unified-case-inventory.json")
+          role=read(b/"independent-reference-adjudication-dec11.json")["summary"]
+          ev=read(a/"independent-final-evidence-assessment-dec12.json")
+          doc=read(p/"official-documentary-evidence-dec12.json")
+          threshold=read(p/"external-threshold-adjudication-dec11.json")
+          t=annual["totals"]
+          assert t["included_incidents"]==ev["primary_incidents"]==139
+          assert t["scoped_metric_cases"]==ev["metric_cases"]==35
+          assert t["numeric_metric_cases"]==ev["numeric_cases"]==31
+          assert qa["verified_execution_records"]==537 and qa["unique_raw_references_rehashed"]==1099
+          assert qa["raw_hash_failures"]==qa["observations_without_raw_reference"]==0
+          assert role["resolved_union"]==role["cumulative_separate_roles"]+role["cumulative_scope_exclusions"]==19
+          assert role["unresolved_of_116"]==97
+          assert role["new_strict_metrics"]==ev["source_evaluation"]["new_strict_metrics"]==doc["summary"]["new_strict_metrics"]==threshold["summary"]["new_metrics"]==0
+          assert doc["summary"]["reviewed_working_cases"]==len(doc["records"])==9
+          primary=[x for x in inv if x["scope"]=="include_final"]
+          assert len(primary)==139
+          n=t["included_incidents"]
+          def pct(x,y):return round(x/y*100,2)
+          rows=[]
+          for r in annual["annual"]:
+              rr=[x for x in primary if x["year"]==r["year"]]
+              nn=r["included_incidents"];m=r["scoped_metric_cases"];num=r["numeric_metric_cases"];ident=r["supported_identifier_cases"]
+              assert len(rr)==nn and sum(x["metric_observed"] for x in rr)==m
+              assert 0<=num<=m<=ident<=nn
+              rows.append({"year":r["year"],"partial_year":r["partial_year"],"included":nn,"supported_identifiers":ident,"scoped_measurements":m,"numeric_measurements":num,"without_scoped_measurement":nn-m,"measurement_coverage_pct":pct(m,nn),"numeric_coverage_pct":pct(num,nn)})
+          assert sum(x["included"] for x in rows)==n
+          assert sum(x["scoped_measurements"] for x in rows)==35
+          assert sum(x["numeric_measurements"] for x in rows)==31
+          assert sum(x["supported_identifiers"] for x in rows)==101
+          assert sum(x["without_scoped_measurement"] for x in rows)==104
+          with (o/"annual-evidence-coverage.csv").open("w",encoding="utf-8-sig",newline="") as f:
+              w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+          # Source provenance retained as report digests; no sensitive transaction-level
+          # fields, routes, or operational timings included in consolidated release.
+          inputs=[b/"final-annual-results-dec11.json",b/"final-bounded-qa-dec11.json",b/"independent-reference-adjudication-dec11.json",a/"independent-final-evidence-assessment-dec12.json",p/"official-documentary-evidence-dec12.json",p/"external-threshold-adjudication-dec11.json"]
+          report={"cutoff":annual["cutoff"],"status":"bounded_assessment_consolidated_original_empirical_goals_unmet","denominators":{"catalog_rows":1307,"working_rows":145,"included_incidents":139,"scope_unresolved_inside":5,"excluded_inside":1,"scope_unresolved_outside":79},"evidence":{"retained_execution_records":537,"unique_raw_refs_rehashed":1099,"raw_reference_failures":0,"supported_identifier_cases":101,"scoped_measurement_cases":35,"numeric_measurement_cases":31,"without_scoped_measurements":104,"measurement_coverage_pct":pct(35,n),"numeric_coverage_pct":pct(31,n),"scope_and_role_review":{"records":116,"separate_role_classifications":9,"calendar_exclusions":10,"unresolved_after_review":97},"external_catalog_rows":1437,"external_reported_threshold_rows":138,"external_disputed_rows_reviewed":68,"documentary_cases_reviewed":9,"new_strict_measurements_from_supplementary_review":0},"annual":rows,"missingness":ev["coverage"],"hypotheses":ev["hypotheses"],"legacy_index":{"value":55.28,"qualification":"Historical project index, not percent of scientific task completed, not population coverage."},"release_rules":{"supported":["descriptive completeness of frozen archive","documented discrepancies between catalogs","uneven evidence coverage by year and catalog loss band"],"not_supported":["population-wide tool prevalence trends","incident-wide timing comparisons","complete route distributions","share of all stolen funds attributable to any tool category"],"unobserved_not_zero":True,"source_dependence_unresolved":True,"new_data_gate":"Only reopen empirical assessment when genuinely new independently verifiable evidence or a documented correction changes the relevant denominator or evidence eligibility."},"input_sha256":{str(x.name):hashlib.sha256(x.read_bytes()).hexdigest() for x in inputs}}
+          (o/"consolidated-evidence-dec12.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          lines=["# Consolidated bounded evidence assessment","",f"Incident cutoff: {annual['cutoff']}.","", "The original empirical hypotheses remain unestablished. Administrative consolidation is complete, but evidence collection is incomplete.","","| Year | Included | Supported identifiers | Scoped measurements | Numeric measurements | Coverage |","|---|---:|---:|---:|---:|---:|"]
+          for r in rows:lines.append(f"| {r['year']} | {r['included']} | {r['supported_identifiers']} | {r['scoped_measurements']} | {r['numeric_measurements']} | {r['measurement_coverage_pct']:.2f}% |")
+          lines+=["","35/139 incidents have scoped measurements; 31/139 have numeric measurements. 104 have no scoped measurements. Missing is not zero.","","Supplementary review: 19 of 116 disputed records received a separate role classification or calendar exclusion, 97 remain unresolved; 1,437 external catalog rows reviewed at dataset level, 138 reported threshold rows screened, 68 disputed rows reviewed. Nine documentary case reviews. No new strict measurements resulted.","","Catalog loss estimates are not independently reconciled economic losses; larger-loss incidents are overrepresented among measured cases. 2026 is partial.","","## Hypotheses"]
+          for h in ev["hypotheses"]:lines.extend(["",h["question"]+": "+h["status"]+". "+h["reason"]])
+          lines+=["","This is a reproducible evidence-quality assessment, not a completed longitudinal study of criminal behavior. Further work requires new evidence rather than rerunning the existing archive. The historical 55.28% index is not a scientific completion estimate."]
+          (o/"consolidated-evidence-dec12.md").write_text("\n".join(lines)+"\n")
+          print("CONSOLIDATED "+json.dumps({"denominators":report["denominators"],"evidence":report["evidence"],"annual":rows,"files":3},ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hack-engine-consolidated-evidence-dec12
+          path: release/
+          if-no-files-found: error

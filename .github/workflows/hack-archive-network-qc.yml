@@ -1,0 +1,176 @@
+name: Historical archive integration and missing-network checks
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - '.github/workflows/hack-archive-network-qc.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-role-coverage-qc-v2
+          run-id: 48253412207
+          github-token: ${{ github.token }}
+          path: input/prior
+      - name: Verify fixed historical records, not discover live routes
+        run: |
+          python - <<'PY'
+          import json,csv
+          from pathlib import Path
+          from collections import Counter
+          from concurrent.futures import ThreadPoolExecutor
+          from urllib.request import Request,urlopen
+          from datetime import datetime,timezone
+          from collectors.hack_seed_inventory import R,COHORT,read_csv
+          from collectors.hack_balance_attribution import TOPIC
+          from collectors.hack_incremental_qc import retry
+          from onchain.rpc import CachedRPC
+          out=Path('output/archive-network-qc');out.mkdir(parents=True,exist_ok=True)
+          read=lambda p:json.loads(Path(p).read_text())
+          d=read('input/prior/result.json')
+          cohort={r['snapshot_row']:r for r in read_csv(COHORT)}
+          rows={(str(t['row']),t['chain'],t['transaction_id'].lower() if t['transaction_id'].startswith('0x') else t['transaction_id']):t for t in d['transactions']}
+          assert len(rows)==446 and len(cohort)==145
+          missing=set(d['remaining_rows'])
+          changes=Counter(); checks=[]; held=[]
+          def apply(row,chain,h,role,proof,movement=False):
+              k=(row,chain,h)
+              if any(x[1:]==k[1:] and x[0]!=row for x in rows):
+                  held.append({'row':row,'chain':chain,'transaction_id':h,'reason':'cross_incident_collision'});return
+              if k not in rows:
+                  c=cohort[row];rows[k]={'row':row,'year':int(c['year']),'name':c['name'],'chain':chain,'transaction_id':h,'status':'role_unresolved','reviewed_roles':[],'receipt':proof};changes['new_receipt_records']+=1
+              t=rows[k];t.setdefault('additional_review',[]).append({'role':role,'proof':proof})
+              if t['status']=='role_unresolved' and role!='unresolved':
+                  t['status']='reviewed_movement' if movement else 'reviewed_separate_role'
+                  t['reviewed_roles']=[role];changes['new_movement_roles' if movement else 'separate_roles']+=1
+          def get(url,body=None):
+              req=Request(url,data=json.dumps(body).encode() if body is not None else None,headers={'User-Agent':'historical-research/1.0','Content-Type':'application/json'})
+              with urlopen(req,timeout=9) as res:return json.load(res)
+          def btc_verify(old):
+              errors=[]
+              for host in ('https://blockstream.info/api/tx/','https://mempool.space/api/tx/'):
+                  try:
+                      x=get(host+old['txid'])
+                      assert x['txid']==old['txid'] and x['status']['confirmed']
+                      assert all(x['status'][f]==old['status'][f] for f in ('block_height','block_hash','block_time'))
+                      assert [(i['txid'],i['vout']) for i in x['vin']]==[(i['txid'],i['vout']) for i in old['vin']]
+                      assert [v['value'] for v in x['vout']]==[v['value'] for v in old['vout']] and x['fee']==old['fee']
+                      return {'status':'verified','provider':host,'block':x['status']['block_height'],'timestamp':x['status']['block_time'],'inputs_outputs_fee_match':True}
+                  except Exception as e:errors.append(str(e)[:150])
+              return {'status':'unresolved','errors':errors}
+          # DMM: validate the saved historical UTXO accounting as a closed
+          # observation window, not identification of downstream service owners.
+          a=read(R/'route-audit-dec07/dmm-72h.json')
+          txs=[r['response'] for r in a['records'] if isinstance(r.get('response'),dict) and r['response'].get('txid')]
+          assert len(txs)==11 and len({x['txid'] for x in txs})==11
+          src=txs[0];initial=sum(v['value'] for v in src['vout'])
+          assert initial==450290000000
+          outputs={(x['txid'],i):v['value'] for x in txs for i,v in enumerate(x['vout'])}
+          spent=set()
+          for x in txs[1:]:
+              assert len(x['vin'])==1
+              key=(x['vin'][0]['txid'],x['vin'][0]['vout'])
+              assert key in outputs and key not in spent
+              spent.add(key);assert outputs[key]==sum(v['value'] for v in x['vout'])+x['fee']
+          terminal={(r[0],r[1]):r[2] for r in a['terminal']}
+          assert terminal=={k:v for k,v in outputs.items() if k not in spent}
+          fees=sum(x['fee'] for x in txs[1:])
+          assert fees==a['fees_sats'] and initial==sum(terminal.values())+fees
+          assert all(x['status']['block_height']==src['status']['block_height'] for x in txs)
+          assert all(r[3]=='no_confirmed_spend_in_window' and r[4]>src['status']['block_time']+259200 for r in a['terminal'])
+          cf=read(R/'final-audit/final-evidence/final-chainflip-bitcoin.json')
+          bad=read(R/'synthesis-dec07/badger-2021-btc-branch.json')['bitcoin']
+          btx=next(t for r in bad['requests'] if isinstance(r.get('result'),list) for t in r['result'] if isinstance(t,dict) and t.get('txid')==bad['in_window'][0]['txid'] and 'vin' in t)
+          jobs=[('381',x,'initial_debit' if i==0 else 'post_event_transfer') for i,x in enumerate(txs)]+[('416',x['tx'],'initial_debit') for x in cf]+[('370',btx,'post_theft_bridge')]
+          with ThreadPoolExecutor(max_workers=3) as pool:results=list(pool.map(lambda z:btc_verify(z[1]),jobs))
+          dmm_ok=all(c['status']=='verified' for c in results[:11])
+          for (row,x,role),c in zip(jobs,results):
+              checks.append({'row':row,'chain':'bitcoin','transaction_id':x['txid'],**c})
+              if c['status']=='verified' and (row!='381' or dmm_ok):apply(row,'bitcoin',x['txid'],role,{**c,'source':'saved historical case dossier'},True)
+          # Penpie archived receipts: exact event identity, not gross flash-loan
+          # turnover. The documented source-role applies to components only.
+          pen=read(R/'synthesis-dec07/penpie-2024-evidence.json')
+          def pen_check(t):
+              chain='ethereum' if t['chain']=='ether' else 'arbitrum'
+              cid=1 if chain=='ethereum' else 42161
+              urls=['https://gateway.tenderly.co/public/mainnet','https://ethereum-rpc.publicnode.com','https://eth.drpc.org'] if cid==1 else ['https://arbitrum-one-rpc.publicnode.com','https://arb1.arbitrum.io/rpc']
+              try:
+                  rpc=CachedRPC(urls,cid,out/'raw'/chain,timeout=8);r=rpc.receipt(t['hash']);b=rpc.block(t['block'])
+                  assert r['transactionHash'].lower()==t['hash'] and int(r['status'],16)==1 and int(r['blockNumber'],16)==t['block'] and b['hash'].lower()==r['blockHash'].lower() and int(b['timestamp'],16)==t['time']
+                  available={(int(x['logIndex'],16),x['address'].lower(),'0x'+x['topics'][1][-40:].lower(),'0x'+x['topics'][2][-40:].lower(),int(x['data'],16)) for x in r['logs'] if len(x.get('topics',[]))==3 and x['topics'][0].lower()==TOPIC and not x.get('removed')}
+                  expected={(x['index'],x['asset'].lower(),x['sender'].lower(),x['recipient'].lower(),int(x['amount_raw'])) for x in t['token_transfers']}
+                  assert expected<=available
+                  if t['value_wei']:
+                      tx=rpc.transaction(t['hash']);assert int(tx['value'],16)==t['value_wei'] and tx['from'].lower()==t['sender'].lower() and tx['to'].lower()==t['recipient'].lower()
+                  return {'status':'verified','block':t['block'],'matched_events':len(expected),'chain':chain}
+              except Exception as e:return {'status':'unresolved','error':str(e)[:200],'chain':chain}
+          with ThreadPoolExecutor(max_workers=3) as pool:pc=list(pool.map(pen_check,pen))
+          for i,(t,c) in enumerate(zip(pen,pc)):
+              checks.append({'row':'278','transaction_id':t['hash'],**c})
+              if c['status']=='verified':
+                  # Four incident execution receipts have documented economic
+                  # components; not every event represents a theft or a transfer.
+                  role='initial_debit' if i<4 else 'source_linked_native_transfer_provenance_open'
+                  apply('278',c['chain'],t['hash'],role,{**c,'source':'2024-review.md and penpie-2024-evidence.json'},i<4)
+          # Exact identifiers extracted from historical source reports, kept
+          # separately from independently verified economic roles.
+          sources=[
+            {'row':'1027','chain':'bsc','transaction_id':'0xb5cb1f2e0e246fcdde9ddaa7f36037341948158f4c4a0c3ec6fea121cbf0194b','source':'https://www.humanity.org/hincidentupdate','reported_role':'administrative control change, not a debit'},
+            *[{'row':'1136','chain':'stellar','transaction_id':h,'source':'https://stellarindex.io/incidents/2026-02-22-yieldblox-pool-oracle-exploit/','reported_role':'reported borrow, role not independently established','expected_ledger':n} for h,n in [('01c2ba7553c2e22d64adca8849a30f296c76fcd91f49a2eca383113d7d307b8b',61340371),('ae721cacee382bdecac8d2c47286ecd42cb4711f658bb2aec7cba60dc64a31ff',61340384),('3e81a3f7b6e17cc22d0a1f33e9dcf90e5664b125b9e61f108b8d2f082f2d4657',61340408)]],
+            *[{'row':'1349','chain':'cardano','transaction_id':h,'source':'https://github.com/ptrdsh/cardano-incident-catalogue/blob/main/CID-202603/README.md','reported_role':'reported treasury debit; role not independently established'} for h in ['0a4861be5dd1cd0a5ccd7d38855ef8fe233563274c22c27adb4f5980535d2ea1','ba4edf844c8dc1289a63660a33a720d24d7dd83825222354b09aee5847132305','e4ff7b122df4bc78dc151089a581eedf7997974eaeb74df011a09a889de6f1d7','fe9e9de054459578dbfaa5507f447ea4453a7525f801b526d9ffebe6753aaf3d']],
+            {'row':'199','chain':'near','transaction_id':'Fe4JXLSq8iBJFTVRvo6ye48G8JGofuG5xfwUgfn55Yca','source':'https://github.com/DarkNavySecurity/web3-exploit-analysis/blob/main/articles/rhea_margin_incident_analysis.md','reported_role':'source-reported return, not proof of repayment'}
+          ]
+          def source_check(s):
+              h=s['transaction_id'];c=s['chain']
+              try:
+                  if c=='bsc':
+                      v=retry(s,cohort[s['row']]['date_utc'])
+                      if v.get('verification')=='confirmed_successful_receipt' and v.get('date_status')=='within_3_days':return {'status':'verified','receipt':v}
+                      return {'status':'unresolved','receipt':v}
+                  if c=='stellar':
+                      x=get('https://horizon.stellar.org/transactions/'+h)
+                      assert x['hash']==h and x['successful'] and int(x['ledger'])==s['expected_ledger']
+                      return {'status':'verified','ledger':x['ledger'],'created_at':x['created_at']}
+                  if c=='cardano':
+                      q=get('https://api.koios.rest/api/v1/tx_info',{'_tx_hashes':[h]});x=next(t for t in q if t['tx_hash']==h)
+                      assert abs((datetime.fromtimestamp(int(x['tx_timestamp']),timezone.utc).date()-datetime.fromisoformat(cohort[s['row']]['date_utc']).date()).days)<=3
+                      return {'status':'verified','block':x.get('block_height'),'timestamp':x['tx_timestamp']}
+                  return {'status':'adapter_pending'}
+              except Exception as e:return {'status':'unresolved','error':str(e)[:250]}
+          with ThreadPoolExecutor(max_workers=3) as pool:sc=list(pool.map(source_check,sources))
+          for s,c in zip(sources,sc):
+              checks.append({**s,**c})
+              if c['status']=='verified':
+                  apply(s['row'],s['chain'],s['transaction_id'],'source_reported_control_change_not_debit' if s['row']=='1027' else 'unresolved',{**c,'source':s['source']})
+                  missing.discard(s['row'])
+          # Source-only candidate coverage is not independent verification.
+          candidate_rows={s['row'] for s in sources}
+          strict_missing=sorted(missing)
+          candidate_missing=sorted(missing-candidate_rows)
+          states=Counter(t['status'] for t in rows.values());movement={'reviewed_movement','branch_movement_bound_verified'}
+          summary={'cohort':145,'transactions':len(rows),'statuses':dict(states),'changes':dict(changes),'movement_records':sum(states[x] for x in movement),'movement_incidents':len({t['row'] for t in rows.values() if t['status'] in movement}),'btc_checks_passed':sum(c['status']=='verified' for c in results),'btc_checks_total':len(results),'penpie_checks_passed':sum(c['status']=='verified' for c in pc),'new_source_candidate_rows':len(candidate_rows),'source_checks':dict(Counter(c['status'] for c in sc)),'new_source_rows_with_verified_tx':len({s['row'] for s,c in zip(sources,sc) if c['status']=='verified'}),'remaining_without_verified_new_identifier':len(strict_missing),'remaining_without_any_candidate':len(candidate_missing),'dmm_72h_accounting_verified':dmm_ok,'dmm_same_block_t80':dmm_ok,'complete_tool_classified_routes':0,'collisions_held':len(held)}
+          report={'summary':summary,'transactions':list(rows.values()),'checks':checks,'remaining_rows':strict_missing,'remaining_without_any_candidate':candidate_missing,'source_candidates':sources,'dmm_accounting':{'initial_sats':str(initial),'closing_terminal_sats':str(sum(terminal.values())),'fees_sats':str(fees),'scope':'closed BTC 72h UTXO accounting only, destination service ownership unknown','fresh_receipt_checks':dmm_ok,'correct_initial_anchor':src['txid']},'note':'No economic role assigned solely from source proximity, transaction existence, or address ownership. Source-only leads and verified receipts are separate.'}
+          (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          with (out/'transactions.csv').open('w',encoding='utf-8-sig',newline='') as f:
+              fields=['row','year','name','chain','transaction_id','status','reviewed_roles'];w=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');w.writeheader()
+              for t in rows.values():w.writerow({**t,'name':cohort[t['row']]['name'],'reviewed_roles':'|'.join(t.get('reviewed_roles',[]))})
+          print(json.dumps(summary,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-archive-network-qc
+          path: output/archive-network-qc/
+          if-no-files-found: warn

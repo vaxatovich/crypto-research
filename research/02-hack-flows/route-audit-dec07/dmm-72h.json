@@ -1,0 +1,696 @@
+{
+  "anchor": "61e556358bbd9450e6c2e4671bcdc1af3bb591ffb97cdc800d2610f626fcc92e",
+  "terminal": [
+    [
+      "f5e1f024f1b9c6e28395beb70e418a51dd15f566b2458cf001f82e3c521faadf",
+      0,
+      50000000000,
+      "no_confirmed_spend_in_window",
+      1718190430
+    ],
+    [
+      "f4aa3f933aceade58a8b6c9392889f6b3db3a1a7db0f960126a4cb472e541c6e",
+      0,
+      50000000000,
+      "no_confirmed_spend_in_window",
+      1719478941
+    ],
+    [
+      "0886f137887dc79bdceafb60fa74d7f70bf08b03cbd836420b3eee7b50289973",
+      0,
+      50000000000,
+      "no_confirmed_spend_in_window",
+      1720078601
+    ],
+    [
+      "af39be7c0ebb79e790c6de73b7946037ff45ae0c6172175ded569a3350a14857",
+      0,
+      50000000000,
+      "no_confirmed_spend_in_window",
+      1720681520
+    ],
+    [
+      "cfff68af782824bc9531488dd6f15a4fb913bab423685cb065581e7b0b8ec656",
+      0,
+      50000000000,
+      "no_confirmed_spend_in_window",
+      1721038693
+    ],
+    [
+      "fc6cf5612f789869efae96e1673bb88182e938bf867552020664c631c6b2db72",
+      0,
+      50000000000,
+      "no_confirmed_spend_in_window",
+      1721464680
+    ],
+    [
+      "cb4c7fc266bbe640281483a2d1bea59474fc52c50a6008da535b212a7d590140",
+      0,
+      50000000000,
+      "no_confirmed_spend_in_window",
+      1722843179
+    ],
+    [
+      "810b5a983845b05160432b2c6a203e9bd4f21c74287543fece62a062659f7ebf",
+      0,
+      50000000000,
+      "no_confirmed_spend_in_window",
+      1723534232
+    ],
+    [
+      "9402a584c1fd9a64b646f60b74db4a7a7288b226764aa1fc5554a24d09c59e85",
+      1,
+      50000000000,
+      "no_confirmed_spend_in_window",
+      1724309299
+    ],
+    [
+      "61e556358bbd9450e6c2e4671bcdc1af3bb591ffb97cdc800d2610f626fcc92e",
+      0,
+      289245200,
+      "no_confirmed_spend_in_window",
+      1718018971
+    ]
+  ],
+  "fees_sats": 754800,
+  "records": [
+    {
+      "source": "https://mempool.space/api/tx/975ec405ac9dc9fa5ab8009d94d6a1fe31dff8a8127ea90d023104e52754e4d7",
+      "response": {
+        "txid": "975ec405ac9dc9fa5ab8009d94d6a1fe31dff8a8127ea90d023104e52754e4d7",
+        "status": {
+          "confirmed": true,
+          "block_height": 845859,
+          "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+          "block_time": 1717128769
+        },
+        "fee": 10000000,
+        "vin": [
+          {
+            "txid": "c03acb80562302248f8be621e765315345a85cd3856bf49583e97b0428342908",
+            "vout": 29
+          },
+          {
+            "txid": "c03acb80562302248f8be621e765315345a85cd3856bf49583e97b0428342908",
+            "vout": 21
+          },
+          {
+            "txid": "c03acb80562302248f8be621e765315345a85cd3856bf49583e97b0428342908",
+            "vout": 26
+          },
+          {
+            "txid": "c03acb80562302248f8be621e765315345a85cd3856bf49583e97b0428342908",
+            "vout": 23
+          },
+          {
+            "txid": "c03acb80562302248f8be621e765315345a85cd3856bf49583e97b0428342908",
+            "vout": 24
+          },
+          {
+            "txid": "c03acb80562302248f8be621e765315345a85cd3856bf49583e97b0428342908",
+            "vout": 25
+          },
+          {
+            "txid": "c03acb80562302248f8be621e765315345a85cd3856bf49583e97b0428342908",
+            "vout": 27
+          },
+          {
+            "txid": "c03acb80562302248f8be621e765315345a85cd3856bf49583e97b0428342908",
+            "vout": 28
+          },
+          {
+            "txid": "c03acb80562302248f8be621e765315345a85cd3856bf49583e97b0428342908",
+            "vout": 22
+          }
+        ],
+        "vout": [
+          {
+            "value": 450290000000
+          }
+        ]
+      }
+    },
+    {
+      "source": "https://mempool.space/api/tx/975ec405ac9dc9fa5ab8009d94d6a1fe31dff8a8127ea90d023104e52754e4d7/outspends",
+      "response": [
+        {
+          "spent": true,
+          "txid": "f5e1f024f1b9c6e28395beb70e418a51dd15f566b2458cf001f82e3c521faadf",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 845859,
+            "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+            "block_time": 1717128769
+          }
+        }
+      ]
+    },
+    {
+      "source": "https://mempool.space/api/tx/f5e1f024f1b9c6e28395beb70e418a51dd15f566b2458cf001f82e3c521faadf",
+      "response": {
+        "txid": "f5e1f024f1b9c6e28395beb70e418a51dd15f566b2458cf001f82e3c521faadf",
+        "status": {
+          "confirmed": true,
+          "block_height": 845859,
+          "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+          "block_time": 1717128769
+        },
+        "fee": 76500,
+        "vin": [
+          {
+            "txid": "975ec405ac9dc9fa5ab8009d94d6a1fe31dff8a8127ea90d023104e52754e4d7",
+            "vout": 0
+          }
+        ],
+        "vout": [
+          {
+            "value": 50000000000
+          },
+          {
+            "value": 400289923500
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/f5e1f024f1b9c6e28395beb70e418a51dd15f566b2458cf001f82e3c521faadf/outspends",
+      "response": [
+        {
+          "spent": true,
+          "txid": "8bf9575eaec91093031d77b3e2568fdc70c01cda5e3cf4b0fd37009a8b2af91b",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 847616,
+            "block_hash": "0000000000000000000137519b3345fb675568edad2e4b0c18f383be36b7ee60",
+            "block_time": 1718190430
+          }
+        },
+        {
+          "spent": true,
+          "txid": "f4aa3f933aceade58a8b6c9392889f6b3db3a1a7db0f960126a4cb472e541c6e",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 845859,
+            "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+            "block_time": 1717128769
+          }
+        }
+      ],
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/f4aa3f933aceade58a8b6c9392889f6b3db3a1a7db0f960126a4cb472e541c6e",
+      "response": {
+        "txid": "f4aa3f933aceade58a8b6c9392889f6b3db3a1a7db0f960126a4cb472e541c6e",
+        "status": {
+          "confirmed": true,
+          "block_height": 845859,
+          "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+          "block_time": 1717128769
+        },
+        "fee": 76500,
+        "vin": [
+          {
+            "txid": "f5e1f024f1b9c6e28395beb70e418a51dd15f566b2458cf001f82e3c521faadf",
+            "vout": 1
+          }
+        ],
+        "vout": [
+          {
+            "value": 50000000000
+          },
+          {
+            "value": 350289847000
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/f4aa3f933aceade58a8b6c9392889f6b3db3a1a7db0f960126a4cb472e541c6e/outspends",
+      "response": [
+        {
+          "spent": true,
+          "txid": "72d3ea44c7270220fd38929cd0a5ba3e1ee559417800240d600d7d8b37190217",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 849662,
+            "block_hash": "00000000000000000000fcd2a5ed430e853e970f47379312743a4805f53f57f6",
+            "block_time": 1719478941
+          }
+        },
+        {
+          "spent": true,
+          "txid": "0886f137887dc79bdceafb60fa74d7f70bf08b03cbd836420b3eee7b50289973",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 845859,
+            "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+            "block_time": 1717128769
+          }
+        }
+      ],
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/0886f137887dc79bdceafb60fa74d7f70bf08b03cbd836420b3eee7b50289973",
+      "response": {
+        "txid": "0886f137887dc79bdceafb60fa74d7f70bf08b03cbd836420b3eee7b50289973",
+        "status": {
+          "confirmed": true,
+          "block_height": 845859,
+          "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+          "block_time": 1717128769
+        },
+        "fee": 76500,
+        "vin": [
+          {
+            "txid": "f4aa3f933aceade58a8b6c9392889f6b3db3a1a7db0f960126a4cb472e541c6e",
+            "vout": 1
+          }
+        ],
+        "vout": [
+          {
+            "value": 50000000000
+          },
+          {
+            "value": 300289770500
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/0886f137887dc79bdceafb60fa74d7f70bf08b03cbd836420b3eee7b50289973/outspends",
+      "response": [
+        {
+          "spent": true,
+          "txid": "ece8acb0e6e5ac934f2c7e1d81b1f12b2a5820f8d9d03753f0fcbb533c1f58c8",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 850648,
+            "block_hash": "00000000000000000000547c5c5d4104ff5382fb2c3e88c96c81f4364c183398",
+            "block_time": 1720078601
+          }
+        },
+        {
+          "spent": true,
+          "txid": "af39be7c0ebb79e790c6de73b7946037ff45ae0c6172175ded569a3350a14857",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 845859,
+            "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+            "block_time": 1717128769
+          }
+        }
+      ],
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/af39be7c0ebb79e790c6de73b7946037ff45ae0c6172175ded569a3350a14857",
+      "response": {
+        "txid": "af39be7c0ebb79e790c6de73b7946037ff45ae0c6172175ded569a3350a14857",
+        "status": {
+          "confirmed": true,
+          "block_height": 845859,
+          "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+          "block_time": 1717128769
+        },
+        "fee": 76500,
+        "vin": [
+          {
+            "txid": "0886f137887dc79bdceafb60fa74d7f70bf08b03cbd836420b3eee7b50289973",
+            "vout": 1
+          }
+        ],
+        "vout": [
+          {
+            "value": 50000000000
+          },
+          {
+            "value": 250289694000
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/af39be7c0ebb79e790c6de73b7946037ff45ae0c6172175ded569a3350a14857/outspends",
+      "response": [
+        {
+          "spent": true,
+          "txid": "bf79cdc87660ade4677d98a73488e6daf629f5e37334305f5c1c016f19565c50",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 851651,
+            "block_hash": "00000000000000000000e07f825346403ad0ebfed147f49a262ad945b0fa35bc",
+            "block_time": 1720681520
+          }
+        },
+        {
+          "spent": true,
+          "txid": "cfff68af782824bc9531488dd6f15a4fb913bab423685cb065581e7b0b8ec656",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 845859,
+            "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+            "block_time": 1717128769
+          }
+        }
+      ],
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/cfff68af782824bc9531488dd6f15a4fb913bab423685cb065581e7b0b8ec656",
+      "response": {
+        "txid": "cfff68af782824bc9531488dd6f15a4fb913bab423685cb065581e7b0b8ec656",
+        "status": {
+          "confirmed": true,
+          "block_height": 845859,
+          "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+          "block_time": 1717128769
+        },
+        "fee": 76500,
+        "vin": [
+          {
+            "txid": "af39be7c0ebb79e790c6de73b7946037ff45ae0c6172175ded569a3350a14857",
+            "vout": 1
+          }
+        ],
+        "vout": [
+          {
+            "value": 50000000000
+          },
+          {
+            "value": 200289617500
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/cfff68af782824bc9531488dd6f15a4fb913bab423685cb065581e7b0b8ec656/outspends",
+      "response": [
+        {
+          "spent": true,
+          "txid": "d62dc87414f4c352f584e29ccf595658de4fd5c5d5f937f959ea34775608001f",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 852292,
+            "block_hash": "00000000000000000003216497b00a24d109c2dd72746364494328dc659af1f7",
+            "block_time": 1721038693
+          }
+        },
+        {
+          "spent": true,
+          "txid": "fc6cf5612f789869efae96e1673bb88182e938bf867552020664c631c6b2db72",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 845859,
+            "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+            "block_time": 1717128769
+          }
+        }
+      ],
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/fc6cf5612f789869efae96e1673bb88182e938bf867552020664c631c6b2db72",
+      "response": {
+        "txid": "fc6cf5612f789869efae96e1673bb88182e938bf867552020664c631c6b2db72",
+        "status": {
+          "confirmed": true,
+          "block_height": 845859,
+          "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+          "block_time": 1717128769
+        },
+        "fee": 76500,
+        "vin": [
+          {
+            "txid": "cfff68af782824bc9531488dd6f15a4fb913bab423685cb065581e7b0b8ec656",
+            "vout": 1
+          }
+        ],
+        "vout": [
+          {
+            "value": 50000000000
+          },
+          {
+            "value": 150289541000
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/fc6cf5612f789869efae96e1673bb88182e938bf867552020664c631c6b2db72/outspends",
+      "response": [
+        {
+          "spent": true,
+          "txid": "e2b0727eb20b12fae38b0ada1bd72b779f38732418953d217990ada473b512f6",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 853012,
+            "block_hash": "0000000000000000000162ef35d2d093b5e1099d9b8504d286d0bd689ba7f854",
+            "block_time": 1721464680
+          }
+        },
+        {
+          "spent": true,
+          "txid": "cb4c7fc266bbe640281483a2d1bea59474fc52c50a6008da535b212a7d590140",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 845859,
+            "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+            "block_time": 1717128769
+          }
+        }
+      ],
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/cb4c7fc266bbe640281483a2d1bea59474fc52c50a6008da535b212a7d590140",
+      "response": {
+        "txid": "cb4c7fc266bbe640281483a2d1bea59474fc52c50a6008da535b212a7d590140",
+        "status": {
+          "confirmed": true,
+          "block_height": 845859,
+          "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+          "block_time": 1717128769
+        },
+        "fee": 76500,
+        "vin": [
+          {
+            "txid": "fc6cf5612f789869efae96e1673bb88182e938bf867552020664c631c6b2db72",
+            "vout": 1
+          }
+        ],
+        "vout": [
+          {
+            "value": 50000000000
+          },
+          {
+            "value": 100289464500
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/cb4c7fc266bbe640281483a2d1bea59474fc52c50a6008da535b212a7d590140/outspends",
+      "response": [
+        {
+          "spent": true,
+          "txid": "6d1efb65164d23616087e5d9998130d8c57d87a2d6616a662dd085f31a06376b",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 855474,
+            "block_hash": "0000000000000000000003e9ca1e62fad2978b4772d5e4117a3947ad05bebf4f",
+            "block_time": 1722843179
+          }
+        },
+        {
+          "spent": true,
+          "txid": "810b5a983845b05160432b2c6a203e9bd4f21c74287543fece62a062659f7ebf",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 845859,
+            "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+            "block_time": 1717128769
+          }
+        }
+      ],
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/810b5a983845b05160432b2c6a203e9bd4f21c74287543fece62a062659f7ebf",
+      "response": {
+        "txid": "810b5a983845b05160432b2c6a203e9bd4f21c74287543fece62a062659f7ebf",
+        "status": {
+          "confirmed": true,
+          "block_height": 845859,
+          "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+          "block_time": 1717128769
+        },
+        "fee": 76500,
+        "vin": [
+          {
+            "txid": "cb4c7fc266bbe640281483a2d1bea59474fc52c50a6008da535b212a7d590140",
+            "vout": 1
+          }
+        ],
+        "vout": [
+          {
+            "value": 50000000000
+          },
+          {
+            "value": 50289388000
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/810b5a983845b05160432b2c6a203e9bd4f21c74287543fece62a062659f7ebf/outspends",
+      "response": [
+        {
+          "spent": true,
+          "txid": "77ee97a62307b9a0935f77bbac19a87ddb772559768d8e7c1982a43175e5a448",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 856564,
+            "block_hash": "0000000000000000000101d4163f0363ca3d7da7d145ac6c7b585c83079c3e3d",
+            "block_time": 1723534232
+          }
+        },
+        {
+          "spent": true,
+          "txid": "9402a584c1fd9a64b646f60b74db4a7a7288b226764aa1fc5554a24d09c59e85",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 845859,
+            "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+            "block_time": 1717128769
+          }
+        }
+      ],
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/9402a584c1fd9a64b646f60b74db4a7a7288b226764aa1fc5554a24d09c59e85",
+      "response": {
+        "txid": "9402a584c1fd9a64b646f60b74db4a7a7288b226764aa1fc5554a24d09c59e85",
+        "status": {
+          "confirmed": true,
+          "block_height": 845859,
+          "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+          "block_time": 1717128769
+        },
+        "fee": 76500,
+        "vin": [
+          {
+            "txid": "810b5a983845b05160432b2c6a203e9bd4f21c74287543fece62a062659f7ebf",
+            "vout": 1
+          }
+        ],
+        "vout": [
+          {
+            "value": 289311500
+          },
+          {
+            "value": 50000000000
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/9402a584c1fd9a64b646f60b74db4a7a7288b226764aa1fc5554a24d09c59e85/outspends",
+      "response": [
+        {
+          "spent": true,
+          "txid": "61e556358bbd9450e6c2e4671bcdc1af3bb591ffb97cdc800d2610f626fcc92e",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 845859,
+            "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+            "block_time": 1717128769
+          }
+        },
+        {
+          "spent": true,
+          "txid": "38a26cf2b674dffc63bf3a74339cf4d2c9700874893c13478d4160d1cddb8536",
+          "vin": 0,
+          "status": {
+            "confirmed": true,
+            "block_height": 857874,
+            "block_hash": "000000000000000000015d58b6cc99cb08d9a4151fabfb772ba9dacebda1de55",
+            "block_time": 1724309299
+          }
+        }
+      ],
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/61e556358bbd9450e6c2e4671bcdc1af3bb591ffb97cdc800d2610f626fcc92e",
+      "response": {
+        "txid": "61e556358bbd9450e6c2e4671bcdc1af3bb591ffb97cdc800d2610f626fcc92e",
+        "status": {
+          "confirmed": true,
+          "block_height": 845859,
+          "block_hash": "0000000000000000000027540fe0a60514cd4c0d825bc54cbec2f8f021736033",
+          "block_time": 1717128769
+        },
+        "fee": 66300,
+        "vin": [
+          {
+            "txid": "9402a584c1fd9a64b646f60b74db4a7a7288b226764aa1fc5554a24d09c59e85",
+            "vout": 0
+          }
+        ],
+        "vout": [
+          {
+            "value": 289245200
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "source": "https://mempool.space/api/tx/61e556358bbd9450e6c2e4671bcdc1af3bb591ffb97cdc800d2610f626fcc92e/outspends",
+      "response": [
+        {
+          "spent": true,
+          "txid": "47b360114a03abdc36c847d82a4d359b6f0869c393885e6b027c678421d1ed76",
+          "vin": 1,
+          "status": {
+            "confirmed": true,
+            "block_height": 847339,
+            "block_hash": "000000000000000000010f1a6cbba5832f8098a4161a2adf3b36c3813c0e55b6",
+            "block_time": 1718018971
+          }
+        }
+      ],
+      "retry_after": null
+    }
+  ]
+}

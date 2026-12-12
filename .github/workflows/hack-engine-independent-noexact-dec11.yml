@@ -1,0 +1,122 @@
+name: Review records without exact source references
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-independent-noexact-dec11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-independent-semantic-dec11-store
+          run-id: 48797526521
+          github-token: ${{ github.token }}
+          path: output
+      - name: Reconcile source dates and defensive reference
+        run: |
+          python - <<'PY'
+          import json,csv,hashlib
+          from datetime import datetime,timezone,date
+          from collections import Counter,defaultdict
+          from pathlib import Path
+          from collectors.hack_engine import connect,encode,dump,digest,evm_receipt,decode_evm,cached
+          from collectors.hack_priority_queue import EVM
+          o=Path("output")
+          def read(n):return json.loads((o/n).read_text())
+          prev=read("independent-role-reconciliation-dec11.json")
+          sem=read("independent-semantic-adjudication-dec11.json")
+          assert len(prev["records"])==116
+          def key(v):return v["row"],v["chain"],v["hash"]
+          prior_roles={key(v) for v in prev["separate_role_overlay"]+sem["new_separate_role_overlay"]}
+          prior_exclusions={key(v) for v in sem["preincident_scope_overlay"]}
+          assert len(prior_roles)==5 and len(prior_exclusions)==9 and not prior_roles&prior_exclusions
+          target=[v for v in prev["records"] if v["decision"]=="retrieved_report_no_exact_reference"]
+          assert len(target)==34 and not {key(v) for v in target}&(prior_roles|prior_exclusions)
+          # Editorial source verification 2026-12-11, dates only. For ambiguous time
+          # zone, allow one UTC day either side before making any exclusion.
+          dates={
+          "343":("2025-10-30",["https://garden.finance/blog/garden-incident-report-october-30-2025","https://www.theblock.co/press-releases/387636/garden-finance-shares-forensic-findings-security-breach-limited-to-solver-layer"]),
+          "1138":("2026-10-29",["https://blockmetric.io/security/incidents?type=hack&year=2026","https://cryptonist.co/data/hacks/2026/binance-cex/"]),
+          "1385":("2021-05-19",["https://pancakebunny.medium.com/hello-bunny-fam-a7bf0c7a07ba","https://cmichel.io/bsc-pancake-bunny-exploit-post-mortem/"]),
+          "319":("2020-10-26",["https://medium.com/harvest-finance/harvest-flashloan-economic-attack-post-mortem-3cf900d65217"]),
+          "467":("2025-03-25",["https://www-cn.certik.com/blog/magic-internet-money-mim-incident-analysis","https://enterprise.defillama.com/protocol/abracadabra"]),
+          "509":("2023-11-22",["https://www.certik.com/blog/heco-bridge-exploit","https://cointelegraph.com/news/htx-exchange-loses-14-million-hot-wallet-hack"]),
+          "570":("2026-09-24",["https://www.bitget.com/support/articles/12560603896024?clacCode=KWL96M4P","https://www.theblock.co/news/markets/2026-09-24-more-than-170-million-in-crypto-moves-from-bitget-wallets-unidentified-address-416345"]),
+          "252":("2024-06-04",["https://news.bitcoin.com/crypto-exchange-lykke-confirms-platform-breach-reports-theft-of-assets-valued-at-22-million/"])
+          }
+          # Wintermute's reported incident spans multiple dates; no date exclusion
+          # without stronger corroboration. Lykke is from previous reviewed manifest.
+          c=connect(o/"store.sqlite",True)
+          inv={v["row"]:v for v in read("unified-case-inventory.json")}
+          obs={(r["row"],r["chain"],r["hash"]):json.loads(r["payload"]) for r in c.execute("SELECT q.row,q.chain,q.hash,o.payload FROM task q JOIN observation o ON q.id=o.task_id WHERE q.stage='decode_receipt' AND q.state='verified' AND o.status='verified'")}
+          tx={(r["row"],r["chain"],r["hash"]):(r["status"],json.loads(r["payload"])) for r in c.execute("SELECT row,chain,hash,status,payload FROM tx")}
+          assert set(obs)==set(tx) and len(obs)==537
+          def screen(k):
+              z=obs[k];ts=z.get("timestamp")
+              refs=z.get("evidence_sha256") or []
+              assert refs and all(digest(c.execute("SELECT payload FROM raw_blob WHERE sha=?",(h,)).fetchone()[0])==h for h in refs)
+              if k[0] not in dates or type(ts) is not int:return "date_unresolved"
+              d=(datetime.fromtimestamp(ts,timezone.utc).date()-date.fromisoformat(dates[k[0]][0])).days
+              if d<=-2:return "preincident_excluded"
+              if d>=5:return "late_excluded"
+              return "date_compatible_not_proof_of_window"
+          garden_message=("343","ethereum","0x4686d76fe35ccf0a17b1b4c0c00c52f2dc84f3da563dd081dba5e0f3e57b3012")
+          message_link="https://garden.finance/blog/garden-incident-report-october-30-2025"
+          # A directly linked project communication, not asset provenance or tool use.
+          # Only accept a new separate role if exact identity and canonical execution
+          # evidence exist in the previously retained ledger.
+          message_state="external_report_reference_not_in_retained_ledger"
+          message_role=None
+          if garden_message in tx:
+              message_state="retained_identity_requires_check"
+              data,st,refs=evm_receipt(c,"ethereum",garden_message[2])
+              ts=obs[garden_message].get("timestamp")
+              if st=="verified":
+                  r,when=data
+                  tt=cached(c,"ethereum","eth_getTransactionByHash",garden_message[2])
+                  if int(r["status"],16)==1 and when==ts and not decode_evm("ethereum",r)["transfers"] and tt and all(int(t["value"],16)==0 and t["hash"].lower()==garden_message[2] and t["blockHash"].lower()==r["blockHash"].lower() for _,t in tt):
+                      message_state="retained_canonical_communication_confirmed"
+                      message_role={"row":garden_message[0],"chain":garden_message[1],"hash":garden_message[2],"role":"project_recovery_communication","source":message_link,"qualification":"Operator directly links a defensive message; successful canonical receipt, no decoded ERC20 transfers and zero top-level native value. Not proof of absence of all internal effects."}
+          results=[];new_exclusions=[]
+          for v in target:
+              k=key(v);z=obs[k];state=screen(k)
+              results.append({"row":k[0],"chain":k[1],"hash":k[2],"chronology":state,"operation":z.get("operation"),"status":"unresolved_economic_role","qualification":"Receipt and incident day are not economic attribution."})
+          # Apply this source-backed chronology consistently to remaining records in
+          # the same incidents, without repeating prior exclusions or role decisions.
+          for v in prev["records"]:
+              k=key(v)
+              if k in prior_roles|prior_exclusions:continue
+              state=screen(k)
+              if state in ("preincident_excluded","late_excluded"):
+                  new_exclusions.append({"row":k[0],"chain":k[1],"hash":k[2],"status":state,"sources":dates[k[0]][1],"qualification":"Conservative calendar exclusion with UTC-day uncertainty buffer; no economic role inferred."})
+          new_keys={key(v) for v in new_exclusions}
+          target_keys={key(v) for v in target}
+          new_roles={garden_message} if message_role and garden_message in {key(v) for v in prev["records"]} and garden_message not in prior_roles else set()
+          resolved=prior_roles|prior_exclusions|new_keys|new_roles
+          bycase=defaultdict(Counter)
+          for v in results:bycase[v["row"]][v["chronology"]]+=1
+          summary={"target_records":len(results),"target_cases":len(bycase),"date_screen_counts":dict(Counter(v["chronology"] for v in results)),"target_new_exclusions":len(new_keys&target_keys),"all_queue_new_exclusions":len(new_keys),"new_role_observations":len(new_roles),"garden_message_review":message_state,"cumulative_role_observations":len(prior_roles|new_roles),"cumulative_chronology_exclusions":len(prior_exclusions|new_keys),"role_or_scope_screened":len(resolved),"remaining_116":116-len(resolved),"new_strict_metrics":0,"new_chain_records":0,"new_strict_tool_occurrences":0}
+          doc={"summary":summary,"source_dates":dates,"records":results,"new_exclusions":new_exclusions,"new_separate_role_overlay":[message_role] if new_roles else [],"documentary_review":{"garden":"Official report establishes independent solver's loss, not user-fund loss. Incident-level narrative and defensive communication are distinct from independently attributed 72-hour measurements.","wintermute":"Not screened on calendar alone due to uncertain incident-day range."},"case_counts":[{"row":k,"name":inv[k]["name"],"counts":dict(v)} for k,v in sorted(bycase.items())],"qualification":"Read-only source/day reconciliation. Dates and exact source references are evidence of scope or stated purpose, not proof of asset provenance. No new chain retrieval or route reconstruction."}
+          assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok" and not list(c.execute("PRAGMA foreign_key_check"));c.close()
+          dump(o/"independent-noexact-source-review-dec11.json",doc)
+          print("NOEXACT_SUMMARY "+encode(summary))
+          print("NOEXACT_CASES "+encode(doc["case_counts"]))
+          print("NEW_EXCLUSION_CASES "+encode(dict(Counter(v["row"] for v in new_exclusions))))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-engine-independent-noexact-dec11-store
+          path: output/
+          if-no-files-found: error

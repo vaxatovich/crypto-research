@@ -1,0 +1,97 @@
+{
+  "chain_id": 1,
+  "providers": [
+    "https://gateway.tenderly.co/public/mainnet",
+    "https://ethereum-rpc.publicnode.com"
+  ],
+  "transactions": [
+    {
+      "label": "stake_1",
+      "tx": "0xf7bde3b54f6d6495cb79a8390fbe3e5c5095b0b06c07153c4c7e9c1ddb43645f",
+      "status": 1,
+      "timestamp": "2023-09-04T12:54:11+00:00",
+      "block": 18063244,
+      "block_hash": "0x72ff92f7d0713ce51849a60456a699052893c4ef18b98bef95598b71a8352b05",
+      "sender": "0x3130662aece32f05753d00a7b95c0444150bcd3c",
+      "recipient": "0x94f1b9b64e2932f6a2db338f616844400cd58e8a",
+      "native_wei": "5900000000000000000000",
+      "transfers": []
+    },
+    {
+      "label": "stake_2",
+      "tx": "0xdddb1d16f97209971ef9256d0b83d5f840eaddbbbbd7a04b5702b4fb7254b857",
+      "status": 1,
+      "timestamp": "2023-09-04T12:48:23+00:00",
+      "block": 18063215,
+      "block_hash": "0x7474c8630b10ba1a7ce352bd7cb771aaae27bc4f6a9b29c8fac423a92719ef19",
+      "sender": "0x974caa59e49682cda0ad2bbe82983419a2ecc400",
+      "recipient": "0x3130662aece32f05753d00a7b95c0444150bcd3c",
+      "native_wei": "1000000000000000000",
+      "transfers": []
+    },
+    {
+      "label": "stake_3",
+      "tx": "0xcbc60e038cefeadc7b4c7bde04c2656a9889c4363a9389d792b6a2656a1f5b36",
+      "status": 1,
+      "timestamp": "2023-09-04T14:21:35+00:00",
+      "block": 18063678,
+      "block_hash": "0x92b35509ddef77eb91f58156ca13260d6b0362914a5caf6bc67c78f20cb1ed31",
+      "sender": "0x649e2aa104da33aadcddd42cea9fc7f4afe5975c",
+      "recipient": "0x94f1b9b64e2932f6a2db338f616844400cd58e8a",
+      "native_wei": "10000000000000",
+      "transfers": []
+    },
+    {
+      "label": "poloniex_candidate",
+      "tx": "0x9826f38b22b9725a03a74a9f628c808d5bf622b117dc2a1226cd672b8d52ab5f",
+      "status": 1,
+      "timestamp": "2023-11-10T10:45:47+00:00",
+      "block": 18541035,
+      "block_hash": "0x13180747e47739559450fb3d750df7b2d41a0a3eca72e0bc499867646d053de3",
+      "sender": "0x0a5984f86200415894821bfefc1c1de036dbf9e7",
+      "recipient": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "native_wei": "0",
+      "transfers": [
+        {
+          "index": 197,
+          "token": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "from": "0x0a5984f86200415894821bfefc1c1de036dbf9e7",
+          "to": "0x5c2aeb0bc2f6597470698b3b31f606c74c5ec551",
+          "raw": "11030539878934"
+        }
+      ]
+    },
+    {
+      "label": "stake_eth_debit",
+      "tx": "0x98610e0a20b5ebb08c40e78b4d2271ae1fbd4fc3b8783b1bb7a5687918fad54e",
+      "status": 1,
+      "timestamp": "2023-09-04T12:48:23+00:00",
+      "block": 18063215,
+      "block_hash": "0x7474c8630b10ba1a7ce352bd7cb771aaae27bc4f6a9b29c8fac423a92719ef19",
+      "sender": "0x974caa59e49682cda0ad2bbe82983419a2ecc400",
+      "recipient": "0x3130662aece32f05753d00a7b95c0444150bcd3c",
+      "native_wei": "6000000000000000000000",
+      "transfers": []
+    },
+    {
+      "label": "stake_usdt_debit",
+      "tx": "0x4629b7622c1beba84fdbbac78432fe06707894c8ed40811b1b70815e8a7efe7a",
+      "status": 1,
+      "timestamp": "2023-09-04T12:49:11+00:00",
+      "block": 18063219,
+      "block_hash": "0xf201fc65c816c3eb66cbe2dcdd7d845d89d36988be2ad0c9d4ef296604d7e302",
+      "sender": "0x974caa59e49682cda0ad2bbe82983419a2ecc400",
+      "recipient": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "native_wei": "0",
+      "transfers": [
+        {
+          "index": 204,
+          "token": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "from": "0x974caa59e49682cda0ad2bbe82983419a2ecc400",
+          "to": "0x3130662aece32f05753d00a7b95c0444150bcd3c",
+          "raw": "3900000000000"
+        }
+      ]
+    }
+  ]
+}
