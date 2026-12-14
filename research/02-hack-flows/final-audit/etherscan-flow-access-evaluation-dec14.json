@@ -1,0 +1,42 @@
+{
+  "review_date": "2026-12-14",
+  "scope": "Documented access feasibility and generic API connectivity checks, no incident-specific flow tracing",
+  "sources": [
+    {
+      "url": "https://github.com/etherscan/skills",
+      "finding": "Flow is a visualization/interchange layer relying on Etherscan API V2, not a separate forensic dataset."
+    },
+    {
+      "url": "https://docs.etherscan.io/resources/rate-limits",
+      "finding": "Free: 3 calls/s, up to 100000/day, selected networks, no PRO methods."
+    },
+    {
+      "url": "https://docs.etherscan.io/supported-chains",
+      "finding": "Ethereum, Polygon, Arbitrum supported on free; BNB Smart Chain, Base, OP and Avalanche require paid general API access. Contract source/ABI exception documented."
+    },
+    {
+      "url": "https://api.etherscan.io/v2/chainlist",
+      "finding": "Public metadata successfully retrieved through web; response totalcount 64 including testnets. Not equivalent to free-tier or historical coverage."
+    },
+    {
+      "url": "https://dune.com/pricing",
+      "finding": "Free view-only, paid trial seven days, Analyst 4000 credits."
+    }
+  ],
+  "tests": [
+    {
+      "target": "Etherscan public chain metadata",
+      "result": "retrieved_via_web"
+    },
+    {
+      "target": "Etherscan generic current block number",
+      "result": "local_dns_resolution_failed; web_fetch_unavailable"
+    },
+    {
+      "target": "Flow browser interface",
+      "result": "web_fetch_unavailable"
+    }
+  ],
+  "decision": "No subscription purchase based on documentation alone. Evaluate generic API access, data quality and interchange on benign or synthetic control data before paid commitment; keep aggregate defensive evidence assessment separate from visualization.",
+  "limitations": "No authenticated call completed, no Flow import tested, no incident measurements obtained, no credentials requested or accessed. Current environment DNS failure is not proof of vendor service failure."
+}
