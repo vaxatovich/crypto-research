@@ -115,8 +115,8 @@ jobs:
           (o/"evidence-quality-coverage-dec15.json").write_text(json.dumps(quality,indent=2))
           md=o/"consolidated-evidence-dec12.md"
           with md.open("a") as out:
-              out.write("\\n## Evidence grading status (December 15)\\n\\n")
-              out.write("104 missing observations classified D (missing, not zero). 35 previously measured cases remain ungraded until reviewed observation-level attestations are available. No A/B/C grade assigned from aggregate metadata alone. No new measurements.\\n")
+              out.write("\n## Evidence grading status (December 15)\n\n")
+              out.write("104 missing observations classified D (missing, not zero). 35 previously measured cases remain ungraded until reviewed observation-level attestations are available. No A/B/C grade assigned from aggregate metadata alone. No new measurements.\n")
           print("QUALITY_INTEGRATED "+json.dumps(quality))
           PY
       - uses: actions/upload-artifact@v4
