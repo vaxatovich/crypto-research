@@ -83,8 +83,44 @@ jobs:
           (o/"consolidated-evidence-dec12.md").write_text("\n".join(lines)+"\n")
           print("CONSOLIDATED "+json.dumps({"denominators":report["denominators"],"evidence":report["evidence"],"annual":rows,"files":3},ensure_ascii=False))
           PY
+      - name: Run evidence grade regression checks
+        run: python3 research/02-hack-flows/final-audit/evidence_quality_dec15.py
+      - name: Integrate evidence quality into aggregate release
+        run: |
+          python - <<'PY'
+          import sys,json,hashlib
+          from pathlib import Path
+          sys.path.insert(0,"research/02-hack-flows/final-audit")
+          from evidence_quality_dec15 import assess
+          p=Path("research/02-hack-flows/final-audit")
+          o=Path("release")
+          policy_path=p/"ledger-evidence-acceptance-dec15.json"
+          policy=json.loads(policy_path.read_text())
+          f=o/"consolidated-evidence-dec12.json"
+          report=json.loads(f.read_text())
+          ev=report["evidence"]
+          n=report["denominators"]["included_incidents"]
+          missing=ev["without_scoped_measurements"]
+          present=ev["scoped_measurement_cases"]
+          assert n==139 and missing==104 and present==35 and missing+present==n
+          # No reviewed observation-level attestations are present in this
+          # aggregate release. Missing observations are unresolved, not zero.
+          # Presence of a prior measurement does not itself establish A/B/C.
+          absent_grade=assess("unobserved_measurement",[]).value
+          assert absent_grade=="D"
+          quality={"scope":"availability of at least one previously scoped measurement per included incident; not an incident-wide trust score","counts":{"A":0,"B":0,"C":0,"D_missing":missing,"not_yet_graded":present},"denominator":n,"new_measurements":0,"grade_assignment_complete":False,"qualification":"No observation-level reviewed attestations available in aggregate input; no promotion of earlier measurements from mere presence, source URL, or generic RPC quality. D_missing is absence of evidence, not a negative observation. Generic control experiments are separate from incident evidence.","policy_sha256":hashlib.sha256(policy_path.read_bytes()).hexdigest(),"policy_baseline":policy["baseline"],"module_sha256":hashlib.sha256((p/"evidence_quality_dec15.py").read_bytes()).hexdigest()}
+          assert sum(quality["counts"].values())==n
+          report["evidence_quality"]=quality
+          f.write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          (o/"evidence-quality-coverage-dec15.json").write_text(json.dumps(quality,indent=2))
+          md=o/"consolidated-evidence-dec12.md"
+          with md.open("a") as out:
+              out.write("\\n## Evidence grading status (December 15)\\n\\n")
+              out.write("104 missing observations classified D (missing, not zero). 35 previously measured cases remain ungraded until reviewed observation-level attestations are available. No A/B/C grade assigned from aggregate metadata alone. No new measurements.\\n")
+          print("QUALITY_INTEGRATED "+json.dumps(quality))
+          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: hack-engine-consolidated-evidence-dec12
+          name: hack-engine-consolidated-evidence-quality-dec15
           path: release/
           if-no-files-found: error
