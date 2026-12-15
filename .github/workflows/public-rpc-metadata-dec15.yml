@@ -1,0 +1,66 @@
+name: Independent public RPC historical metadata check
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/public-rpc-metadata-dec15.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Compare fixed historical block headers without credentials
+        run: |
+          python3 - <<'PY'
+          import json,urllib.request,urllib.error,concurrent.futures,re
+          from pathlib import Path
+          from datetime import datetime,timezone
+          endpoints={"publicnode":"https://ethereum-rpc.publicnode.com","drpc":"https://eth.drpc.org","1rpc":"https://1rpc.io/eth"}
+          blocks=[1000000,11000000,15000000,21000000]
+          def request(url,method,params):
+              req=urllib.request.Request(url,data=json.dumps({"jsonrpc":"2.0","id":1,"method":method,"params":params}).encode(),headers={"Content-Type":"application/json","Accept":"application/json","User-Agent":"archive-metadata-qa/1.0"})
+              try:
+                  with urllib.request.urlopen(req,timeout=12) as r:
+                      v=json.loads(r.read(2000001))
+                  if "error" in v:
+                      e=v["error"]; msg=str(e.get("message","")).lower()
+                      category="authorization" if any(s in msg for s in ["key","auth","permission","token"]) else "historical_unavailable" if any(s in msg for s in ["pruned","history","archive","not available"]) else "quota" if "limit" in msg else "rpc_error"
+                      return None,{"status":category,"rpc_code":e.get("code")}
+                  return v.get("result"),{"status":"ok"}
+              except urllib.error.HTTPError as e:return None,{"status":"http_error","code":e.code}
+              except Exception as e:return None,{"status":"transport_error","type":type(e).__name__}
+          def probe(item):
+              name,url=item
+              chain,st=request(url,"eth_chainId",[])
+              out={"chain":st,"blocks":{}}
+              if chain!="0x1":
+                  out["chain"]["status"]="wrong_or_unavailable_chain"
+                  return name,out
+              for n in blocks:
+                  v,s=request(url,"eth_getBlockByNumber",[hex(n),False])
+                  if s["status"]=="ok":
+                      try:
+                          assert int(v["number"],16)==n and re.fullmatch(r"0x[0-9a-fA-F]{64}",v["hash"])
+                          s.update(number=n,date=datetime.fromtimestamp(int(v["timestamp"],16),timezone.utc).date().isoformat(),transaction_count=len(v["transactions"]),hash=v["hash"])
+                      except Exception:s={"status":"invalid_block_response"}
+                  out["blocks"][str(n)]=s
+              return name,out
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:results=dict(pool.map(probe,endpoints.items()))
+          checks={}
+          for n in blocks:
+              vals=[r["blocks"].get(str(n),{}) for r in results.values()]
+              ok=[v for v in vals if v.get("status")=="ok"]
+              checks[str(n)]={"successful_sources":len(ok),"agreement":len({(v["hash"],v["date"],v["transaction_count"]) for v in ok})==1 if len(ok)>=2 else None}
+          for r in results.values():
+              for v in r["blocks"].values():v.pop("hash",None)
+          report={"scope":"Fixed generic Ethereum block metadata, no incident-level data. Agreement does not establish availability of historical state, receipt or attribution records.","providers":results,"comparison":checks}
+          Path("archive-metadata-test.json").write_text(json.dumps(report,indent=2))
+          print("ARCHIVE_METADATA "+json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-rpc-metadata-dec15
+          path: archive-metadata-test.json
+          if-no-files-found: error
