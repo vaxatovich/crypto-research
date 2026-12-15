@@ -1,0 +1,110 @@
+name: Generic cryptographic receipt and state proof integrity check
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/public-rpc-crypto-qa-dec15.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'trie==3.1.0' 'rlp==4.1.0' 'eth-hash[pycryptodome]==0.7.1'
+      - name: Recompute generic receipt roots and verify neutral state proof
+        run: |
+          python - <<'PY'
+          import json, urllib.request, urllib.error, time
+          from pathlib import Path
+          from datetime import datetime,timezone
+          from trie import HexaryTrie
+          import rlp
+          from eth_hash.auto import keccak
+          URL="https://eth.drpc.org"
+          ALT="https://ethereum-rpc.publicnode.com"
+          BLOCKS=[1000000,11000000,12000000,15000000,18000000,21000000,23000000,25000000]
+          ZERO="0x"+"00"*20
+          def call(url,method,params):
+              req=urllib.request.Request(url,data=json.dumps({"jsonrpc":"2.0","id":1,"method":method,"params":params}).encode(),headers={"Content-Type":"application/json","Accept":"application/json","User-Agent":"generic-integrity-qa/1.0"})
+              try:
+                  with urllib.request.urlopen(req,timeout=10) as r:raw=r.read(20_000_001)
+                  if len(raw)>20_000_000:return None,"response_limit"
+                  v=json.loads(raw)
+                  if "error" in v:return None,"rpc_error_"+str(v["error"].get("code"))
+                  return (v["result"],"ok") if v.get("result") is not None else (None,"null_result")
+              except urllib.error.HTTPError as e:return None,"http_"+str(e.code)
+              except Exception as e:return None,type(e).__name__
+          def h(s):return bytes.fromhex(s.removeprefix("0x"))
+          def n(s):return int(s,16)
+          def scalar(i):return i.to_bytes((i.bit_length()+7)//8,"big")
+          def enc_receipt(r):
+              if r.get("root"):first=h(r["root"]);assert len(first)==32
+              else:
+                  status=n(r["status"]);assert status in (0,1);first=scalar(status)
+              bloom=h(r["logsBloom"]);assert len(bloom)==256
+              logs=[[h(l["address"]),[h(t) for t in l["topics"]],h(l["data"])] for l in r["logs"]]
+              assert all(len(l[0])==20 and all(len(t)==32 for t in l[1]) for l in logs)
+              body=rlp.encode([first,scalar(n(r["cumulativeGasUsed"])),bloom,logs])
+              typ=n(r.get("type") or "0x0");assert 0<=typ<128
+              return bytes([typ])+body if typ else body
+          def header_hash(b):
+              fields=["parentHash","sha3Uncles","miner","stateRoot","transactionsRoot","receiptsRoot","logsBloom","difficulty","number","gasLimit","gasUsed","timestamp","extraData","mixHash","nonce","baseFeePerGas","withdrawalsRoot","blobGasUsed","excessBlobGas","parentBeaconBlockRoot","requestsHash"]
+              ints={"difficulty","number","gasLimit","gasUsed","timestamp","baseFeePerGas","blobGasUsed","excessBlobGas"}
+              v=[]
+              for i,k in enumerate(fields):
+                  if i>=15 and b.get(k) is None:continue
+                  v.append(scalar(n(b[k])) if k in ints else h(b[k]))
+              return keccak(rlp.encode(v))==h(b["hash"])
+          def verify_account(b,proof):
+              nodes=tuple(rlp.decode(h(x)) for x in proof["accountProof"])
+              v=HexaryTrie.get_from_proof(h(b["stateRoot"]),keccak(h(ZERO)),nodes)
+              if v==b"":
+                  return n(proof["balance"])==0 and n(proof["nonce"])==0
+              account=rlp.decode(v)
+              return account==[scalar(n(proof["nonce"])),scalar(n(proof["balance"])),h(proof["storageHash"]),h(proof["codeHash"])]
+          rows=[]
+          for block in BLOCKS:
+              tag=hex(block);r={"block":block}
+              b,s=call(URL,"eth_getBlockByNumber",[tag,False]);r["header"]=s
+              if s!="ok":rows.append(r);continue
+              r["year"]=datetime.fromtimestamp(n(b["timestamp"]),timezone.utc).year
+              try:r["header_hash_recomputed"]=header_hash(b)
+              except Exception as e:r["header_hash_error"]=type(e).__name__
+              rr,s=call(URL,"eth_getBlockReceipts",[tag]);r["receipts"]=s
+              if s=="ok":
+                  try:
+                      seq=sorted(rr,key=lambda x:n(x["transactionIndex"]))
+                      assert [n(x["transactionIndex"]) for x in seq]==list(range(len(b["transactions"])))
+                      assert [x["transactionHash"].lower() for x in seq]==[x.lower() for x in b["transactions"]]
+                      assert all(x["blockHash"].lower()==b["hash"].lower() for x in seq)
+                      tr=HexaryTrie({})
+                      for i,x in enumerate(seq):tr[rlp.encode(i)]=enc_receipt(x)
+                      r["receipt_count"]=len(seq);r["receipt_root_match"]=tr.root_hash==h(b["receiptsRoot"])
+                  except Exception as e:r["receipt_verification_error"]=type(e).__name__
+              p,s=call(URL,"eth_getProof",[ZERO,[],tag]);r["state_proof"]=s
+              if s=="ok":
+                  try:r["state_proof_valid"]=verify_account(b,p)
+                  except Exception as e:r["state_proof_error"]=type(e).__name__
+              bal,s=call(URL,"eth_getBalance",[ZERO,tag]);r["historical_balance"]=s
+              if s=="ok" and p is not None:
+                  try:r["balance_proof_agrees"]=n(bal)==n(p["balance"])
+                  except Exception:r["balance_proof_agrees"]=False
+              a,s=call(ALT,"eth_getBlockByNumber",[tag,False]);r["second_header"]=s
+              if s=="ok":
+                  try:r["second_header_matches"]=all(a[k].lower()==b[k].lower() for k in ("hash","stateRoot","receiptsRoot"))
+                  except Exception:r["second_header_matches"]=False
+              rows.append(r);time.sleep(.4)
+          summary={"control_blocks":len(rows),"header_hash_recomputed":sum(r.get("header_hash_recomputed") is True for r in rows),"receipt_roots_verified":sum(r.get("receipt_root_match") is True for r in rows),"receipts_in_matching_roots":sum(r.get("receipt_count",0) for r in rows if r.get("receipt_root_match") is True),"state_proofs_verified":sum(r.get("state_proof_valid") is True for r in rows),"historical_balance_responses":sum(r.get("historical_balance")=="ok" for r in rows),"second_provider_header_matches":sum(r.get("second_header_matches") is True for r in rows)}
+          report={"scope":"Generic block integrity and neutral zero-address account-state proof only. No incident transactions, routes, addresses or balances retained. Header reconstruction does not establish consensus canonicality by itself. Single account proof does not establish full historical state availability.","summary":summary,"rows":rows}
+          Path("archive-cryptographic-qa.json").write_text(json.dumps(report,indent=2))
+          print("CRYPTO_QA "+json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-rpc-crypto-qa-dec15
+          path: archive-cryptographic-qa.json
+          if-no-files-found: error
