@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-15",
+  "status": "documented evidence acceptance policy; not an implemented ingestion pipeline",
+  "purpose": "Defensive historical ledger evidence quality and publication reproducibility",
+  "references": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-1186",
+      "finding": "Account and storage proofs bind selected state values to a trusted block state root."
+    },
+    {
+      "url": "https://geth.ethereum.org/docs/fundamentals/archive",
+      "finding": "Historical state and historical trie-node retention are separate capabilities."
+    },
+    {
+      "url": "https://docs.arbitrum.io/run-a-node/more-types/run-archive-node",
+      "finding": "Historical call, balance and storage queries can work without historical proof support."
+    },
+    {
+      "url": "https://github.com/0xPolygon/Polygon-Improvement-Proposals/blob/main/PIPs/PIP-74.md",
+      "finding": "Legacy StateSync effects were outside the canonical transaction and receipt lists. This establishes a chain-specific caveat, not the diagnosed cause of the observed mismatch."
+    }
+  ],
+  "observations": {
+    "ethereum": {
+      "control_blocks_in_period": 7,
+      "receipt_roots_matching": 7,
+      "receipts_in_matching_roots": 1573,
+      "historical_balance_responses_including_2016": 8,
+      "historical_proofs_verified": 0,
+      "finalized_neutral_proof_verified": 1
+    },
+    "polygon": {
+      "controls": 3,
+      "matching_receipt_roots": 2,
+      "unresolved_mismatches": 1
+    },
+    "arbitrum": {
+      "controls": 3,
+      "matching_receipt_roots": 3
+    },
+    "bsc": {
+      "controls_planned": 3,
+      "headers_returned": 2,
+      "receipt_sets_returned": 0
+    }
+  },
+  "run_ids": [
+    49551166890,
+    49552832777,
+    49553852906,
+    49555324089
+  ],
+  "evidence_classes": [
+    {
+      "class": "cryptographically_checked",
+      "requirement": "Recomputed commitment matches a trusted canonical header; claim scope limited to committed fields."
+    },
+    {
+      "class": "independently_corroborated",
+      "requirement": "Independent sources agree on the same block-specific observation; not equivalent to cryptographic proof."
+    },
+    {
+      "class": "single_source",
+      "requirement": "Documented response with provenance, not independently verified; disclose and exclude from claims requiring stronger evidence."
+    },
+    {
+      "class": "unresolved",
+      "requirement": "Unavailable, inconsistent or ambiguous response; never substitute zero or absence."
+    }
+  ],
+  "decisions": [
+    "Historical state proof is optional for claims not relying on state proofs. It remains mandatory for claims specifically described as cryptographically verified state.",
+    "Historical state availability and proof availability are separately recorded.",
+    "Receipt-root equality does not authenticate off-chain ownership or establish complete transaction semantics.",
+    "Keep unresolved chain-specific receipt encoding discrepancies and unavailable BSC observations excluded from verified evidence until resolved.",
+    "Do not extrapolate small fixed-block controls to complete archive coverage.",
+    "Conclude general proof-capability testing rather than require universal historical proof support; focus further defensive research on independently corroborated incident facts and aggregate recovery evidence."
+  ],
+  "baseline": {
+    "primary_incidents": 139,
+    "any_scoped_measurements": 35,
+    "new_incident_measurements": 0
+  },
+  "limitations": "No new RPC requests in this documentation cycle; no historical proof acquired; no Polygon mismatch diagnosed; no change to production software or primary sample."
+}
