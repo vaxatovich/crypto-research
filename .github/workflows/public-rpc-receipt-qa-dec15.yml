@@ -1,0 +1,93 @@
+name: Generic historical Ethereum receipt integrity check
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/public-rpc-receipt-qa-dec15.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate generic block and receipt metadata
+        run: |
+          python3 - <<'PY'
+          import json,urllib.request,urllib.error,concurrent.futures,hashlib,time
+          from pathlib import Path
+          from datetime import datetime,timezone
+          providers={"drpc":"https://eth.drpc.org","publicnode":"https://ethereum-rpc.publicnode.com","1rpc":"https://1rpc.io/eth"}
+          blocks=[1000000,11000000,12000000,15000000,18000000,21000000,23000000,25000000]
+          def request(url,method,params):
+              req=urllib.request.Request(url,data=json.dumps({"jsonrpc":"2.0","id":1,"method":method,"params":params}).encode(),headers={"Content-Type":"application/json","Accept":"application/json","User-Agent":"historical-integrity-qa/1.0"})
+              try:
+                  with urllib.request.urlopen(req,timeout=8) as r:
+                      raw=r.read(16_000_001)
+                  if len(raw)>16_000_000:return None,{"status":"response_size_limit"}
+                  v=json.loads(raw)
+                  if "error" in v:
+                      e=v["error"]; msg=str(e.get("message","")).lower()
+                      cat="quota" if any(s in msg for s in ["rate limit","too many requests"]) else "authorization" if any(s in msg for s in ["api key","auth","permission"]) else "historical_unavailable" if any(s in msg for s in ["pruned","history","archive","not available"]) else "method_unsupported" if e.get("code")==-32601 or "not supported" in msg else "rpc_error"
+                      return None,{"status":cat,"rpc_code":e.get("code")}
+                  if v.get("result") is None:return None,{"status":"null_result"}
+                  return v["result"],{"status":"ok"}
+              except urllib.error.HTTPError as e:return None,{"status":"quota" if e.code==429 else "http_error","code":e.code}
+              except Exception as e:return None,{"status":"transport_error","type":type(e).__name__}
+          def digest(x):return hashlib.sha256(json.dumps(x,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+          def num(x):return int(x,16)
+          def test(item):
+              name,url=item
+              chain,s=request(url,"eth_chainId",[])
+              out={"chain_ok":chain=="0x1","blocks":{}}
+              if not out["chain_ok"]:out["chain_status"]=s;return name,out
+              stopped=False
+              for n in blocks:
+                  z={};out["blocks"][str(n)]=z
+                  if stopped:z["header"]={"status":"skipped_after_quota"};continue
+                  b,s=request(url,"eth_getBlockByNumber",[hex(n),False]);z["header"]=s
+                  if s["status"]=="quota":stopped=True;continue
+                  if s["status"]!="ok":continue
+                  try:
+                      tx=b["transactions"];assert num(b["number"])==n
+                      assert isinstance(tx,list) and all(isinstance(x,str) and len(x)==66 for x in tx)
+                      assert len(set(tx))==len(tx)
+                      s.update(date=datetime.fromtimestamp(num(b["timestamp"]),timezone.utc).date().isoformat(),tx_count=len(tx),gas_used=num(b["gasUsed"]),fingerprint=digest([b["hash"].lower(),num(b["timestamp"]),num(b["gasUsed"]),b["receiptsRoot"].lower(),[x.lower() for x in tx]]))
+                  except Exception:z["header"]={"status":"malformed_header"};continue
+                  time.sleep(.35)
+                  rr,q=request(url,"eth_getBlockReceipts",[hex(n)]);z["receipts"]=q
+                  if q["status"]=="quota":stopped=True;continue
+                  if q["status"]!="ok":continue
+                  try:
+                      assert isinstance(rr,list)
+                      seq=sorted(rr,key=lambda x:num(x["transactionIndex"]))
+                      c=0; gas_ok=True
+                      for r in seq:
+                          g=num(r["gasUsed"]);cg=num(r["cumulativeGasUsed"])
+                          gas_ok=gas_ok and cg-c==g;c=cg
+                      checks={"count":len(seq)==len(tx),"indexes":[num(r["transactionIndex"]) for r in seq]==list(range(len(tx))),"transaction_ids":[r["transactionHash"].lower() for r in seq]==[x.lower() for x in tx],"block_binding":all(r["blockHash"].lower()==b["hash"].lower() and num(r["blockNumber"])==n for r in seq),"gas_accounting":gas_ok and c==num(b["gasUsed"])}
+                      q.update(status="consistent" if all(checks.values()) else "inconsistent",receipt_count=len(seq),checks=checks,fingerprint=digest([[r["transactionHash"].lower(),r.get("status"),r.get("root"),num(r["gasUsed"]),num(r["cumulativeGasUsed"])] for r in seq]))
+                  except Exception:z["receipts"]={"status":"malformed_receipts"}
+                  time.sleep(.35)
+              return name,out
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:results=dict(pool.map(test,providers.items()))
+          comparisons={}
+          for n in blocks:
+              entries=[(k,v["blocks"].get(str(n),{})) for k,v in results.items()]
+              headers=[(k,z["header"]["fingerprint"]) for k,z in entries if "fingerprint" in z.get("header",{})]
+              receipts=[(k,z["receipts"]["fingerprint"]) for k,z in entries if z.get("receipts",{}).get("status")=="consistent"]
+              comparisons[str(n)]={"header_sources":len(headers),"headers_agree":len(set(f for k,f in headers))==1 if len(headers)>1 else None,"receipt_sources":len(receipts),"receipt_metadata_agree":len(set(f for k,f in receipts))==1 if len(receipts)>1 else None}
+          summary={}
+          for name,r in results.items():
+              summary[name]={"header_ok":sum(z.get("header",{}).get("status")=="ok" for z in r["blocks"].values()),"receipt_consistent":sum(z.get("receipts",{}).get("status")=="consistent" for z in r["blocks"].values()),"tested_positions":len(blocks)}
+              for z in r["blocks"].values():
+                  for v in z.values():v.pop("fingerprint",None)
+          report={"scope":"Fixed generic Ethereum blocks; no incident data, account history or transfer logs retained. Internal consistency checks are not cryptographic recomputation of receipt trie roots. No historical state completeness claim.","providers":results,"comparison":comparisons,"summary":summary}
+          Path("archive-receipt-qa.json").write_text(json.dumps(report,indent=2))
+          print("RECEIPT_QA "+json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-rpc-receipt-qa-dec15
+          path: archive-receipt-qa.json
+          if-no-files-found: error
