@@ -1,0 +1,92 @@
+name: Bounded generic BSC and Polygon integrity diagnosis
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/generic-chain-discrepancy-dec15.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'trie==3.1.0' 'rlp==4.1.0' 'eth-hash[pycryptodome]==0.7.1'
+      - name: Test fixed historical ledger controls
+        run: |
+          python - <<'PY'
+          import json, urllib.request, urllib.error, concurrent.futures, time
+          from pathlib import Path
+          from trie import HexaryTrie
+          from eth_hash.auto import keccak
+          import rlp
+          def rpc(url,m,p):
+              req=urllib.request.Request(url,data=json.dumps({"jsonrpc":"2.0","id":1,"method":m,"params":p}).encode(),headers={"Content-Type":"application/json","Accept":"application/json","User-Agent":"generic-block-integrity-check/1.0"})
+              try:
+                  with urllib.request.urlopen(req,timeout=9) as f:raw=f.read(12000001)
+                  if len(raw)>12000000:return None,"response_limit"
+                  v=json.loads(raw)
+                  if "error" in v:return None,"rpc_error_"+str(v["error"].get("code"))
+                  return (v["result"],"ok") if v.get("result") is not None else (None,"null"
+                  )
+              except urllib.error.HTTPError as e:return None,"http_"+str(e.code)
+              except Exception as e:return None,type(e).__name__
+          def h(x):return bytes.fromhex(x.removeprefix("0x"))
+          def n(x):return int(x,16)
+          def si(x):return x.to_bytes((x.bit_length()+7)//8,"big")
+          def enc(r):
+              first=h(r["root"]) if r.get("root") else si(n(r["status"]))
+              bloom=h(r["logsBloom"]);assert len(bloom)==256
+              logs=[[h(l["address"]),[h(t) for t in l["topics"]],h(l["data"])] for l in r["logs"]]
+              payload=rlp.encode([first,si(n(r["cumulativeGasUsed"])),bloom,logs])
+              typ=n(r.get("type") or "0x0");assert 0<=typ<128
+              return bytes([typ])+payload if typ else payload
+          def root(seq):
+              t=HexaryTrie({})
+              for i,r in enumerate(seq):t[rlp.encode(i)]=enc(r)
+              return t.root_hash
+          def test(item):
+              name,url,cid,blocks=item
+              c,s=rpc(url,"eth_chainId",[]);o={"chain_confirmed":c==hex(cid),"chain_status":s,"controls":[]}
+              if not o["chain_confirmed"]:return name,o
+              for block in blocks:
+                  z={"block":block};o["controls"].append(z)
+                  b,s=rpc(url,"eth_getBlockByNumber",[hex(block),False]);z["block_status"]=s
+                  if s=="http_429":break
+                  if s!="ok":continue
+                  rr,s=rpc(url,"eth_getBlockReceipts",[hex(block)]);z["receipt_status"]=s
+                  if s=="http_429":break
+                  if s!="ok":continue
+                  try:
+                      assert n(b["number"])==block and isinstance(rr,list)
+                      seq=sorted(rr,key=lambda x:n(x["transactionIndex"]))
+                      z["tx_count"]=len(b["transactions"]);z["receipt_count"]=len(seq)
+                      z["raw_root_match"]=root(seq)==h(b["receiptsRoot"])
+                      z["raw_index_consistency"]=[n(r["transactionIndex"]) for r in seq]==list(range(len(seq)))
+                      z["raw_tx_binding"]=[r["transactionHash"].lower() for r in seq]==[t.lower() for t in b["transactions"]]
+                      z["block_binding"]=all(r["blockHash"].lower()==b["hash"].lower() for r in seq)
+                      if cid==137 and block==10000000:
+                          marker=keccak(b"matic-bor-receipt-"+block.to_bytes(8,"big")+h(b["hash"]))
+                          matches=[i for i,r in enumerate(seq) if h(r["transactionHash"])==marker]
+                          z["legacy_marker_count"]=len(matches)
+                          if matches==[len(seq)-1] and n(seq[-1]["gasUsed"])==0 and z["block_binding"] and z["raw_index_consistency"]:
+                              z["legacy_marker_at_end_zero_gas"]=True
+                              z["root_without_identified_legacy_receipt_matches"]=root(seq[:-1])==h(b["receiptsRoot"])
+                          else:z["legacy_marker_at_end_zero_gas"]=False
+                  except Exception as e:z["validation_error"]=type(e).__name__
+                  time.sleep(.5)
+              return name,o
+          specs=[("bsc_official","https://bsc-dataseed-public.bnbchain.org",56,[5000000,20000000,40000000]),("bsc_publicnode","https://bsc-rpc.publicnode.com",56,[5000000,20000000,40000000]),("polygon_drpc","https://polygon.drpc.org",137,[10000000,30000000])]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:out=dict(ex.map(test,specs))
+          report={"scope":"Fixed generic block controls only; no incident data, individual transaction identifiers or logs retained. Legacy marker test is a specific hypothesis, not permission to discard arbitrary receipts. Header canonicality is not independently established.","sources":out}
+          Path("generic-chain-discrepancy-qa.json").write_text(json.dumps(report,indent=2))
+          print("CHAIN_QA "+json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generic-chain-discrepancy-dec15
+          path: generic-chain-discrepancy-qa.json
+          if-no-files-found: error
