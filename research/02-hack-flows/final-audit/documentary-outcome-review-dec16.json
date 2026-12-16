@@ -1,0 +1,109 @@
+{
+  "review_date": "2026-12-16",
+  "scope": "Purposive review of eight entries of the working registry for defensive accounting of incident outcomes. Not a random sample or targeted verified subset of the 104 unmeasured cases.",
+  "records": [
+    {
+      "year": 2022,
+      "name": "Saddle Finance",
+      "source_type": "incident_response_participant",
+      "sources": [
+        "https://blocksec.com/blog/securing-web3-through-proactive-threat-prevention-1"
+      ],
+      "reported_outcome": "protective_intervention_and_return",
+      "reported_rescued_usd": 3800000,
+      "qualification": "BlockSec reports that the protected assets were returned to Saddle. Do not assume this amount was first in the offender's possession or subtract it from catalog loss without a consistent denominator."
+    },
+    {
+      "year": 2022,
+      "name": "Team Finance",
+      "source_type": "affected_project_and_auditor",
+      "sources": [
+        "https://learn.kondux.io/liquidity-returned-team-finance-kndx-whitehat-exploit/",
+        "https://hacken.io/insights/why-team-finance-was-exploited-for-14-5-million-despite-its-audit/"
+      ],
+      "reported_outcome": "partial_return_documented",
+      "qualification": "Kondux reports return of part of its own affected liquidity; Hacken also reports returned funds. Subproject evidence does not establish incident-wide recovery."
+    },
+    {
+      "year": 2023,
+      "name": "Bitrue",
+      "source_type": "operator",
+      "sources": [
+        "https://support.bitrue.com/hc/en-001/articles/17617922874649-Update-on-Bitrue-s-Security-Breach-17-04-2023"
+      ],
+      "reported_outcome": "compensation_commitment",
+      "qualification": "The operator promises full compensation. Payment completion and recovery of stolen assets are not established by this notice."
+    },
+    {
+      "year": 2023,
+      "name": "Fortress Trust",
+      "source_type": "secondary_report_of_participant_statements",
+      "sources": [
+        "https://www.theblock.co/news/deals/2023-09-11-ripple-made-fortress-customers-hit-by-security-incident-whole-as-part-of-acquisition-250082",
+        "https://fortune.com/crypto/2023/09/12/fortress-trust-12-to-15-million-hack-bitcoin-usdc-usdt-ripple/"
+      ],
+      "reported_outcome": "third_party_assisted_compensation_reported",
+      "qualification": "Participant statements reported by news outlets describe customer losses covered with Ripple assistance. Not proof that stolen assets were recovered."
+    },
+    {
+      "year": 2024,
+      "name": "ThalaSwap",
+      "source_type": "operator_postmortem",
+      "sources": [
+        "https://thalalabs.medium.com/thala-nov-15-post-mortem-5aea82bb3916"
+      ],
+      "reported_outcome": "return_and_freeze_reported",
+      "reported_gross_loss_usd": 25500000,
+      "reported_user_loss_after_response": "none",
+      "qualification": "Operator reports return subject to retained remuneration and full restoration of affected user positions. Frozen and returned assets may overlap; do not add them. No independent on-chain verification in this review."
+    },
+    {
+      "year": 2024,
+      "name": "PrismaLST",
+      "source_type": "risk_analysis_and_security_research",
+      "sources": [
+        "https://www.llamarisk.com/research/risk-prisma-finance-incident-march-28-2024-post-mortem",
+        "https://www.certik.com/blog/prisma-finance-incident-analysis"
+      ],
+      "reported_outcome": "recovery_not_established_by_reviewed_reports",
+      "qualification": "Reviewed reports discuss investigation and possible recovery, not verified completed restitution. No inference of zero recovery or final status."
+    },
+    {
+      "year": 2024,
+      "name": "BingX",
+      "source_type": "operator",
+      "sources": [
+        "https://bingx.com/en/support/articles/11258512659471"
+      ],
+      "reported_outcome": "customer_assets_reported_unimpaired_reserves",
+      "qualification": "Operator distinguishes reserve coverage from the incident. No evidence of actual recovery of stolen assets in this FAQ."
+    },
+    {
+      "year": 2024,
+      "name": "M2 Exchange",
+      "source_type": "secondary_report_of_operator_statement",
+      "sources": [
+        "https://crypto.news/crypto-exchange-m2-resolves-13-7m-incident-after-hack-reports/"
+      ],
+      "reported_outcome": "customer_funds_reported_restored",
+      "qualification": "Restoration reported; funding origin and amount of stolen property recovered are not established."
+    }
+  ],
+  "summary": {
+    "cases_reviewed": 8,
+    "case_sources_primary_or_participant": 6,
+    "secondary_only": 2,
+    "new_strict_measurements": 0,
+    "cohort_changes": 0
+  },
+  "limitations": [
+    "Novelty relative to all prior source records has not been established.",
+    "Documentary claims are not cryptographic or independently corroborated measurements.",
+    "No routes, transaction identifiers, service-use timing or operational movement data collected.",
+    "No recovery total calculated because outcomes and denominators differ."
+  ],
+  "baseline": {
+    "included": 139,
+    "scoped_measurement_cases": 35
+  }
+}
