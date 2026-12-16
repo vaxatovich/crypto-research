@@ -1,0 +1,87 @@
+name: Audit aggregate provenance of retained measurement cohort
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/measurement-provenance-audit-dec16.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-independent-reference-adjudication-dec11-store
+          run-id: 48801064185
+          github-token: ${{ github.token }}
+          path: baseline
+      - name: Verify aggregate provenance without exporting incident data
+        run: |
+          python3 - <<'PY'
+          import json, sqlite3, hashlib
+          from pathlib import Path
+          from collections import Counter, defaultdict
+          root=Path("baseline")
+          inv=json.loads((root/"unified-case-inventory.json").read_text())
+          primary={r["row"]:r for r in inv if r["scope"]=="include_final"}
+          measured={k for k,r in primary.items() if r["metric_observed"]}
+          assert len(primary)==139 and len(measured)==35
+          db=sqlite3.connect("file:"+str(root/"store.sqlite")+"?mode=ro",uri=True)
+          db.row_factory=sqlite3.Row
+          assert db.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
+          records=list(db.execute("SELECT q.row,o.payload FROM task q JOIN observation o ON q.id=o.task_id WHERE q.stage='decode_receipt' AND q.state='verified' AND o.status='verified'"))
+          assert len(records)==537
+          refs_by_case=defaultdict(set)
+          records_by_case=Counter()
+          refs=set(); invalid=0; no_refs=0
+          # Only provenance metadata is read. No values, routes, addresses, hashes or
+          # individual observations are emitted; output is a cohort-level audit.
+          for r in records:
+              payload=json.loads(r["payload"])
+              hs=payload.get("evidence_sha256",[])
+              if not hs:no_refs+=1
+              assert isinstance(hs,list)
+              records_by_case[r["row"]]+=1
+              refs_by_case[r["row"]].update(hs)
+              refs.update(hs)
+          assert len(refs)==1099
+          valid=set()
+          for h in refs:
+              b=db.execute("SELECT payload FROM raw_blob WHERE sha=?",(h,)).fetchone()
+              if b and hashlib.sha256(b[0].encode()).hexdigest()==h:valid.add(h)
+              else:invalid+=1
+          assert invalid==0 and no_refs==0
+          def counts(group):
+              return {"cases":len(group),
+                      "with_same_incident_retained_execution":sum(bool(records_by_case[k]) for k in group),
+                      "with_same_incident_valid_raw_refs":sum(bool(refs_by_case[k]) and refs_by_case[k]<=valid for k in group),
+                      "execution_record_count":sum(records_by_case[k] for k in group),
+                      "distinct_raw_ref_count":len(set().union(*(refs_by_case[k] for k in group))) if group else 0}
+          raw_cols={r[1] for r in db.execute("PRAGMA table_info(raw_blob)")}
+          # Check schema support for explicit reviewed attestations, not mere URL presence.
+          tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+          required={"scope","source","independence_group","canonical_header_verified","proof_valid_for_scope"}
+          matching_tables=0
+          for t in tables:
+              escaped=t.replace('"','""')
+              cols={r[1] for r in db.execute('PRAGMA table_info("'+escaped+'")')}
+              if required<=cols:matching_tables+=1
+          report={"scope":"Aggregate same-incident archive provenance audit; not a direct measurement-to-record lineage validation or reclassification.",
+                  "cohort":{"primary":139,"previously_measured":35,"unmeasured":104},
+                  "archive":{"verified_execution_records":len(records),"unique_raw_refs":len(refs),"hashes_matching":len(valid),"missing_refs":no_refs,"hash_mismatches":invalid},
+                  "measured_group":counts(measured),"unmeasured_group":counts(set(primary)-measured),
+                  "schema":{"tables_with_all_explicit_attestation_columns":matching_tables,"qualification":"Relational column check only; absence does not rule out attestations embedded in JSON or other files."},
+                  "quality":{"assigned_A_B_C":0,"ungraded_measurement_cases":35,"D_missing":104,"new_measurements":0},
+                  "limitations":["Raw payload hash confirms retained bytes, not blockchain canonicality, source independence or economic ownership.","Same-incident execution evidence is not evidence that a particular measurement was derived from those records.","No individual observations, identifiers or operational metrics exported."]}
+          out=Path("release");out.mkdir(exist_ok=True)
+          (out/"measurement-provenance-audit-dec16.json").write_text(json.dumps(report,indent=2))
+          print("PROVENANCE_AUDIT "+json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measurement-provenance-audit-dec16
+          path: release/
+          if-no-files-found: error
