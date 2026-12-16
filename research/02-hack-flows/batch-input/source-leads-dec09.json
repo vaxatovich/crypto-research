@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-09",
+  "scope": "seven residual rows from discovery run 48232365518; source leads only, not verified withdrawal anchors",
+  "entries": [
+    {
+      "row": "596",
+      "name": "Exmo",
+      "catalog_date": "2020-12-21",
+      "status": "source_attributed_addresses",
+      "source_urls": [
+        "https://dn.institute/research/cyberattacks/incidents/2020-12-21-exmo/",
+        "https://www.csidb.net/csidb/incidents/ac8177c8-bde0-40ff-bb37-fb6f066d4605/",
+        "https://exmo.com/blog/en/notifications/exmo-security-incident-update"
+      ],
+      "addresses": [
+        {
+          "chain": "bitcoin",
+          "address": "1A4PXZE5j8v7UuapYckq6fSegmY5i8uUyq"
+        },
+        {
+          "chain": "ethereum",
+          "address": "0x4BA6B2fF35055aF5406923406442cD3aB29F50Ce"
+        },
+        {
+          "chain": "bitcoin_cash",
+          "address": "qrfrw5q9gag2vp6jc5nlx0haplm2jlhx9vsvxd9u3e"
+        },
+        {
+          "chain": "zcash",
+          "address": "t1StUQiw1YyHT515xDxwxjfhEcw2iGSq2yL"
+        },
+        {
+          "chain": "xrp",
+          "address": "rwU8rAiE2eyEPz3sikfbHuqCuiAtdXqa2v",
+          "destination_tag": "2033412069"
+        },
+        {
+          "chain": "ethereum_classic",
+          "address": "0x4d9EF6846126Da2867AF503448be0508542C971e"
+        }
+      ],
+      "note": "Reported recipient addresses; transaction hashes and ledger attribution not checked."
+    },
+    {
+      "row": "477",
+      "name": "Vulcan Forged",
+      "catalog_date": "2021-12-13",
+      "status": "source_attributed_address",
+      "source_urls": [
+        "https://www.venly.io/blog/venly-informs-of-vulcan-forged-hack-with-at-least-96-vulcan-forged-wallets-affected",
+        "https://dn.institute/research/cyberattacks/incidents/2021-12-13-vulcan-forged/"
+      ],
+      "addresses": [
+        {
+          "chain": "polygon",
+          "address": "0x48ad05a3B73c9E7fAC5918857687d6A11d2c73B1"
+        }
+      ],
+      "note": "Source reports recipient address; exact earliest transfer remains unverified; reported incident time may cross UTC midnight."
+    },
+    {
+      "row": "880",
+      "name": "EasyFi",
+      "catalog_date": "2021-04-19",
+      "status": "source_linked_transaction_candidate",
+      "source_urls": [
+        "https://dn.institute/research/cyberattacks/incidents/2021-04-19-easyfi/"
+      ],
+      "transactions": [
+        {
+          "chain": "ethereum",
+          "hash": "0x82bca5138041b8c7ad99db3b3c893fbfee2ba175826b827de8c09689b8b513e2",
+          "explorer_url": "https://etherscan.io/tx/0x82bca5138041b8c7ad99db3b3c893fbfee2ba175826b827de8c09689b8b513e2"
+        }
+      ],
+      "addresses": [
+        {
+          "chain": "ethereum",
+          "address": "0x83a2EB63B6Cc296529468Afa85DbDe4A469d8B37"
+        }
+      ],
+      "note": "Source links alleged incident transaction; chain differs from Polygon-only catalog row. Economic role and multi-chain coverage open."
+    },
+    {
+      "row": "1233",
+      "name": "Vee Finance",
+      "catalog_date": "2021-09-21",
+      "status": "source_attributed_address",
+      "source_urls": [
+        "https://www.trmlabs.com/resources/blog/vee-and-zabu-finance-exploits-two-uncannily-similar-attacks"
+      ],
+      "addresses": [
+        {
+          "chain": "avalanche",
+          "address": "0xeeeE458C3a5eaAfcFd68681D405FB55Ef80595BA",
+          "network_status": "reported victim protocol network; address chain needs receipt check"
+        }
+      ],
+      "note": "TRM reports recipient attribution; source reports September 20 incident announcement; check UTC date and chain."
+    },
+    {
+      "row": "1385",
+      "name": "Bunny",
+      "catalog_date": "2021-05-19",
+      "status": "source_linked_transaction_candidate",
+      "source_urls": [
+        "https://pancakebunny.medium.com/hello-bunny-fam-a7bf0c7a07ba"
+      ],
+      "transactions": [
+        {
+          "chain": "bsc",
+          "hash": "0x897c2de73dd55d7701e1b69ffb3a17b0f4801ced88b0c75fe1551c5fcce6a979",
+          "explorer_url": "https://bscscan.com/tx/0x897c2de73dd55d7701e1b69ffb3a17b0f4801ced88b0c75fe1551c5fcce6a979"
+        }
+      ],
+      "addresses": [
+        {
+          "chain": "bsc",
+          "address": "0xa0ACC61547f6bd066f7c9663C17A312b6Ad7E187"
+        }
+      ],
+      "note": "Project report explicitly links incident transaction; receipt/economic role validation not performed in this pass."
+    },
+    {
+      "row": "215",
+      "name": "pNetwork",
+      "catalog_date": "2021-10-04",
+      "status": "date_conflict_do_not_join",
+      "reported_date": "2021-09-19",
+      "source_urls": [
+        "https://medium.com/pnetwork/pnetwork-post-mortem-pbtc-on-bsc-exploit-170890c58d5f"
+      ],
+      "note": "Official postmortem date differs by 15 days from catalog; do not join transaction until event identity is reconciled."
+    },
+    {
+      "row": "1289",
+      "name": "StableMagnet",
+      "catalog_date": "2021-06-23",
+      "status": "scope_conflict_do_not_join",
+      "source_urls": [
+        "https://rekt.news/stablemagnet-rekt"
+      ],
+      "note": "Contemporary report classifies as a rug pull; requires inclusion adjudication under existing criteria."
+    }
+  ]
+}

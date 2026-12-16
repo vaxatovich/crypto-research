@@ -1,0 +1,137 @@
+name: Final retained-corpus quality and threshold evidence audit
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-final-bounded-qa-dec11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-final-two-store
+          run-id: 48770381635
+          github-token: ${{ github.token }}
+          path: output
+      - name: Audit all retained references and effective thresholds
+        run: |
+          python - <<'PY'
+          import csv, json, hashlib, sqlite3
+          from collections import Counter, defaultdict
+          from pathlib import Path
+          from collectors.hack_engine import connect, dump, encode
+          o=Path("output")
+          def read(n): return json.loads((o/n).read_text())
+          c=connect(o/"store.sqlite",True)
+          inv={v["row"]:v for v in read("unified-case-inventory.json")}
+          primary={k for k,v in inv.items() if v["scope"]=="include_final"}
+          ledger={(v["stage"],str(v["unit"])):v for v in read("closeout-ledger.json")}
+          assert len(inv)==145 and len(primary)==139
+          assert all(v["status"]!="open" for (s,k),v in ledger.items() if s not in ("qc","annual"))
+          assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok" and not list(c.execute("PRAGMA foreign_key_check"))
+          tx={(r["row"],r["chain"],r["hash"]) for r in c.execute("SELECT row,chain,hash FROM tx")}
+          obs=list(c.execute("SELECT q.row,q.chain,q.hash,o.payload FROM task q JOIN observation o ON q.id=o.task_id WHERE q.stage='decode_receipt' AND q.state='verified' AND o.status='verified'"))
+          assert len(tx)==len(obs)==537 and tx=={(r["row"],r["chain"],r["hash"]) for r in obs}
+          assert len({(ch,h) for _,ch,h in tx})==537
+          refs=set(); missing=[]; refs_count=0
+          for r in obs:
+              p=json.loads(r["payload"]); hs=p.get("evidence_sha256",[])
+              if not hs: missing.append([r["row"],r["chain"],r["hash"]])
+              refs.update(hs); refs_count+=len(hs)
+          bad=[]
+          for h in refs:
+              b=c.execute("SELECT payload FROM raw_blob WHERE sha=?",(h,)).fetchone()
+              if not b or hashlib.sha256(b[0].encode()).hexdigest()!=h: bad.append(h)
+          assert not bad, "raw evidence hash mismatch"
+          registry=read("measurement-revision-publication-registry.json"); assert len(registry)==1
+          reg=registry[0]; revised=json.loads(c.execute("SELECT payload FROM token_window_revision WHERE id=?",(reg["effective_revision_id"],)).fetchone()[0])["revision"]
+          assert revised["id"]==reg["effective_revision_id"]
+          assert int(revised["opening_raw"])+int(revised["incoming_raw"])-int(revised["outgoing_raw"])==int(revised["closing_raw"])
+          labels=("first","t70","t80","t90","t100")
+          records=[]; replacement_count=0
+          for table,status in (("token_window","reconciled"),("share_window","reconciled"),("utxo_metric","verified"),("metric_regression","matched")):
+              for q in c.execute("SELECT * FROM "+table+" WHERE status=?",(status,)):
+                  w=json.loads(q["payload"]); k=q["row"]
+                  if table!="metric_regression" and (not w.get("metric_eligible") or any(e.get("kind")=="unwrap_weth" for e in w.get("frontier",[]))): continue
+                  if table=="token_window" and q["id"]==reg["previous_window_id"]:
+                      w=revised; replacement_count+=1
+                  m=w if table=="utxo_metric" else w["metric"]
+                  assert k in primary
+                  for label in labels:
+                      z=m["crossings"][label]; st=z["status"]; lo=z.get("earliest_seconds"); hi=z.get("latest_seconds")
+                      assert st in ("block_timestamp_exact","same_block","interval","right_censored","crossing_not_proven","fee_excluded_threshold_not_reached")
+                      assert all(type(v)==int and 0<=v<=259200 for v in (lo,hi) if v is not None)
+                      assert lo is None or hi is None or lo<=hi
+                      if st in ("block_timestamp_exact","same_block"): assert lo is not None and lo==hi
+                      if st=="interval": assert lo is not None and hi is not None and lo<hi
+                      if st=="right_censored": assert lo is None and hi is None
+                      records.append({"row":k,"year":inv[k]["year"],"table":table,"label":label,"status":st,"lo":lo,"hi":hi})
+          assert replacement_count==1 and len(records)==420 and len({v["row"] for v in records})==35
+          counts=Counter(v["status"] for v in records)
+          assert counts==Counter(read("effective-metric-release-audit.json")["summary"]["effective_metric_states"])
+          numeric={"block_timestamp_exact","same_block","interval"}
+          annual=[]; missingness=read("final-five-retained-evidence-audit.json")["annual_missingness"]
+          tool={v["row"]:v for v in read("tool-observation-draft.json")}
+          assert set(tool)==set(inv)
+          for y in range(2020,2027):
+              ks={k for k in primary if inv[k]["year"]==y}; n=len(ks)
+              rr=[v for v in records if v["year"]==y]
+              ms=next(v for v in missingness if v["year"]==y)
+              assert n==ms["primary_N"]
+              for label in labels:
+                  z=[v for v in rr if v["label"]==label]; states=Counter(v["status"] for v in z)
+                  bycase=defaultdict(set)
+                  for v in z: bycase[v["row"]].add(v["status"])
+                  numeric_cases=sum(bool(s&numeric) for s in bycase.values())
+                  censor_only=sum(s=={"right_censored"} for s in bycase.values())
+                  other_no_numeric=len(bycase)-numeric_cases-censor_only
+                  unknown=n-len(bycase)
+                  assert numeric_cases+censor_only+other_no_numeric+unknown==n
+                  annual.append({"year":y,"threshold":label,"N_primary":n,"branch_records":len(z),"numeric_branch_records":sum(states[s] for s in numeric),"right_censored_branch_records":states["right_censored"],"other_branch_records":len(z)-sum(states[s] for s in numeric)-states["right_censored"],"incidents_with_numeric_branch":numeric_cases,"incidents_with_only_censored_branches":censor_only,"incidents_with_other_non_numeric_or_mixed_branches":other_no_numeric,"incidents_without_branch_record":unknown,"incident_wide_timing_approved":0,"comparative_trend_approved":False})
+              assert len({v["row"] for v in rr})==ms["scoped_metric_cases"]
+              assert len({v["row"] for v in rr if v["status"] in numeric})==ms["numeric_metric_cases"]
+          assert len(annual)==35 and sum(v["branch_records"] for v in annual)==420
+          assert sum(v["numeric_branch_records"] for v in annual)==270
+          assert sum(v["right_censored_branch_records"] for v in annual)==144
+          assert sum(v["other_branch_records"] for v in annual)==6
+          catalog=read("final-five-retained-evidence-audit.json")["summary"]
+          assert catalog["catalog_snapshot_rows"]==1307 and catalog["catalog_hashes_verified"]==2
+          assert catalog["outside_unadjudicated_rows"]==79 and catalog["primary_N"]==139
+          assert catalog["identified_without_metric"]==66 and catalog["cases_with_numeric_metric"]==31
+          strict_coverage=read("current-publication-coverage.json")
+          assert not strict_coverage["release_gate"]["strict_tool_comparisons_approved"]
+          assert not strict_coverage["release_gate"]["incident_wide_speed_comparisons_approved"]
+          c.close()
+          qualification="Bounded review of retained study corpus, cutoff 2026-12-06 UTC; no fresh external verification. Branch records are not independent incidents, censoring is branch-specific, and lack of a record is not zero, censoring or absence. No market-wide speed, tool use rate, first-use speed or temporal trend is approved. 2026 is partial. A completed assessment is distinct from evidence completeness."
+          summary={"primary_N":139,"working_rows":145,"verified_execution_records":len(obs),"raw_reference_occurrences":refs_count,"unique_raw_references_rehashed":len(refs),"raw_hash_failures":len(bad),"observations_without_raw_reference":len(missing),"branch_records":84,"threshold_entries":420,"effective_states":dict(counts),"numeric_incidents":31,"scoped_metric_incidents":35,"outside_scope_unadjudicated":79,"pending_working_scope":5,"full_incident_speed_approved":0,"strict_tool_comparisons_approved":False,"market_trend_approved":False,"new_chain_measurements":0,"qualification":qualification}
+          dump(o/"final-bounded-qa-dec11.json",{"summary":summary,"missing_raw_reference_observations":missing,"annual_threshold_coverage":annual,"annual_missingness":missingness})
+          with (o/"annual-threshold-evidence-dec11.csv").open("w",encoding="utf-8-sig",newline="") as f:
+              w=csv.DictWriter(f,fieldnames=list(annual[0]));w.writeheader();w.writerows(annual)
+          print("FINAL_BOUNDED_QA "+encode(summary))
+          print("ANNUAL_THRESHOLD_EVIDENCE "+encode(annual))
+          # Final QA may only be closed with explicit limitations; not an approval of the original population hypotheses.
+          if missing: raise AssertionError("Unreferenced verified observations need separate review; do not close QA")
+          attempts=[
+           {"method":"full_retained_execution_identity_and_hash_audit","source":"store.sqlite; final-bounded-qa-dec11.json","result":f"537 exact execution identities matched; {len(refs)} distinct raw payload hashes checked; no missing references or mismatches."},
+           {"method":"effective_metric_and_censoring_reconciliation","source":"effective-metric-release-audit.json; annual-threshold-evidence-dec11.csv","result":"84 selected branch records and 420 threshold states reconciled with one effective version substitution; numeric, censored and unproven entries separate."},
+           {"method":"catalog_and_scope_missingness_review","source":"final-five-retained-evidence-audit.json; catalog-denominator-stress-dec11.json","result":"1307 catalog snapshot rows, 139 primary cases, 5 internal and 79 outside unresolved rows; 35 scoped metric cases. Population completeness and selection bias remain unresolved."}]
+          dec={"stage":"qc","unit":"study","status":"closed_limited","reason":"Final retained-corpus integrity and effective-version checks passed. Population coverage, source completeness and incident-wide measurement are not established. No unqualified research release approved.","impact":qualification,"evidence":["final-bounded-qa-dec11.json","annual-threshold-evidence-dec11.csv","final-five-retained-evidence-audit.json"],"attempts":attempts}
+          dump(o/"final-bounded-qa-decisions-dec11.json",{"decisions":[dec]})
+          PY
+      - run: python -m collectors.hack_engine_closeout --db output/store.sqlite --out output --decisions output/final-bounded-qa-decisions-dec11.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-engine-final-bounded-qa-dec11-store
+          path: output/
+          if-no-files-found: error

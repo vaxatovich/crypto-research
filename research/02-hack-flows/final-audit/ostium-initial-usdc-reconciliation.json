@@ -1,0 +1,22 @@
+{
+  "row": "1077",
+  "chain": "arbitrum",
+  "asset": "USDC",
+  "decimals": 6,
+  "token": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+  "source": "https://teapaw.org/Ostium/article/2082540358219747422",
+  "input_artifact": 16289029837,
+  "input_run": 48315880301,
+  "input_key": "ostium_poly_furu_team_checks",
+  "scope": "net token transfer changes over eight documented successful exploit receipts, not full address history or archive balance",
+  "net_raw_by_address": {
+    "0x321df194646029e7a6193ea05573d4b9c398bfd9": "23750895177200",
+    "0xccd5891083a8acd2074690f65d3024e7d13d66e7": "1851370000",
+    "0x7720fc8c8680bf4a1af99d44c6c265a74e9742a9": "0",
+    "0x20d419a8e12c45f88fda7c5760bb6923cee27f98": "-23752746547200"
+  },
+  "net_sum_raw": "0",
+  "reported_loss_raw": "23752746000000",
+  "difference_raw": "547200",
+  "qualification": "Net debited address identified by conservation and matched to published vault loss; intermediate positive net delta does not independently establish its ownership or purpose. No proof of 72h route from these receipts alone."
+}

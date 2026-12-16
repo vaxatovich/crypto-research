@@ -1,0 +1,62 @@
+{
+  "review_date": "2026-12-12",
+  "purpose": "Assess publicly documented availability of professional forensic evidence for defensive incident research, without collecting operational criminal techniques or routes.",
+  "providers": [
+    {
+      "provider": "Chainalysis",
+      "product": "Data Solutions",
+      "source": "https://www.chainalysis.com/product/ds/",
+      "public_product_description": "Curated blockchain intelligence datasets for institutional analytics and research.",
+      "access": "Commercial institutional access; actual researcher eligibility, historical coverage and price unverified.",
+      "status": "potential_source_not_acquired"
+    },
+    {
+      "provider": "TRM Labs",
+      "product": "Blockchain Intelligence / Forensics",
+      "source": "https://www.trmlabs.com/bulk-data",
+      "additional_source": "https://www.trmlabs.com/forensics",
+      "public_product_description": "Bulk intelligence and documented attribution provenance/confidence, as described by vendor.",
+      "access": "Institutional offer; permission for independent research and publication unverified.",
+      "status": "potential_source_not_acquired"
+    },
+    {
+      "provider": "Elliptic",
+      "product": "Data Fabric",
+      "source": "https://www.elliptic.co/products/data-fabric/",
+      "public_product_description": "Institutional access to underlying analytics dataset. Published research datasets are not evidence of full incident coverage.",
+      "access": "Commercial access; historical cohort overlap, terms and publication rights unverified.",
+      "status": "potential_source_not_acquired"
+    },
+    {
+      "provider": "Bitquery",
+      "product": "Education & Research",
+      "source": "https://bitquery.io/solutions/education",
+      "public_product_description": "Blockchain-data access for academic and independent research; raw records alone do not establish economic attribution.",
+      "access": "Research access described publicly; eligibility and commercial terms unverified.",
+      "status": "potential_source_not_acquired"
+    }
+  ],
+  "acceptance_requirements": [
+    "Documented historical incident coverage and definition of missing observations.",
+    "Provenance and independent validation of evidence, with correction/version history.",
+    "Distinguish original theft, legitimate withdrawals, compensation, asset freezing, seizure and confirmed restitution.",
+    "Permission to publish appropriately aggregated defensive research and limitations.",
+    "Written access and cost terms; no assumption of access from marketing documentation."
+  ],
+  "baseline": {
+    "included_incidents": 139,
+    "scoped_measurement_cases": 35,
+    "numeric_measurement_cases": 31,
+    "unmeasured_cases": 104
+  },
+  "summary": {
+    "providers_reviewed": 4,
+    "providers_contacted": 0,
+    "authorized_datasets_received": 0,
+    "new_chain_records": 0,
+    "new_measurements": 0,
+    "cohort_changes": 0
+  },
+  "decision": "Do not rerun archive-only workflows or represent vendor marketing claims as data. Current bounded evidence assessment remains closed; reopen only upon receipt of a genuinely new authorized evidence source or documented correction relevant to defensive incident research.",
+  "qualification": "Public product pages establish product availability, not availability of a specific research dataset. No credentials, outreach, purchase or contract initiated. No cost estimates inferred."
+}

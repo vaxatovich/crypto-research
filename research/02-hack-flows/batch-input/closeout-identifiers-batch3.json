@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "checkpoint_run": 48503851215,
+  "qualification": "Thirteen bounded decisions after final source screening; not claims of absence. Five cases with exact source-linked transaction leads remain for targeted chain verification. Historical attempt records retained; source retrieval scope expressly limited.",
+  "decisions": [
+    {
+      "stage": "identifiers",
+      "unit": "185",
+      "status": "closed_limited",
+      "reason": "Technical source lists affected contract but retrieved article has a year discrepancy. Do not treat it as a canonical theft transaction.",
+      "impact": "No transaction-level confirmation credited; retain reported evidence and unknown observations. Earlier attempts are historical ledger records; final retrieval is limited to the returned source content, not a complete blockchain audit.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://www.theblock.co/news/regulation/2024-03-27-munchables-recovers-62-million-taken-in-security-breach-284927",
+        "https://beosin.com/resources/analysis-of-blast-defi-project-munchables-hack",
+        "final-identifier-queue.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://www.theblock.co/news/regulation/2024-03-27-munchables-recovers-62-million-taken-in-security-breach-284927",
+          "result": "Incident and recovery corroborated; technical report by Beosin also located but contains date discrepancy in indexed text. Source-specific transaction verification remains."
+        },
+        {
+          "method": "final_public_corroboration",
+          "source": "https://beosin.com/resources/analysis-of-blast-defi-project-munchables-hack",
+          "result": "Technical source lists affected contract but retrieved article has a year discrepancy. Do not treat it as a canonical theft transaction."
+        }
+      ]
+    },
+    {
+      "stage": "identifiers",
+      "unit": "227",
+      "status": "closed_limited",
+      "reason": "Partner's incident report corroborates compromise in November 2021; retrieved result does not establish an exact verified transaction in our ledger.",
+      "impact": "No transaction-level confirmation credited; retain reported evidence and unknown observations. Earlier attempts are historical ledger records; final retrieval is limited to the returned source content, not a complete blockchain audit.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://blocksec.com/blog/the-initial-analysis-of-the-b-zx-security-incident",
+        "https://medium.com/tidal-finance/bzx-incident-report-e36828347a86",
+        "final-identifier-queue.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://blocksec.com/blog/the-initial-analysis-of-the-b-zx-security-incident",
+          "result": "Independent technical analysis indexed; no exact chain-verified identifier established from retrieved excerpt."
+        },
+        {
+          "method": "final_public_corroboration",
+          "source": "https://medium.com/tidal-finance/bzx-incident-report-e36828347a86",
+          "result": "Partner's incident report corroborates compromise in November 2021; retrieved result does not establish an exact verified transaction in our ledger."
+        }
+      ]
+    },
+    {
+      "stage": "identifiers",
+      "unit": "435",
+      "status": "closed_limited",
+      "reason": "Independent report distinguishes October 2021 and May 2022 incidents and cites BlockSec's corroboration. First-incident canonical identifier not established from retrieved excerpt.",
+      "impact": "No transaction-level confirmation credited; retain reported evidence and unknown observations. Earlier attempts are historical ledger records; final retrieval is limited to the returned source content, not a complete blockchain audit.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://www.theblock.co/news/regulation/2022-05-30-a-90-million-defi-exploit-on-terra-went-unnoticed-for-seven-months-149342",
+        "https://therecord.media/mirror-protocol-suffers-2-million-exploit-after-90-million-stolen-in-october",
+        "final-identifier-queue.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://www.theblock.co/news/regulation/2022-05-30-a-90-million-defi-exploit-on-terra-went-unnoticed-for-seven-months-149342",
+          "result": "Report cites specific exploit transaction analyzed by BlockSec. First and later exploit distinct; no independently verified record in current ledger."
+        },
+        {
+          "method": "final_public_corroboration",
+          "source": "https://therecord.media/mirror-protocol-suffers-2-million-exploit-after-90-million-stolen-in-october",
+          "result": "Independent report distinguishes October 2021 and May 2022 incidents and cites BlockSec's corroboration. First-incident canonical identifier not established from retrieved excerpt."
+        }
+      ]
+    },
+    {
+      "stage": "identifiers",
+      "unit": "477",
+      "status": "closed_limited",
+      "reason": "Wallet provider corroborates breach and affected accounts; retrieved excerpt does not independently establish an exact theft transaction.",
+      "impact": "No transaction-level confirmation credited; retain reported evidence and unknown observations. Earlier attempts are historical ledger records; final retrieval is limited to the returned source content, not a complete blockchain audit.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://dn.institute/research/cyberattacks/incidents/2021-12-13-vulcan-forged/",
+        "https://www.venly.io/blog/venly-informs-of-vulcan-forged-hack-with-at-least-96-vulcan-forged-wallets-affected",
+        "final-identifier-queue.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://dn.institute/research/cyberattacks/incidents/2021-12-13-vulcan-forged/",
+          "result": "Opened incident dossier contains explorer link to a source-attributed Polygon address; retain source link, transaction verification still outstanding."
+        },
+        {
+          "method": "final_public_corroboration",
+          "source": "https://www.venly.io/blog/venly-informs-of-vulcan-forged-hack-with-at-least-96-vulcan-forged-wallets-affected",
+          "result": "Wallet provider corroborates breach and affected accounts; retrieved excerpt does not independently establish an exact theft transaction."
+        }
+      ]
+    },
+    {
+      "stage": "identifiers",
+      "unit": "596",
+      "status": "closed_limited",
+      "reason": "Operator report identifies wallets associated with the theft, but the retrieved disclosure does not establish a transaction-specific independently verified record; wallet attribution only.",
+      "impact": "No transaction-level confirmation credited; retain reported evidence and unknown observations. Earlier attempts are historical ledger records; final retrieval is limited to the returned source content, not a complete blockchain audit.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://exmo.com/blog/en/notifications/exmo-com-is-closing-please-initiate-withdrawal-from-your-account",
+        "https://exmo.com/blog/en/notifications/security-incident-report",
+        "final-identifier-queue.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://exmo.com/blog/en/notifications/exmo-com-is-closing-please-initiate-withdrawal-from-your-account",
+          "result": "Operator search excerpt references specific historical recipient addresses; full page unavailable in this retrieval."
+        },
+        {
+          "method": "final_public_corroboration",
+          "source": "https://exmo.com/blog/en/notifications/security-incident-report",
+          "result": "Operator report identifies wallets associated with the theft, but the retrieved disclosure does not establish a transaction-specific independently verified record; wallet attribution only."
+        }
+      ]
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1001",
+      "status": "closed_limited",
+      "reason": "Contemporaneous independent news report records exchange response to August 2025 allegations; address mentions in previous technical report not independently verified at transaction level.",
+      "impact": "No transaction-level confirmation credited; retain reported evidence and unknown observations. Earlier attempts are historical ledger records; final retrieval is limited to the returned source content, not a complete blockchain audit.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://www.beosin.com/resources/fund-flow-analysis-of-btcturk-48-million-hack",
+        "https://www.aa.com.tr/en/economy/crypto-platform-btcturk-says-all-security-measures-taken-after-claims-of-30m-hacking/3659754",
+        "final-identifier-queue.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://www.beosin.com/resources/fund-flow-analysis-of-btcturk-48-million-hack",
+          "result": "Opened independent incident report contains address identifiers; preserve link; separate August 2025 event from June 2024."
+        },
+        {
+          "method": "final_public_corroboration",
+          "source": "https://www.aa.com.tr/en/economy/crypto-platform-btcturk-says-all-security-measures-taken-after-claims-of-30m-hacking/3659754",
+          "result": "Contemporaneous independent news report records exchange response to August 2025 allegations; address mentions in previous technical report not independently verified at transaction level."
+        }
+      ]
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1056",
+      "status": "closed_limited",
+      "reason": "Contemporaneous reporting corroborates hot-wallet compromise and detection date. No independently verified transaction established by retrieved excerpt.",
+      "impact": "No transaction-level confirmation credited; retain reported evidence and unknown observations. Earlier attempts are historical ledger records; final retrieval is limited to the returned source content, not a complete blockchain audit.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://bingxservice.zendesk.com/hc/en-001/articles/11258512659471-Hot-Wallet-Incident-FAQ",
+        "https://www.theblock.co/news/markets/2024-09-20-crypto-exchange-bingx-faces-an-estimated-43-million-security-exploit-peckshield-317448",
+        "final-identifier-queue.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://bingxservice.zendesk.com/hc/en-001/articles/11258512659471-Hot-Wallet-Incident-FAQ",
+          "result": "Opened operator FAQ confirms incident; independent reporting refers to attributed wallet. No independently verified registry record yet."
+        },
+        {
+          "method": "final_public_corroboration",
+          "source": "https://www.theblock.co/news/markets/2024-09-20-crypto-exchange-bingx-faces-an-estimated-43-million-security-exploit-peckshield-317448",
+          "result": "Contemporaneous reporting corroborates hot-wallet compromise and detection date. No independently verified transaction established by retrieved excerpt."
+        }
+      ]
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1193",
+      "status": "closed_limited",
+      "reason": "Secondary report corroborates November incident; primary report has Mixin wallet IDs but no independently verified transaction in current ledger. Wallet IDs preserved as reported evidence.",
+      "impact": "No transaction-level confirmation credited; retain reported evidence and unknown observations. Earlier attempts are historical ledger records; final retrieval is limited to the returned source content, not a complete blockchain audit.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://pando.im/news/2022/2022-11-06-alert-to-pando-community-hack-of-pando-rings/",
+        "https://avoid.net/pando-rings",
+        "final-identifier-queue.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://pando.im/news/2022/2022-11-06-alert-to-pando-community-hack-of-pando-rings/",
+          "result": "Opened primary report explicitly provides Mixin wallet IDs and public explorer links. Source-confirmed identifiers, not independently chain-verified here."
+        },
+        {
+          "method": "final_public_corroboration",
+          "source": "https://avoid.net/pando-rings",
+          "result": "Secondary report corroborates November incident; primary report has Mixin wallet IDs but no independently verified transaction in current ledger. Wallet IDs preserved as reported evidence."
+        }
+      ]
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1212",
+      "status": "closed_limited",
+      "reason": "Additional contemporaneous reporting corroborates April 29 incident based on external analysis; no exact verified transaction established by retrieved excerpt.",
+      "impact": "No transaction-level confirmation credited; retain reported evidence and unknown observations. Earlier attempts are historical ledger records; final retrieval is limited to the returned source content, not a complete blockchain audit.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://www.theblock.co/news/regulation/2024-05-13-crypto-exchange-rain-likely-exploited-for-14-8-million-zachxbt-294036",
+        "https://www.coindesk.com/business/2024/05/13/crypto-exchange-rain-hit-by-148m-exploit-zachxbt",
+        "final-identifier-queue.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://www.theblock.co/news/regulation/2024-05-13-crypto-exchange-rain-likely-exploited-for-14-8-million-zachxbt-294036",
+          "result": "Contemporaneous report confirms reported multi-chain outflows; underlying forfeiture document already linked in cohort, not reviewed in this pass."
+        },
+        {
+          "method": "final_public_corroboration",
+          "source": "https://www.coindesk.com/business/2024/05/13/crypto-exchange-rain-hit-by-148m-exploit-zachxbt",
+          "result": "Additional contemporaneous reporting corroborates April 29 incident based on external analysis; no exact verified transaction established by retrieved excerpt."
+        }
+      ]
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1233",
+      "status": "closed_limited",
+      "reason": "Opened operator update identifies addresses and subsequent movement but not a verified transaction within incident's first 72h. Later reported behavior not imported as in-window evidence.",
+      "impact": "No transaction-level confirmation credited; retain reported evidence and unknown observations. Earlier attempts are historical ledger records; final retrieval is limited to the returned source content, not a complete blockchain audit.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://veefi.medium.com/vee-finance-attack-analysis-a4839724e085",
+        "https://veefi.medium.com/latest-update-compensation-plan-sept-25-d3918b26eeb0",
+        "final-identifier-queue.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://veefi.medium.com/vee-finance-attack-analysis-a4839724e085",
+          "result": "Operator's technical report contains incident-specific contract identifiers; differentiate preparation/reverted calls from actual extraction."
+        },
+        {
+          "method": "final_public_corroboration",
+          "source": "https://veefi.medium.com/latest-update-compensation-plan-sept-25-d3918b26eeb0",
+          "result": "Opened operator update identifies addresses and subsequent movement but not a verified transaction within incident's first 72h. Later reported behavior not imported as in-window evidence."
+        }
+      ]
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1245",
+      "status": "closed_limited",
+      "reason": "Independent investigation corroborates multichain June 2025 loss. Retrieved excerpt does not establish a case-linked canonical transaction; external disposition evidence retained separately.",
+      "impact": "No transaction-level confirmation credited; retain reported evidence and unknown observations. Earlier attempts are historical ledger records; final retrieval is limited to the returned source content, not a complete blockchain audit.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://www.elliptic.co/insights/iranian-crypto-exchange-nobitex-hacked-pro-israel-group/",
+        "https://www.chainalysis.com/blog/nobitex-iranian-exchange-exploit-june-2025/",
+        "final-identifier-queue.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://www.elliptic.co/insights/iranian-crypto-exchange-nobitex-hacked-pro-israel-group/",
+          "result": "Independent report corroborates theft and destination attribution issues. Exact recipient control and transaction proof not established by excerpt."
+        },
+        {
+          "method": "final_public_corroboration",
+          "source": "https://www.chainalysis.com/blog/nobitex-iranian-exchange-exploit-june-2025/",
+          "result": "Independent investigation corroborates multichain June 2025 loss. Retrieved excerpt does not establish a case-linked canonical transaction; external disposition evidence retained separately."
+        }
+      ]
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1359",
+      "status": "closed_limited",
+      "reason": "Independent contemporaneous reporting distinguishes April incident from March incident. Retrieved excerpt establishes incident identity, not a verified transaction.",
+      "impact": "No transaction-level confirmation credited; retain reported evidence and unknown observations. Earlier attempts are historical ledger records; final retrieval is limited to the returned source content, not a complete blockchain audit.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://beosin.com/resources/deus-finance-suffered-its-second-flashloan-attack-this-year",
+        "https://www.coindesk.com/tech/2022/04/28/how-deus-finance-was-exploited-for-134m-on-fantom",
+        "final-identifier-queue.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://beosin.com/resources/deus-finance-suffered-its-second-flashloan-attack-this-year",
+          "result": "Indexed technical report explicitly mentions transaction hash; April incident distinct from earlier event. Link available for bounded confirmation."
+        },
+        {
+          "method": "final_public_corroboration",
+          "source": "https://www.coindesk.com/tech/2022/04/28/how-deus-finance-was-exploited-for-134m-on-fantom",
+          "result": "Independent contemporaneous reporting distinguishes April incident from March incident. Retrieved excerpt establishes incident identity, not a verified transaction."
+        }
+      ]
+    },
+    {
+      "stage": "identifiers",
+      "unit": "1391",
+      "status": "closed_limited",
+      "reason": "Independent report corroborates operator's later confirmed loss and prior-compromised wallet context. No new verified transaction established; scope classification needs explicit QA.",
+      "impact": "No transaction-level confirmation credited; retain reported evidence and unknown observations. Earlier attempts are historical ledger records; final retrieval is limited to the returned source content, not a complete blockchain audit.",
+      "evidence": [
+        "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+        "https://coindcx.com/blog/coindcx-news/on-chain-wallet-activity-update-21-oct-2026",
+        "https://www.coindesk.com/markets/2026/10/26/coindcx-absorbs-usd16-million-loss-from-internal-process-failure-tied-to-retired-wallet",
+        "final-identifier-queue.json"
+      ],
+      "attempts": [
+        {
+          "method": "legacy_archive_crosswalk",
+          "source": "https://github.com/vaxatovich/crypto-research/actions/runs/48460640667",
+          "result": "Legacy inventory: 0 entries; no verified linked registry transaction in current checkpoint."
+        },
+        {
+          "method": "public_incident_source_review",
+          "source": "https://coindcx.com/blog/coindcx-news/on-chain-wallet-activity-update-21-oct-2026",
+          "result": "Later operator disclosure indexed confirms 15.99m USDT loss from legacy wallets following earlier denial. Distinguish new compromise from exploitation of prior exposure; scope sensitivity flag, no denominator change in this pass."
+        },
+        {
+          "method": "final_public_corroboration",
+          "source": "https://www.coindesk.com/markets/2026/10/26/coindcx-absorbs-usd16-million-loss-from-internal-process-failure-tied-to-retired-wallet",
+          "result": "Independent report corroborates operator's later confirmed loss and prior-compromised wallet context. No new verified transaction established; scope classification needs explicit QA."
+        }
+      ]
+    }
+  ]
+}

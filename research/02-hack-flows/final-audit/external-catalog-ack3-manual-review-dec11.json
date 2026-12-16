@@ -1,0 +1,143 @@
+{
+  "review_date": "2026-12-11",
+  "baseline_crosswalk_run": 48814188696,
+  "scope": "ack3 external threshold candidates without automatic name match; metadata-only editorial review",
+  "qualification": "Do not add cases or change frozen denominator. Candidate identity, eligibility and loss valuation are distinct. No new blockchain records.",
+  "working_candidates": [
+    {
+      "external_name": "Truebit Protocol",
+      "catalog_row": "693",
+      "catalog_name": "Truebit",
+      "status": "candidate_same_incident_name_and_day_reviewed_not_independent_confirmation"
+    },
+    {
+      "external_name": "SwapNet (DEX aggregator integrated into Matcha Meta / 0x)",
+      "catalog_row": "1240",
+      "catalog_name": "Matcha",
+      "status": "candidate_same_incident_name_and_day_reviewed_not_independent_confirmation"
+    },
+    {
+      "external_name": "YieldBlox (Blend V2 lending pool, Stellar)",
+      "catalog_row": "1136",
+      "catalog_name": "Blend Pools V2",
+      "status": "candidate_same_incident_name_and_day_reviewed_not_independent_confirmation"
+    },
+    {
+      "external_name": "Resolv Labs (USR stablecoin)",
+      "catalog_row": "375",
+      "catalog_name": "Resolv USR",
+      "status": "candidate_same_incident_name_and_day_reviewed_not_independent_confirmation"
+    },
+    {
+      "external_name": "Rhea Finance (Burrowland / Rhea Lend)",
+      "catalog_row": "199",
+      "catalog_name": "Rhea Lend",
+      "status": "candidate_same_incident_name_and_day_reviewed_not_independent_confirmation"
+    },
+    {
+      "external_name": "Kelp DAO (rsETH) LayerZero bridge exploit",
+      "catalog_row": "1204",
+      "catalog_name": "Kelp",
+      "status": "candidate_same_incident_name_and_day_reviewed_not_independent_confirmation"
+    },
+    {
+      "external_name": "Wanchain Cardano-BNB Chain bridge (NIGHT) exploit",
+      "catalog_row": "1349",
+      "catalog_name": "Wanchain",
+      "status": "candidate_same_incident_name_and_day_reviewed_not_independent_confirmation"
+    },
+    {
+      "external_name": "AFX Trade (AFX Bridge)",
+      "catalog_row": "773",
+      "catalog_name": "AFX Bridge",
+      "status": "candidate_same_incident_name_and_day_reviewed_not_independent_confirmation"
+    },
+    {
+      "external_name": "COLDCARD (Coinkite) hardware wallet weak-RNG seed sweep",
+      "catalog_row": "200",
+      "catalog_name": "COLDCARD",
+      "status": "candidate_same_incident_name_and_day_reviewed_not_independent_confirmation"
+    },
+    {
+      "external_name": "Tectonic (Cronos) TONIC price-manipulation exploit",
+      "catalog_row": "1267",
+      "catalog_name": "Tectonic",
+      "status": "candidate_same_incident_name_and_day_reviewed_not_independent_confirmation"
+    },
+    {
+      "external_name": "Liquid Network (Blockstream) federation peg-out exploit",
+      "catalog_row": "265",
+      "catalog_name": "Liquid Network",
+      "status": "candidate_same_incident_name_and_day_reviewed_not_independent_confirmation"
+    },
+    {
+      "external_name": "Bitget hot/warm wallet infrastructure breach (CEX)",
+      "catalog_row": "570",
+      "catalog_name": "Bitget",
+      "status": "candidate_same_incident_name_and_day_reviewed_not_independent_confirmation"
+    }
+  ],
+  "outside_working": [
+    {
+      "name": "Triple-A",
+      "row": "557",
+      "catalog_loss_usd": 9700000,
+      "reported_estimate_usd": 11800000,
+      "status": "threshold_reassessment_required",
+      "sources": [
+        "https://www.triple-a.io/newsroom/incident-post-mortem",
+        "https://www.theblock.co/news/defi/2026-07-26-triple-a-hot-wallet-losses-climb-to-11-8-million-as-new-deposits-keep-being-swept-report-409678"
+      ],
+      "finding": "Operator confirms incident affecting company treasury; reported estimate exceeds catalog figure. Reconcile realized loss and valuation before inclusion."
+    },
+    {
+      "name": "KITE Foundation",
+      "row": "223",
+      "catalog_loss_usd": 13340000,
+      "status": "already_pending_not_new_case",
+      "sources": [
+        "https://status.bitvavo.com/incidents/01KZJXZ7Z2ESYX8KB4YWS0SADQ",
+        "https://defillama.com/hacks?groupBy=quarterly",
+        "https://www.okx.com/en-sg/help/okx-to-support-kite-crypto-migration"
+      ],
+      "finding": "Security incident and migration corroborated; loss after migration remains unadjudicated."
+    }
+  ],
+  "unmatched": [
+    {
+      "name": "D'CENT App Wallet",
+      "status": "possible_catalog_omission_threshold_unresolved",
+      "sources": [
+        "https://store.dcentwallet.com/blogs/post/app-wallet-incident-report",
+        "https://www.hallattorneys.com/news/dcent-class-action",
+        "https://crypto.news/dcent-wallet-shutdown-september-crypto-hack/"
+      ],
+      "finding": "Operator acknowledgement and civil complaint confirm incident context; total loss and population remain unresolved."
+    },
+    {
+      "name": "TLBL whale wallet drain",
+      "status": "insufficient_independent_evidence_and_eligibility",
+      "sources": [
+        "https://deltacapitalhk.com/en/security-archive?incident=DCI-2026-074"
+      ],
+      "finding": "Secondary source only in this review; private-wallet scope and loss require corroboration."
+    },
+    {
+      "name": "Robinhood Chain serial rug pulls",
+      "status": "scope_mismatch_candidate_not_single_technical_exploit",
+      "sources": [
+        "https://www.theblock.co/news/defi/2026-09-27-onchain-analyst-links-18-4-million-in-robinhood-chain-memecoin-extractions-to-single-rug-pull-operation-416960",
+        "https://www.bitquery.io/investigations/robinhood-chain-rug-pull-crew"
+      ],
+      "finding": "Aggregate reported across multiple token launches over months, not a single incident with a defined onset. Do not pool into strict technical-hack sample."
+    }
+  ],
+  "summary": {
+    "reviewed_unmatched_ack3_threshold_rows": 17,
+    "working_identity_candidates": 12,
+    "already_catalogued_outside_working": 2,
+    "not_matched_in_manual_review": 3,
+    "new_inclusions": 0,
+    "new_chain_records": 0
+  }
+}

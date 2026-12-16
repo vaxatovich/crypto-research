@@ -1,0 +1,16 @@
+name: Evidence grading synthetic regression tests
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/evidence-quality-test-dec15.yml', 'research/02-hack-flows/final-audit/evidence_quality_dec15.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Execute standalone policy regression tests
+        run: python3 research/02-hack-flows/final-audit/evidence_quality_dec15.py

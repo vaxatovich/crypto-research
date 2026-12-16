@@ -1,0 +1,38 @@
+name: Historical hack downstream window engine
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-downstream.yml']
+  workflow_dispatch:
+    inputs:
+      checkpoint_run_id:
+        type: string
+        default: '48329431461'
+      checkpoint_artifact:
+        type: string
+        default: hack-engine-frontier-store
+permissions:
+  contents: read
+  actions: read
+jobs:
+  downstream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.checkpoint_artifact || 'hack-engine-frontier-store' }}
+          run-id: ${{ inputs.checkpoint_run_id || '48329431461' }}
+          github-token: ${{ github.token }}
+          path: output
+      - run: python -m collectors.hack_engine_downstream --db output/store.sqlite --out output --workers 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hack-engine-downstream-store
+          path: output/
+          if-no-files-found: error

@@ -1,0 +1,3 @@
+year,incident,asset,initial_raw,linked_to_destination_raw,other_or_unresolved_raw,linked_pct,destination,evidence
+2022,Ronin,USDC,25500000000000,25500000000000,0,100.0000,DEX swap,synthesis-dec07/ronin-2022-72h.json
+2026,Kelp,rsETH,116500000000000000000000,53000000000000000000000,63500000000000000000000,45.4936,Aave reserve,final-audit/final-evidence/final-kelp-windows.json

@@ -1,0 +1,26 @@
+[
+  {
+    "asset": "USDC",
+    "initial_raw": 0,
+    "incoming_raw": 49516662992049,
+    "outgoing_raw": 49516662977000,
+    "ending_raw": 15049,
+    "source_receipts_in_raw": 49516662977098,
+    "first_out_raw": 49516662977000,
+    "first_out_seconds": 0,
+    "first_out_tx": "0x55274768c14243275e21db85a32f585767aa9587f41e73dc4e2950f8edc3bc77",
+    "first_out_to": "0x37305b1cd40574e4c5ce33f8e8306be057fd7341"
+  },
+  {
+    "asset": "DAI",
+    "initial_raw": 0,
+    "incoming_raw": 49516662977000000000000000,
+    "outgoing_raw": 49516662977000000000000000,
+    "ending_raw": 0,
+    "source_receipts_in_raw": 0,
+    "first_out_raw": 1000000000000000000000000,
+    "first_out_seconds": 1212,
+    "first_out_tx": "0x0a347e56f3edd08bd94b095e82cc6a045be67c5661f9c56de03d5da5408db998",
+    "first_out_to": "0x225a38bc71102999dd13478bfabd7c4d53f2dc17"
+  }
+]

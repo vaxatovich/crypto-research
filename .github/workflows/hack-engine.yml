@@ -1,0 +1,143 @@
+name: Historical hack engine batch
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['collectors/hack_engine.py', '.github/workflows/hack-engine.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: historical-hack-engine-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-recovery-evidence
+          run-id: 48287267574
+          github-token: ${{ github.token }}
+          path: input/archives/48287267574
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-branch-metric-audit
+          run-id: 48293552605
+          github-token: ${{ github.token }}
+          path: input/archives/48293552605
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-missing-seed-audit
+          run-id: 48294946942
+          github-token: ${{ github.token }}
+          path: input/archives/48294946942
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-hack-audit
+          run-id: 48295939809
+          github-token: ${{ github.token }}
+          path: input/archives/48295939809
+      - uses: actions/download-artifact@v4
+        with:
+          name: gala-residual-audit
+          run-id: 48309221152
+          github-token: ${{ github.token }}
+          path: input/archives/48309221152
+      - uses: actions/download-artifact@v4
+        with:
+          name: priority-role-audit
+          run-id: 48313537888
+          github-token: ${{ github.token }}
+          path: input/archives/48313537888
+      - uses: actions/download-artifact@v4
+        with:
+          name: cream-verus-kucoin-audit
+          run-id: 48314230242
+          github-token: ${{ github.token }}
+          path: input/archives/48314230242
+      - uses: actions/download-artifact@v4
+        with:
+          name: ostium-poly-furu-team-audit
+          run-id: 48315880301
+          github-token: ${{ github.token }}
+          path: input/archives/48315880301
+      - uses: actions/download-artifact@v4
+        with:
+          name: ostium-72h-audit
+          run-id: 48316967283
+          github-token: ${{ github.token }}
+          path: input/archives/48316967283
+      - uses: actions/download-artifact@v4
+        with:
+          name: ostium-sequential-metrics
+          run-id: 48317430365
+          github-token: ${{ github.token }}
+          path: input/archives/48317430365
+      - uses: actions/download-artifact@v4
+        with:
+          name: ostium-swap-route-audit
+          run-id: 48318563803
+          github-token: ${{ github.token }}
+          path: input/archives/48318563803
+      - run: python -m collectors.hack_engine build --snapshot input/archives/48318563803/result.json --archives input/archives --db output/store.sqlite --out output --shards 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-store-input
+          path: output/
+          if-no-files-found: error
+  process:
+    needs: migrate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: engine-store-input
+          path: input
+      - run: python -m collectors.hack_engine worker --db input/store.sqlite --out output --shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-shard-${{ matrix.shard }}
+          path: output/
+          if-no-files-found: error
+  integrate:
+    needs: process
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: engine-store-input
+          path: output
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: engine-shard-*
+          path: input/shards
+      - run: python -m collectors.hack_engine merge --db output/store.sqlite --out output --results input/shards
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hack-engine-evidence-store
+          path: output/
+          if-no-files-found: error

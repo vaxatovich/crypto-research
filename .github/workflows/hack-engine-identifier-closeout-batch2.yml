@@ -1,0 +1,32 @@
+name: Historical hack identifier closeout batch 2
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-identifier-closeout-batch2.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-identifier-closeout-store
+          run-id: 48461189443
+          github-token: ${{ github.token }}
+          path: output
+      - run: python -m collectors.hack_engine_closeout --db output/store.sqlite --out output --decisions research/02-hack-flows/batch-input/closeout-identifiers-batch2.json
+      - run: python -m collectors.hack_engine_progress --db output/store.sqlite --out output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hack-engine-identifier-closeout-batch2-store
+          path: output/
+          if-no-files-found: error

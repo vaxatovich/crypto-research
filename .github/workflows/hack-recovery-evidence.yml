@@ -1,0 +1,154 @@
+name: Historical recovery evidence reconciliation
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-recovery-evidence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-evidence-fallback
+          run-id: 48284633791
+          github-token: ${{ github.token }}
+          path: input/prior
+      - name: Reconcile project-published historical recovery receipts
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime,timezone
+          from decimal import Decimal
+          from collectors.hack_seed_inventory import R,COHORT,read_csv
+          from collectors.hack_priority_queue import key,make_queue,csv_write,MOVEMENT,CLOSED
+          from collectors.hack_balance_attribution import TOPIC
+          from onchain.rpc import CachedRPC
+          out=Path('output/recovery-evidence');out.mkdir(parents=True,exist_ok=True)
+          d=json.loads(Path('input/prior/result.json').read_text())
+          rows={key(t):t for t in d['transactions']}
+          cohort={r['snapshot_row']:r for r in read_csv(COHORT)}
+          assert len(rows)==499 and len(cohort)==145
+          targets={'823','799','343','1243','992','977'}
+          before=make_queue(rows,cohort)
+          assert sum(q['row'] in targets for q in before)==126
+          source='https://blog.kyberswap.com/post-mortem-kyberswap-elastic-exploit/'
+          seeds=[
+          ('polygon','0x4e74cb6c73422f015bef62de2ad58ee59978da452b7c908ab7b70a16474316fe','dBSGG','813198.63'),
+          ('polygon','0xed42e9b9f44b080c0b4a8b895a08fca3be3e47866d97b263cbdf85c46dfa5e8a','axl-wstETH','92'),
+          ('polygon','0xe113177dc8a9943c2c920d042b024eea18589da9c710e795d26a811d1c2a29a5','WETH','8'),
+          ('polygon','0xb17e03e2467167b020f4fbe2b6f4c0f1dada09e82105f283ad3c4003a9d43469','wstETH','5'),
+          ('polygon','0xd574e71b963e6d120651597944aa7dc4019b22d4e99f73834069f11f02cfcddb','WMATIC','711430.9'),
+          ('polygon','0xed618e7fb13c1b7a0741600768a76db17bb43439b3b791d2903404bf5f8787bf','USDT','443011.6'),
+          ('polygon','0x6de3ce4b505d046e99e10fb77fb7d3dec35a76caf8346526973259177631735b','USDC','385630.7'),
+          ('polygon','0xb245cdc3630d8a1725519e44841d2e4f1d84086344705789ed619d51e20cfa20','USDT','65130'),
+          ('avalanche','0x5f65f63eeefb424eaee6390da74442bb71c61c55ad1758256c1a8294cee89e87','axlUSDC','26932'),
+          ('avalanche','0x145630f201fcfced20efc1d2269b02103173a380f2098e0e34efa2a05ad3f068','USDC','361876'),
+          ('avalanche','0x3ab5b8feaf93720e2c7c076cb2b516ce1345ce2f9619b58545f69f9845a2ceed','USDT','119770')]
+          net={'polygon':(137,['https://polygon-bor-rpc.publicnode.com','https://polygon.drpc.org','https://polygon-rpc.com']),'avalanche':(43114,['https://avalanche-c-chain-rpc.publicnode.com','https://api.avax.network/ext/bc/C/rpc','https://avalanche.drpc.org'])}
+          def check(s):
+              chain,h,sym,amount=s
+              try:
+                  cid,urls=net[chain];rpc=CachedRPC(urls,cid,out/'raw'/chain,timeout=6)
+                  r=rpc.receipt(h);n=int(r['blockNumber'],16);b=rpc.block(n)
+                  assert r['transactionHash'].lower()==h and int(r['status'],16)==1 and r['blockHash'].lower()==b['hash'].lower()
+                  ts=int(b['timestamp'],16)
+                  assert datetime(2023,11,22,tzinfo=timezone.utc).timestamp()<=ts<datetime(2024,2,1,tzinfo=timezone.utc).timestamp()
+                  events=[]
+                  for x in r['logs']:
+                      if len(x.get('topics',[]))==3 and x['topics'][0].lower()==TOPIC and not x.get('removed') and int(x['data'],16)>0:
+                          events.append({'token':x['address'].lower(),'sender':'0x'+x['topics'][1][-40:].lower(),'recipient':'0x'+x['topics'][2][-40:].lower(),'raw':str(int(x['data'],16)),'index':int(x['logIndex'],16)})
+                  assert events
+                  # Token metadata is read at the historical block. A matching
+                  # symbol alone is not an economic attribution.
+                  meta={}
+                  for a in sorted({e['token'] for e in events}):
+                      try:
+                          dec=int(rpc.call('eth_call',[{'to':a,'data':'0x313ce567'},hex(n)]),16)
+                          raw=bytes.fromhex(rpc.call('eth_call',[{'to':a,'data':'0x95d89b41'},hex(n)])[2:])
+                          if len(raw)==32: label=raw.rstrip(b'\0').decode()
+                          else:
+                              offset=int.from_bytes(raw[:32],'big');size=int.from_bytes(raw[offset:offset+32],'big');label=raw[offset+32:offset+32+size].decode()
+                          if 0<=dec<=36:meta[a]=(label,dec)
+                      except Exception:continue
+                  value=Decimal(amount)
+                  tolerance=Decimal(10)**value.as_tuple().exponent
+                  matches=[]
+                  for e in events:
+                      if e['token'] not in meta:continue
+                      label,dec=meta[e['token']]
+                      actual=Decimal(e['raw'])/(Decimal(10)**dec)
+                      if label.casefold()==sym.casefold() and abs(actual-value)<=tolerance and e['sender']!=e['recipient'] and int(e['recipient'],16)!=0:
+                          matches.append({**e,'symbol':label,'amount':str(actual)})
+                  return {'status':'receipt_verified','timestamp':ts,'block':n,'matches':matches,'events':len(events),'source':source,'after_72h':ts>datetime(2023,11,22,22,54,9,tzinfo=timezone.utc).timestamp()+72*3600}
+              except Exception as e:return {'status':'unresolved','error':type(e).__name__+': '+str(e)[:200]}
+          todo=[s for s in seeds if rows.get(('992',s[0],s[1]),{}).get('status') not in CLOSED]
+          with ThreadPoolExecutor(max_workers=4) as p:checks=list(p.map(check,todo))
+          # Recoveries explicitly linked by the project, but require a unique
+          # amount match and corroboration across the published recipient group.
+          recipients=defaultdict(set)
+          for s,c in zip(todo,checks):
+              if len(c.get('matches',[]))==1:
+                  recipients[(s[0],c['matches'][0]['recipient'])].add(s[1])
+          changes=Counter();held=[]
+          for s,c in zip(todo,checks):
+              chain,h,sym,amount=s;k=('992',chain,h)
+              if c['status']!='receipt_verified':continue
+              if any(x[1:]==k[1:] and x[0]!=k[0] for x in rows):
+                  held.append({'row':'992','chain':chain,'transaction_id':h});continue
+              t=rows.get(k)
+              if t is None:
+                  rr=cohort['992'];t={'row':'992','year':int(rr['year']),'name':rr['name'],'chain':chain,'transaction_id':h,'status':'role_unresolved','reviewed_roles':[],'receipt':c};rows[k]=t;changes['new_records']+=1
+              m=c.get('matches',[])
+              if len(m)==1 and len(recipients[(chain,m[0]['recipient'])])>=2:
+                  role='recovery_outside_72h' if c['after_72h'] else 'recovery_separate'
+                  if t['status'] not in CLOSED:
+                      t['status']='reviewed_separate_role';t['reviewed_roles']=[role];changes['separate_roles']+=1
+                      if 'additional_review' in t or 'evidence' in t:changes['existing_records_resolved']+=1
+              else:
+                  role='project_reported_recovery_amount_or_recipient_open'
+                  if t['status']=='role_unresolved':t['status']='source_role_only';t['reviewed_roles']=[role];changes['source_only']+=1
+              t.setdefault('additional_review',[]).append({'role':role,'source':source,'proof':c})
+          # Explicit scope notes, never replace catalog values without adjudication.
+          notes=[
+            {'row':'992','source':source,'reported_affected_usd':'56197284.26','reported_extracted_usd':'55234535.17','primary_extracted_usd':'48671786.84','imitators_extracted_usd':'6562748.33','note':'Affected assets include inaccessible funds; recovery and treasury grants are separate from initial extraction.'},
+            {'row':'823','source':'https://www.bnbchain.org/en/blog/bnb-chain-ecosystem-update','note':'Unauthorized BNB issuance/transfer and realized extraction of existing assets are distinct quantities. Do not sum stages.'},
+            {'row':'1243','source':'https://github.com/VerusCoin/VerusCoin/releases/','corroboration':'https://www.theblock.co/news/ecosystems/2026-07-23-new-verus-ethereum-bridge-attack-409489','note':'May and July events are distinct. Project reports post-recovery reserve loss of about 26.6 percent in May, not a fraction of the original USD loss.'}]
+          queue=make_queue(rows,cohort);states=Counter(t['status'] for t in rows.values())
+          byrow=defaultdict(list)
+          for t in rows.values():byrow[str(t['row'])].append(t)
+          cov=[]
+          for row,r in cohort.items():
+              ts=byrow[row];cov.append({'row':row,'year':int(r['year']),'name':r['name'],'records':len(ts),'movement_records':sum(t['status'] in MOVEMENT for t in ts),'role_unresolved':sum(t['status']=='role_unresolved' for t in ts),'source_role_only':sum(t['status']=='source_role_only' for t in ts),'candidate_present':row not in d['remaining_without_any_candidate'],'prior_missing_identifier':row in d['remaining_rows']})
+          annual=[]
+          for year in sorted({r['year'] for r in cov}):
+              a=[r for r in cov if r['year']==year]
+              annual.append({'year':year,'cohort':len(a),'candidate_coverage':sum(r['candidate_present'] for r in a),'receipt_coverage':sum(r['records']>0 for r in a),'movement_incidents':sum(r['movement_records']>0 for r in a),'unresolved_records':sum(r['role_unresolved'] for r in a)})
+          summary={'cohort':145,'transactions':len(rows),'statuses':dict(states),'changes':dict(changes),'movement_records':sum(states[x] for x in MOVEMENT),'movement_incidents':len({k[0] for k,t in rows.items() if t['status'] in MOVEMENT}),'queue_before':len(before),'queue_after':len(queue),'priority_before':sum(q['row'] in targets for q in before),'priority_after':sum(q['row'] in targets for q in queue),'receipt_checks':dict(Counter(c['status'] for c in checks)),'unique_amount_matches':sum(len(c.get('matches',[]))==1 for c in checks),'skipped_closed':len(seeds)-len(todo),'missing_candidates':len(d['remaining_without_any_candidate']),'missing_identifiers':len(d['remaining_rows']),'collisions_held':len(held),'complete_tool_classified_routes':0}
+          report={**d,'summary':summary,'transactions':list(rows.values()),'queue':queue,'annual_coverage':annual,'checks':[{'row':'992','chain':s[0],'transaction_id':s[1],'reported_symbol':s[2],'reported_amount':s[3],**c} for s,c in zip(todo,checks)],'scope_notes':notes,'held':held}
+          (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          csv_write(out/'priority-queue.csv',queue,['priority','reason','row','year','name','chain','transaction_id','status'])
+          csv_write(out/'incident-coverage.csv',cov,['row','year','name','records','movement_records','role_unresolved','source_role_only','candidate_present','prior_missing_identifier'])
+          csv_write(out/'annual-coverage.csv',annual,['year','cohort','candidate_coverage','receipt_coverage','movement_incidents','unresolved_records'])
+          csv_write(out/'transactions.csv',[{**t,'reviewed_roles':'|'.join(t.get('reviewed_roles',[]))} for t in rows.values()],['row','year','name','chain','transaction_id','status','reviewed_roles'])
+          print(json.dumps(summary,indent=2))
+          print('CHECK_STATUS '+json.dumps([{'chain':s[0],'symbol':s[2],'status':c['status'],'matches':len(c.get('matches',[])),'error':c.get('error')} for s,c in zip(todo,checks)]))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-recovery-evidence
+          path: output/recovery-evidence/
+          if-no-files-found: warn

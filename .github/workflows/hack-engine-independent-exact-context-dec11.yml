@@ -1,0 +1,76 @@
+name: Review exact references for independent role analysis
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-independent-exact-context-dec11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-independent-role-reconcile-dec11-store
+          run-id: 48796806481
+          github-token: ${{ github.token }}
+          path: output
+      - name: Inspect source context and verify archived evidence
+        run: |
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from collectors.hack_engine import connect,dump,encode,digest
+          o=Path("output")
+          def read(n):return json.loads((o/n).read_text())
+          baseline=read("independent-role-reconciliation-dec11.json")
+          targets={(r["row"],r["chain"],r["hash"]):r for r in baseline["records"] if r["decision"]=="exact_reference_needs_manual_semantic_review"}
+          assert len(targets)==32
+          source=defaultdict(list)
+          for fn in ("source-role-reconciliation.json","remaining-role-source-audit.json","remaining-role-operator-source-audit.json"):
+              for r in read(fn):
+                  k=(r["row"],r["chain"],r["hash"])
+                  if k not in targets:continue
+                  for field in ("source_results","prior_source_results","new_source_results","operator_domain_review"):
+                      for q in r.get(field,[]):
+                          if q.get("exact_identifier_match") and q.get("body_sha256") and q not in source[k]:source[k].append(q)
+          c=connect(o/"store.sqlite",True)
+          inv={v["row"]:v for v in read("unified-case-inventory.json")}
+          def redact(t,k):
+              t=t.replace(k[2],"[TARGET]").replace(k[2].upper(),"[TARGET]")
+              t=re.sub(r"https?://[^\s<>\"]+","[URL]",t)
+              t=re.sub(r"0x[0-9a-fA-F]{8,}|(?<![A-Za-z0-9])[A-Za-z0-9]{32,}(?![A-Za-z0-9])","[ID]",t)
+              return " ".join(t.split())[:480]
+          out=[]
+          for idx,(k,v) in enumerate(sorted(targets.items()),1):
+              row=c.execute("SELECT status,payload FROM tx WHERE row=? AND chain=? AND hash=?",k).fetchone()
+              obs=c.execute("SELECT o.payload FROM task q JOIN observation o ON q.id=o.task_id WHERE q.row=? AND q.chain=? AND q.hash=? AND q.stage='decode_receipt' AND q.state='verified' AND o.status='verified'",k).fetchone()
+              assert row and obs and source[k]
+              p=json.loads(row["payload"]); z=json.loads(obs[0])
+              refs=z.get("evidence_sha256",[])
+              assert refs and all(digest(c.execute("SELECT payload FROM raw_blob WHERE sha=?",(h,)).fetchone()[0])==h for h in refs)
+              snippets=[]
+              for q in source[k]:
+                  snippets.append({"url":q["url"],"body_sha256":q["body_sha256"],"context_sha256":digest(encode(q.get("context",[]))),"context":q.get("context",[]),"tags":q.get("context_tags",[])})
+              item={"id":idx,"row":k[0],"name":inv[k[0]]["name"],"year":inv[k[0]]["year"],"chain":k[1],"hash":k[2],"prior_status":row["status"],"reviewed_roles":p.get("reviewed_roles",[]),"operation":z.get("operation"),"success":z.get("execution_success"),"transfer_count":len(z.get("transfers",[])),"source_refs":snippets,"raw_reference_count":len(refs)}
+              out.append(item)
+              print("CONTEXT "+encode({**{f:item[f] for f in ("id","row","name","year","chain","prior_status","reviewed_roles","operation","success","transfer_count")},"sources":[{"url":q["url"],"context":[redact(t,k) for t in q["context"][:2]],"tags":q["tags"]} for q in snippets[:2]]}))
+          assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok";c.close()
+          dump(o/"independent-exact-context-review-dec11.json",out)
+          print("CONTEXT_SUMMARY "+encode({"records":len(out),"cases":len({v["row"] for v in out}),"source_refs":sum(len(v["source_refs"]) for v in out),"new_roles":0}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-engine-independent-exact-context-dec11-store
+          path: output/
+          if-no-files-found: error

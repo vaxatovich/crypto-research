@@ -1,0 +1,820 @@
+{
+  "previous_checkpoint": "research/02-hack-flows/checkpoints/2026-12-04-pilot-receipts.json",
+  "provider": "https://eth.drpc.org",
+  "method": "Single read-only eth_getTransactionReceipt calls. Receipt hash and block checked against the saved Blockscout queue. UTC timestamps are from that queue. Counts deduplicate by transaction, emitter and matching pilot topic. Raw matching logs retain their log indices.",
+  "radiant_history": {
+    "source": "https://arbitrum.blockscout.com/api/v2/addresses/0x826d5f4d8084980366f975e10db6c4cf1f9dde6d/transactions?filter=from",
+    "status": "HTTP 403, no Retry-After; remains open"
+  },
+  "cases": {
+    "H-137": {
+      "new_receipts": 19,
+      "retained_previous_receipts": 6,
+      "queue_size": 204,
+      "verified_across_both_checkpoints": 25,
+      "remaining": 179,
+      "request_failures": [
+        {
+          "hash": "0xeab7abedeaf9ef4a50aa639b5f606dc319f29e585f9766a49593648e5ed1cfce",
+          "http": "000",
+          "retry_after": null,
+          "rpc_error": null
+        },
+        {
+          "hash": "0x82efec1d50d4516b14699cdfc3b0ef68d0de5bdc00f4f1d8c3ccc625c2360f89",
+          "http": "000",
+          "retry_after": null,
+          "rpc_error": null
+        }
+      ],
+      "observations_this_checkpoint": {},
+      "receipt_fields": [
+        "utc",
+        "block",
+        "block_hash",
+        "status",
+        "log_count",
+        "matching_logs"
+      ],
+      "receipts": {
+        "0xefc8bdb9b7c31df1c882de675de11d5ca83b7f176acec2f12c873ac76ff76f0f": [
+          "2024-07-18T07:32:59.000000Z",
+          20331938,
+          "0x1b6f12033aee8e50da6cbc8f299e04effab6540fd542c05714949e48bb412c4b",
+          "0x1",
+          1,
+          []
+        ],
+        "0x089a23f4e0c093daed5bb182861cbfed6c5b241714a58e2fce4cad1801fac2c1": [
+          "2024-07-18T07:29:11.000000Z",
+          20331919,
+          "0x05794e4d3e849f88d9bbb3e3dc7968010f0d28f3a7d0091c5d51827cd61409ed",
+          "0x1",
+          1,
+          []
+        ],
+        "0xdfbc08eac437f363e829ede4278da009d31ba319c4ce6a0a4a7e793890c80370": [
+          "2024-07-18T07:26:47.000000Z",
+          20331908,
+          "0x6302ec6ec0c937ddda53c8711d1ffe810c18b4f3c8c5a15df91f33115ea344a3",
+          "0x1",
+          1,
+          []
+        ],
+        "0x58e4861433eba2184ffa39bfdc604cee872305970d4da6f38cdbf62a311957a6": [
+          "2024-07-18T07:15:35.000000Z",
+          20331853,
+          "0xad4e3204e39ba8d4fff51c8546fd3f6f51aed658512f72644028586f84edabae",
+          "0x1",
+          1,
+          []
+        ],
+        "0xce64e6e446eab1332f080a1725b76d4e0c7b7de1cf16d83f2d5e1ee8be332a3f": [
+          "2024-07-18T07:15:23.000000Z",
+          20331852,
+          "0x4eafd200ada5f14ff7ac77a9e11cec255cfa99de6be9e741c297ca92afc36ce7",
+          "0x1",
+          1,
+          []
+        ],
+        "0x544a38d212445c8da5b51879fd7699a4e199227b1d3f3ab02ad116eee92c81de": [
+          "2024-07-18T07:15:11.000000Z",
+          20331851,
+          "0x9c764ac1ea788007e95f60dce50f0ea34127c69b348552ab72df6a27da4d30bb",
+          "0x1",
+          1,
+          []
+        ],
+        "0x76d0816b0ce52a5fbadfe24d7d0df5772a34e24be19766d92e19083756bfb8b0": [
+          "2024-07-18T07:14:59.000000Z",
+          20331850,
+          "0x5ed81371aa779bd01639675f7e3e74c18a2519a4935fb5180ce1344a3da3b733",
+          "0x1",
+          1,
+          []
+        ],
+        "0x57adff09a6e4a6b5265c74d9781673f51d6cafbe53ecb1fb7543f49c227d62dc": [
+          "2024-07-18T07:14:47.000000Z",
+          20331849,
+          "0xa90f505d132c66e448086ddbc0fb03a8d1443abebeb7bc00d3a26376fb1773b8",
+          "0x1",
+          1,
+          []
+        ],
+        "0xf73f083dc6767ee6614fc5ea9ed741141c8671fa492e31a6dd549b9a39845296": [
+          "2024-07-18T07:14:35.000000Z",
+          20331848,
+          "0xba376db9050c345b9292280cc786306d0f60f5800710b914b0ba028742421e74",
+          "0x1",
+          1,
+          []
+        ],
+        "0xc5e3f8963be1abe55ab4247bfe727dfc30de28425caae38f42b11bbd9529203e": [
+          "2024-07-18T07:14:11.000000Z",
+          20331846,
+          "0x71ee0da0f639d4e5517d236f9b3e8798d40eb4be68e62f974de02ea28f463c18",
+          "0x1",
+          1,
+          []
+        ],
+        "0xa3b74968b244f1be66974fbb62ee055efa3c0966bd1c650c2a73d59c319c20c0": [
+          "2024-07-18T07:13:59.000000Z",
+          20331845,
+          "0x45b3d633a9d9cadceccc75b763b1886027568a0e755d947abe888ebe4cb3b3d2",
+          "0x1",
+          1,
+          []
+        ],
+        "0xfb0bd46970cc4a687d080fdb32a75fb3d2c2acf4ca85bd45e0819de0a1a45892": [
+          "2024-07-18T07:13:47.000000Z",
+          20331844,
+          "0xec8d8e738996704b1e14ea58ba82145c6c3dd783f424ed3993daee045b1bf37c",
+          "0x1",
+          1,
+          []
+        ],
+        "0x41da00440415adac9a6d55546825e36ba11d3533a9dd5efd799318f388e7bc61": [
+          "2024-07-18T07:08:11.000000Z",
+          20331816,
+          "0x47e05d5a91f56d65996474b451c362c394dc5b1ba32fd6ae5c5a6555a54365fc",
+          "0x0",
+          0,
+          []
+        ],
+        "0x5544cfe7f27955e0fb16b4056720e0cbb7a5843915fa6598e2b23a00073ed597": [
+          "2024-07-18T07:04:59.000000Z",
+          20331800,
+          "0x162095764bcc9c0b64238857b88b4d11aa621f2e2972db7dd74705391734a529",
+          "0x1",
+          1,
+          []
+        ],
+        "0x0edb17c61e4ed44f965de2c645c1944c80f92c7f3b86678273faab85b081c4a0": [
+          "2024-07-18T07:04:35.000000Z",
+          20331798,
+          "0x6abbefd7835f9a23e72feeb70cc30f2c94657006493eec4acf569190658653d6",
+          "0x1",
+          1,
+          []
+        ],
+        "0xb6e12400b7068e119ed0323dcdb32ab6ed2188cffc7a5c96b4e82379d105e12a": [
+          "2024-07-18T07:04:23.000000Z",
+          20331797,
+          "0x46fb4b4c887a178b862f6dedcdc7f2097da809d9f51f0bf5bf3ec80187cb86fa",
+          "0x1",
+          2,
+          []
+        ],
+        "0x36336488eacc4e46cd6829f29aabd978e43f85da66873f53cf42dec9ab844c0e": [
+          "2024-07-18T07:04:11.000000Z",
+          20331796,
+          "0x13c6ad20234f65113c0802b07db5a17adff8224f1568848dbc514dc63a0393a4",
+          "0x1",
+          1,
+          []
+        ],
+        "0x787a0462f15624c187f696c37e2f601424804d6290456fa56d77b5f18e3ad4a0": [
+          "2024-07-18T07:03:59.000000Z",
+          20331795,
+          "0xb8b9c8bc67d9054727e6326a19c526f530b36c4e036adcee6bae000e0cd711d4",
+          "0x1",
+          1,
+          []
+        ],
+        "0x4d47c3eb27a9b7fca086d7b64700d481b4e90dd722e1cb6b36184afd229aa311": [
+          "2024-07-18T07:03:47.000000Z",
+          20331794,
+          "0x5b76dd9e80e2024829dda36c71c40ab0732fe631473219b6f6b1550ecb7d30e0",
+          "0x1",
+          1,
+          []
+        ]
+      }
+    },
+    "H-143": {
+      "new_receipts": 19,
+      "retained_previous_receipts": 6,
+      "queue_size": 101,
+      "verified_across_both_checkpoints": 25,
+      "remaining": 76,
+      "request_failures": [
+        {
+          "hash": "0xf3f5108b59cf0d469bfe4c418aecb8004f04bfb5ebc6432325f888af6420ab1c",
+          "http": "000",
+          "retry_after": null,
+          "rpc_error": null
+        },
+        {
+          "hash": "0x43dcba00e16c051d3f638a8911d5165e753eba4d84c9cea826603321f2b20d47",
+          "http": "000",
+          "retry_after": null,
+          "rpc_error": null
+        }
+      ],
+      "observations_this_checkpoint": {
+        "Uniswap V3-compatible": 7,
+        "Uniswap V2-compatible": 7
+      },
+      "receipt_fields": [
+        "utc",
+        "block",
+        "block_hash",
+        "status",
+        "log_count",
+        "matching_logs"
+      ],
+      "receipts": {
+        "0xaa428119f86d910ebd1999336351e23f4cdc111fd9814c61b1e3b86de6266e3a": [
+          "2024-04-19T10:23:23.000000Z",
+          19688863,
+          "0xb81817facbfd61c90ab21c15b943fd412eb024073b74491d3a86a59b19d85e31",
+          "0x1",
+          0,
+          []
+        ],
+        "0x1c2fe7c247d9f470ef920195d4f55c1135a0d8158caf2fc8dab52bde8976d155": [
+          "2024-04-19T10:22:35.000000Z",
+          19688859,
+          "0x21f98da2a9a68f3bfdc76208d8ce919ecc021fae7d08778614e5987f2da05091",
+          "0x1",
+          1,
+          []
+        ],
+        "0xf6dc99002b83394c21496c99018bd44fcb209b983dbb25a5497bbb0b93ced84a": [
+          "2024-04-19T10:15:35.000000Z",
+          19688824,
+          "0x38f09a7ae0e9b14885492c6fa9fbcd00f1efab871f51097eb8df105a62512ffd",
+          "0x1",
+          63,
+          [
+            {
+              "logIndex": "0x6",
+              "address": "0xc2e9f25be6257c210d7adf0d4cd6e3e881ba25f8",
+              "topics": [
+                "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67"
+              ],
+              "data": "0xfffffffffffffffffffffffffffffffffffffffffffff6b599317576b726b638000000000000000000000000000000000000000000000000c4a5f3ec9349000000000000000000000000000000000000000000000498379c950662598969a7e900000000000000000000000000000000000000000001d2c5c97a2a6204e72461fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec5e6"
+            },
+            {
+              "logIndex": "0xa",
+              "address": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+              "topics": [
+                "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67"
+              ],
+              "data": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffff8ed48b78100000000000000000000000000000000000000000000000088241f063e950000000000000000000000000000000000000000462e08e69a1b2aa5bd2baa5154650000000000000000000000000000000000000000000000008fb6190aac118706000000000000000000000000000000000000000000000000000000000002fd5e"
+            },
+            {
+              "logIndex": "0x1a",
+              "address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+              "topics": [
+                "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67"
+              ],
+              "data": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004ba24a1fe9e1000000000000000000000000000000000000000000000000000000000003edf358190000000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "logIndex": "0x1e",
+              "address": "0x5777d92f208679db4b9778590fa3cab3ac9e2168",
+              "topics": [
+                "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67"
+              ],
+              "data": "0xfffffffffffffffffffffffffffffffffffffffffffffc6d2b0c692f0e185ed100000000000000000000000000000000000000000000000000000003edf358190000000000000000000000000000000000000000000010c6eda993adcb2598bd000000000000000000000000000000000000000000004d5e5c09bab168fce3affffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbc89b"
+            },
+            {
+              "logIndex": "0x22",
+              "address": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+              "topics": [
+                "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67"
+              ],
+              "data": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffdca548489e000000000000000000000000000000000000000000000002a8b49b1f38e900000000000000000000000000000000000000004632c4de5473c36228321cf06ff60000000000000000000000000000000000000000000000008fb6190aac118706000000000000000000000000000000000000000000000000000000000002fd63"
+            },
+            {
+              "logIndex": "0x26",
+              "address": "0x5777d92f208679db4b9778590fa3cab3ac9e2168",
+              "topics": [
+                "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67"
+              ],
+              "data": "0xffffffffffffffffffffffffffffffffffffffffffffdfd918fea8adfb7a8b6e000000000000000000000000000000000000000000000000000000235ab7b7620000000000000000000000000000000000000000000010c6ee1e8c06cf3133d8000000000000000000000000000000000000000000004d5e5c09bab168fce3affffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbc89b"
+            },
+            {
+              "logIndex": "0x2a",
+              "address": "0x60594a405d53811d3bc4766596efd80fd545a270",
+              "topics": [
+                "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67"
+              ],
+              "data": "0xfffffffffffffffffffffffffffffffffffffffffffffddb1be53593fe7126ec0000000000000000000000000000000000000000000000002d615facbf87000000000000000000000000000000000000000000000499b7d93a63f10229f61f82000000000000000000000000000000000000000000005469ea835e8f880cce31fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec5ff"
+            },
+            {
+              "logIndex": "0x2e",
+              "address": "0x11b815efb8f581194ae79006d24e0d814b7697f6",
+              "topics": [
+                "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67"
+              ],
+              "data": "0x00000000000000000000000000000000000000000000000110483e0c7d2a0000fffffffffffffffffffffffffffffffffffffffffffffffffffffff1dc6fcfed00000000000000000000000000000000000000000003a59c96b33b90f14b3b2d0000000000000000000000000000000000000000000000110cb0dc4301830ea1fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd029c"
+            },
+            {
+              "logIndex": "0x32",
+              "address": "0x48da0965ab2d2cbf1c17c09cfb5cbe67ad5b1406",
+              "topics": [
+                "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67"
+              ],
+              "data": "0xfffffffffffffffffffffffffffffffffffffffffffff322d83ed8e5390b68240000000000000000000000000000000000000000000000000000000e239030130000000000000000000000000000000000000000000010c607512d6f5d45ffe700000000000000000000000000000000000000000000009778041620f1738ae0fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbc897"
+            },
+            {
+              "logIndex": "0x36",
+              "address": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+              "topics": [
+                "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67"
+              ],
+              "data": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffa7ffc4e7100000000000000000000000000000000000000000000000069e33493143b0000000000000000000000000000000000000000461997418b3db99d2415be3197210000000000000000000000000000000000000000000000006feb7b7b564e88cb000000000000000000000000000000000000000000000000000000000002fd47"
+            },
+            {
+              "logIndex": "0x3a",
+              "address": "0x5777d92f208679db4b9778590fa3cab3ac9e2168",
+              "topics": [
+                "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67"
+              ],
+              "data": "0xfffffffffffffffffffffffffffffffffffffffffffffaff863a9db5f062d5ab000000000000000000000000000000000000000000000000000000058003b18f0000000000000000000000000000000000000000000010c6ee30be732a43bd83000000000000000000000000000000000000000000004d5e5c09bab168fce3affffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbc89b"
+            }
+          ]
+        ],
+        "0xcd7229b52e7258757c8f098feb09fc46fdff8df6abba215797a48d04b7867825": [
+          "2024-04-19T10:09:35.000000Z",
+          19688794,
+          "0x407ed81b9a354df73198f024692f6f30ac569e33969c8c9936f365a67f5efb4e",
+          "0x1",
+          11,
+          [
+            {
+              "logIndex": "0xb4",
+              "address": "0xc98936de9640d6bfc24f82de1cf0f8cd9f5b388d",
+              "topics": [
+                "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67",
+                "0x000000000000000000000000f081470f5c6fbccf48cc4e5b82dd926409dcdd67"
+              ],
+              "data": "0x0000000000000000000000000000000000000000000064cfb2afa3a2681000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003f1b5018d115a0c"
+            }
+          ]
+        ],
+        "0x712c08a78365075bb69da375496443862a0ec772a18bdd5deecc8c53249bfda3": [
+          "2024-04-19T10:08:47.000000Z",
+          19688790,
+          "0x5dcb70ecdccbaafade01616df79967d1222db4f89b28e6b06615a92a92cf9ac2",
+          "0x1",
+          1,
+          []
+        ],
+        "0x4daed08a4af82e590af34a2d1d4ef5e3ef40adc76bf7221be374c6474224dfeb": [
+          "2024-04-19T10:05:47.000000Z",
+          19688775,
+          "0x9c96457ed0630597eb36385694e4b546d1129d2faf7550f80b7ac378e112348c",
+          "0x1",
+          1,
+          []
+        ],
+        "0xf34aca6f8cb5ed06762bf6049443bf6e6432887d6e9078fb3fe912318c5bb425": [
+          "2024-04-19T10:03:23.000000Z",
+          19688764,
+          "0x906bdf50fce5c96a8e4030e794224beec999daea3b18d66af3e2aecc89105a15",
+          "0x1",
+          0,
+          []
+        ],
+        "0xc49659a7372d46eedac5e0594655f230f25f28d56e5e72490946e642fa1807c8": [
+          "2024-04-19T10:00:35.000000Z",
+          19688750,
+          "0x3d8fb407c0551798f94fbab4abc442dbd947ae7a8dde5d66f57730f48ae01dac",
+          "0x1",
+          1,
+          []
+        ],
+        "0xa78b651414627675f4fa382fc62634549a83c40d0df32026065ced8900877b17": [
+          "2024-04-19T10:00:35.000000Z",
+          19688750,
+          "0x3d8fb407c0551798f94fbab4abc442dbd947ae7a8dde5d66f57730f48ae01dac",
+          "0x1",
+          1,
+          []
+        ],
+        "0x4a7bc8bd7a6adca7c82a3f2b5e778143bcfb98cc8562907c950220a08e2d3fb3": [
+          "2024-04-19T09:59:59.000000Z",
+          19688747,
+          "0xa77e5c632b40fc4bbb54a478011279c05de58507b4ea14c2f94e6246e37fcaa0",
+          "0x1",
+          1,
+          []
+        ],
+        "0xb051d2966efc19315965d7b15ff5c7eb51017998e146dba8963ae5ca43fa12a1": [
+          "2024-04-19T09:59:23.000000Z",
+          19688744,
+          "0x27d02faaeec1e0a67227e303dc731714b5fec30a6e706ad8648ff76a777a5c07",
+          "0x1",
+          1,
+          []
+        ],
+        "0x813c49470e5fe582c6d61ba29d78e3640c2460423c20ea63b40926b612be1a4b": [
+          "2024-04-19T09:13:47.000000Z",
+          19688518,
+          "0xc992860710aaf8c3c3a9af1d54fa14960c8af3fc506bb3460755b9ec495cfc27",
+          "0x1",
+          8,
+          [
+            {
+              "logIndex": "0x7f",
+              "address": "0xc98936de9640d6bfc24f82de1cf0f8cd9f5b388d",
+              "topics": [
+                "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+                "0x0000000000000000000000003fc91a3afd70395cd496c647d5a6cc9d4b2b7fad",
+                "0x0000000000000000000000003fc91a3afd70395cd496c647d5a6cc9d4b2b7fad"
+              ],
+              "data": "0x00000000000000000000000000000000000000000000856d3f51e01ab6e800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004ccd69faae10d3f"
+            }
+          ]
+        ],
+        "0x1348fe639d2d7507ce2f2260a703e0b50b0bf4b6daddf85e826e27a220d84ddd": [
+          "2024-04-19T09:11:35.000000Z",
+          19688507,
+          "0x4598c6e0160810b2a379ec1e86b645790197df6e2b7e29c101858a638d595424",
+          "0x1",
+          2,
+          []
+        ],
+        "0xc5466187d4492975a4653de6dd36e45f9008a42d7cdbd6b185c279eaa61148c6": [
+          "2024-04-19T09:08:35.000000Z",
+          19688492,
+          "0xb3e0aa36bf5daeca070d5c332729fbd532d64c3d6368c5e09cb038d602812f6b",
+          "0x1",
+          8,
+          [
+            {
+              "logIndex": "0x1d0",
+              "address": "0xc98936de9640d6bfc24f82de1cf0f8cd9f5b388d",
+              "topics": [
+                "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+                "0x0000000000000000000000003fc91a3afd70395cd496c647d5a6cc9d4b2b7fad",
+                "0x0000000000000000000000003fc91a3afd70395cd496c647d5a6cc9d4b2b7fad"
+              ],
+              "data": "0x00000000000000000000000000000000000000000000856d3f51e01ab6e80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c5390cb559f21be"
+            }
+          ]
+        ],
+        "0xe8d536258ae5807d312394aaf3dff4abc80d7a98f3d76a39710aef6978d6f383": [
+          "2024-04-19T09:06:59.000000Z",
+          19688485,
+          "0xe5748855219f1588863e48db37211f54d608f4bca777eb0fb9bdedcf3d44fe79",
+          "0x1",
+          8,
+          [
+            {
+              "logIndex": "0x27f",
+              "address": "0xc98936de9640d6bfc24f82de1cf0f8cd9f5b388d",
+              "topics": [
+                "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+                "0x0000000000000000000000003fc91a3afd70395cd496c647d5a6cc9d4b2b7fad",
+                "0x0000000000000000000000003fc91a3afd70395cd496c647d5a6cc9d4b2b7fad"
+              ],
+              "data": "0x00000000000000000000000000000000000000000000856d3f51e01ab6e80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000cfdda3070f7a9fa"
+            }
+          ]
+        ],
+        "0xf85369f91698a78eb4f42c533bec540c54f3752e7cb321eadd6eb6f7c1c1c305": [
+          "2024-04-19T09:06:35.000000Z",
+          19688483,
+          "0xe6a4e2ad7793c3419c39a1cca0ff5baf491bcb6a55f0def118da92db800af1b6",
+          "0x1",
+          2,
+          []
+        ],
+        "0x2fa30b370e9b9ff54b175acb68eeb51ddf26c6257d5c00e543f3b96c6009f9bc": [
+          "2024-04-19T09:05:59.000000Z",
+          19688480,
+          "0xd05dceb82e34dccbf713be74c60a7651d4ec94543a9f254620bcd0420b92947a",
+          "0x1",
+          8,
+          [
+            {
+              "logIndex": "0x242",
+              "address": "0xc98936de9640d6bfc24f82de1cf0f8cd9f5b388d",
+              "topics": [
+                "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+                "0x0000000000000000000000003fc91a3afd70395cd496c647d5a6cc9d4b2b7fad",
+                "0x0000000000000000000000003fc91a3afd70395cd496c647d5a6cc9d4b2b7fad"
+              ],
+              "data": "0x00000000000000000000000000000000000000000000856d3f51e01ab6e80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000dbdf03ea35a447d"
+            }
+          ]
+        ],
+        "0xe4c01e5e08bb60d443892a3776a5b93669d9b977fbd246cf01e9d31087544c7b": [
+          "2024-04-19T09:05:35.000000Z",
+          19688478,
+          "0x814930b48e050ab32147cfbfbf4830341f633cd26013e592a9becf2674f671d6",
+          "0x1",
+          2,
+          []
+        ],
+        "0x1b29be31992d827aaaa207b95a8d753532b8e1ecbbd333158dc58d771f36d7e5": [
+          "2024-04-19T09:04:59.000000Z",
+          19688475,
+          "0x6f49034dd84fb483be613fab9b8e82200b9c360886e54aec0cd5cb5a7171fcb8",
+          "0x1",
+          23,
+          [
+            {
+              "logIndex": "0xd7",
+              "address": "0xc98936de9640d6bfc24f82de1cf0f8cd9f5b388d",
+              "topics": [
+                "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+                "0x0000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d",
+                "0x0000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d"
+              ],
+              "data": "0x0000000000000000000000000000000000000000000017476726448239073d6300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000027d2402a160a034"
+            },
+            {
+              "logIndex": "0xe6",
+              "address": "0xc98936de9640d6bfc24f82de1cf0f8cd9f5b388d",
+              "topics": [
+                "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+                "0x0000000000000000000000003fc91a3afd70395cd496c647d5a6cc9d4b2b7fad",
+                "0x0000000000000000000000003fc91a3afd70395cd496c647d5a6cc9d4b2b7fad"
+              ],
+              "data": "0x00000000000000000000000000000000000000000000856d3f51e01ab6e80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e1a7da8701042f2"
+            }
+          ]
+        ]
+      }
+    },
+    "H-145": {
+      "new_receipts": 19,
+      "retained_previous_receipts": 6,
+      "queue_size": 97,
+      "verified_across_both_checkpoints": 25,
+      "remaining": 72,
+      "request_failures": [
+        {
+          "hash": "0x7dfba3d9ed65cdbaab8e7f017fddd51a57ef5b7eb007853b6739e11296fe03de",
+          "http": "000",
+          "retry_after": null,
+          "rpc_error": null
+        },
+        {
+          "hash": "0xdf1344813c68607f1c15f098ad517e683f8a6cbad8a9f711eb8ae0fe143ba79d",
+          "http": "000",
+          "retry_after": null,
+          "rpc_error": null
+        }
+      ],
+      "observations_this_checkpoint": {
+        "Balancer V2-compatible": 2,
+        "Uniswap V3-compatible": 1
+      },
+      "receipt_fields": [
+        "utc",
+        "block",
+        "block_hash",
+        "status",
+        "log_count",
+        "matching_logs"
+      ],
+      "receipts": {
+        "0x2987aba49ddbb02cec783115a69d0994e4133527c46872ba3b18a8fcf6cc0269": [
+          "2024-09-05T19:03:47.000000Z",
+          20686355,
+          "0x97f90c8acdf47811cde2c186944760314fbe831f48956643d06cea97ec81f5c6",
+          "0x1",
+          0,
+          []
+        ],
+        "0x0f142f6bb71a33ab6cde4f6cb03a48219c9ee272940c3943455434b63d0b74e6": [
+          "2024-09-04T04:25:59.000000Z",
+          20674816,
+          "0xb94fcd5de9d7f6378c5aed088b5f063c8a2cab471fd9f91e3f129910930139ca",
+          "0x1",
+          10,
+          []
+        ],
+        "0x6a7bdc9e8a040655334b555acb26f6ebd866efd75b8e54161225d1173cce2e5f": [
+          "2024-09-04T04:25:23.000000Z",
+          20674813,
+          "0x18dff7973a4bb3d852f3327f1255a42ddfb259541df4ef0c8962fb746afc3e23",
+          "0x1",
+          1,
+          []
+        ],
+        "0x00ab0ee516115f0519fe3829e289b739608d66451f18d72df7f28da39ae097e7": [
+          "2024-09-04T04:24:35.000000Z",
+          20674809,
+          "0x901081aeceb0557d1eb809f30f5857d66073f95a9239c1aaf9f0c43739f34979",
+          "0x1",
+          26,
+          []
+        ],
+        "0xbc70a76d79a871a58e480480785d0c6daca220bc930979a4a4563d6b254e22e2": [
+          "2024-09-04T04:23:47.000000Z",
+          20674805,
+          "0xa8666df6fbced296d59fd086923535c659045164bf98e30fe05ad157deb778e1",
+          "0x1",
+          1,
+          []
+        ],
+        "0xb6b7450df7e5f8500a406edab800c59a6144c7a5ee712d89c329ecdcb680e191": [
+          "2024-09-04T04:22:59.000000Z",
+          20674801,
+          "0x4f0ee1218aba8187cefa00a1cb1a31a06ca15ed257629a52dd8be09ebd95cfe1",
+          "0x1",
+          72,
+          [
+            {
+              "logIndex": "0x69",
+              "address": "0xba12222222228d8ba445958a75a0704d566bf2c8",
+              "topics": [
+                "0x2170c741c41531aec20e7c107c24eecfdd15e69c9bb0a8dd37b1840b9e0b207b",
+                "0xf1bbc5d95cd5ae25af9916b8a193748572050eb00000000000000000000006bc",
+                "0x000000000000000000000000e1b4d34e8754600962cd944b535180bd758e6c2e",
+                "0x000000000000000000000000a1290d69c65a6fe4df752f95823fae25cb99e5a7"
+              ],
+              "data": "0x000000000000000000000000000000000000000000000000fc1ac5416e002006000000000000000000000000000000000000000000000000fad6072e6cd480d3"
+            },
+            {
+              "logIndex": "0x6e",
+              "address": "0xba12222222228d8ba445958a75a0704d566bf2c8",
+              "topics": [
+                "0x2170c741c41531aec20e7c107c24eecfdd15e69c9bb0a8dd37b1840b9e0b207b",
+                "0x58aadfb1afac0ad7fca1148f3cde6aedf5236b6d00000000000000000000067f",
+                "0x000000000000000000000000a1290d69c65a6fe4df752f95823fae25cb99e5a7",
+                "0x000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+              ],
+              "data": "0x000000000000000000000000000000000000000000000000fad6072e6cd480d3000000000000000000000000000000000000000000000001002e714849f42f30"
+            }
+          ]
+        ],
+        "0xf63913c4e653597bfdf419836afb7af92ff0c72e6e51381a9e5122df85e24005": [
+          "2024-09-04T04:21:35.000000Z",
+          20674794,
+          "0x3654517c9f3bcc57428be6c607eb4aa2ec0f507b1ca86734c4f226f6ec123d88",
+          "0x1",
+          1,
+          []
+        ],
+        "0x30dab03d4f51a5acfd86cc2a5f864eafa535a0864121e36fe6d92d9583997537": [
+          "2024-09-04T04:20:47.000000Z",
+          20674790,
+          "0x15451c049b9b8fe098e9a6bd30ebc471975893e6ffe4ec397b4d536588586c06",
+          "0x1",
+          4,
+          []
+        ],
+        "0x6b963a46737f990846141bc5866cf85cdce49f8e6efa56141f660bd83a102504": [
+          "2024-09-04T04:19:59.000000Z",
+          20674786,
+          "0x292213f45cc798a7424c8b65c27e84551b4ed7ef0a815130e54de6d3f01a7efb",
+          "0x1",
+          4,
+          []
+        ],
+        "0xa0afc254863e32f2046df33f0c65c5ad947d528f684ea252a9bc0444c7eaba16": [
+          "2024-09-04T04:17:59.000000Z",
+          20674776,
+          "0xe15f4f430bd2a7847e133f14f966a99cb7f6ddfa28d3af63b6e9c9212436c22d",
+          "0x1",
+          1,
+          []
+        ],
+        "0x3cbd7ed1b7a198d099d794aaf486766e3c64ce8d608b6c710f9a61cb5aed9adf": [
+          "2024-09-04T04:16:59.000000Z",
+          20674771,
+          "0x2e71722f39999b5ab5d83c6caf107f88895f378ff5bdac8deb5e0ee5b2892f81",
+          "0x1",
+          17,
+          [
+            {
+              "logIndex": "0xf6",
+              "address": "0x109830a1aaad605bbf02a9dfa7b0b92ec2fb7daa",
+              "topics": [
+                "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+                "0x000000000000000000000000e37e799d5077682fa0a244d46e5649f71457bd09",
+                "0x000000000000000000000000e37e799d5077682fa0a244d46e5649f71457bd09"
+              ],
+              "data": "0x0000000000000000000000000000000000000000000000043d196c216e6ea3d6fffffffffffffffffffffffffffffffffffffffffffffffb028d0d6d7ecf5fa0000000000000000000000000000000000000000115c738449544e7908d224cfc00000000000000000000000000000000000000000019ea8cf91dea66257376050000000000000000000000000000000000000000000000000000000000000660"
+            }
+          ]
+        ],
+        "0x9288e5f939f63ce6b5000dc739ac2f640d81c837733b79cf5445c8c643821c6b": [
+          "2024-09-04T04:16:23.000000Z",
+          20674768,
+          "0x452a625e654fe836f3fc0796f0c097cc04899a09853471ba6361c9bc2f3a9424",
+          "0x1",
+          1,
+          []
+        ],
+        "0xd4da8e5fb88b1de311e8438492386dc516627316d9d713901dcd914220054cd6": [
+          "2024-09-04T04:15:47.000000Z",
+          20674765,
+          "0xae171fbb697c1cc06637bba3350954b51c0965ef9e50af6d88bf0befda8433f3",
+          "0x1",
+          38,
+          [
+            {
+              "logIndex": "0xba",
+              "address": "0xba12222222228d8ba445958a75a0704d566bf2c8",
+              "topics": [
+                "0x2170c741c41531aec20e7c107c24eecfdd15e69c9bb0a8dd37b1840b9e0b207b",
+                "0xf1bbc5d95cd5ae25af9916b8a193748572050eb00000000000000000000006bc",
+                "0x000000000000000000000000e1b4d34e8754600962cd944b535180bd758e6c2e",
+                "0x000000000000000000000000a1290d69c65a6fe4df752f95823fae25cb99e5a7"
+              ],
+              "data": "0x0000000000000000000000000000000000000000000000007186eeeae516f93b00000000000000000000000000000000000000000000000070fa0fb6daeb7a06"
+            },
+            {
+              "logIndex": "0xbf",
+              "address": "0xba12222222228d8ba445958a75a0704d566bf2c8",
+              "topics": [
+                "0x2170c741c41531aec20e7c107c24eecfdd15e69c9bb0a8dd37b1840b9e0b207b",
+                "0x58aadfb1afac0ad7fca1148f3cde6aedf5236b6d00000000000000000000067f",
+                "0x000000000000000000000000a1290d69c65a6fe4df752f95823fae25cb99e5a7",
+                "0x000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+              ],
+              "data": "0x00000000000000000000000000000000000000000000000070fa0fb6daeb7a060000000000000000000000000000000000000000000000007362f9fd28c011cf"
+            }
+          ]
+        ],
+        "0x95c8efe16fb6b5b1198d059dcddf92e93e3f41ae5f41b7721bf8117189840cf7": [
+          "2024-09-04T04:15:11.000000Z",
+          20674762,
+          "0x777348f3def18c5f87db32f2e6502dae83b92e0dab7501bd41a459ac3d8334f4",
+          "0x1",
+          1,
+          []
+        ],
+        "0x30ef9846f174d7da5438ac17ea1daffdcaf8d10aba9d65b1f1cb0bc5ad7baa07": [
+          "2024-09-04T04:08:47.000000Z",
+          20674730,
+          "0xbc5c2703136634af539c80cdd10e6f36c75895d8176b28c7ca6063b49284e2b9",
+          "0x1",
+          1,
+          []
+        ],
+        "0x12c9dca6604dab611f5fddb62f4a7b7fe8ae6624bce7686dc4d9407a9f3ef2e1": [
+          "2024-09-04T04:07:35.000000Z",
+          20674725,
+          "0x6764eb9f3e6f6bce505cb85670904993e0bfb8111b3382c6166bcb04e8df741e",
+          "0x1",
+          17,
+          []
+        ],
+        "0x9e0df624b0a68820e6838fc74c2d2b9f437e448fb261d1fa15d7fc8ed178f0df": [
+          "2024-09-04T04:06:59.000000Z",
+          20674722,
+          "0xb8a990682f87be3d21e0f484acf48ab849a84e9c208e87e8beaf697bfb4c84aa",
+          "0x1",
+          1,
+          []
+        ],
+        "0xdce0e68c3ee3fdd9c9b38650e9c68792a03352ea62dc20fc8c88bbd6fba5e8d6": [
+          "2024-09-03T23:20:47.000000Z",
+          20673302,
+          "0x9595f7e6a8e4d2a9d1dc84e87815d134da89f4cddde5e86fd0437e4594e04ff8",
+          "0x1",
+          1,
+          []
+        ],
+        "0x3c68823a7ea7473e2c687d4b09ec3a73ac6292c86770b2a060562d3004fac458": [
+          "2024-09-03T23:18:23.000000Z",
+          20673290,
+          "0xcf870315f48738a08c6934ce90b3c5221f494b935a5071e55f3f9dd37d3b534f",
+          "0x1",
+          1,
+          []
+        ]
+      }
+    }
+  },
+  "coverage": "Top-level outgoing receipt queue only. Unverified receipts, asset/value coverage and other chains remain open. No annual denominator changes.",
+  "gamee": {
+    "status": "candidate; no on-chain seed established",
+    "official_snapshot": 54189991,
+    "source": "https://gamee.medium.com/gamee-claim-your-gmee-on-ethereum-e47b8f2a7b90",
+    "polygon_rpc": "PublicNode eth_getLogs timed out. dRPC returned HTTP 400 for the 200-block range with a 100-block plan limit; the narrower 34-block request timed out. No absence inferred."
+  }
+}

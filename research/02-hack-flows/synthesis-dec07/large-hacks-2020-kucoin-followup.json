@@ -1,0 +1,49 @@
+{
+  "chain_id": 1,
+  "providers": [
+    "https://gateway.tenderly.co/public/mainnet",
+    "https://ethereum-rpc.publicnode.com"
+  ],
+  "transactions": [
+    {
+      "label": "kucoin_intermediary_a",
+      "tx": "0x2cadd74d2713f4f50e1ebd96669f38582682006ee63fedb1570c22f2fe7dc8da",
+      "status": 1,
+      "timestamp": "2020-09-26T01:55:43+00:00",
+      "block": 10935417,
+      "block_hash": "0x9e6526fa606a3014d89ab5a02a9110cdfe7ec6f1f8eaaf89ab16a7b10f5b0e0b",
+      "sender": "0xc6f928cf9431b82c8c9a10fe954df44e66cbed1c",
+      "recipient": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "native_wei": "0",
+      "transfers": [
+        {
+          "index": 79,
+          "token": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "from": "0xc6f928cf9431b82c8c9a10fe954df44e66cbed1c",
+          "to": "0xdf092101010766234f7d261a75de94235270138e",
+          "raw": "30000000000"
+        }
+      ]
+    },
+    {
+      "label": "kucoin_intermediary_b",
+      "tx": "0x69330c8afc651889bc4ec353658c7c79412f3d92e6c1df6d25de8a556a1b404b",
+      "status": 1,
+      "timestamp": "2020-09-26T13:12:36+00:00",
+      "block": 10938428,
+      "block_hash": "0x786267064e1a28d14864c49a69f66c811d49e96268f2ceef8e0b0ada9d0e2500",
+      "sender": "0xc6f928cf9431b82c8c9a10fe954df44e66cbed1c",
+      "recipient": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "native_wei": "0",
+      "transfers": [
+        {
+          "index": 52,
+          "token": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "from": "0xc6f928cf9431b82c8c9a10fe954df44e66cbed1c",
+          "to": "0x710da7a06b0c66a18fed27dfa53d937c69ed3b2c",
+          "raw": "20000000000"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+name: Historical hack non EVM evidence
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-non-evm.yml']
+  workflow_dispatch:
+    inputs:
+      checkpoint_run_id:
+        type: string
+        default: '48327058761'
+      checkpoint_artifact:
+        type: string
+        default: hack-engine-graph-store
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: historical-hack-engine-non-evm-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  hydrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.checkpoint_artifact || 'hack-engine-graph-store' }}
+          run-id: ${{ inputs.checkpoint_run_id || '48327058761' }}
+          github-token: ${{ github.token }}
+          path: output
+      - run: python -m collectors.hack_engine_non_evm --db output/store.sqlite --out output
+      - run: python -m collectors.hack_engine_graph --db output/store.sqlite --out output --rebuild
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hack-engine-non-evm-store
+          path: output/
+          if-no-files-found: error

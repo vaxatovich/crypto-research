@@ -1,0 +1,158 @@
+name: CREAM Verus and KuCoin evidence audit
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-cream-verus-kucoin-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: priority-role-audit
+          run-id: 48313537888
+          github-token: ${{ github.token }}
+          path: input/prior
+      - run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime,timezone
+          from collectors.hack_seed_inventory import COHORT,read_csv
+          from collectors.hack_priority_queue import key,MOVEMENT,make_queue,csv_write
+          from onchain.rpc import CachedRPC
+          out=Path("output/cream-verus-kucoin");out.mkdir(parents=True,exist_ok=True)
+          p=Path("input/prior/result.json");d=json.loads(p.read_text())
+          cohort={r["snapshot_row"]:r for r in read_csv(COHORT)}
+          rows={key(t):t for t in d["transactions"]}
+          assert len(rows)==508 and len(cohort)==145
+          assert sum(t["status"]=="role_unresolved" for t in rows.values())==214
+          cream_source="https://medium.com/cream-finance/c-r-e-a-m-finance-post-mortem-amp-exploit-6ceb20a630c5"
+          verus_source="https://gist.github.com/haoxiang14/42e4144b022f29c11540e15d6b9e89ad"
+          kucoin_source="https://www.kucoin.com/uk/announcement/kucoin-ceo-livestream-recap-latest-updates-about-security-incident"
+          cream_hashes=[
+            "ba468e260588e659d308413bf14c5b466fb13ee6423a96587ad1eee4a81bb802",
+            "8b4ec34be08527e549b7fc4863f23ca8a9c65824ac62a4327bd803f8cbb83fc2",
+            "f5a3225fd62ed183af9df48dd9b725727f8975d251165b40972cf54b3198fd70",
+            "51fd83401f2be2e16fed9c02c7f7df683e1f0c4bcc7cdccf58a1d810824c4992",
+            "55692ccc8ccf81b155044ed4109155ec7714dfae541fe4c4be23da8b18240248",
+            "77e2d72bd9d94f20b051f0a629a79e9a316b3ee3c6bf7495236f43bc24d379d8",
+            "0016745693d68d734faa408b94cdf2d6c95f511b50f47b03909dc599c1dd9ff6",
+            "a9a1b8ea288eb9ad315088f17f7c7386b9989c95b4d13c81b69d5ddad7ffe61e",
+            "1d20ea6596943a38376bef5d3b68d67db275061257c7af5a05334212563c2028",
+            "1c3464135a0d7b0e770d53afe57b9ff0de70803bbf2e8f7714ea71022447f288",
+            "6afb3e8e318e221711715c3e2017661ad35ef92e083f7554372ce8ffcaf7da6d",
+            "5452e5ff92a628bbebe732441e2b10cf428d7e0170004665c6b689180642533f",
+            "f0f6a07e0d27b00b972ccdfa500cb53f87ff3e079a3746afb3af6ca84a186043",
+            "6f3bc128724bdae00f328e300d74103d0adcf988720b0b02f65b6f258af276fa",
+            "487364b6de9e00015c571017c00fd5078c795822a4387af4d95962e50112bc06",
+            "d7ec3046ec75efbd04b3eea8752a8a6373a92c0dd813d08b655661054d3239c5",
+            "c90468d698700757f33543039c7cb10d4ca49d57b5417789e7656e73019de674"]
+          assert len(set(cream_hashes))==17
+          verus={"84dc53d6":("pre_event_funding","2026-05-17T11:50:59+00:00"),"6e284906":("pre_event_swap","2026-05-17T23:24:35+00:00"),"12b4ca12":("pre_event_transfer","2026-05-17T23:25:23+00:00"),"6990f017":("initial_debit","2026-05-17T23:55:23+00:00"),"48ee8141":("post_event_approval","2026-05-17T23:58:23+00:00"),"21f61d67":("post_event_swap","2026-05-17T23:58:47+00:00"),"890ec1c1":("post_event_approval","2026-05-17T23:59:35+00:00"),"07311745":("post_event_swap","2026-05-18T00:16:23+00:00")}
+          wallet="0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23"
+          actors={"0x5abb91b9c01a5ed3ae762d32b236595b459d5777","0x65cb8b128bf6e690761044cceca422bb239c25f9"}
+          amp="0xff20817765cb7f73d4bde2e66e067e58d11095c2"
+          topic="0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+          jobs=[];held=[]
+          for i,h in enumerate(cream_hashes):
+              h="0x"+h;k=("436","ethereum",h)
+              if any(q[1:]==k[1:] and q[0]!=k[0] for q in rows):held.append({"hash":h,"reason":"cross_incident_collision"});continue
+              jobs.append((k,"copycat_initial_exploit" if i==16 else "initial_exploit",cream_source,None))
+          for prefix,(role,ts) in verus.items():
+              ks=[k for k in rows if k[0]=="1243" and k[2].removeprefix("0x").startswith(prefix)]
+              if len(ks)!=1:held.append({"prefix":prefix,"reason":"missing_or_ambiguous"});continue
+              jobs.append((ks[0],role,verus_source,ts))
+          for k,t in rows.items():
+              if k[0]=="799" and t["status"]=="role_unresolved":jobs.append((k,"candidate_receipt_review",kucoin_source,t["receipt"].get("timestamp_utc")))
+          team=("889","ethereum","0xb2e3ea72d353da43a2ac9a8f1670fd16463ab370e563b9b5b26119b2601277ce")
+          if team in rows:jobs.append((team,"initial_exploit","https://beosin.com/resources/beosin%E2%80%99s-analysis-of-team-finance%E2%80%99s-13m-exploit?lang=en-US",rows[team]["receipt"]["timestamp_utc"]))
+          def check(job):
+              k,role,src,expected=job;row,chain,h=k;a={"row":row,"chain":chain,"hash":h,"role":role,"source":src}
+              try:
+                  rpc=CachedRPC(["https://gateway.tenderly.co/public/mainnet","https://ethereum-rpc.publicnode.com","https://eth.drpc.org"],1,out/"raw",timeout=8)
+                  tx=rpc.transaction(h);r=rpc.receipt(h);b=rpc.block(int(r["blockNumber"],16))
+                  if tx["hash"].lower()!=h or r["transactionHash"].lower()!=h or tx["blockHash"].lower()!=r["blockHash"].lower() or b["hash"].lower()!=r["blockHash"].lower():raise ValueError("canonical identity mismatch")
+                  ts=datetime.fromtimestamp(int(b["timestamp"],16),timezone.utc).isoformat()
+                  if expected and ts!=expected:raise ValueError("timestamp mismatch")
+                  if row=="436" and not "2021-08-30"<=ts[:10]<="2021-08-31":raise ValueError("date mismatch")
+                  logs=[]
+                  for v in r["logs"]:
+                      if len(v.get("topics",[]))!=3 or v["topics"][0].lower()!=topic or v.get("removed"):continue
+                      f="0x"+v["topics"][1][-40:].lower();t="0x"+v["topics"][2][-40:].lower();q=int(v["data"],16)
+                      if q>0 and f!=t:logs.append({"token":v["address"].lower(),"from":f,"to":t,"amount_raw":str(q),"log_index":int(v["logIndex"],16)})
+                  f=tx["from"].lower();t=(tx.get("to") or "").lower();q=int(tx["value"],16)
+                  a.update(status="verified",success=int(r["status"],16)==1,timestamp_utc=ts,block=int(r["blockNumber"],16),from_address=f,to_address=t,native_raw=str(q),transfer_logs=logs)
+                  if not a["success"]:
+                      a["classification"]="reviewed_nonmovement";a["role"]="failed_transaction"
+                  elif row=="436":
+                      # Official exact exploit list, plus independent AMP event evidence.
+                      a["classification"]="reviewed_movement" if any(v["token"]==amp for v in logs) else "source_role_only"
+                  elif row=="889":
+                      a["classification"]="reviewed_movement" if f in {"0x161cebb807ac181d5303a4ccec2fc580cc5899fd","0xba399a2580785a2ded740f5e30ec89fb3e617e6e"} and logs else "source_role_only"
+                  elif row=="1243":
+                      linked=f in actors or t in actors or any(v["from"] in actors or v["to"] in actors for v in logs)
+                      if not linked:a["classification"]="role_unresolved"
+                      elif role.startswith("pre_event") or role=="post_event_approval":a["classification"]="reviewed_separate_role"
+                      elif logs or q:a["classification"]="reviewed_movement"
+                      else:a["classification"]="source_role_only"
+                  else:
+                      # Known actor linkage without proof of stolen asset
+                      # provenance is not promoted to a laundering movement.
+                      linked=(q>0 and (f==wallet or t==wallet)) or any(wallet in (v["from"],v["to"]) for v in logs)
+                      a["classification"]="source_role_only" if linked else "role_unresolved"
+                      if linked:a["role"]="verified_actor_linked_transfer_provenance_open"
+              except Exception as e:a.update(status="unresolved",error=type(e).__name__+": "+str(e)[:200])
+              return a
+          with ThreadPoolExecutor(max_workers=4) as pool:checks=list(pool.map(check,jobs))
+          changes=[]
+          for a in checks:
+              if a["status"]!="verified" or a["classification"]=="role_unresolved":continue
+              k=key({"row":a["row"],"chain":a["chain"],"transaction_id":a["hash"]});old=rows.get(k)
+              if old and old["status"] not in {"role_unresolved","source_role_only"}:continue
+              if not old:
+                  old={"row":k[0],"year":int(cohort[k[0]]["year"]),"name":cohort[k[0]]["name"],"chain":k[1],"transaction_id":k[2],"receipt":a}
+                  rows[k]=old
+              old["status"]=a["classification"];old["reviewed_roles"]=[a["role"]]
+              old.setdefault("additional_review",[]).append({"role":a["role"],"source":a["source"],"canonical_check":a,"scope":"transaction role only; net incident loss and full route not reconstructed"})
+              changes.append({"row":k[0],"hash":k[2],"status":old["status"],"role":a["role"]})
+          missing=set(d["remaining_rows"]);candidates=set(d["remaining_without_any_candidate"])
+          byrow=defaultdict(list)
+          for k,t in rows.items():byrow[k[0]].append(t)
+          coverage=[]
+          for row,r in cohort.items():
+              tx=byrow[row];coverage.append({"row":row,"year":int(r["year"]),"name":r["name"],"records":len(tx),"movement_records":sum(t["status"] in MOVEMENT for t in tx),"role_unresolved":sum(t["status"]=="role_unresolved" for t in tx),"source_role_only":sum(t["status"]=="source_role_only" for t in tx),"candidate_present":row not in candidates,"prior_missing_identifier":row in missing})
+          annual=[]
+          for y in sorted({r["year"] for r in coverage}):
+              a=[r for r in coverage if r["year"]==y];annual.append({"year":y,"cohort":len(a),"candidate_coverage":sum(r["candidate_present"] for r in a),"receipt_coverage":sum(r["records"]>0 for r in a),"movement_incidents":sum(r["movement_records"]>0 for r in a),"unresolved_records":sum(r["role_unresolved"] for r in a)})
+          counts=Counter(t["status"] for t in rows.values());queue=make_queue(rows,cohort)
+          summary={"cohort":len(cohort),"transactions":len(rows),"statuses":dict(counts),"movement_records":sum(counts[x] for x in MOVEMENT),"movement_incidents":sum(r["movement_records"]>0 for r in coverage),"missing_candidates":len(candidates),"missing_identifiers":len(missing),"checks":dict(Counter(a["status"] for a in checks)),"changes_by_row":dict(Counter(a["row"] for a in changes)),"changes_by_status":dict(Counter(a["status"] for a in changes)),"new_records":len(rows)-508,"branch_metric_windows":15,"branch_metric_incidents":9,"complete_tool_classified_routes":0}
+          report={**d,"summary":summary,"transactions":list(rows.values()),"cream_verus_kucoin_checks":checks,"cream_verus_kucoin_changes":changes,"held":held,"annual_coverage":annual,"queue":queue,"input_sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+          (out/"result.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          csv_write(out/"incident-coverage.csv",coverage,list(coverage[0]))
+          csv_write(out/"annual-coverage.csv",annual,list(annual[0]))
+          csv_write(out/"priority-queue.csv",queue,["priority","reason","row","year","name","chain","transaction_id","status"])
+          print("BATCH_SUMMARY "+json.dumps(summary))
+          print("CASE_RESULTS "+json.dumps({row:dict(Counter(a.get("classification",a["status"]) for a in checks if a["row"]==row)) for row in ("436","1243","799","889")}))
+          print("FAILURES "+json.dumps([a for a in checks if a["status"]!="verified"]))
+          print("HELD "+json.dumps(held))
+          print("REMAINING_TOP "+json.dumps(Counter(t["name"] for t in rows.values() if t["status"]=="role_unresolved").most_common(10)))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cream-verus-kucoin-audit
+          path: output/cream-verus-kucoin/
+          if-no-files-found: warn

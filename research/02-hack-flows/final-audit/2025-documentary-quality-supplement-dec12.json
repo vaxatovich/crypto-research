@@ -1,0 +1,154 @@
+{
+  "review_date": "2026-12-12",
+  "scope": "Targeted documentary supplement for 2025 working inventory; no new 72-hour measurements. 19 working records include 18 primary cases and one pending case; review is not restricted to unmeasured primary cases.",
+  "records": [
+    {
+      "row": "337",
+      "name": "Balancer V2",
+      "review_type": "scope_loss_conflict",
+      "source": "https://medium.com/balancer-protocol/nov-3-exploit-post-mortem-51dcbeb6b020",
+      "finding": "Operator estimates USD 94.8m theft for Balancer-deployed pools only; catalog USD 128m scope not reconciled. No override.",
+      "source_class": "operator_publication",
+      "cohort_change": false,
+      "new_chain_measurement": false
+    },
+    {
+      "row": "878",
+      "name": "SwissBorg",
+      "review_type": "victim_vs_compromised_provider",
+      "source": "https://swissborg.com/blog/swissborg-security-update-kiln-breach",
+      "finding": "Operator dates incident September 8 and identifies Kiln as compromised third-party provider; catalog September 9 requires calendar review.",
+      "source_class": "operator_publication",
+      "cohort_change": false,
+      "new_chain_measurement": false
+    },
+    {
+      "row": "765",
+      "name": "BitoPro",
+      "review_type": "calendar_timezone_review",
+      "source": "https://support.bitopro.com/hc/zh-tw/articles/48107845949593",
+      "finding": "Operator local May 9 report consistent with previous UTC May 8 reporting if Taiwan local time assumed; retain UTC date pending explicit timezone validation.",
+      "source_class": "operator_publication",
+      "cohort_change": false,
+      "new_chain_measurement": false
+    },
+    {
+      "row": "1155",
+      "name": "WOO X",
+      "review_type": "compensation_not_asset_recovery",
+      "source": "https://woox.io/blog/july-24th-security-incident-post-mortem",
+      "finding": "Operator reports USD 14m unauthorized withdrawals affecting nine accounts and full treasury compensation; no independent restitution verification.",
+      "source_class": "operator_publication",
+      "cohort_change": false,
+      "new_chain_measurement": false
+    },
+    {
+      "row": "1365",
+      "name": "Infini",
+      "review_type": "mechanism_classification_conflict",
+      "source": "https://www.theblock.co/news/ecosystems/2025-02-24-stablecoin-neobank-infini-exploited-for-49-million-security-analysts-342911",
+      "finding": "Secondary report quotes founder distinguishing retained access privileges from leaked private keys; candidate classification correction, not applied.",
+      "source_class": "secondary_reporting_of_operator_statement",
+      "cohort_change": false,
+      "new_chain_measurement": false
+    },
+    {
+      "row": "1363",
+      "name": "Cork V1",
+      "review_type": "unaffected_assets_not_recovery",
+      "source": "https://www.cork.tech/blog/lessons-learned",
+      "finding": "Operator reports USD 21m+ withdrawals of remaining assets, not recovered stolen funds.",
+      "source_class": "operator_publication",
+      "cohort_change": false,
+      "new_chain_measurement": false
+    },
+    {
+      "row": "1382",
+      "name": "Cetus CLMM",
+      "review_type": "mixed_recovery_funding",
+      "source": "https://medium.com/@CetusProtocol/cetus-relaunch-incoming-recovery-plan-and-the-road-ahead-9fc0f8bd5c41",
+      "finding": "Operator distinguishes recovered assets, treasury contributions and loan financing. Pool liquidity restoration not stolen-asset recovery ratio.",
+      "source_class": "operator_publication",
+      "cohort_change": false,
+      "new_chain_measurement": false
+    },
+    {
+      "row": "697",
+      "name": "BigONE",
+      "review_type": "compensation_commitment",
+      "source": "https://bigone.zendesk.com/hc/en-us/articles/48916067512345-BigONE-Security-Incident-Disclosure-and-Progress-Update-July-16",
+      "finding": "Operator estimates USD 27m and announces loss coverage; announcement not proof of completed compensation or return of stolen funds.",
+      "source_class": "operator_publication",
+      "cohort_change": false,
+      "new_chain_measurement": false
+    },
+    {
+      "row": "1323",
+      "name": "CoinDCX",
+      "review_type": "operator_treasury_loss",
+      "source": "https://coindcx.com/blog/announcements/incident-report-july-19-2025",
+      "finding": "Operator confirms internal operational account, not customer wallets, and treasury absorption of exposure.",
+      "source_class": "operator_publication",
+      "cohort_change": false,
+      "new_chain_measurement": false
+    },
+    {
+      "row": "961",
+      "name": "Phemex",
+      "review_type": "incident_confirmation",
+      "source": "https://phemex.com/blogs/why-phemex-is-safer-in-2026",
+      "finding": "Operator acknowledges January 2025 wallet incident; reviewed statement not complete independent loss or compensation reconciliation.",
+      "source_class": "operator_publication",
+      "cohort_change": false,
+      "new_chain_measurement": false
+    },
+    {
+      "row": "1001",
+      "name": "BtcTurk",
+      "review_type": "loss_estimate_unreconciled",
+      "source": "https://www.aa.com.tr/en/economy/crypto-platform-btcturk-says-all-security-measures-taken-after-claims-of-30m-hacking/3659754",
+      "finding": "Secondary report quotes operator protection assurances; reported losses vary, no reconciled amount.",
+      "source_class": "secondary_reporting_of_operator_statement",
+      "cohort_change": false,
+      "new_chain_measurement": false
+    },
+    {
+      "row": "1242",
+      "name": "Upbit",
+      "review_type": "revised_loss_estimate",
+      "source": "https://en.yna.co.kr/view/AEN20251127007652320",
+      "finding": "Secondary report quotes operator revised KRW 44.5bn estimate; commitment to cover losses, not proof of recovered assets.",
+      "source_class": "secondary_reporting_of_operator_statement",
+      "cohort_change": false,
+      "new_chain_measurement": false
+    },
+    {
+      "row": "1245",
+      "name": "Nobitex",
+      "review_type": "compensation_commitment",
+      "source": "https://www.theblock.co/news/regulation/2025-06-18-iranian-crypto-exchange-nobitex-seemingly-exploited-zachxbt-358707",
+      "finding": "Secondary report quotes operator commitment to cover losses from own resources; not proof of completion.",
+      "source_class": "secondary_reporting_of_operator_statement",
+      "cohort_change": false,
+      "new_chain_measurement": false
+    },
+    {
+      "row": "305",
+      "name": "UPCX",
+      "review_type": "victim_scope_reported",
+      "source": "https://forklog.com/en/upcx-halts-operations-following-unauthorized-70-million-withdrawal/",
+      "finding": "Secondary report quotes operator statement user assets unaffected; exact economic loss definition remains unresolved.",
+      "source_class": "secondary_reporting_of_operator_statement",
+      "cohort_change": false,
+      "new_chain_measurement": false
+    }
+  ],
+  "summary": {
+    "working_cases_reviewed": 14,
+    "operator_publication_cases": 9,
+    "secondary_reporting_cases": 5,
+    "new_strict_measurements": 0,
+    "cohort_changes": 0
+  },
+  "limitations": "No proof that all reports were previously absent from the research archive. Findings are source-supported documentary candidates only. Do not count compensation, untouched withdrawals, frozen assets and recovered stolen proceeds as interchangeable. No route data or operational timing collected. Frozen original hypotheses remain unestablished."
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "checkpoint_run": 48534408677,
+  "scope": "Quality of public source references used in economic-role adjudication, not transaction role assignments.",
+  "source_reconciliation": {
+    "target_records": 59,
+    "affected_cases": 28,
+    "exact_identifier_in_public_source": 48,
+    "unavailable_or_no_eligible_report": 11,
+    "unique_report_urls": 26,
+    "retrieved": 24,
+    "unavailable": 2,
+    "archived_documents_screened": 55
+  },
+  "source_quality_review": [
+    {
+      "row": "436",
+      "name": "CREAM Lending",
+      "matched_records": 6,
+      "source": "https://github.com/DeFiHackLabs/DeFi-Hack-Chronicle/blob/main/public/data/hacks/20210830-CreamFinance.json",
+      "blob_sha": "ab5edd58eabcfee222bb57882c63cdc3f709f869",
+      "human_verified": false,
+      "corroboration": {
+        "source": "https://www.rekt.news/cream-rekt/",
+        "result": "not accessible in this independent retrieval"
+      }
+    },
+    {
+      "row": "1301",
+      "name": "Radiant V2",
+      "matched_records": 3,
+      "source": "https://github.com/DeFiHackLabs/DeFi-Hack-Chronicle/blob/main/public/data/hacks/20241016-RadiantCapital.json",
+      "blob_sha": "e46329b235c7dc0e7da642b8ce0c4750e858e1b1",
+      "human_verified": false,
+      "corroboration": {
+        "source": "https://www.halborn.com/blog/post/explained-the-radiant-capital-hack-october-2024",
+        "result": "Retrieved independent incident report. Corroborates October 2024 incident on BSC and Arbitrum, not individual transaction roles."
+      }
+    },
+    {
+      "row": "1243",
+      "name": "Verus-Ethereum Bridge",
+      "matched_records": 4,
+      "source": "https://github.com/DeFiHackLabs/DeFi-Hack-Chronicle/blob/main/public/data/hacks/20260517-VerusBridge.json",
+      "blob_sha": "43ea8ec67906bbd732a88ce0d3c294e155e454d3",
+      "human_verified": false,
+      "corroboration": {
+        "source": "https://www.merklescience.com/blog/hack-track-the-11-58m-verus-bridge-hack",
+        "result": "Retrieved independent incident analysis. Incident chronology and reported loss corroborated, but exact individual transaction roles not established in retrieved article text."
+      }
+    }
+  ],
+  "decision": "Treat these 13 exact identifier references as secondary, unreviewed source claims. Do not automatically infer economic roles, post-theft tool usage or positive 72-hour observations. Exact reference does not prove independent attribution. Preserve status of all existing economic roles."
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "url": "https://ethereum-rpc.publicnode.com",
+    "http_status": 200,
+    "retry_after": null,
+    "request_sha256": "923c242ab55d3dd6e4661d8dfed8a4f4ae735d093460c967135064c169cbd86a",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x600a869aa3a259158310a233b815ff67ca41eab8961a49918c2031297a02f1cc"
+      ]
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": null
+    }
+  },
+  {
+    "url": "https://eth.blockscout.com/api/v2/transactions/0x600a869aa3a259158310a233b815ff67ca41eab8961a49918c2031297a02f1cc",
+    "request_sha256": "a0504b88204a188f30bd76ee5e5a425f48ac06998189167080cbc7b87b1255a5",
+    "http_status": 403,
+    "retry_after": null
+  },
+  {
+    "url": "https://eth.blockscout.com/api/v2/transactions/0x600a869aa3a259158310a233b815ff67ca41eab8961a49918c2031297a02f1cc/token-transfers",
+    "request_sha256": "c7d3511ca659dc5aa649439ddbc45ded7219a348268023b9c8130192749ea56f",
+    "http_status": 403,
+    "retry_after": null
+  }
+]

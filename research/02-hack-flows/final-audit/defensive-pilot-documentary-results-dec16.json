@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-16",
+  "selection_run": 49729947737,
+  "scope": "Defensive documentary pilot on fixed sample of 15 previously unmeasured incidents, selected two per year plus one deterministic extra. Public indexed source summaries and selected full pages reviewed. Not an on-chain reconstruction pilot.",
+  "records": [
+    {
+      "case": "Harvest Finance",
+      "year": 2020,
+      "catalog_usd": 24000000,
+      "sources": [
+        "https://harvest.finance/docs/other/security/incidents/fusdc-fusdt-economic-attack-oct-26-2020",
+        "https://www.theblock.co/news/defi/2020-10-26-defi-protocol-harvest-finance-exploited-82292"
+      ],
+      "finding": "Operator describes $24m; contemporaneous media account reports $33.8m and $2.5m returned. Valuation/scope not reconciled.",
+      "status": "loss_definition_review"
+    },
+    {
+      "case": "Exmo",
+      "year": 2020,
+      "catalog_usd": 10500000,
+      "sources": [
+        "https://exmo.com/blog/en/notifications/exmo-security-incident-update",
+        "https://exmo.com/blog/en/notifications/exmo-com-is-closing-please-initiate-withdrawal-from-your-account"
+      ],
+      "finding": "Initial compensation undertaking; July 2026 operator statement reports continuing shortfall from the 2020 theft and separate sanctions-related freezes. No attribution of combined deficit solely to theft.",
+      "status": "compensation_not_restitution"
+    },
+    {
+      "case": "Grim Finance",
+      "year": 2021,
+      "catalog_usd": 30000000,
+      "sources": [
+        "https://www.trmlabs.com/resources/blog/grim-finance-hacked-600-million-in-crypto-stolen-in-december",
+        "https://beefy.finance/articles/incident-report-grim-holiday-hack-beefy-whitehat-response/",
+        "https://medium.com/@grimfinance11/grim-finance-update-to-exploit-15226e6df736"
+      ],
+      "finding": "Reported loss exceeds $30m; participant documents protective intervention. Rescue and stolen-property restitution must not be equated.",
+      "status": "defensive_intervention"
+    },
+    {
+      "case": "Liquid Global",
+      "year": 2021,
+      "catalog_usd": 91350000,
+      "sources": [
+        "https://www.elliptic.co/insights/liquid-exchange-hacked-94-million-stolen/",
+        "https://blockworks.com/news/ftx-lends-liquid-global-120-million-following-hack"
+      ],
+      "finding": "Elliptic reports approximately $97m loss; $120m financing reported, not a recovery amount.",
+      "status": "financing_not_restitution"
+    },
+    {
+      "case": "Pando Rings",
+      "year": 2022,
+      "catalog_usd": 22000000,
+      "sources": [
+        "https://pando.im/news/2022/2022-11-06-alert-to-pando-community-hack-of-pando-rings/"
+      ],
+      "finding": "Operator distinguishes attempted theft, realized losses, preventive freezes and reimbursement undertaking. Actual incident date reported as November 5; November 6 is notice date, timezone not established.",
+      "status": "loss_definition_review"
+    },
+    {
+      "case": "Inverse Finance Frontier",
+      "year": 2022,
+      "catalog_usd": 15600000,
+      "sources": [
+        "https://forum.inverse.finance/t/proposed-make-good-for-users-affected-by-april-2-2022-price-manipulation-incident/128",
+        "https://www.theblock.co/news/defi/2022-04-02-defi-protocol-inverse-finance-suffers-exploit-loss-of-15-million-in-crypto-140318"
+      ],
+      "finding": "Compensation proposal, not completion; contemporary estimate approximately $15m. Avoid conflating April and June incidents.",
+      "status": "compensation_proposal"
+    },
+    {
+      "case": "HTX",
+      "year": 2023,
+      "catalog_usd": 13600000,
+      "sources": [
+        "https://cointelegraph.com/news/htx-exchange-loses-14-million-hot-wallet-hack"
+      ],
+      "finding": "Editorial correction revises November incident estimate to $30m; separate HECO and September events require deduplication. Operator compensation promise is not restitution.",
+      "status": "loss_definition_review"
+    },
+    {
+      "case": "Fortress Trust",
+      "year": 2023,
+      "catalog_usd": 12000000,
+      "sources": [
+        "https://www.theblock.co/news/deals/2023-09-11-ripple-made-fortress-customers-hit-by-security-incident-whole-as-part-of-acquisition-250082",
+        "https://fortune.com/crypto/2023/09/12/fortress-trust-12-to-15-million-hack-bitcoin-usdc-usdt-ripple/"
+      ],
+      "finding": "Reported estimate $12m-$15m; third-party financial coverage reported. Previously reviewed in December 16 documentary supplement.",
+      "status": "compensation_not_restitution"
+    },
+    {
+      "case": "Somesing",
+      "year": 2024,
+      "catalog_usd": 11580000,
+      "sources": [
+        "https://www.theblock.co/news/regulation/2024-01-28-south-koreas-crypto-karaoke-platform-hacked-for-over-11-5-million-274766",
+        "https://singlovers.medium.com/official-statement-regarding-the-delisting-of-ssx-cb47dbc862b3"
+      ],
+      "finding": "Published loss estimate $11.58m, protective trading-related restrictions reported; restitution not established.",
+      "status": "defensive_intervention"
+    },
+    {
+      "case": "Sonne Finance",
+      "year": 2024,
+      "catalog_usd": 20000000,
+      "sources": [
+        "https://medium.com/@SonneFinance/post-mortem-sonne-finance-exploit-12f3daa82b06",
+        "https://www.certik.com/blog/sonne-finance-incident-analysis"
+      ],
+      "finding": "Security firm dates incident May 14, catalog May 15. Postmortem date must not substitute for event date. Approximate loss agrees with catalog.",
+      "status": "date_review"
+    },
+    {
+      "case": "Cork V1",
+      "year": 2025,
+      "catalog_usd": 12000000,
+      "sources": [
+        "https://www.cork.tech/blog/post-mortem"
+      ],
+      "finding": "Operator distinguishes 3,761 wstETH loss from approximately $20m unaffected locked assets; latter is not restitution. Previously reviewed in December 12 supplement.",
+      "status": "defensive_intervention"
+    },
+    {
+      "case": "Nobitex",
+      "year": 2025,
+      "catalog_usd": 82000000,
+      "sources": [
+        "https://www.theblock.co/news/regulation/2025-06-18-iranian-crypto-exchange-nobitex-seemingly-exploited-zachxbt-358707"
+      ],
+      "finding": "Operator compensation pledge reported. Previously reviewed in December 12 supplement. No confirmed compensation completion.",
+      "status": "compensation_proposal"
+    },
+    {
+      "case": "Resolv USR",
+      "year": 2026,
+      "catalog_usd": 24500000,
+      "sources": [
+        "https://resolv.xyz/blog/resolv-postmortem-march-22-2026-incident",
+        "https://www.certik.com/blog/resolv-protocol-incident-analysis"
+      ],
+      "finding": "Operator dates event March 22 rather than catalog March 21; approximately $25m extracted value distinct from 80m nominal illicit issuance. Remediation and pre-hack-holder redemption program reported.",
+      "status": "date_and_loss_definition_review"
+    },
+    {
+      "case": "Tectonic",
+      "year": 2026,
+      "catalog_usd": 124470000,
+      "sources": [
+        "https://www.theblock.co/news/ecosystems/2026-09-08-cronos-post-mortem-413724",
+        "https://www.coindesk.com/business/2026/09/08/cronos-executes-controversial-blockchain-rollback-to-recover-crypto-worth-usd111-million"
+      ],
+      "finding": "Secondary reporting of operator postmortem distinguishes $120.4m gross affected value and $9.19m unrecovered as of September report. Retain original cohort pending review of gross-loss definition; no net-loss threshold substitution.",
+      "status": "loss_definition_review"
+    },
+    {
+      "case": "Qubit",
+      "year": 2022,
+      "catalog_usd": 80000000,
+      "sources": [
+        "https://medium.com/@QubitFin/protocol-exploit-report-305c34540fa3",
+        "https://certik.medium.com/qubit-bridge-collapse-exploited-to-the-tune-of-80-million-a7ab9068e1a0"
+      ],
+      "finding": "CertiK and operator report date January 27 UTC rather than catalog January 28. Approximate $80m confirmed by security firm reporting; no restitution finding.",
+      "status": "date_review"
+    }
+  ],
+  "summary": {
+    "selected": 15,
+    "documentary_screened": 15,
+    "date_review_flags": 4,
+    "loss_definition_review_flags": 5,
+    "new_strict_measurements": 0,
+    "cohort_changes": 0,
+    "known_prior_review_overlap_at_least": 3,
+    "gate": "Original empirical gate not tested; no basis to infer impossibility of original study."
+  },
+  "limitations": [
+    "Novelty beyond explicit known overlap not audited across entire archive.",
+    "No new blockchain observations collected; no detailed post-theft routes, timing or comparative evasion analysis performed.",
+    "Source agreement does not prove independent upstream evidence.",
+    "Reported recovery figures and promises have different denominators and dates; no aggregate recovery estimate.",
+    "No automatic changes to historical cohort or catalog loss values."
+  ]
+}

@@ -1,0 +1,107 @@
+name: Diagnose independent endpoint pilot and reconcile primary source roles
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-independent-pilot-diagnostic-dec11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-independent-pilot-dec11-store
+          run-id: 48795319643
+          github-token: ${{ github.token }}
+          path: output
+      - name: Diagnose archived record sufficiency and reconcile exact source references
+        run: |
+          python - <<'PY'
+          import json, csv
+          from pathlib import Path
+          from collections import Counter, defaultdict
+          from datetime import datetime, timezone
+          from collectors.hack_engine import connect,dump,encode
+          from collectors.hack_engine_tool_observation_audit import ROLE_MAP
+          o=Path("output")
+          def read(n):return json.loads((o/n).read_text())
+          inv={v["row"]:v for v in read("unified-case-inventory.json")}
+          pilot=read("independent-pilot-v1-results.json")
+          assert pilot["summary"]["new_proxy_candidate_cases"]==0
+          ps={v["row"] for v in pilot["cases"] if v["target_without_prior_scoped_metrics"]}
+          targets={k for k,v in inv.items() if v["scope"]=="include_final" and v["identifier_closeout"]=="closed_supported" and not v["metric_observed"]}
+          assert len(ps)==20 and len(targets)==66 and ps<=targets
+          c=connect(o/"store.sqlite",True)
+          obs={(r["row"],r["chain"],r["hash"]):json.loads(r["payload"]) for r in c.execute("SELECT q.row,q.chain,q.hash,o.payload FROM task q JOIN observation o ON q.id=o.task_id WHERE q.stage='decode_receipt' AND q.state='verified' AND o.status='verified'")}
+          tx={ (r["row"],r["chain"],r["hash"]): (r["status"],json.loads(r["payload"])) for r in c.execute("SELECT row,chain,hash,status,payload FROM tx")}
+          assert set(tx)==set(obs) and len(tx)==537
+          group=defaultdict(list)
+          for key,v in tx.items():group[key[0]].append((key,v))
+          anchor={"initial_debit","initial_extraction_swap","initial_pegout_release"}
+          post={"post_theft_transfer","post_event_transfer",*ROLE_MAP}
+          movement={"reviewed_movement","branch_movement_bound_verified"}
+          cases=[]
+          for k in sorted(targets,key=lambda x:(inv[x]["year"],int(x))):
+              rows=group[k]; statuses=Counter(st for _,(st,p) in rows)
+              labels=Counter(s for _,(st,p) in rows for s in (p.get("reviewed_roles") or []))
+              exec_labels=Counter(s for _,(st,p) in rows if st in movement for s in (p.get("reviewed_roles") or []))
+              cases.append({"row":k,"year":inv[k]["year"],"name":inv[k]["name"],"pilot_target":k in ps,"saved_receipts":len(rows),"supported_movement_records":sum(statuses[s] for s in movement),"unresolved_or_source_only":sum(statuses[s] for s in ("role_unresolved","source_role_only","conflicting_review")),"role_labels":dict(labels),"reviewed_movement_labels":dict(exec_labels),"reviewed_anchor_label_records":sum(bool(set(p.get("reviewed_roles") or [])&anchor) for _,(st,p) in rows if st in movement),"reviewed_post_label_records":sum(bool(set(p.get("reviewed_roles") or [])&post) for _,(st,p) in rows if st in movement),"verified_identifier_without_retained_execution":not rows})
+          def profile(rows):
+              return {"cases":len(rows),"receipts":sum(v["saved_receipts"] for v in rows),"no_receipt_cases":sum(v["saved_receipts"]==0 for v in rows),"one_receipt_cases":sum(v["saved_receipts"]==1 for v in rows),"two_or_more_receipt_cases":sum(v["saved_receipts"]>=2 for v in rows),"cases_with_reviewed_movement_record":sum(v["supported_movement_records"]>0 for v in rows),"cases_with_reviewed_anchor_label":sum(v["reviewed_anchor_label_records"]>0 for v in rows),"cases_with_reviewed_post_label":sum(v["reviewed_post_label_records"]>0 for v in rows),"cases_with_both_reviewed_labels":sum(v["reviewed_anchor_label_records"]>0 and v["reviewed_post_label_records"]>0 for v in rows),"unresolved_or_source_only_records":sum(v["unresolved_or_source_only"] for v in rows)}
+          # Editorially retrieved primary reports are treated separately from chain records.
+          source_notes=[
+           {"row":"269","sources":["https://medium.com/dforcenet/lendf-me-hack-resolution-part-i-asset-redistribution-plan-9cefee49f209","https://medium.com/1inch-network/1inch-helps-recover-25m-stolen-from-dforce-ecosystem-42a24022bacb"],"finding":"Affected project reports exchanges before recovery; exchange service independently reports attributed exchange activity. Documentary post-incident exchange occurrence; exact transaction attribution and exact 72h inclusion are not established by the reports alone.","tier":"two_primary_documentary_sources_not_strict_chain_positive"},
+           {"row":"319","sources":["https://medium.com/harvest-finance/harvest-flashloan-economic-attack-post-mortem-3cf900d65217"],"finding":"Project distinguishes pre-event funding, exploit transactions, collection of extracted assets, and refund. Collection is an extraction-phase event, not proved subsequent movement. Later tool categories mentioned in the report remain source-only.","tier":"primary_report_exact_transaction_reconciliation"},
+           {"row":"1301","sources":["https://medium.com/@RadiantCapital/radiant-post-mortem-fecd6cd38081"],"finding":"Affected project separates preparation, compromised administrative transactions, losses and protective response; these must not be counted together as post-theft movements.","tier":"scope_and_role_context_only"},
+           {"row":"248","sources":["https://www.theblock.co/news/regulation/2024-06-13-uwu-lend-second-hack-this-week-299901"],"finding":"Two reported June incidents must remain separately dated; the later incident is not a subsequent movement of proceeds of the earlier incident by default.","tier":"multi_incident_scope_hold"}]
+          # Only reconcile already-retained exact references; no new chain retrieval.
+          # Public operator's explicitly labelled transactions, not a route reconstruction.
+          official=[
+           ("pre_event_funding","0x4b7b9e387a79289720a0226f695913d1d11dbdc681b7218a432136cc089363c4"),
+           ("initial_exploit_execution","0x35f8d2f572fceaac9288e5d462117850ef2694786992a8c3f6d02612277b0877"),
+           ("additional_exploit_execution","0x0fc6d2ca064fc841bc9b1c1fad1fbb97bcea5c9a1b2b66ef837f1227e06519a6"),
+           ("extraction_collection","0x53fae6f1d6b8a76a666a0bf7f9c724e6006465e544f89f1515b939d8911e8c58"),
+           ("recovery_return","0x25119cd54a4562aa427d9770af383512f9cb5e8e4d17232ad96b69dc293a3510")]
+          official_checks=[]
+          for role,h in official:
+              key=("319","ethereum",h); v=obs.get(key); st,p=tx.get(key,("",{}))
+              match=v is not None
+              ok=match and v.get("operation")!="failed_transaction" and v.get("execution_success") is not False and bool(v.get("evidence_sha256"))
+              rec={"source_role":role,"retained_identity_match":match,"retained_successful_execution":bool(ok),"previous_status":st or None,"previous_reviewed_roles":p.get("reviewed_roles") or []}
+              if role=="extraction_collection" and ok:
+                  expected={"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48":13000000000000,"0xdac17f958d2ee523a2206206994597c13d831ec7":11000000000000}
+                  source="0xc6028a9fa486f52efd2b95b949ac630d287ce0af"
+                  recipient="0x3811765a53c3188c24d412daec3f60faad5f119b"
+                  seen=Counter()
+                  for t in v.get("transfers",[]):
+                      if t.get("from","").lower()==source and t.get("to","").lower()==recipient:
+                          seen[t.get("asset","").lower()]+=int(t["raw"])
+                  rec["source_token_quantities_and_endpoints_match"]=dict(seen)==expected
+                  rec["source_reported_block_time_matches"]=v.get("timestamp")==int(datetime(2020,10,26,3,1,48,tzinfo=timezone.utc).timestamp())
+                  rec["scope"]="collection of original extracted assets; not post-extraction tool use, not incident-wide speed"
+              if role=="initial_exploit_execution" and ok:
+                  rec["source_reported_block_time_matches"]=v.get("timestamp")==int(datetime(2020,10,26,2,53,31,tzinfo=timezone.utc).timestamp())
+              official_checks.append(rec)
+          # Keep the identifiers and provenance in the case-level audit repository inputs, not in logs.
+          assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok" and not list(c.execute("PRAGMA foreign_key_check"));c.close()
+          summary={"pilot_targets":profile([v for v in cases if v["pilot_target"]]),"all_66_readiness_only":profile(cases),"source_reports":len({u for v in source_notes for u in v["sources"]}),"source_context_cases":len(source_notes),"harvest_exact_report_references":len(official_checks),"harvest_retained_identity_matches":sum(v["retained_identity_match"] for v in official_checks),"harvest_successful_execution_matches":sum(v["retained_successful_execution"] for v in official_checks),"harvest_collection_exact_checks_pass":any(v.get("source_token_quantities_and_endpoints_match") and v.get("source_reported_block_time_matches") for v in official_checks),"new_strict_tool_positives":0,"new_incident_speed_estimates":0,"new_chain_records":0}
+          report={"summary":summary,"cases":cases,"source_notes":source_notes,"harvest_reference_checks":official_checks,"qualification":"No ledger mutation or scaling of a failed proxy. Source findings are editorial and not complete body hashes. Documentary occurrence is not pooled with strict chain evidence. Initial execution and collection are not post-incident movement."}
+          dump(o/"independent-pilot-diagnostic-dec11.json",report)
+          print("PILOT_DIAGNOSTIC "+encode(summary))
+          print("HARVEST_CHECKS "+encode(official_checks))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-engine-independent-pilot-diagnostic-dec11-store
+          path: output/
+          if-no-files-found: error

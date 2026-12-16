@@ -1,0 +1,52 @@
+name: Historical hack evidence checkpoint merge
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-reconcile.yml']
+  workflow_dispatch:
+    inputs:
+      base_run:
+        description: Run containing the authoritative SQLite checkpoint
+        type: string
+        required: true
+      sibling_run:
+        description: Run containing additional raw evidence
+        type: string
+        required: true
+      base_artifact:
+        type: string
+        default: hack-engine-hydrated-store
+      sibling_artifact:
+        type: string
+        default: hack-engine-hydrated-store
+permissions:
+  contents: read
+  actions: read
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.base_artifact || 'hack-engine-hydrated-store' }}
+          run-id: ${{ inputs.base_run || '48322387776' }}
+          github-token: ${{ github.token }}
+          path: output
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.sibling_artifact || 'hack-engine-hydrated-store' }}
+          run-id: ${{ inputs.sibling_run || '48322360818' }}
+          github-token: ${{ github.token }}
+          path: input/sibling
+      - run: python -m collectors.hack_engine_reconcile --db output/store.sqlite --input input/sibling/store.sqlite --out output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hack-engine-merged-store
+          path: output/
+          if-no-files-found: error

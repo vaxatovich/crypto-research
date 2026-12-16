@@ -1,0 +1,57 @@
+name: Hack evidence coverage ledger
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - 'collectors/hack_coverage_ledger.py'
+      - '.github/workflows/hack-coverage-ledger.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: 'hack-batch-*'
+          run-id: 48231711948
+          github-token: ${{ github.token }}
+          path: input/batch
+      - uses: actions/download-artifact@v4
+        with:
+          name: 'hack-residual-verify'
+          run-id: 48233286336
+          github-token: ${{ github.token }}
+          path: input/residual
+      - uses: actions/download-artifact@v4
+        with:
+          name: 'hack-direct-source-verify'
+          run-id: 48233738993
+          github-token: ${{ github.token }}
+          path: input/direct
+      - uses: actions/download-artifact@v4
+        with:
+          name: 'hack-incremental-qc'
+          run-id: 48234481056
+          github-token: ${{ github.token }}
+          path: input/qc
+      - uses: actions/download-artifact@v4
+        with:
+          name: 'hack-residual-source-v2'
+          run-id: 48234759658
+          github-token: ${{ github.token }}
+          path: input/v2
+      - run: python -m collectors.hack_coverage_ledger
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-coverage-ledger
+          path: output/hack-coverage/
+          if-no-files-found: warn

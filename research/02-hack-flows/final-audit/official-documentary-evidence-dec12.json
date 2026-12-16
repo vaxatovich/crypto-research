@@ -1,0 +1,137 @@
+{
+  "review_date": "2026-12-12",
+  "incident_cutoff": "2026-12-06 UTC",
+  "selection": "Purposive nine-record documentary review against current working inventory, not a random sample or exhaustive search. No claim of novelty relative to all earlier source lists.",
+  "records": [
+    {
+      "row": "86",
+      "name": "Uranium Finance",
+      "catalog_date": "2021-04-28",
+      "type": "judicial_outcome_and_seizure",
+      "sources": [
+        "https://www.justice.gov/usao-sdny/pr/jonathan-spalletta-convicted-defrauding-crypto-exchange-over-50-million-hacks-0"
+      ],
+      "finding": "2026-10-07 DOJ reports jury conviction covering two April 2021 episodes; USD 31m seizure valued on seizure date in 2025, not victim restitution or an incident-specific recovery fraction. Search-visible official text; full page inaccessible.",
+      "strict_metric_added": false
+    },
+    {
+      "row": "1059",
+      "name": "Ronin Bridge",
+      "catalog_date": "2022-03-23",
+      "type": "official_attribution",
+      "sources": [
+        "https://www.fbi.gov/news/press-releases/fbi-statement-on-attribution-of-malicious-cyber-activity-posed-by-the-democratic-peoples-republic-of-korea"
+      ],
+      "finding": "FBI attribution, public report date distinct from incident date.",
+      "strict_metric_added": false
+    },
+    {
+      "row": "516",
+      "name": "Harmony Bridge",
+      "catalog_date": "2022-06-23",
+      "type": "official_attribution_and_freeze",
+      "sources": [
+        "https://www.fbi.gov/news/press-releases/fbi-confirms-lazarus-group-cyber-actors-responsible-for-harmonys-horizon-bridge-currency-theft"
+      ],
+      "finding": "Official attribution and partial freeze confirmed in full retrieved statement; freeze is not restitution and no incident-window or recovery fraction is inferred.",
+      "strict_metric_added": false
+    },
+    {
+      "row": "1274",
+      "name": "Nomad",
+      "catalog_date": "2022-08-01",
+      "type": "indictment_partial_episode",
+      "sources": [
+        "https://www.justice.gov/opa/pr/israeli-national-extradited-face-charges-stealing-nearly-3m-virtual-currency-heist"
+      ],
+      "finding": "Official release describes allegations against one defendant for approximately USD 2.89m. Not adjudicated guilt or total event loss. Search-visible release.",
+      "strict_metric_added": false
+    },
+    {
+      "row": "46",
+      "name": "CoinsPaid",
+      "catalog_date": "2023-07-22",
+      "type": "official_attribution_date_conflict",
+      "sources": [
+        "https://www.fbi.gov/news/press-releases/fbi-identifies-cryptocurrency-funds-stolen-by-dprk",
+        "https://www.fbi.gov/news/press-releases/fbi-identifies-lazarus-group-cyber-actors-as-responsible-for-theft-of-41-million-from-stakecom"
+      ],
+      "finding": "Attribution supported; inconsistent incident dates and grouping across statements. No date or amount override.",
+      "strict_metric_added": false
+    },
+    {
+      "row": "426",
+      "name": "AlphaPo",
+      "catalog_date": "2023-07-26",
+      "type": "official_attribution_date_conflict",
+      "sources": [
+        "https://www.fbi.gov/news/press-releases/fbi-identifies-cryptocurrency-funds-stolen-by-dprk",
+        "https://www.fbi.gov/news/press-releases/fbi-identifies-lazarus-group-cyber-actors-as-responsible-for-theft-of-41-million-from-stakecom"
+      ],
+      "finding": "Attribution supported; inconsistent dates and grouping across statements. No date or amount override.",
+      "strict_metric_added": false
+    },
+    {
+      "row": "100",
+      "name": "Stake.com",
+      "catalog_date": "2023-09-04",
+      "type": "official_attribution",
+      "sources": [
+        "https://www.fbi.gov/news/press-releases/fbi-identifies-lazarus-group-cyber-actors-as-responsible-for-theft-of-41-million-from-stakecom"
+      ],
+      "finding": "Official incident attribution; no new transaction-level measurements.",
+      "strict_metric_added": false
+    },
+    {
+      "row": "540",
+      "name": "Bybit",
+      "catalog_date": "2025-02-21",
+      "type": "official_attribution_loss_corroboration",
+      "sources": [
+        "https://www.fbi.gov/investigate/cyber/alerts/2025/north-korea-responsible-for-1-5-billion-bybit-hack"
+      ],
+      "finding": "Official attribution and approximate incident scale; source-reported amount not reconciled to cohort valuation.",
+      "strict_metric_added": false
+    },
+    {
+      "row": "264",
+      "name": "Mango Markets V3",
+      "catalog_date": "2022-10-11",
+      "type": "judicial_status_correction",
+      "sources": [
+        "https://app.midpage.ai/document/united-states-v-eisenberg-1000440607078",
+        "https://www.wilmerhale.com/en/insights/client-alerts/20250804-reversals-of-fraud-charges-highlight-difficulties-in-bringing-market-manipulation-cases"
+      ],
+      "finding": "May 23 2025 district court vacated two counts and acquitted on third; later appellate status not independently verified. Court text indexed and legal commentary corroborates; full mirrored decision inaccessible. Technical classification distinct from criminal verdict.",
+      "strict_metric_added": false
+    }
+  ],
+  "source_fitness": [
+    {
+      "source": "DeFi Exploit Incidents",
+      "url": "https://zenodo.org/records/24147654",
+      "assessment": "931 incidents, largely sourced from DeFiHackLabs; not independent post-event measurements. AI vulnerability labels not human-validated."
+    },
+    {
+      "source": "Berkeley DeFi Attacks",
+      "url": "https://rdi.berkeley.edu/defi-attacks/",
+      "assessment": "181 incident study, valuable for defensive classification, no established comparable 72-hour dataset."
+    },
+    {
+      "source": "UK asset recovery statistics",
+      "url": "https://www.gov.uk/government/statistics/asset-recovery-statistics-financial-years-ending-2021-to-2026/user-guide-to-asset-recovery-statistics",
+      "assessment": "Aggregate law enforcement outcomes, valuation at seizure and financial-year basis; cannot directly join to incident-specific loss denominators."
+    }
+  ],
+  "summary": {
+    "reviewed_working_cases": 9,
+    "official_attribution_cases": 6,
+    "judicial_or_prosecutorial_records": 3,
+    "explicit_date_or_grouping_conflicts": 2,
+    "documented_freeze_or_seizure_cases": 2,
+    "new_chain_records": 0,
+    "new_strict_metrics": 0,
+    "cohort_changes": 0
+  },
+  "qualification": "No addresses, transaction paths, service comparisons or operational timing extracted. Distinguish allegation, verdict, vacatur, freeze, seizure, restitution. New documentary review only; frozen evidence coverage remains unchanged. Full-source access was limited for some documents; no complete judicial docket audit."
+}

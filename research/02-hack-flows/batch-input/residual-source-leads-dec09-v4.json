@@ -1,0 +1,97 @@
+{
+  "scope": "historical source references only; source-reported candidates, not independent on-chain verification",
+  "prior_missing_count": 33,
+  "entries": [
+    {
+      "row": "215",
+      "name": "pNetwork",
+      "source": "https://medium.com/pnetwork/pnetwork-post-mortem-pbtc-on-bsc-exploit-170890c58d5f",
+      "catalog_date": "2021-10-04",
+      "source_event_date": "2021-09-19",
+      "source_reported_identifiers": [
+        {
+          "chain": "bsc",
+          "type": "transaction",
+          "reference": "https://bscscan.com/tx/0x0eb55e02bce39ec1d2d2e911eca7dcca54e74841b53412c078185e43c5a2a551",
+          "role": "first exploit transaction according to project; not verified collateral withdrawal"
+        }
+      ],
+      "decision": "same incident likely; correct date only after identity review; preserve catalog date"
+    },
+    {
+      "row": "227",
+      "name": "Ooki",
+      "source": "https://blocksec.com/blog/the-initial-analysis-of-the-b-zx-security-incident",
+      "corroboration": "https://www.goodwinlaw.com/en/insights/publications/2023/04/04_10-court-holds-all-dao",
+      "source_reported_identifiers": [
+        {
+          "chain": "evm_unspecified",
+          "type": "address",
+          "value": "0x0acc0e5faa09cb1976237c3a9af3d3d4b2f35fa5",
+          "role": "source-reported ownership-change recipient; not necessarily stolen-fund recipient"
+        }
+      ],
+      "decision": "bZx historical incident, Ooki successor alias; do not count twice"
+    },
+    {
+      "row": "435",
+      "name": "Mirror",
+      "source": "https://rekt.news/mirror-rekt",
+      "corroboration": "https://www.theblock.co/news/regulation/2022-05-30-a-90-million-defi-exploit-on-terra-went-unnoticed-for-seven-months-149342",
+      "source_event_date": "2021-10-08",
+      "source_reported_identifiers": [
+        {
+          "chain": "terra_classic",
+          "type": "transaction",
+          "reference": "https://finder.terra.money/classic/tx/08DD2B70F6C2335D966342C20C1E495FD7A8872310B80BAF3450B942F79EBC1F",
+          "role": "source-reported incident transaction; not independently verified"
+        }
+      ],
+      "decision": "do not merge with distinct May 2022 incident; distinguish discovery from theft date"
+    },
+    {
+      "row": "1300",
+      "name": "BXH",
+      "source": "https://wanyvic.github.io/posts/4b1fd5af/",
+      "corroboration": "https://defillama.com/protocol/bxh",
+      "source_reported_identifiers": [
+        {
+          "chain": "bsc",
+          "type": "transaction",
+          "reference": "https://bscscan.com/tx/0x6466cad9ad300054f0d560db5619a299f67883ad51b6aeafad3061d09674ac84",
+          "role": "source-reported successful asset debit, independent validation required"
+        }
+      ],
+      "decision": "candidate only; secondary technical source"
+    }
+  ],
+  "scope_review": [
+    {
+      "row": "1289",
+      "name": "StableMagnet",
+      "sources": [
+        "https://rekt.news/stablemagnet-rekt",
+        "https://revoke.cash/exploits/stablemagnet?chainId=56"
+      ],
+      "decision": "proposed exclude under no-rugpull criterion; not removed from frozen working cohort; review primary police report before final exclusion"
+    },
+    {
+      "row": "707",
+      "name": "Indodax",
+      "sources": [
+        "https://www.coindesk.com/markets/2024/09/11/indonesian-crypto-exchange-indodax-hacked-for-22m-pauses-activity-before-bigger-hit",
+        "https://defillama.com/hacks?groupBy=yearly"
+      ],
+      "decision": "incident documented; discovery Sep 11 and catalog Sep 10 discrepancy; network and loss amounts differ across sources"
+    },
+    {
+      "row": "46",
+      "name": "CoinsPaid",
+      "sources": [
+        "https://coinspaid.com/company-updates/coinspaid-is-back-to-processing-after-being-hit-by-hackers-attack/",
+        "https://coinspaid.com/news/the-coinspaid-hack-explained/"
+      ],
+      "decision": "official $37.3m theft July 22; public source did not expose verified transaction identifier"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "address": "0x3ac96134fb0e42a52d33045aee50b89790f05ed0",
+  "start_block": 21913594,
+  "end_block": 21913627,
+  "opening_wei": 17696056541416590566229,
+  "closing_wei": 109792700554000,
+  "residual_wei": 0,
+  "transfers": [
+    {
+      "tx": "0x01540f2e93cb0768270a0c64a0338bfe6e0271ff943d3bd07483e0a06fa4ed22",
+      "block": 21913595,
+      "value_wei": 8000000000000000000000,
+      "fee_wei": 29394982155000
+    },
+    {
+      "tx": "0x351024aec0817c45ba1d3fc486bace24a19de9afeaec577660f353b0e6c48dc2",
+      "block": 21913623,
+      "value_wei": 9696053474367292257229,
+      "fee_wei": 29757420882000
+    },
+    {
+      "tx": "0x329e53f0e42bb9fa54b8be5627f1e25688a4f1543193cf95a5f56addc17ee103",
+      "block": 21913627,
+      "value_wei": 2869367116628000,
+      "fee_wei": 28737078090000
+    }
+  ]
+}

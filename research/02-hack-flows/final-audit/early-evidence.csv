@@ -1,0 +1,19 @@
+year,row,seconds,time_basis,destination,source
+2020,736,623,observed_after_withdrawal,Возврат проекту,large-hacks-2020-routes.md
+2021,188,1727,observed_after_withdrawal,DEX,large-hacks-2021-followup.md
+2021,866,304,observed_after_withdrawal,DEX,large-hacks-2021-swaps.md
+2021,1256,451,observed_after_withdrawal,DEX,large-hacks-2021-swaps.md
+2021,1018,14715,observed_after_withdrawal,Пул ликвидности,large-hacks-study.md
+2021,1066,2121,observed_after_withdrawal,Пул ликвидности,large-hacks-study.md
+2022,902,1656,observed_after_withdrawal,Пул ликвидности,large-hacks-2022-followup.md
+2022,1170,348,observed_after_withdrawal,Следующий адрес,large-hacks-2022-followup.md
+2022,1059,1232,observed_after_withdrawal,Следующий адрес,2022-review.md
+2022,1274,0,within_withdrawal_transaction,DEX,2022-review.md
+2023,100,348,observed_after_withdrawal,Следующий адрес,large-hacks-2023-start.md
+2023,430,1548,observed_after_withdrawal,Следующий адрес,large-hacks-2023-scope-review.md
+2023,962,6432,observed_after_withdrawal,Миксер,../2026-12-06-euler-timing.md
+2024,381,,same_block_after_withdrawal,Дробление выходов,../route-audit-dec07/README.md
+2024,533,5448,observed_after_withdrawal,Следующий адрес,large-hacks-2024-scope-review.md
+2026,1204,108,observed_after_withdrawal,Дробление по адресам,../final-audit/README.md
+2026,1204,192,observed_after_withdrawal,Кредитный протокол,../final-audit/README.md
+2025,1365,,same_block_after_withdrawal,Конвертация через PSM,final-evidence/infini-token-windows.json

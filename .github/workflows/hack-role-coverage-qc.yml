@@ -1,0 +1,97 @@
+name: Historical coverage and role separation QC
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - '.github/workflows/hack-role-coverage-qc.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-role-review
+          run-id: 48251379649
+          github-token: ${{ github.token }}
+          path: input/review
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-coverage-ledger
+          run-id: 48236887012
+          github-token: ${{ github.token }}
+          path: input/coverage
+      - name: Audit coverage without pooling theft, subsequent movement and returns
+        run: |
+          python - <<'PY'
+          import csv,json
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from collectors.hack_seed_inventory import COHORT,read_csv
+          d=json.loads(Path('input/review/result.json').read_text())
+          c=json.loads(Path('input/coverage/coverage.json').read_text())
+          cohort={r['snapshot_row']:r for r in read_csv(COHORT)}
+          prior={r['row']:r for r in c['incidents']}
+          assert len(cohort)==len(prior)==145 and set(cohort)==set(prior)
+          assert len(d['transactions'])==d['summary']['transactions']
+          missing=set(d['remaining_rows'])
+          assert missing<=set(cohort)
+          source={r['row']:r for r in d['source_review']['entries']}
+          byrow=defaultdict(list); owners=defaultdict(set); keys=set(); issues=[]
+          movement={'reviewed_movement','branch_movement_bound_verified'}
+          accepted={'initial_debit','return','post_event_transfer','post_theft_transfer','post_theft_dex','post_theft_liquidity','post_theft_lending','post_theft_bridge'}
+          for t in d['transactions']:
+              row=str(t['row']); h=t['transaction_id']; chain=t['chain'].lower()
+              assert row in cohort
+              k=(row,chain,h.lower() if h.startswith('0x') else h)
+              assert k not in keys, 'duplicate incident/chain/hash'
+              keys.add(k); owners[k[1:]].add(row)
+              roles=set(t.get('reviewed_roles',[]))
+              if t['status'] in movement and (not roles or not roles<=accepted):
+                  issues.append({'row':row,'kind':'unexpected_movement_role','roles':sorted(roles)})
+              if t.get('year') is not None and int(t['year'])!=int(cohort[row]['year']):
+                  issues.append({'row':row,'kind':'year_mismatch'})
+              if not t.get('name'):
+                  issues.append({'row':row,'kind':'missing_name_filled_from_cohort'})
+              byrow[row].append((k,t,roles))
+          collisions={k:v for k,v in owners.items() if len(v)>1}
+          result=[]
+          for row,r in cohort.items():
+              items=byrow[row]
+              good=[(k,t,roles) for k,t,roles in items if t['status'] in movement and roles and roles<=accepted and k[1:] not in collisions]
+              initial=[k for k,t,roles in good if 'initial_debit' in roles]
+              returns=[k for k,t,roles in good if 'return' in roles]
+              post=[k for k,t,roles in good if any(x.startswith('post_theft_') or x=='post_event_transfer' for x in roles)]
+              # A transaction containing both a debit and a subsequent operation
+              # is not by itself proof of a separate later transaction.
+              post_distinct=[k for k in post if k not in initial]
+              p=prior[row]; s=source.get(row,{})
+              scope=s.get('scope_flag','')
+              result.append({'row':row,'year':int(r['year']),'name':r['name'],'identifiers_or_source_lead':row not in missing,'receipt_records':len(items),'reviewed_initial_debit_records':len(initial),'reviewed_post_event_records':len(post),'reviewed_post_event_distinct_from_debit_records':len(post_distinct),'reviewed_return_records':len(returns),'role_unresolved_records':sum(t['status']=='role_unresolved' for _,t,_ in items),'prior_partial_route_observation':p['route_status']=='partial_route','source_only_observation':bool(s.get('observations')),'scope_flag':scope,'exact_incident_first_movement':False,'incident_t80':False,'complete_72h_route':False})
+          def summarize(rr):
+              count=lambda f:sum(bool(r[f]) for r in rr)
+              return {'cohort':len(rr),'identifiers_or_source_lead':count('identifiers_or_source_lead'),'with_receipts':count('receipt_records'),'receipt_records':sum(r['receipt_records'] for r in rr),'initial_debit_incidents':count('reviewed_initial_debit_records'),'initial_debit_records':sum(r['reviewed_initial_debit_records'] for r in rr),'post_event_incidents':count('reviewed_post_event_records'),'post_event_records':sum(r['reviewed_post_event_records'] for r in rr),'distinct_post_event_incidents':count('reviewed_post_event_distinct_from_debit_records'),'distinct_post_event_records':sum(r['reviewed_post_event_distinct_from_debit_records'] for r in rr),'return_incidents':count('reviewed_return_records'),'return_records':sum(r['reviewed_return_records'] for r in rr),'prior_partial_route_incidents':count('prior_partial_route_observation'),'source_only_observation_incidents':count('source_only_observation'),'scope_flags':count('scope_flag'),'role_unresolved_records':sum(r['role_unresolved_records'] for r in rr),'exact_incident_first_movement':0,'incident_t80':0,'complete_72h_routes':0}
+          summary=summarize(result); years={y:summarize([r for r in result if r['year']==y]) for y in range(2020,2027)}
+          assert summary['receipt_records']==len(keys)
+          assert summary['identifiers_or_source_lead']==145-len(missing)
+          out=Path('output/role-coverage-qc');out.mkdir(parents=True,exist_ok=True)
+          report={'summary':summary,'years':years,'incidents':result,'issue_counts':dict(Counter(x['kind'] for x in issues)),'issues':issues,'cross_incident_hash_collision_groups':len(collisions),'note':'Counts overlap by role; not additive. Distinct post-event records are not proof of complete routes or an incident-relative 72h window. Missing identifiers and scope flags retain the frozen cohort. Returns are separate from post-event records. Names normalized only for this derived ledger.'}
+          (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          for name,rows in [('incidents.csv',result),('years.csv',[{'year':y,**s} for y,s in years.items()])]:
+              with (out/name).open('w',encoding='utf-8-sig',newline='') as f:
+                  w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+          print(json.dumps({'summary':summary,'years':years,'issues':report['issue_counts'],'collision_groups':len(collisions)},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hack-role-coverage-qc
+          path: output/role-coverage-qc/
+          if-no-files-found: error

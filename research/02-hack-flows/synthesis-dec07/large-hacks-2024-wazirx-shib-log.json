@@ -1,0 +1,34 @@
+{
+  "chain_id": 1,
+  "provider": "gateway.tenderly.co",
+  "method": "eth_getLogs",
+  "params": [
+    {
+      "fromBlock": "0x13634da",
+      "toBlock": "0x1363ca9",
+      "address": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce",
+      "topics": [
+        "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+        "0x00000000000000000000000027fd43babfbe83a81d14665b1a6fb8030a60c9b4"
+      ]
+    }
+  ],
+  "result": [
+    {
+      "address": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce",
+      "topics": [
+        "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+        "0x00000000000000000000000027fd43babfbe83a81d14665b1a6fb8030a60c9b4",
+        "0x00000000000000000000000004b21735e93fa3f8df70e2da89e6922616891a88"
+      ],
+      "data": "0x00000000000000000000000000000000000000449566b157add4f7b73946507f",
+      "blockNumber": "0x1363c3b",
+      "transactionHash": "0x1e523051a8a481c5a57fe8261cced4cb3e775ce9315168b041fd34fc25d563ac",
+      "transactionIndex": "0x40",
+      "blockHash": "0x429ee218f3edaa846ee35c5010983d1f00028a7e1c2a942a340df7eb0cbf3a3c",
+      "logIndex": "0x4d",
+      "blockTimestamp": "0x6698b433",
+      "removed": false
+    }
+  ]
+}

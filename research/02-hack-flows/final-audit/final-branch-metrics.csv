@@ -1,0 +1,6 @@
+year,case,network,asset,scope,event,elapsed_seconds,evidence
+2024,WazirX,Ethereum,SHIB,first_receiver,first_outgoing,5448,large-hacks-2024-wazirx-window.json
+2024,WazirX,Ethereum,SHIB,first_receiver,t80_outgoing,22104,large-hacks-2024-wazirx-window.json
+2026,Kelp,Ethereum,rsETH,first_receiver,first_outgoing,108,final-kelp-windows.json
+2026,Kelp,Ethereum,rsETH,first_receiver,t80_outgoing,252,final-kelp-windows.json
+2026,Kelp,Ethereum,rsETH,first_receiver,full_outgoing,384,final-kelp-windows.json

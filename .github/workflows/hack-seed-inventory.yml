@@ -1,0 +1,39 @@
+name: Hack seed inventory
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - '.github/workflows/hack-seed-inventory.yml'
+      - 'collectors/hack_seed_inventory.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Normalize existing evidence (offline)
+        run: python -m collectors.hack_seed_inventory
+      - name: Validate cohort and deduplication
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('research/02-hack-flows/batch-input/seed-inventory.json').read_text())
+          r=d['incidents']
+          assert len(r)==len({x['row'] for x in r})
+          assert all(len(x['transactions'])==len({(t['chain_id'],t['hash']) for t in x['transactions']}) for x in r)
+          assert all(t['observations'] for x in r for t in x['transactions'])
+          print(json.dumps(d['summary'],indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-seed-inventory
+          path: research/02-hack-flows/batch-input/seed-inventory.json
+          if-no-files-found: warn

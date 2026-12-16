@@ -1,0 +1,38 @@
+name: Historical hack event graph and protocol decoding
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-graph.yml','collectors/hack_engine_graph.py']
+  workflow_dispatch:
+    inputs:
+      checkpoint_run_id:
+        type: string
+        default: '48326621487'
+      checkpoint_artifact:
+        type: string
+        default: hack-engine-non-evm-store
+permissions:
+  contents: read
+  actions: read
+jobs:
+  graph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.checkpoint_artifact || 'hack-engine-non-evm-store' }}
+          run-id: ${{ inputs.checkpoint_run_id || '48326621487' }}
+          github-token: ${{ github.token }}
+          path: output
+      - run: python -m collectors.hack_engine_graph --db output/store.sqlite --out output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hack-engine-graph-store
+          path: output/
+          if-no-files-found: error

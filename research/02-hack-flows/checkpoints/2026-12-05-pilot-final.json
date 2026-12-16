@@ -1,0 +1,235 @@
+{
+  "previous_commit": "119a600c4d47ea13318d83a96a754b32d69e30e8",
+  "recorded_utc": "2026-12-05T05:31:27.507718+00:00",
+  "gamee": {
+    "direct_credits": [
+      {
+        "hash": "0x57104bf37d7826779b52b853a154c72951d45ba3b46610a9057a04907bd898e6",
+        "from": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+        "to": "0x16afa519642c932b073cd21d82162bdc7a471b86",
+        "block": 19064318,
+        "utc": "2024-01-22T19:23:59+00:00",
+        "amount_wei": 115210100000000000
+      },
+      {
+        "hash": "0x5bfb93472b848a3dba41a3ef54ca37fb3feecd1e5a5f5b806d3131551cf8d7a6",
+        "from": "0x39f6a6c85d39d5abad8a398310c52e7c374f2ba3",
+        "to": "0x16afa519642c932b073cd21d82162bdc7a471b86",
+        "block": 19064687,
+        "utc": "2024-01-22T20:39:35+00:00",
+        "amount_wei": 638888200000000000
+      }
+    ],
+    "normalized_residual_after_credit_wei": 0
+  },
+  "radiant": {
+    "transfers": [
+      {
+        "hash": "0x4c402809e4fac43f2974cc69e7eb6e54419b01a18b8ef1367b78cadcc3d526b6",
+        "from": "0x7327231fae94b4a9721fef316ddea6827928a8d9",
+        "to": "0xfea0db5144637230d8433bdd68f0fef9fe089135",
+        "block": 167277540,
+        "utc": "2024-01-05T07:53:19+00:00",
+        "amount_wei": 1135491816400000000,
+        "fees_wei": 19822400000000,
+        "initial_wei": 1135527877600000000,
+        "closing_wei": 16238800000000
+      },
+      {
+        "hash": "0x9d800753eee38097338db2fa69285cd7342c17f934a5bb722345cbb27d3dda7a",
+        "from": "0x85766d58e52d01207494ae63061b571cd37e4b44",
+        "to": "0xc4dbbc9d52167f775c866806948bfc8d71714f97",
+        "block": 167301533,
+        "utc": "2024-01-05T09:33:18+00:00",
+        "amount_wei": 1324344524145000000,
+        "fees_wei": 28230800000000,
+        "initial_wei": 1324396349430000000,
+        "closing_wei": 23594485000000
+      },
+      {
+        "hash": "0x4dd8d7fc781057df021c5a3a6ed8057bf9e9efea8ba463b176a5759c3f36b7d6",
+        "from": "0x4ef2198e9b84997eab59b37101b56b904d346f44",
+        "to": "0xb4522ea39997d5a3b891dd89ee8d8d90cbf007f5",
+        "block": 167306509,
+        "utc": "2024-01-05T09:54:06+00:00",
+        "amount_wei": 2161055238015000000,
+        "fees_wei": 26325900000000,
+        "initial_wei": 2161103492010000000,
+        "closing_wei": 21928095000000
+      },
+      {
+        "hash": "0xb5925739278b05d06cdd983577423c4d0a973ed304d98bafd570d68d13be31c0",
+        "from": "0x8625fe7de5d8a9cb6939c911238a5f097354c99d",
+        "to": "0x1eb4fcc35cbc71a5cf8353d190c6e620ee666a96",
+        "block": 167323436,
+        "utc": "2024-01-05T11:04:36+00:00",
+        "amount_wei": 2586614179555000000,
+        "fees_wei": 16096500000000,
+        "initial_wei": 2586643255450000000,
+        "closing_wei": 12979395000000
+      }
+    ],
+    "to_block": 167434943,
+    "amount_wei": 7207505758115000000
+  },
+  "nfprompt": {
+    "chain_id": 56,
+    "asset": "0x55d398326f99059ff775485246999027b3197955",
+    "address": "0xbe9bf9ad3b1f54c4690f40328b2d6cb8ff2896a8",
+    "range": [
+      37331717,
+      37360972
+    ],
+    "opening_raw": 1303117677454593627771086,
+    "closing_raw": 2708923588711702764165123,
+    "decimals": 18,
+    "windows_per_direction": 30,
+    "in": {
+      "count": 301,
+      "amount_raw": 4665021297737190830262791
+    },
+    "out": {
+      "count": 32,
+      "amount_raw": 3259215386480081693868754
+    },
+    "bilateral": [
+      {
+        "hash": "0x912eb7fa2781af0b84989c64ba029e66848d8797afddd6525ea1da1180d8189d",
+        "block": 37338234,
+        "utc": "2024-03-27T15:01:06+00:00",
+        "from": "0xbe9bf9ad3b1f54c4690f40328b2d6cb8ff2896a8",
+        "to": "0x0d27dcc4fbf785951078f82b8064c48f7d6567cf",
+        "amount_raw": 2501465386480081693868754
+      },
+      {
+        "hash": "0xc75698bc2e94602161b74a7e2e4d38be0cac76037fd982dfab8cb9c77da17ecb",
+        "block": 37358988,
+        "utc": "2024-03-28T08:20:48+00:00",
+        "from": "0x0d27dcc4fbf785951078f82b8064c48f7d6567cf",
+        "to": "0xbe9bf9ad3b1f54c4690f40328b2d6cb8ff2896a8",
+        "amount_raw": 3466673588711702764165123
+      }
+    ]
+  },
+  "ronin": {
+    "additional_source": {
+      "error": "The read operation timed out",
+      "request_sha256": "2b0b07ef845ea4586adc436efaf294297a8f543eb1a8d56613f7edad19c5a3ca",
+      "requested_utc": "2026-12-05T05:30:02.309654+00:00",
+      "source": "https://eth.blockscout.com/api/v2/transactions/0x274e3a91c9af48d1e1ca9d643bf9895d185c95fba6808aad4bb3a50d6f9e4e71/internal-transactions"
+    },
+    "unexplained_wei": 70388519148156513411,
+    "status": "unknown"
+  },
+  "candidate_registry_audit": {
+    "source": "https://api.llama.fi/hacks",
+    "raw_sha256": "8187bc923c331dac42cbe9012325cc6d50093bda56b1a3d5c546fe7d66351b78",
+    "rows_received": 1391,
+    "range_utc": [
+      "2020-01-01T00:00:00+00:00",
+      "2026-12-05T00:00:00+00:00"
+    ],
+    "years": {
+      "2020": {
+        "catalog_rows": 46,
+        "amount_missing": 1,
+        "duplicate_date_name_chains_extra_rows": 0,
+        "denominator_verified": false,
+        "annual_route_share": null
+      },
+      "2021": {
+        "catalog_rows": 127,
+        "amount_missing": 4,
+        "duplicate_date_name_chains_extra_rows": 2,
+        "denominator_verified": false,
+        "annual_route_share": null
+      },
+      "2022": {
+        "catalog_rows": 185,
+        "amount_missing": 9,
+        "duplicate_date_name_chains_extra_rows": 0,
+        "denominator_verified": false,
+        "annual_route_share": null
+      },
+      "2023": {
+        "catalog_rows": 197,
+        "amount_missing": 1,
+        "duplicate_date_name_chains_extra_rows": 0,
+        "denominator_verified": false,
+        "annual_route_share": null
+      },
+      "2024": {
+        "catalog_rows": 217,
+        "amount_missing": 11,
+        "duplicate_date_name_chains_extra_rows": 1,
+        "denominator_verified": false,
+        "annual_route_share": null
+      },
+      "2025": {
+        "catalog_rows": 148,
+        "amount_missing": 1,
+        "duplicate_date_name_chains_extra_rows": 0,
+        "denominator_verified": false,
+        "annual_route_share": null
+      },
+      "2026": {
+        "catalog_rows": 383,
+        "amount_missing": 28,
+        "duplicate_date_name_chains_extra_rows": 0,
+        "denominator_verified": false,
+        "annual_route_share": null
+      }
+    }
+  },
+  "closed_eth_queues": {
+    "H-137": {
+      "checked": 204,
+      "queued": 204
+    },
+    "H-143": {
+      "checked": 101,
+      "queued": 101
+    },
+    "H-145": {
+      "checked": 97,
+      "queued": 97
+    },
+    "H-149": {
+      "checked": 24,
+      "queued": 24
+    },
+    "H-154": {
+      "checked": 28,
+      "queued": 28
+    },
+    "H-144": {
+      "checked": 4,
+      "queued": 4
+    },
+    "H-159": {
+      "checked": 90,
+      "queued": 90
+    }
+  },
+  "unresolved_source_attempts": [
+    {
+      "source": "https://eth.merkle.io",
+      "request_sha256": "c19a3628de65c7c00b0458ca8197cb08a93899abe7c9c63fbe28e6aa8e74c19e",
+      "retry_allowed_at_utc": null,
+      "http": 429,
+      "error": null
+    },
+    {
+      "source": "https://eth.blockscout.com/api/v2/transactions/0x274e3a91c9af48d1e1ca9d643bf9895d185c95fba6808aad4bb3a50d6f9e4e71/internal-transactions",
+      "request_sha256": "2b0b07ef845ea4586adc436efaf294297a8f543eb1a8d56613f7edad19c5a3ca",
+      "retry_allowed_at_utc": null,
+      "http": null,
+      "error": "The read operation timed out"
+    }
+  ],
+  "evidence": {
+    "file": "2026-12-05-pilot-final-evidence.json.gz",
+    "sha256": "715b74e9ff0e45e51892486dcde7732f302a9893ff168349073bdf1ad1fd5a07",
+    "records": 282
+  }
+}

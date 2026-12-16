@@ -1,0 +1,14 @@
+[
+  {
+    "incident_id": "H-004",
+    "name": "CREAM Finance V1",
+    "chain_id": 1,
+    "start_timestamp": 1635342850,
+    "horizon_hours": 72,
+    "seed_addresses": [],
+    "seed_transactions": [
+      "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92"
+    ],
+    "source_ids": ["S-024", "S-025"]
+  }
+]

@@ -1,0 +1,148 @@
+{
+  "scope": "source-reported observations and proposed corrections; no independent transaction attribution; reviewed 2026-12-09",
+  "entries": [
+    {
+      "row": "1193",
+      "name": "Pando Rings",
+      "source": "https://pando.im/news/2022/2022-11-06-alert-to-pando-community-hack-of-pando-rings/",
+      "grade": "primary_project",
+      "event_date": "2022-11-05",
+      "reported_outflow_usd": "21877098.03",
+      "reported_frozen_after_outflow_usd": "2362761.24",
+      "reported_other_frozen_usd_approx": "50000000",
+      "identifiers_present": true,
+      "observations": [
+        "outflow_to_external_wallets",
+        "freeze"
+      ],
+      "note": "Project publishes identifiers in original notice; approximately $70m attempted extraction is not additive to $21.877m external withdrawals. Other frozen funds had not left Mixin; no independent trace claim."
+    },
+    {
+      "row": "107",
+      "name": "Somesing",
+      "source": "https://singlovers.medium.com/notification-on-the-progress-of-the-ssx-hacking-incident-41c3e5b7550e",
+      "corroboration": "https://www.theblock.co/news/regulation/2024-01-28-south-koreas-crypto-karaoke-platform-hacked-for-over-11-5-million-274766",
+      "grade": "primary_project",
+      "network_correction": "Klaytn",
+      "observations": [
+        "centralized_exchange_deposit",
+        "freeze"
+      ],
+      "note": "Project confirmed exchange deposit and freeze; no hash independently verified. Klaytn is supported by the project's token migration notice and Klaytn Foundation involvement; do not treat Ethereum as established."
+    },
+    {
+      "row": "46",
+      "name": "CoinsPaid",
+      "source": "https://coinspaid.com/company-updates/coinspaid-is-back-to-processing-after-being-hit-by-hackers-attack/",
+      "grade": "primary_project",
+      "reported_loss_usd": "37300000",
+      "observations": [],
+      "note": "Confirmed company loss; see AlphaPo overlap warning. No independently identified transaction in this pass."
+    },
+    {
+      "row": "426",
+      "name": "AlphaPo",
+      "source": "https://www.theblock.co/news/ecosystems/2023-07-25-alphapos-hack-now-estimated-at-60-million-zachxbt-241266",
+      "grade": "secondary_investigator_report",
+      "observations": [],
+      "scope_flag": "overlapping_loss_estimates",
+      "note": "Reported $60m estimate includes CoinsPaid loss; do not sum $60m and $37.3m. Incident identity and nonoverlapping amount remain open."
+    },
+    {
+      "row": "252",
+      "name": "Lykke",
+      "source": "https://assets.publishing.service.gov.uk/media/687e6362791bb4d8c309a06e/OFSI_Cryptoassets_Threat_Assessment.pdf#page=25",
+      "grade": "government_assessment",
+      "reported_loss_usd_approx": "19500000",
+      "observations": [
+        "bridge",
+        "exchange_deposit"
+      ],
+      "note": "Page 24 printed, PDF page 25. No independently verified transaction or 72h timing; source reported only. Catalogue $22.4m differs."
+    },
+    {
+      "row": "466",
+      "name": "Crypto-com",
+      "source": "https://www.coindesk.com/business/2022/01/20/cryptocom-says-hackers-stole-nearly-34m-from-users",
+      "grade": "secondary_project_and_investigator_report",
+      "event_date": "2022-01-17",
+      "reported_asset_amounts": {
+        "ETH": "4836.26",
+        "BTC": "443.93",
+        "other_usd_approx": "66200"
+      },
+      "observations": [
+        "mixer_reported"
+      ],
+      "note": "Company reported withdrawals and reimbursement; mixer use attributed to PeckShield, not independently verified, time window unknown."
+    },
+    {
+      "row": "772",
+      "name": "Elrond",
+      "source": "https://www.beosin.com/resources/beosin-global-web3-security-report-2022",
+      "grade": "security_research_report",
+      "event_date": "2022-06-05",
+      "reported_asset_amounts": {
+        "EGLD_approx": "1650000"
+      },
+      "observations": [
+        "dex"
+      ],
+      "note": "Beosin reports swaps; no independent ledger evidence or timing."
+    },
+    {
+      "row": "765",
+      "name": "BitoPro",
+      "source": "https://www.bitopro.com/ns/en-US/announcements/1226",
+      "corroboration": "https://www.coindesk.com/tech/2025/06/06/bitopro-confirms-11m-hack-taiwan-crypto-exchange-says-it-has-replenished-lost-funds",
+      "grade": "primary_project",
+      "event_date_reported": "2025-05-09",
+      "note": "Secondary sources use May 8; timezone unspecified. Preserve both; official disclosure confirms external incident and revised exchange labels, not specific transaction attribution.",
+      "observations": []
+    },
+    {
+      "row": "1242",
+      "name": "Upbit",
+      "source": "https://en.yna.co.kr/view/AEN20251127007652320",
+      "grade": "secondary_project_report",
+      "reported_loss_krw": "44500000000",
+      "event_date_local": "2025-11-27",
+      "event_time_local": "04:42",
+      "event_date_utc": "2025-11-26",
+      "observations": [],
+      "note": "Updated 44.5bn KRW replaces preliminary 54bn KRW. Do not fix USD valuation without consistent pricing."
+    },
+    {
+      "row": "1306",
+      "name": "Floating Point Group",
+      "source": "https://www.theblock.co/news/business/2023-06-14-crypto-fpg-halts-withdrawals-cyber-attack-234587",
+      "grade": "secondary_project_report",
+      "reported_loss_range_usd": [
+        "15000000",
+        "20000000"
+      ],
+      "observations": [],
+      "note": "Initial range, not precise amount. No transaction identifiers."
+    },
+    {
+      "row": "1289",
+      "name": "StableMagnet",
+      "source": "https://revoke.cash/exploits/stablemagnet?chainId=56",
+      "corroboration": "https://rekt.news/stablemagnet-rekt",
+      "grade": "security_research_report",
+      "scope_flag": "proposed_exclude_rugpull",
+      "observations": [],
+      "note": "Catalog also classifies as rugpull. Exclude from strict analytical cohort if applying existing no-rugpull rule; retain historical row and explicit decision."
+    },
+    {
+      "row": "305",
+      "name": "UPCX",
+      "source": "https://thecryptoguardian.com/crypto-incidents/upcx-2025-04-01/",
+      "corroboration": "https://forklog.com/en/upcx-halts-operations-following-unauthorized-70-million-withdrawal/",
+      "grade": "secondary_project_report",
+      "scope_flag": "pending_control_and_realized_loss",
+      "observations": [],
+      "note": "Project reported control of tokens April 4; unclear whether originally lost or recovered. Keep candidate separate from confirmed inclusion in sensitivity analysis."
+    }
+  ]
+}

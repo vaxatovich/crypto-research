@@ -1,0 +1,130 @@
+name: Gala recovery and residual incident audit
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-gala-and-residual-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-hack-audit
+          run-id: 48295939809
+          github-token: ${{ github.token }}
+          path: input/prior
+      - run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from concurrent.futures import ThreadPoolExecutor
+          from collectors.hack_seed_inventory import COHORT,read_csv
+          from collectors.hack_priority_queue import key,MOVEMENT,make_queue,csv_write
+          from onchain.rpc import CachedRPC
+          out=Path("output/gala-residual-audit");out.mkdir(parents=True,exist_ok=True)
+          p=Path("input/prior/result.json");d=json.loads(p.read_text())
+          cohort={r["snapshot_row"]:r for r in read_csv(COHORT)}
+          rows={key(t):t for t in d["transactions"]}
+          missing=set(d["remaining_rows"]);candidates=set(d["remaining_without_any_candidate"])
+          assert len(rows)==507 and len(candidates)==6 and len(cohort)==145
+          source="https://news.gala.com/gala-games/incident-report-unauthorized-token-minting-blockchain-game-partners-inc/"
+          hashes={
+            "0xfe786355f9e36c490c1f73922cc4e623ff0cffe2e1a3bbb3d32483a0f64dc699":"project_remediation_sequence",
+            "0xaa6eb41d0cea3ec1c3638db1b6fe980847e7557912592ca5527d19a4008a8781":"project_remediation_sequence",
+            "0xa0cdf5aaa7fe7360f150879b3347ef287963148c9f6c7df3ff2230bf7e2b1e52":"project_remediation_sequence",
+            "0xf89a03cf5f9c5fc9c5357bd6cb0a0f5d92bbd69f00079f3af3bedc1099d68487":"project_remediation_sequence",
+            "0x6bf1f633f4de55e01d07c43df5b1bbcf073a87caa36656ba4e7719e86a9069b4":"project_remediation_sequence",
+            "0x3d1098c85c727ef94fd5da41247b97fcdf6d98209cc861ac301cd99ec6a0371f":"project_remediation_sequence",
+            "0x1541280aa8239f6c4cc9f003df7f381c87bb30d52a99d7ba86c7e6aa9ded67c6":"project_remediation_sequence",
+            "0xff70c10bac7e81bd99f1e04f5c64b1a572782c00763822518c77898a7ad90dc1":"project_additional_burn",
+            "0x59d87edc805a83f1c6397f053dc3ffe159e3a752192bf709aac21d9d6bf71fb5":"project_admin_burn",
+          }
+          topic="0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+          token="0xd1d2eb1b1e90b638588728b4130137d262c87cae"
+          mint="0xa6d90abe17d17743a9cecab84bcefb0fd0bbfa0c61bba60fd2f680b0a2f077fe"
+          def verify(h):
+              a={"hash":h}
+              try:
+                  rpc=CachedRPC(["https://gateway.tenderly.co/public/mainnet","https://ethereum-rpc.publicnode.com","https://eth.drpc.org"],1,out/"raw"/"ethereum",timeout=8)
+                  tx=rpc.transaction(h);r=rpc.receipt(h);b=rpc.block(int(r["blockNumber"],16))
+                  if r["transactionHash"].lower()!=h or tx["hash"].lower()!=h or int(r["status"],16)!=1 or tx["blockHash"].lower()!=r["blockHash"].lower() or b["hash"].lower()!=r["blockHash"].lower():raise ValueError("canonical receipt mismatch")
+                  transfers=[{"from":"0x"+v["topics"][1][-40:].lower(),"to":"0x"+v["topics"][2][-40:].lower(),"amount_raw":str(int(v["data"],16)),"log_index":int(v["logIndex"],16)} for v in r["logs"] if v["address"].lower()==token and len(v["topics"])==3 and v["topics"][0].lower()==topic and not v.get("removed")]
+                  zero="0x"+"0"*40
+                  a.update(status="verified",timestamp=int(b["timestamp"],16),block=int(r["blockNumber"],16),sender=tx["from"],recipient=tx["to"],native_raw=str(int(tx["value"],16)),gala_transfers=transfers,mint_raw=str(sum(int(v["amount_raw"]) for v in transfers if v["from"]==zero)),burn_raw=str(sum(int(v["amount_raw"]) for v in transfers if v["to"]==zero)))
+              except Exception as e:a.update(status="unresolved",error=type(e).__name__+": "+str(e)[:180])
+              return a
+          with ThreadPoolExecutor(max_workers=3) as pool:checks=list(pool.map(verify,[*hashes,mint]))
+          changes=[]
+          for a in checks:
+              h=a["hash"];k=("1016","ethereum",h)
+              if a["status"]!="verified":continue
+              if h==mint:
+                  # Minted nominal supply is not a stolen-funds denominator.
+                  # Require a mint event of the magnitude and date in the report.
+                  from datetime import datetime,timezone
+                  if int(a["mint_raw"]) not in {5000000000*10**8,5000000001*10**8} or datetime.fromtimestamp(a["timestamp"],timezone.utc).date().isoformat()!="2024-05-20":continue
+                  if k not in rows and not any(q[1:]==k[1:] for q in rows):
+                      rows[k]={"row":"1016","year":2024,"name":cohort["1016"]["name"],"chain":"ethereum","transaction_id":h,"status":"reviewed_separate_role","reviewed_roles":["unauthorized_token_issuance_not_realized_loss"],"receipt":a,"additional_review":[{"source":source,"role":"unauthorized_token_issuance_not_realized_loss"}]}
+                      changes.append({"hash":h,"role":"unauthorized_token_issuance_not_realized_loss","new":True})
+                  continue
+              t=rows.get(k)
+              if not t or t["status"]!="role_unresolved":continue
+              role=hashes[h]
+              if role in {"project_additional_burn","project_admin_burn"} and int(a["burn_raw"])==0:continue
+              t["status"]="reviewed_separate_role"
+              t["reviewed_roles"]=[role]
+              t.setdefault("additional_review",[]).append({"source":source,"role":role,"scope":"officially documented recovery sequence; exact actor and suboperation not inferred for collective links","canonical_check":a})
+              changes.append({"hash":h,"role":role,"new":False})
+          leads=[
+            {"row":"1184","chain":"bitcoin","address":"bc1qrv4hekeulh8g7xuh56fhkf5knxuh9tjs9prjnx","role":"unverified_community_reported_recipient","source":"https://www.reddit.com/r/Gemini/comments/sp7raq/ira_financial_and_gemini/","corroboration":"https://www.coindesk.com/business/2022/02/14/drained-crypto-accounts-at-ira-financial-leave-victims-searching-for-answers"},
+            {"row":"1184","chain":"ethereum","address":"0x75ec1f73fc0552242983c48d37f5908d428bdafa","role":"unverified_community_reported_recipient","source":"https://www.reddit.com/r/Gemini/comments/sp7raq/ira_financial_and_gemini/"},
+            {"row":"657","chain":"ethereum","address":"0xffb9926310b291e17d7df846cded66cda2c68228","role":"source_reported_downstream_address_december_2024_not_72h_anchor","source":"https://www.panewslab.com/zh-hant/articles/snibr0a6","corroboration":"https://www.binance.com/en/square/post/12-18-2024-slowmist-reports-progress-in-dexx-hack-investigation-17724022109594"},
+          ]
+          assert {s["row"] for s in leads}<=candidates
+          candidates-={s["row"] for s in leads}
+          unresolved_notes=[
+            {"row":"107","source":"https://singlovers.medium.com/official-statement-regarding-the-delisting-of-ssx-cb47dbc862b3","note":"Official report specifies 18 foundation wallets, 730m SSX and exchange destinations but no full wallet identifiers. Token contract alone is not an incident recipient. Reported rounded destination amounts differ from total; no additive accounting."},
+            {"row":"46","source":"https://community.checkpoint.com/fyrhh23835/attachments/fyrhh23835/general-topics/32123/1/CyVers%20Checkpoint%20webinar.cleaned.pdf#page=8","note":"Cyvers chart contains truncated Ethereum addresses, no complete hash; retain as external observation, not reconstructed movement. Avoid conflation with Alphapo."},
+            {"row":"1306","source":"https://www.theblock.co/news/business/2023-06-14-crypto-fpg-halts-withdrawals-cyber-attack-234587","note":"Incident disclosure found, no public full incident wallet or transaction found in this pass."},
+            {"row":"770","source":"https://portal.ct.gov/-/media/dob/enforcement/consumer-credit/2024-cc-orders/fortress-trust-llc-dba-fortress-trust---ss-temp-cd-noi-rev-cd-cp.pdf","note":"Regulator report corroborates incident disclosure, but full incident identifiers not located; no inference of zero movement."},
+          ]
+          byrow=defaultdict(list)
+          for k,t in rows.items():byrow[k[0]].append(t)
+          coverage=[]
+          for row,r in cohort.items():
+              tx=byrow[row]
+              coverage.append({"row":row,"year":int(r["year"]),"name":r["name"],"records":len(tx),"movement_records":sum(t["status"] in MOVEMENT for t in tx),"role_unresolved":sum(t["status"]=="role_unresolved" for t in tx),"source_role_only":sum(t["status"]=="source_role_only" for t in tx),"candidate_present":row not in candidates,"prior_missing_identifier":row in missing})
+          annual=[]
+          for y in sorted({r["year"] for r in coverage}):
+              a=[r for r in coverage if r["year"]==y]
+              annual.append({"year":y,"cohort":len(a),"candidate_coverage":sum(r["candidate_present"] for r in a),"receipt_coverage":sum(r["records"]>0 for r in a),"movement_incidents":sum(r["movement_records"]>0 for r in a),"unresolved_records":sum(r["role_unresolved"] for r in a)})
+          counts=Counter(t["status"] for t in rows.values());queue=make_queue(rows,cohort)
+          summary={"cohort":len(cohort),"transactions":len(rows),"statuses":dict(counts),"movement_records":sum(counts[x] for x in MOVEMENT),"movement_incidents":sum(r["movement_records"]>0 for r in coverage),"missing_candidates":len(candidates),"missing_identifiers":len(missing),"new_candidate_incidents":2,"gala_changes":len(changes),"gala_existing_resolved":sum(not x["new"] for x in changes),"new_records":len(rows)-507,"branch_metric_windows":15,"branch_metric_incidents":9,"complete_tool_classified_routes":0}
+          report={**d,"summary":summary,"transactions":list(rows.values()),"remaining_rows":sorted(missing),"remaining_without_any_candidate":sorted(candidates),"address_candidates":d.get("address_candidates",[])+leads,"residual_source_notes":unresolved_notes,"gala_checks":checks,"gala_changes":changes,"annual_coverage":annual,"queue":queue,"input_sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+          (out/"result.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          csv_write(out/"incident-coverage.csv",coverage,list(coverage[0]))
+          csv_write(out/"annual-coverage.csv",annual,list(annual[0]))
+          csv_write(out/"priority-queue.csv",queue,["priority","reason","row","year","name","chain","transaction_id","status"])
+          print("GALA_SUMMARY "+json.dumps(summary))
+          print("GALA_CHECKS "+json.dumps([{k:a.get(k) for k in ("hash","status","error","mint_raw","burn_raw","native_raw")} for a in checks]))
+          print("GALA_CHANGES "+json.dumps(changes))
+          print("ANNUAL "+json.dumps(annual))
+          print("REMAINING "+json.dumps([(r,cohort[r]["name"]) for r in sorted(candidates)]))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gala-residual-audit
+          path: output/gala-residual-audit/
+          if-no-files-found: warn

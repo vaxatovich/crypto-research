@@ -1,0 +1,49 @@
+name: Historical hack engine RPC hydration
+on:
+  workflow_dispatch:
+    inputs:
+      checkpoint_run_id:
+        description: Previous engine or hydration checkpoint run
+        type: string
+        required: true
+        default: '48322883140'
+      checkpoint_artifact:
+        description: Name of the SQLite checkpoint artifact
+        type: string
+        default: hack-engine-merged-store
+      budget:
+        description: Max missing receipts (0 means all)
+        type: number
+        default: 0
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: historical-hack-engine-rpc-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  hydrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.checkpoint_artifact || 'hack-engine-merged-store' }}
+          run-id: ${{ inputs.checkpoint_run_id || '48322883140' }}
+          github-token: ${{ github.token }}
+          path: output
+      - name: Hydrate missing EVM evidence
+        env:
+          BUDGET: ${{ inputs.budget || 0 }}
+        run: python -m collectors.hack_engine_rpc --db output/store.sqlite --out output --budget "$BUDGET"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: hack-engine-hydrated-store
+          path: output/
+          if-no-files-found: error

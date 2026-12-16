@@ -1,0 +1,31 @@
+name: Correct legacy censoring and audit annual measurement coverage
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-metric-quality-revision.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-strict-residual-store
+          run-id: 48705943926
+          github-token: ${{ github.token }}
+          path: output
+      - run: python -m collectors.hack_engine_metric_quality_revision --db output/store.sqlite --out output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hack-engine-metric-quality-revision-store
+          path: output/
+          if-no-files-found: error

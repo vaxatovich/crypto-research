@@ -1,0 +1,105 @@
+name: External incident catalog availability and metadata cross-check
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-external-catalog-dec11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify external CSV access and compare incident metadata
+        run: |
+          python - <<'PY'
+          import csv, json, re, io, hashlib
+          from pathlib import Path
+          from datetime import date, datetime
+          from collections import Counter, defaultdict
+          from urllib.request import urlopen, Request
+          from urllib.parse import urlsplit
+          o=Path("output"); o.mkdir(exist_ok=True)
+          catalog=Path("research/02-hack-flows/final-audit/crypto-hacks-strict-subset.csv")
+          base=list(csv.DictReader(catalog.open(encoding="utf-8-sig",newline="")))
+          assert len(base)==145
+          assert all("snapshot_row" in r and "name" in r and "date_utc" in r for r in base)
+          def norm(x):return re.sub(r"[^a-z0-9]","",str(x).casefold())
+          def day(x):
+              s=str(x).strip()
+              for fmt in ("%Y-%m-%d","%Y-%m-%d %H:%M:%S","%d/%m/%Y","%m/%d/%Y","%d.%m.%Y","%d-%m-%Y","%d %B %Y","%B %d, %Y","%d-%b-%y","%d-%b-%Y"):
+                  try:return datetime.strptime(s,fmt).date()
+                  except ValueError:pass
+              try:return date.fromisoformat(s[:10])
+              except ValueError:return None
+          def col(fields, names):
+              d={norm(x):x for x in fields if x}
+              for v in names:
+                  if norm(v) in d:return d[norm(v)]
+              return None
+          specs=[
+          {"id":"mapping-defi-crime-v2","url":"https://zenodo.org/records/14706760/files/Dataset_OpenAccess_JofCyberSec_v2.csv?download=1","md5":"324a91f4c8e23488cd6316362e7280c8","published_window":[2013,2022],"names":["DeFi actor involved"],"dates":["Event date"],"loss":["Stolen amount USD"]},
+          {"id":"ack3-h1-2026","url":"https://ack3.ai/research/defi-hacks-h1-2026/incidents.csv","published_window":[2026,2026],"names":["protocol","project","name","incident","victim","incident_name","title","project_name","protocol_name"],"dates":["date","incident_date","date_utc","event_date"],"loss":["loss_usd","loss","amount_usd","loss_amount_usd","attributed_loss_usd","lossUsd"]}]
+          reports=[]
+          for spec in specs:
+              d={"source":spec["id"],"url":spec["url"],"status":"not_retrieved"}
+              try:
+                  with urlopen(Request(spec["url"],headers={"User-Agent":"Mozilla/5.0 research-data-catalog/1.0","Accept":"text/csv,*/*"}),timeout=18) as r:
+                      u=urlsplit(r.geturl())
+                      assert u.scheme=="https" and (u.hostname=="zenodo.org" or u.hostname.endswith(".zenodo.org") or u.hostname=="ack3.ai" or u.hostname.endswith(".ack3.ai"))
+                      b=r.read(8_000_001)
+                  assert 0<len(b)<=8_000_000,"invalid byte length"
+                  d.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),status="downloaded")
+                  if "md5" in spec:
+                      d["published_checksum_matches"]=hashlib.md5(b).hexdigest()==spec["md5"]
+                      assert d["published_checksum_matches"],"published checksum mismatch"
+                  txt=b.decode("utf-8-sig")
+                  assert not txt.lstrip().startswith("<"),"HTML response instead of CSV"
+                  dialect=csv.Sniffer().sniff(txt[:50000],delimiters=",;\t")
+                  reader=csv.DictReader(io.StringIO(txt),dialect=dialect)
+                  fields=reader.fieldnames or []
+                  rr=list(reader)
+                  assert len(fields)>=3 and len(rr)>0
+                  d.update(status="parsed",rows=len(rr),columns=fields)
+                  nm=col(fields,spec["names"]);dt=col(fields,spec["dates"]);loss=col(fields,spec["loss"])
+                  d["matched_columns"]={"name":nm,"date":dt,"loss":loss}
+                  # Only incident metadata. Do not extract transaction IDs, addresses,
+                  # transfer paths, or evaluate concealment techniques.
+                  if nm and dt:
+                      good=[(norm(r[nm]),day(r[dt])) for r in rr if r.get(nm) and r.get(dt)]
+                      good=[(n,t) for n,t in good if n and t]
+                      lookup=defaultdict(set)
+                      for n,t in good:lookup[n].add(t)
+                      counts=Counter(); window=spec["published_window"]
+                      for r in base:
+                          t=day(r["date_utc"])
+                          if not t or not window[0]<=t.year<=window[1]:continue
+                          if spec["id"]=="ack3-h1-2026" and t>date(2026,6,29):continue
+                          counts["base_rows_in_comparison_window"]+=1
+                          ts=lookup.get(norm(r["name"]),set())
+                          if t in ts:counts["exact_name_date"]+=1
+                          elif any(abs((v-t).days)<=1 for v in ts):counts["exact_name_date_within_one_day"]+=1
+                          elif ts:counts["name_only"]+=1
+                          else:counts["no_exact_name"]+=1
+                      d.update(valid_name_date_rows=len(good),year_counts=dict(Counter(t.year for n,t in good)),duplicate_name_date_rows=len(good)-len(set(good)),comparison=dict(counts),status="comparison_complete")
+                  else:d["status"]="schema_mapping_required"
+                  if loss:d["nonblank_loss_fields"]=sum(bool(str(r.get(loss,"")).strip()) for r in rr)
+              except Exception as e:
+                  d["error"]=type(e).__name__+": "+str(e)[:200]
+              reports.append(d)
+              print("EXTERNAL_CATALOG "+json.dumps(d,ensure_ascii=False,sort_keys=True))
+          result={"baseline_working_rows":len(base),"source_reports":reports,"qualification":"Incident catalog metadata comparison only. Exact normalized name and date matches are candidates, not final duplicate decisions. No new chain evidence or post-incident metrics. Working 145-row inventory, not primary 139 denominator."}
+          (o/"external-catalog-availability-dec11.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print("CATALOG_SUMMARY "+json.dumps({"datasets":len(reports),"parsed":sum(r["status"] in ("parsed","comparison_complete","schema_mapping_required") for r in reports),"compared":sum(r["status"]=="comparison_complete" for r in reports),"new_chain_records":0,"new_strict_metrics":0}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-engine-external-catalog-dec11-report
+          path: output/external-catalog-availability-dec11.json
+          if-no-files-found: error

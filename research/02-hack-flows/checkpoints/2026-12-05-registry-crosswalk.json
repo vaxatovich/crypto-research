@@ -1,0 +1,862 @@
+{
+  "catalog_sha256": "8187bc923c331dac42cbe9012325cc6d50093bda56b1a3d5c546fe7d66351b78",
+  "catalog_url": "https://api.llama.fi/hacks",
+  "pilot_checkpoint": "68cce181f48a1be8c03ddef6fe61bcc0404c16cd",
+  "candidate_matches": [
+    {
+      "pilot_case": "WazirX",
+      "status": "date_and_chain_overlap",
+      "catalog": {
+        "source_index_zero_based": 532,
+        "date_utc": "2024-07-18",
+        "name": "WazirX: India",
+        "chains": [
+          "Ethereum"
+        ],
+        "amount_usd_reported_by_catalog": 234900000,
+        "source": ""
+      }
+    },
+    {
+      "pilot_case": "Prisma Finance",
+      "status": "likely_same_episode_name_alias",
+      "catalog": {
+        "source_index_zero_based": 1118,
+        "date_utc": "2024-03-28",
+        "name": "PrismaLST",
+        "chains": [
+          "Ethereum"
+        ],
+        "amount_usd_reported_by_catalog": 11600000,
+        "source": ""
+      }
+    },
+    {
+      "pilot_case": "UwU Lend",
+      "status": "date_and_chain_overlap",
+      "catalog": {
+        "source_index_zero_based": 248,
+        "date_utc": "2024-06-10",
+        "name": "UwU Lend",
+        "chains": [
+          "Ethereum"
+        ],
+        "amount_usd_reported_by_catalog": 20000000,
+        "source": ""
+      }
+    },
+    {
+      "pilot_case": "PlayDapp",
+      "status": "date_and_chain_overlap",
+      "catalog": {
+        "source_index_zero_based": 7,
+        "date_utc": "2024-02-09",
+        "name": "PlayDapp",
+        "chains": [
+          "Ethereum"
+        ],
+        "amount_usd_reported_by_catalog": 290000000,
+        "source": ""
+      }
+    },
+    {
+      "pilot_case": "Hedgey",
+      "status": "date_overlap_ethereum_subset",
+      "catalog": {
+        "source_index_zero_based": 622,
+        "date_utc": "2024-04-19",
+        "name": "Hedgey",
+        "chains": [
+          "Arbitrum",
+          "Ethereum"
+        ],
+        "amount_usd_reported_by_catalog": 44700000,
+        "source": ""
+      }
+    },
+    {
+      "pilot_case": "Penpie",
+      "status": "date_and_chain_overlap",
+      "catalog": {
+        "source_index_zero_based": 278,
+        "date_utc": "2024-09-03",
+        "name": "Penpie",
+        "chains": [
+          "Ethereum"
+        ],
+        "amount_usd_reported_by_catalog": 27000000,
+        "source": ""
+      }
+    },
+    {
+      "pilot_case": "Radiant H-142",
+      "status": "date_and_chain_overlap",
+      "catalog": {
+        "source_index_zero_based": 940,
+        "date_utc": "2024-01-02",
+        "name": "Radiant V2",
+        "chains": [
+          "Arbitrum"
+        ],
+        "amount_usd_reported_by_catalog": 4500000,
+        "source": ""
+      }
+    },
+    {
+      "pilot_case": "Sonne",
+      "status": "date_catalog_one_day_later",
+      "catalog": {
+        "source_index_zero_based": 1356,
+        "date_utc": "2024-05-15",
+        "name": "Sonne Finance",
+        "chains": [
+          "Optimism"
+        ],
+        "amount_usd_reported_by_catalog": 20000000,
+        "source": ""
+      }
+    },
+    {
+      "pilot_case": "LI.FI",
+      "status": "chain_and_amount_conflict",
+      "catalog": {
+        "source_index_zero_based": 589,
+        "date_utc": "2024-07-16",
+        "name": "LiFi Finance",
+        "chains": [
+          "zkSync Era",
+          "Linea",
+          "Metis"
+        ],
+        "amount_usd_reported_by_catalog": 9730000,
+        "source": ""
+      }
+    },
+    {
+      "pilot_case": "GAMEE",
+      "status": "date_catalog_one_day_later",
+      "catalog": {
+        "source_index_zero_based": 1212,
+        "date_utc": "2024-01-23",
+        "name": "Gamee",
+        "chains": [
+          "Polygon"
+        ],
+        "amount_usd_reported_by_catalog": 7000000,
+        "source": ""
+      }
+    },
+    {
+      "pilot_case": "NFPrompt",
+      "status": "chain_conflict",
+      "catalog": {
+        "source_index_zero_based": 302,
+        "date_utc": "2024-03-15",
+        "name": "NFPrompt",
+        "chains": [
+          "Ethereum"
+        ],
+        "amount_usd_reported_by_catalog": 3000000,
+        "source": ""
+      }
+    },
+    {
+      "pilot_case": "Ronin",
+      "status": "date_and_chain_overlap",
+      "catalog": {
+        "source_index_zero_based": 1056,
+        "date_utc": "2022-03-23",
+        "name": "Ronin Bridge",
+        "chains": [
+          "Ethereum"
+        ],
+        "amount_usd_reported_by_catalog": 624000000,
+        "source": ""
+      }
+    },
+    {
+      "pilot_case": "Resolv",
+      "status": "catalog_date_precedes_verified_asset_movements",
+      "catalog": {
+        "source_index_zero_based": 375,
+        "date_utc": "2026-03-21",
+        "name": "Resolv USR",
+        "chains": [
+          "Ethereum"
+        ],
+        "amount_usd_reported_by_catalog": 24500000,
+        "source": ""
+      }
+    }
+  ],
+  "similar_name_other_episodes": [
+    {
+      "source_index_zero_based": 793,
+      "date_utc": "2022-03-21",
+      "name": "LI.FI",
+      "chains": [
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": 600000,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 1297,
+      "date_utc": "2024-10-16",
+      "name": "Radiant V2",
+      "chains": [
+        "BSC",
+        "Arbitrum"
+      ],
+      "amount_usd_reported_by_catalog": 50000000,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 1313,
+      "date_utc": "2024-06-13",
+      "name": "UwU Lend",
+      "chains": [
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": 3700000,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 1386,
+      "date_utc": "2024-08-06",
+      "name": "Ronin Bridge",
+      "chains": [
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": 12000000,
+      "source": ""
+    }
+  ],
+  "exact_key_collision_groups": [
+    [
+      {
+        "source_index_zero_based": 14,
+        "date_utc": "2021-12-21",
+        "name": "Gamma",
+        "chains": [
+          "Ethereum"
+        ],
+        "amount_usd_reported_by_catalog": 4500000,
+        "source": ""
+      },
+      {
+        "source_index_zero_based": 174,
+        "date_utc": "2021-12-21",
+        "name": "Gamma",
+        "chains": [
+          "Ethereum"
+        ],
+        "amount_usd_reported_by_catalog": 8200000,
+        "source": ""
+      }
+    ],
+    [
+      {
+        "source_index_zero_based": 472,
+        "date_utc": "2024-09-20",
+        "name": "OcelotDex",
+        "chains": [
+          "Ethereum"
+        ],
+        "amount_usd_reported_by_catalog": 980000,
+        "source": ""
+      },
+      {
+        "source_index_zero_based": 955,
+        "date_utc": "2024-09-20",
+        "name": "OcelotDex",
+        "chains": [
+          "Ethereum"
+        ],
+        "amount_usd_reported_by_catalog": 4900000,
+        "source": ""
+      }
+    ],
+    [
+      {
+        "source_index_zero_based": 800,
+        "date_utc": "2021-05-26",
+        "name": "Merlin",
+        "chains": [
+          "BSC"
+        ],
+        "amount_usd_reported_by_catalog": 680000,
+        "source": ""
+      },
+      {
+        "source_index_zero_based": 880,
+        "date_utc": "2021-05-26",
+        "name": "Merlin",
+        "chains": [
+          "BSC"
+        ],
+        "amount_usd_reported_by_catalog": 550000,
+        "source": ""
+      }
+    ]
+  ],
+  "missing_amount_rows": [
+    {
+      "source_index_zero_based": 1,
+      "date_utc": "2022-01-02",
+      "name": "DefiChain",
+      "chains": [
+        "DefiChain"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 6,
+      "date_utc": "2022-09-02",
+      "name": "Bad Guys by RPF",
+      "chains": [
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 36,
+      "date_utc": "2026-03-24",
+      "name": "UdonFi Lending",
+      "chains": [
+        "Chromia"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 39,
+      "date_utc": "2026-11-03",
+      "name": "DeFiChain",
+      "chains": [
+        "DefiChain"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 59,
+      "date_utc": "2020-11-08",
+      "name": "Grin",
+      "chains": [
+        "Grin"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 79,
+      "date_utc": "2026-10-16",
+      "name": "Pirate Chain",
+      "chains": [
+        "Pirate Chain"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 126,
+      "date_utc": "2026-11-08",
+      "name": "LNbits",
+      "chains": [
+        "Bitcoin",
+        "Lightning Network"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 131,
+      "date_utc": "2023-07-25",
+      "name": "MetaLabz",
+      "chains": [
+        "BSC"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 255,
+      "date_utc": "2026-03-18",
+      "name": "Neutrl",
+      "chains": [
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 304,
+      "date_utc": "2025-04-01",
+      "name": "Zapper",
+      "chains": [
+        "Ethereum",
+        "Arbitrum",
+        "Optimism",
+        "Polygon",
+        "Base"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 318,
+      "date_utc": "2024-03-07",
+      "name": "GHT",
+      "chains": [
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 388,
+      "date_utc": "2024-04-27",
+      "name": "BNBX",
+      "chains": [
+        "BSC"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 390,
+      "date_utc": "2022-12-03",
+      "name": "Ratio Finance",
+      "chains": [
+        "Solana"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 407,
+      "date_utc": "2026-03-28",
+      "name": "VTSwapHook",
+      "chains": [
+        "Arbitrum"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 408,
+      "date_utc": "2026-08-29",
+      "name": "Full Sail",
+      "chains": [
+        "Sui"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 445,
+      "date_utc": "2026-09-20",
+      "name": "BV-7X",
+      "chains": [
+        "Robinhood Chain"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 476,
+      "date_utc": "2026-10-27",
+      "name": "Zilliqa X-Bridge",
+      "chains": [
+        "Zilliqa"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 577,
+      "date_utc": "2026-08-29",
+      "name": "Permapod",
+      "chains": [
+        "ZIGChain"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 586,
+      "date_utc": "2022-08-10",
+      "name": "XSTABLE Protocol",
+      "chains": [
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 592,
+      "date_utc": "2026-11-18",
+      "name": "Peapods Finance",
+      "chains": null,
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 597,
+      "date_utc": "2024-02-28",
+      "name": "Smoofs",
+      "chains": [
+        "Polygon"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 602,
+      "date_utc": "2021-06-03",
+      "name": "Hunny Finance",
+      "chains": [
+        "BSC"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 631,
+      "date_utc": "2021-03-15",
+      "name": "PancakeSwap / Cream Finance",
+      "chains": [
+        "BSC",
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 633,
+      "date_utc": "2026-11-14",
+      "name": "Hyprearn Perps",
+      "chains": [
+        "Hyperliquid L1"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 655,
+      "date_utc": "2026-08-06",
+      "name": "Hyperliquid Malaysia",
+      "chains": [
+        "Solana"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 661,
+      "date_utc": "2021-06-07",
+      "name": "88mph",
+      "chains": [
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 665,
+      "date_utc": "2022-12-02",
+      "name": "Overnight Finance",
+      "chains": [
+        "Avalanche"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 681,
+      "date_utc": "2026-11-30",
+      "name": "Permapod",
+      "chains": [
+        "ZIGChain"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 690,
+      "date_utc": "2026-11-06",
+      "name": "Keplr Wallet (Web3Auth)",
+      "chains": null,
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 698,
+      "date_utc": "2026-09-23",
+      "name": "Meter",
+      "chains": [
+        "Meter",
+        "BSC",
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 714,
+      "date_utc": "2026-08-07",
+      "name": "Ravencoin",
+      "chains": [
+        "Ravencoin"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 732,
+      "date_utc": "2026-09-10",
+      "name": "Dominion",
+      "chains": [
+        "Solana"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 761,
+      "date_utc": "2026-10-21",
+      "name": "Swell",
+      "chains": [
+        "Ethereum",
+        "Arbitrum",
+        "Base",
+        "Hyperliquid L1"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 782,
+      "date_utc": "2022-12-05",
+      "name": "RFB",
+      "chains": [
+        "BSC"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 796,
+      "date_utc": "2024-04-20",
+      "name": "Rico",
+      "chains": [
+        "Arbitrum"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 803,
+      "date_utc": "2026-11-01",
+      "name": "BTCPay Server",
+      "chains": [
+        "Bitcoin",
+        "Litecoin"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 811,
+      "date_utc": "2021-10-01",
+      "name": "Coinbase",
+      "chains": null,
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 841,
+      "date_utc": "2024-11-18",
+      "name": "Tectonic",
+      "chains": [
+        "Cronos"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 874,
+      "date_utc": "2022-10-09",
+      "name": "Xave Finance",
+      "chains": [
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 897,
+      "date_utc": "2026-12-01",
+      "name": "Electrum-LTC",
+      "chains": [
+        "Litecoin"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 985,
+      "date_utc": "2026-10-31",
+      "name": "b14g",
+      "chains": [
+        "CORE"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 1001,
+      "date_utc": "2026-11-10",
+      "name": "Across",
+      "chains": [
+        "Plasma"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 1016,
+      "date_utc": "2026-10-28",
+      "name": "Hifi Finance",
+      "chains": [
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 1082,
+      "date_utc": "2024-09-16",
+      "name": "Rivus DAO",
+      "chains": [
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 1098,
+      "date_utc": "2022-12-09",
+      "name": "NOVAToken",
+      "chains": [
+        "BSC"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 1117,
+      "date_utc": "2024-02-19",
+      "name": "RuggedArt",
+      "chains": [
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 1192,
+      "date_utc": "2024-05-29",
+      "name": "Scroll Token",
+      "chains": [
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 1198,
+      "date_utc": "2024-06-16",
+      "name": "WIFCOIN",
+      "chains": [
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 1213,
+      "date_utc": "2022-12-05",
+      "name": "BBOX",
+      "chains": [
+        "BSC"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 1227,
+      "date_utc": "2026-04-26",
+      "name": "Litecoin",
+      "chains": [
+        "Litecoin"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 1233,
+      "date_utc": "2024-10-17",
+      "name": "Ambient",
+      "chains": [
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 1357,
+      "date_utc": "2024-03-12",
+      "name": "BBT",
+      "chains": [
+        "Ethereum"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 1360,
+      "date_utc": "2026-11-15",
+      "name": "Luxor Commander",
+      "chains": [
+        "Bitcoin"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 1375,
+      "date_utc": "2026-10-20",
+      "name": "GarudaDefi",
+      "chains": [
+        "Terra Classic"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    },
+    {
+      "source_index_zero_based": 1384,
+      "date_utc": "2026-11-05",
+      "name": "Loopscale Lending",
+      "chains": [
+        "Solana"
+      ],
+      "amount_usd_reported_by_catalog": null,
+      "source": ""
+    }
+  ],
+  "annual_denominator_status": "not verified"
+}

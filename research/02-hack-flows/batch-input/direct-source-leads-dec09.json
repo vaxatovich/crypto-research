@@ -1,0 +1,213 @@
+{
+  "source_run": 48233286336,
+  "scope": "explicit publicly reported historical incident identifiers; candidate attribution only",
+  "entries": [
+    {
+      "row": "185",
+      "name": "Munchables",
+      "source": "https://official.beosin.com/resources/analysis-of-blast-defi-project-munchables-hack",
+      "transactions": [
+        {
+          "chain": "blast",
+          "transaction_id": "0x3d08f2fcfe51cf5758f4e9ba057c51543b0ff386ba53e0b4f267850871b88170",
+          "reported_role": "incident transaction"
+        },
+        {
+          "chain": "blast",
+          "transaction_id": "0x9a7e4d16ed15b0367b8ad677eaf1db6a2a54663610696d69e1b4aa1a08f55c95",
+          "reported_role": "incident transaction"
+        }
+      ],
+      "note": "Published March 28 2024; body has erroneous year 2022; validate receipt dates."
+    },
+    {
+      "row": "1198",
+      "name": "UXLINK",
+      "source": "https://docs.uxlink.io/layer/announcement/notice",
+      "transactions": [
+        {
+          "chain": "arbitrum",
+          "transaction_id": "0x35edac40767f65d4d1382f0f55cda2f4db321313e16fe059079f0113f9cb5696",
+          "reported_role": "unauthorized issuance, not necessarily extracted funds"
+        }
+      ]
+    },
+    {
+      "row": "1138",
+      "name": "Binance CEX",
+      "source": "https://blackpaper.wiki/incident/BP-1375/",
+      "transactions": [
+        {
+          "chain": "ethereum",
+          "transaction_id": "0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3",
+          "reported_role": "reported hot wallet debit"
+        },
+        {
+          "chain": "ethereum",
+          "transaction_id": "0x51f263fa50966df6bbd7f8c6e6e99e3791c94444f7c4343b2fef1ee2d62fd39f",
+          "reported_role": "reported hot wallet debit"
+        },
+        {
+          "chain": "ethereum",
+          "transaction_id": "0xdc102dd89dded5a83f1008906883ffb7c81ff3b7d7965d8c7277d170b5e17481",
+          "reported_role": "reported hot wallet debit"
+        }
+      ]
+    },
+    {
+      "row": "570",
+      "name": "Bitget",
+      "source": "https://bitquery.io/investigations/bitget-hack",
+      "transactions": [
+        {
+          "chain": "ethereum",
+          "transaction_id": "0xa3ae35a0006ff4299f8f18614c2c21750eb8e0f5c047df4a526e1cc6ae599ce5",
+          "reported_role": "reported exchange outflow",
+          "explorer_url": "https://explorer.bitquery.io/ethereum/tx/0xa3ae35a0006ff4299f8f18614c2c21750eb8e0f5c047df4a526e1cc6ae599ce5"
+        }
+      ]
+    },
+    {
+      "row": "771",
+      "name": "Inverse Finance Frontier",
+      "source": "https://www.certik.com/blog/inverse-finance-02-april-2022",
+      "transactions": [
+        {
+          "chain": "ethereum",
+          "transaction_id": "0x20a6dcff06a791a7f8be9f423053ce8caee3f9eecc31df32445fc98d4ccd8365",
+          "reported_role": "preparation transaction, explicitly not a theft anchor"
+        }
+      ]
+    },
+    {
+      "row": "1323",
+      "name": "CoinDCX",
+      "source": "https://research.blockscope.co/coindcx-breach",
+      "transactions": [
+        {
+          "chain": "solana",
+          "transaction_id": "5KN91UvSLNR3ygAvXiRRyPofnzDFawT9rxbxSfdg6bai1WwbDizv5nM1etWPR2m7Rg4vTrLmXLEy6CSPcDjGJBQQ",
+          "reported_role": "reported one USDT test; not a full debit"
+        }
+      ]
+    },
+    {
+      "row": "467",
+      "name": "Abracadabra Spell",
+      "source": "https://www.theblock.co/news/defi/2025-03-25-hacker-steals-13-million-in-abracadabras-magic-internet-money-seemingly-using-a-flash-loan-attack-348059",
+      "transactions": [
+        {
+          "chain": "arbitrum",
+          "transaction_id": "0x0cd7213eee40439d205077e6d641ada5149dfbb0e412cf992d83d8cdb2b7e808",
+          "reported_role": "explorer date and token match only; attribution open",
+          "explorer_url": "https://arbiscan.io/tx/0x0cd7213eee40439d205077e6d641ada5149dfbb0e412cf992d83d8cdb2b7e808"
+        },
+        {
+          "chain": "arbitrum",
+          "transaction_id": "0xed17089aa6c57b7d5461209e853bdb56bc3460a91805e20d2590609a515ef0b0",
+          "reported_role": "explorer date and token match only; attribution open",
+          "explorer_url": "https://arbiscan.io/tx/0xed17089aa6c57b7d5461209e853bdb56bc3460a91805e20d2590609a515ef0b0"
+        },
+        {
+          "chain": "arbitrum",
+          "transaction_id": "0xe045300a8a813658726e9f52176432191bdcd18333823b13d48233aec861d057",
+          "reported_role": "explorer date and token match only; attribution open",
+          "explorer_url": "https://arbiscan.io/tx/0xe045300a8a813658726e9f52176432191bdcd18333823b13d48233aec861d057"
+        }
+      ]
+    },
+    {
+      "row": "592",
+      "name": "Grim Finance",
+      "source": "https://beefy.com/articles/incident-report-grim-holiday-hack-beefy-whitehat-response/",
+      "addresses": [
+        {
+          "chain": "fantom",
+          "address": "0xdefc385d7038f391eb0063c2f7c238cfb55b206c",
+          "reported_role": "source attributes to malicious incident, separate from whitehat address"
+        }
+      ]
+    },
+    {
+      "row": "613",
+      "name": "Mercado Bitcoin",
+      "source": "https://bitquery.io/investigations/mercado-bitcoin-hack",
+      "addresses": [
+        {
+          "chain": "ethereum",
+          "address": "0xe485e7a70b1131216cb47ca4555c4bbb2c742478",
+          "reported_role": "reported recipient"
+        },
+        {
+          "chain": "ethereum",
+          "address": "0x5cc7787778b4d20a947dcc53b41f593cfd27d548",
+          "reported_role": "reported affected exchange wallet"
+        }
+      ]
+    },
+    {
+      "row": "1391",
+      "name": "CoinDCX",
+      "source": "https://bitquery.io/investigations/coindcx-hack",
+      "addresses": [
+        {
+          "chain": "tron",
+          "address": "TAg6SZ1HhgVVjUaKY1paQoFBUS2JFrg5bT",
+          "reported_role": "reported first recipient"
+        },
+        {
+          "chain": "tron",
+          "address": "TQKJQrWok6fsBqZi3mkLkL6qX4YEgjqWUy",
+          "reported_role": "reported affected deposit wallet"
+        }
+      ]
+    },
+    {
+      "row": "1245",
+      "name": "Nobitex",
+      "source": "https://research.blockscope.co/notibex-hack",
+      "addresses": [
+        {
+          "chain": "bitcoin",
+          "address": "1FuckiRGCTerroristsNoBiTEXXXaAovLX",
+          "reported_role": "reported burn destination, not evidence of actor ownership"
+        },
+        {
+          "chain": "tron",
+          "address": "TKFuckiRGCTerroristsNoBiTEXy2r7mNX",
+          "reported_role": "reported burn destination, not evidence of actor ownership"
+        }
+      ]
+    }
+  ],
+  "additional_source_pages": [
+    {
+      "row": "961",
+      "source": "https://phemex.com/announcements/phemex-hot-wallet-security-incident-update-and-timeline"
+    },
+    {
+      "row": "697",
+      "source": "https://bigone.zendesk.com/hc/en-us/articles/48906456010393-Announcement-Regarding-BigONE-Security-Incident-on-16-July-2025"
+    },
+    {
+      "row": "765",
+      "source": "https://www.bitopro.com/ns/en-US/announcements/1226"
+    },
+    {
+      "row": "878",
+      "source": "https://swissborg.com/blog/swissborg-security-update-kiln-breach"
+    },
+    {
+      "row": "26",
+      "source": "https://ff.io/blog/news/reasons-for-hacking"
+    },
+    {
+      "row": "707",
+      "source": "https://blockmetric.io/security/incidents/36"
+    },
+    {
+      "row": "1056",
+      "source": "https://blockmetric.io/security/incidents/37"
+    }
+  ]
+}

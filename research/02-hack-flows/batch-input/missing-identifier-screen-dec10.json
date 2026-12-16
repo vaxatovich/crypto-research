@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "checkpoint_run": 48372287611,
+  "checkpoint_commit": "59f00c5b686d1305186837f4ab8e0e7e5466084c",
+  "scope": "Historical incident discovery; candidates only, no receipt or economic-role promotion. Fixed cohort unchanged.",
+  "screened_rows": 10,
+  "rows_with_exact_candidates": 3,
+  "exact_candidates": 8,
+  "entries": [
+    {
+      "row": "772",
+      "name": "Elrond / Maiar",
+      "date_utc": "2022-06-05",
+      "status": "exact_transaction_candidate",
+      "source": "https://smartcontractshacking.com/hacks/maiar-dex-hack-2022",
+      "identifiers": [
+        {
+          "chain": "multiversx",
+          "type": "tx",
+          "value": "41effd8536376f3a2edba7074c02776edae94bb5b464485ac414847202eebbe2",
+          "reported_role": "initial debit candidate, 800000 EGLD"
+        }
+      ],
+      "qualification": "Secondary search index retained exact explorer link; current rendered page does not display it. Verify API transaction, canonical status, timestamp, amount and incident provenance. Other shards open."
+    },
+    {
+      "row": "765",
+      "name": "BitoPro",
+      "date_utc": "2025-05-08",
+      "status": "address_candidates",
+      "source": "https://t.me/s/investigations/262",
+      "corroboration": "https://abmedia.io/bitopro-hacked-1150-zachxbt",
+      "identifiers": [
+        {
+          "chain": "polygon",
+          "type": "address",
+          "value": "0x2453933c98b6e55397103f7c1081626e0a02d2c9",
+          "reported_role": "reported theft recipient"
+        },
+        {
+          "chain": "evm_unspecified",
+          "type": "address",
+          "value": "0x454cf3892a949c94569ab2663090ecdca811a6f0",
+          "reported_role": "reported theft recipient; chain unresolved"
+        },
+        {
+          "chain": "tron",
+          "type": "address",
+          "value": "TRoLEoNiiod5m8TSdmSR4iW17yQCfc2YJV",
+          "reported_role": "reported theft recipient"
+        },
+        {
+          "chain": "solana",
+          "type": "address",
+          "value": "G1bdPViZztqV5ptH3mVyXdAKYRm1jBhGiGvdDx9LmaCd",
+          "reported_role": "reported theft recipient"
+        },
+        {
+          "chain": "bitcoin",
+          "type": "address",
+          "value": "bc1qcwzxklr3tr7zjhvql7pqtg57rkvm55vcz8ydul",
+          "reported_role": "reported associated theft address; stage unresolved"
+        },
+        {
+          "chain": "polygon",
+          "type": "address",
+          "value": "0xdD72A29eF5395a9C7de8e18ff8F22fd8B8f8A889",
+          "reported_role": "reported exchange hot wallet"
+        }
+      ],
+      "qualification": "Date reported May 8; operator local date may differ. No transaction or ownership verification yet. Do not assume every transfer on these addresses is stolen funds."
+    },
+    {
+      "row": "1267",
+      "name": "Tectonic",
+      "date_utc": "2026-08-30",
+      "status": "exact_transaction_candidate",
+      "source": "https://bitquery.io/investigations/tectonic-exploit-120-million",
+      "corroboration": "https://www.coindesk.com/business/2026/09/08/cronos-executes-controversial-blockchain-rollback-to-recover-crypto-worth-usd111-million",
+      "identifiers": [
+        {
+          "chain": "cronos",
+          "type": "tx",
+          "value": "0xddc9dc47d330116332ae687ba939f6d6196c4cc5950b2cdb04ae826520eeca20",
+          "reported_role": "reported historical drain"
+        }
+      ],
+      "qualification": "Reported rollback of affected history. Separate orphaned/pre-rollback evidence from canonical post-rollback history. Missing canonical receipt is not proof of non-occurrence. No inclusion or loss revision."
+    },
+    {
+      "row": "657",
+      "name": "DEXX",
+      "status": "source_list_unretrieved",
+      "source": "https://forklog.com/en/losses-from-dexx-hack-escalate-to-30-million/",
+      "candidate_list_urls": [
+        "https://t.co/adMTiBkeyS",
+        "https://t.co/D0pVQzcbNQ"
+      ],
+      "identifiers": [],
+      "qualification": "MistTrack announced a public list; both shortlinks could not be retrieved. No identifiers credited; acquire original list and deduplicate victim/recipient roles."
+    },
+    {
+      "row": "46",
+      "name": "CoinsPaid",
+      "status": "shared_cluster_only",
+      "source": "https://www.fbi.gov/news/press-releases/fbi-identifies-cryptocurrency-funds-stolen-by-dprk",
+      "identifiers": [],
+      "qualification": "FBI disclosed pooled BTC associated with multiple thefts. No incident-specific identifiers established; avoid copying cluster to multiple incidents."
+    },
+    {
+      "row": "770",
+      "name": "Fortress Trust",
+      "status": "no_exact_identifier",
+      "source": "https://0xzx.com/en/hacks/fortress-trust-2023-09",
+      "identifiers": [],
+      "qualification": "Source explicitly lists no verified on-chain addresses; no identifier found in this pass. Not proof of absence."
+    },
+    {
+      "row": "305",
+      "name": "UPCX",
+      "status": "partial_identifiers_only",
+      "source": "https://web3exploit.com/case-research/upcx-2025-proxyadmin-key-compromise-case-research",
+      "identifiers": [],
+      "qualification": "Truncated addresses cannot be expanded by guessing. Earlier priority queue UPCX candidates need crosswalk against this latest checkpoint before fetching."
+    },
+    {
+      "row": "840",
+      "name": "THORChain DEX",
+      "status": "primary_report_no_exact_identifier_extracted",
+      "source": "https://blog.thorchain.org/thorchain-exploit-report-1",
+      "corroboration": "https://www.trmlabs.com/resources/blog/thorchain-exploit-drains-usd-11m-across-at-least-nine-chains-what-trm-knows-now",
+      "identifiers": [],
+      "qualification": "Operator and independent report confirm incident. No complete transaction ID extracted in this pass; do not treat node labels as addresses."
+    },
+    {
+      "row": "1313",
+      "name": "Grinex",
+      "status": "shared_cluster_only",
+      "source": "https://www.trmlabs.com/resources/blog/sanctioned-russian-exchange-grinex-and-kyrgyzstani-exchange-tokenspot-hit-in-usd-15-million-theft",
+      "identifiers": [],
+      "qualification": "Shared consolidation with TokenSpot; no full exact address extracted. Keep individual incident allocations separate."
+    },
+    {
+      "row": "384",
+      "name": "BtcTurk 2024",
+      "status": "no_exact_identifier",
+      "source": "https://www.theblock.co/news/regulation/2024-06-22-binance-freezes-5-million-in-funds-looted-from-btcturk-after-alleged-54-million-hack-of-turkish-exchange-301340",
+      "identifiers": [],
+      "qualification": "Separate 2024 event from August 2025. No exact address accepted in this pass."
+    }
+  ]
+}

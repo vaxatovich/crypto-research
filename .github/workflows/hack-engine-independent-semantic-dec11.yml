@@ -1,0 +1,120 @@
+name: Adjudicate exact source references and independent chronology
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-independent-semantic-dec11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-independent-exact-context-dec11-store
+          run-id: 48797214576
+          github-token: ${{ github.token }}
+          path: output
+      - name: Verify roles and time-scope exclusions
+        run: |
+          python - <<'PY'
+          import json,re
+          from datetime import datetime,timezone,date
+          from collections import Counter,defaultdict
+          from pathlib import Path
+          from collectors.hack_engine import connect,encode,dump,digest,evm_receipt,decode_evm
+          o=Path("output")
+          def read(n):return json.loads((o/n).read_text())
+          review=read("independent-exact-context-review-dec11.json")
+          previous=read("independent-role-reconciliation-dec11.json")
+          assert len(review)==32 and len(previous["records"])==116
+          assert len(previous["separate_role_overlay"])==2
+          c=connect(o/"store.sqlite",True)
+          inv={v["row"]:v for v in read("unified-case-inventory.json")}
+          source_dates={
+           "977":("2026-04-01","https://www.drift.trade/updates/incident-recovery-update-april-16-2026-now","https://driftgov.discourse.group/t/dip-10-treatment-of-remaining-assets-in-borrow-lend/342"),
+           "1301":("2024-10-16","https://medium.com/@RadiantCapital/radiant-post-mortem-fecd6cd38081","https://community.radiant.capital/t/post-mortem-october-16-2024-exploit-impact-on-riz-vaults/2220")
+          }
+          # A conservative day-level exclusion uses at least one full intervening
+          # UTC day, not the date of an article or a source-reported exact onset.
+          def pre_event(row,ts):
+              if row not in source_dates or type(ts) is not int:return False
+              return (date.fromisoformat(source_dates[row][0])-datetime.fromtimestamp(ts,timezone.utc).date()).days>=2
+          def get(k):
+              q=c.execute("SELECT o.payload FROM task t JOIN observation o ON o.task_id=t.id WHERE t.row=? AND t.chain=? AND t.hash=? AND t.stage='decode_receipt' AND t.state='verified' AND o.status='verified'",k).fetchone()
+              assert q;return json.loads(q[0])
+          def exact_json_role(v,role):
+              h=v["hash"]
+              for q in v["source_refs"]:
+                  for s in q["context"]:
+                      if re.search(r'"txHash"\s*:\s*"'+re.escape(h)+r'"\s*,\s*"role"\s*:\s*"'+re.escape(role)+r'"',s,re.I):return True
+              return False
+          results=[]; overlay=[]
+          for v in review:
+              i=v["id"]; k=(v["row"],v["chain"],v["hash"]);z=get(k)
+              assert v["raw_reference_count"]==len(z["evidence_sha256"])
+              assert all(digest(c.execute("SELECT payload FROM raw_blob WHERE sha=?",(h,)).fetchone()[0])==h for h in z["evidence_sha256"])
+              out={"id":i,"row":k[0],"chain":k[1],"hash":k[2],"decision":"hold_economic_role","new_economic_role":None,"window_exclusion":False,"documentary_candidate":None}
+              # Separate objectively verifiable contract creation, without implying
+              # zero internal movement or source-proved attacker control.
+              if i in (9,10,13) and exact_json_role(v,"deploy"):
+                  data,st,refs=evm_receipt(c,k[1],k[2])
+                  if st=="verified":
+                      r,ts=data
+                      if int(r["status"],16)==1 and r.get("to") is None and r.get("contractAddress") and not decode_evm(k[1],r)["transfers"] and ts==z["timestamp"]:
+                          out.update(decision="separate_contract_creation_observation",new_economic_role="contract_creation_separate",qualification="Exact source labels deployment; canonical creation receipt confirms observable purpose only. No conclusion about internal economic effects.")
+              if pre_event(k[0],z.get("timestamp")):
+                  out.update(window_exclusion=True,chronology_source=source_dates[k[0]][1:],window_qualification="Verified execution predates independently corroborated incident day by at least two UTC calendar days. Exclude from post-incident metrics, without asserting its economic role.")
+                  if out["new_economic_role"] is None:out["decision"]="excluded_preincident_chronology"
+              if out["new_economic_role"] is None and not out["window_exclusion"]:
+                  if i in (5,7) and exact_json_role(v,"exploit"):
+                      out["documentary_candidate"]="initial_exploit_execution"
+                  elif i==6 and exact_json_role(v,"failed_attempt"):
+                      out["documentary_candidate"]="reported_unsuccessful_attempt"
+                  elif i in (11,12) and exact_json_role(v,"consolidation"):
+                      out["documentary_candidate"]="reported_post_incident_exchange"
+                  elif i==14 and exact_json_role(v,"prepare"):
+                      out["documentary_candidate"]="reported_preparation"
+                  elif i==8:
+                      out["documentary_candidate"]="reported_exchange_context_not_exact_economic_proof"
+                  elif i==32 and exact_json_role(v,"exploit"):
+                      out["documentary_candidate"]="reported_initial_execution"
+              if out["new_economic_role"] is not None:overlay.append(out)
+              results.append(out)
+          # Also screen other retained unresolved records of the two date-corroborated
+          # incidents. No new transaction discovery, timestamp publication or role promotion.
+          full_exclusions=[]
+          for r in previous["records"]:
+              k=(r["row"],r["chain"],r["hash"])
+              if pre_event(k[0],get(k).get("timestamp")):
+                  full_exclusions.append({"row":k[0],"chain":k[1],"hash":k[2],"status":"preincident_excluded_from_postevent_metrics","sources":source_dates[k[0]][1:]})
+          assert len(results)==32
+          prior_keys={(v["row"],v["chain"],v["hash"]) for v in previous["separate_role_overlay"]}
+          new_keys={(v["row"],v["chain"],v["hash"]) for v in overlay}
+          assert not prior_keys&new_keys
+          assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok" and not list(c.execute("PRAGMA foreign_key_check"));c.close()
+          excluded={(v["row"],v["chain"],v["hash"]) for v in full_exclusions}
+          qualified=prior_keys|new_keys
+          summary={"exact_reference_records_reviewed":32,"cases":len({v["row"] for v in results}),"new_separate_observable_roles":len(overlay),"new_role_observations_cumulative":len(qualified),"original_role_queue":116,"remaining_economic_role_unknown":116-len(qualified),"exact_review_preincident_exclusions":sum(v["window_exclusion"] for v in results),"full_queue_preincident_exclusions":len(excluded),"role_or_window_screened_records":len(qualified|excluded),"remaining_after_role_or_window_screen":116-len(qualified|excluded),"documentary_candidates_not_promoted":sum(bool(v["documentary_candidate"]) for v in results),"new_strict_tool_occurrences":0,"new_strict_metrics":0,"new_chain_records":0,"decision_counts":dict(Counter(v["decision"] for v in results))}
+          bycase=defaultdict(Counter)
+          for v in results:bycase[v["row"]][v["decision"]]+=1
+          report={"summary":summary,"decisions":results,"new_separate_role_overlay":overlay,"preincident_scope_overlay":full_exclusions,"source_date_reviews":source_dates,"case_counts":[{"name":inv[k]["name"],"row":k,"counts":dict(v)} for k,v in sorted(bycase.items())],"qualification":"Read-only bounded review. Observed contract creation is not proof of net economic effects. Day-level exclusion is not economic attribution. Documentary labels are retained separately and not promoted. Frozen baseline unchanged."}
+          dump(o/"independent-semantic-adjudication-dec11.json",report)
+          print("SEMANTIC_SUMMARY "+encode(summary))
+          print("SEMANTIC_CASES "+encode(report["case_counts"]))
+          print("EXCLUSION_CASE_COUNTS "+encode(dict(Counter(v["row"] for v in full_exclusions))))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-engine-independent-semantic-dec11-store
+          path: output/
+          if-no-files-found: error

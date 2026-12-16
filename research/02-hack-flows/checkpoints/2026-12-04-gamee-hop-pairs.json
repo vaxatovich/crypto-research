@@ -1,0 +1,4934 @@
+{
+  "previous_commit": "030d82fa8f49d45bf33874950b239e65ee55a813",
+  "evidence_file": "2026-12-04-gamee-hop-pairs-evidence.json.gz",
+  "evidence_file_sha256": "9af499af7015e11e62c1c982029f1313cf776fbddc1aa11a212278de01d91a27",
+  "documented_topics": "https://github.com/hop-protocol/contracts/blob/master/README.md",
+  "deployed_bridge": "https://github.com/hop-protocol/hop/blob/develop/packages/sdk/src/addresses/mainnet.ts",
+  "scope": "GAMEE-linked 72-hour Ethereum address and Polygon bridge initiations. The checkpoint separately records source and destination evidence for Hop, Biconomy, and Across. Upstream provenance and later mixing allocations remain open.",
+  "successful_polygon_log_query_ranges": [
+    [
+      52629000,
+      52629099
+    ],
+    [
+      52629100,
+      52629199
+    ],
+    [
+      52629200,
+      52629299
+    ],
+    [
+      52629300,
+      52629399
+    ],
+    [
+      52629400,
+      52629499
+    ],
+    [
+      52629500,
+      52629599
+    ],
+    [
+      52629600,
+      52629699
+    ],
+    [
+      52629700,
+      52629799
+    ],
+    [
+      52629800,
+      52629899
+    ],
+    [
+      52629900,
+      52629999
+    ],
+    [
+      52630000,
+      52630099
+    ],
+    [
+      52630100,
+      52630199
+    ],
+    [
+      52630200,
+      52630299
+    ],
+    [
+      52630300,
+      52630399
+    ],
+    [
+      52630400,
+      52630499
+    ],
+    [
+      52630500,
+      52630599
+    ],
+    [
+      52630600,
+      52630699
+    ],
+    [
+      52630700,
+      52630799
+    ],
+    [
+      52630800,
+      52630899
+    ],
+    [
+      52630900,
+      52630999
+    ],
+    [
+      52631000,
+      52631099
+    ],
+    [
+      52631100,
+      52631199
+    ],
+    [
+      52631200,
+      52631299
+    ],
+    [
+      52631300,
+      52631399
+    ],
+    [
+      52631400,
+      52631499
+    ],
+    [
+      52631500,
+      52631599
+    ],
+    [
+      52631600,
+      52631699
+    ],
+    [
+      52631700,
+      52631799
+    ],
+    [
+      52631800,
+      52631899
+    ],
+    [
+      52631900,
+      52631999
+    ],
+    [
+      52632000,
+      52632099
+    ],
+    [
+      52632100,
+      52632199
+    ],
+    [
+      52632200,
+      52632299
+    ],
+    [
+      52632300,
+      52632399
+    ],
+    [
+      52632400,
+      52632499
+    ],
+    [
+      52632500,
+      52632599
+    ],
+    [
+      52632600,
+      52632699
+    ],
+    [
+      52632700,
+      52632799
+    ],
+    [
+      52632800,
+      52632899
+    ],
+    [
+      52632900,
+      52632999
+    ],
+    [
+      52633000,
+      52633099
+    ],
+    [
+      52633100,
+      52633199
+    ],
+    [
+      52633200,
+      52633299
+    ],
+    [
+      52633300,
+      52633399
+    ],
+    [
+      52633400,
+      52633499
+    ],
+    [
+      52633500,
+      52633599
+    ],
+    [
+      52633600,
+      52633699
+    ],
+    [
+      52633700,
+      52633799
+    ],
+    [
+      52633800,
+      52633899
+    ],
+    [
+      52633900,
+      52633999
+    ],
+    [
+      52634000,
+      52634099
+    ],
+    [
+      52634100,
+      52634199
+    ],
+    [
+      52634200,
+      52634299
+    ],
+    [
+      52634300,
+      52634399
+    ],
+    [
+      52634400,
+      52634499
+    ],
+    [
+      52634500,
+      52634599
+    ],
+    [
+      52634600,
+      52634699
+    ],
+    [
+      52634700,
+      52634799
+    ],
+    [
+      52634800,
+      52634899
+    ],
+    [
+      52634900,
+      52634999
+    ],
+    [
+      52635000,
+      52635099
+    ],
+    [
+      52635100,
+      52635199
+    ],
+    [
+      52635200,
+      52635299
+    ],
+    [
+      52635300,
+      52635399
+    ],
+    [
+      52635400,
+      52635499
+    ],
+    [
+      52635500,
+      52635599
+    ],
+    [
+      52635600,
+      52635699
+    ],
+    [
+      52635700,
+      52635799
+    ],
+    [
+      52635800,
+      52635899
+    ],
+    [
+      52635900,
+      52635999
+    ],
+    [
+      52636000,
+      52636099
+    ],
+    [
+      52636100,
+      52636199
+    ],
+    [
+      52636200,
+      52636299
+    ],
+    [
+      52636300,
+      52636399
+    ],
+    [
+      52636400,
+      52636499
+    ],
+    [
+      52636500,
+      52636599
+    ],
+    [
+      52636600,
+      52636699
+    ],
+    [
+      52636700,
+      52636799
+    ],
+    [
+      52636800,
+      52636899
+    ],
+    [
+      52636900,
+      52636999
+    ],
+    [
+      52637000,
+      52637099
+    ],
+    [
+      52637100,
+      52637199
+    ],
+    [
+      52637200,
+      52637299
+    ],
+    [
+      52637300,
+      52637399
+    ],
+    [
+      52637400,
+      52637499
+    ],
+    [
+      52637500,
+      52637599
+    ],
+    [
+      52637600,
+      52637699
+    ],
+    [
+      52637700,
+      52637799
+    ],
+    [
+      52637800,
+      52637899
+    ],
+    [
+      52637900,
+      52637999
+    ],
+    [
+      52638000,
+      52638099
+    ],
+    [
+      52638100,
+      52638199
+    ],
+    [
+      52638200,
+      52638299
+    ],
+    [
+      52638300,
+      52638399
+    ],
+    [
+      52638400,
+      52638499
+    ],
+    [
+      52638500,
+      52638599
+    ],
+    [
+      52638600,
+      52638699
+    ],
+    [
+      52638700,
+      52638799
+    ]
+  ],
+  "successful_polygon_query_count": 98,
+  "total_ethereum_candidates": 11,
+  "matched_count": 11,
+  "totals_wei": {
+    "gross": "135781959184001130081",
+    "fees": "91673135028533203",
+    "net": "135690286048972596878"
+  },
+  "matches": {
+    "0xf863d9a4c0800a71fd430395f51ce8389bb0235f879c06f67f6a202ece73ba2b": {
+      "polygon_tx": "0x3591c7a4719d54ecba017d33dd2f16dd23839f64e5735eb90d66820a9015c21a",
+      "polygon_block": 52633282,
+      "polygon_block_hash": "0xb743848855e7c904586108e2d60e9612f818da28805c91b76e2b6cace709c4fe",
+      "polygon_utc": "2024-01-22T21:06:42+00:00",
+      "polygon_contract": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+      "polygon_log_index": 210,
+      "gross_wei": "6440571675864457137",
+      "fee_wei": "5633205993542449",
+      "ethereum_tx": "0x8cc56e682cd4a323887c610b510e6670a9f58ad71cfc214b3b419ba3fe868cdc",
+      "ethereum_block": 19064835,
+      "ethereum_utc": "2024-01-22T21:09:23.000000Z",
+      "ethereum_native_credit_wei": "6434938469870914688",
+      "ethereum_log_index": 289,
+      "ethereum_trace_index": 1
+    },
+    "0x50341a0107e4025785484ef920ebb6f1be97138620b0bebd33bf8d1d0806a384": {
+      "polygon_tx": "0x8fc1d506e2678a914145516b3fab7532d9b6e222442a4a2655f7624924b4acd0",
+      "polygon_block": 52633651,
+      "polygon_block_hash": "0x69ce43f1d14075ba350db7758ee0f7f9b02565aa85ceb88bdf20e68d17c21ed8",
+      "polygon_utc": "2024-01-22T21:20:28+00:00",
+      "polygon_contract": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+      "polygon_log_index": 812,
+      "gross_wei": "9658426751710845943",
+      "fee_wei": "7628854688798339",
+      "ethereum_tx": "0xc85c3eb0d9cb6ff8b89e7bb8ef40b312ee97600fa2c7835e9dcee2403922b8a1",
+      "ethereum_block": 19064906,
+      "ethereum_utc": "2024-01-22T21:23:47.000000Z",
+      "ethereum_native_credit_wei": "9650797897022047604",
+      "ethereum_log_index": 291,
+      "ethereum_trace_index": 1
+    },
+    "0x591bd1f856dbcc034339064143c96e4d437b060e6f059202bd70f0e4e9d0fecc": {
+      "polygon_tx": "0x32d87d5ac199b47177f2d97da48e1ddfc3dc2d41cbf8dc8bae8ab72243771800",
+      "polygon_block": 52633782,
+      "polygon_block_hash": "0x1b2a097a9fe7901a0145ba1b1ad376ec45ba68c22bab421311c32e4b70b313c9",
+      "polygon_utc": "2024-01-22T21:25:07+00:00",
+      "polygon_contract": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+      "polygon_log_index": 1954,
+      "gross_wei": "9671311049043879490",
+      "fee_wei": "7273329412615609",
+      "ethereum_tx": "0x1ccd1b561bfe66757f5255e6a698b0a8fef16fc5aa5292a0c8c014ab4d0f4ef9",
+      "ethereum_block": 19064929,
+      "ethereum_utc": "2024-01-22T21:28:35.000000Z",
+      "ethereum_native_credit_wei": "9664037719631263881",
+      "ethereum_log_index": 500,
+      "ethereum_trace_index": 1
+    },
+    "0xbc1f9625edc30fd162eaeae3ef428b0bf68c1203333e163c7d7debc75fc5f015": {
+      "polygon_tx": "0x6c0de00dca8e50a275e0c9aa86df6f40b555b6a0f395c113b019c8e495c9100f",
+      "polygon_block": 52633918,
+      "polygon_block_hash": "0x77cfe29d5ec332e5c4fcbe0ed9ec83642b861469243181ff5e7db99222ac8d31",
+      "polygon_utc": "2024-01-22T21:29:57+00:00",
+      "polygon_contract": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+      "polygon_log_index": 508,
+      "gross_wei": "16079007041540348562",
+      "fee_wei": "10515726545863788",
+      "ethereum_tx": "0x90e69295afdaf96367ed9773a18d9e9ccbf18e323f23bad1930477314138003d",
+      "ethereum_block": 19064949,
+      "ethereum_utc": "2024-01-22T21:32:35.000000Z",
+      "ethereum_native_credit_wei": "16068491314994484774",
+      "ethereum_log_index": 267,
+      "ethereum_trace_index": 1
+    },
+    "0x4b2aa65b5e5154471789d0b63c394a31367bfe3c387ebf114328ee145a6d3ee4": {
+      "polygon_tx": "0x857bf01df14c27533eed19f2c711c5a431d5d15bc1adef4e6b14239634b2a88e",
+      "polygon_block": 52634055,
+      "polygon_block_hash": "0x22c5de23a4404c4584fdbec69e722306e983ca664b1ec133a2b89b9d544d8e6e",
+      "polygon_utc": "2024-01-22T21:34:52+00:00",
+      "polygon_contract": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+      "polygon_log_index": 140,
+      "gross_wei": "25905809655092384544",
+      "fee_wei": "15185301642499512",
+      "ethereum_tx": "0x36e8b5b88ace47ae67142d14cdcae90b5f1f653f4863429d705e85c2bd292590",
+      "ethereum_block": 19064975,
+      "ethereum_utc": "2024-01-22T21:37:47.000000Z",
+      "ethereum_native_credit_wei": "25890624353449885032",
+      "ethereum_log_index": 486,
+      "ethereum_trace_index": 1
+    },
+    "0x04cc87a5b41c356061cac05ee608d64af818d8a06225096c4194fa3c8a33097e": {
+      "polygon_tx": "0x39cf2310aab51b748de668a5185f62c4345916076189d37e6b8a715bc432fa7e",
+      "polygon_block": 52634166,
+      "polygon_block_hash": "0x3e5542bbdd949432738959adfc909b8caecd92999f5278e1160cc3c437c9a829",
+      "polygon_utc": "2024-01-22T21:38:48+00:00",
+      "polygon_contract": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+      "polygon_log_index": 187,
+      "gross_wei": "24564853241996201500",
+      "fee_wei": "14466185360170192",
+      "ethereum_tx": "0x0eab09fce357947daddcf2348e8a9ef51f43211dc9399031420a0a91733ab963",
+      "ethereum_block": 19064993,
+      "ethereum_utc": "2024-01-22T21:41:35.000000Z",
+      "ethereum_native_credit_wei": "24550387056636031308",
+      "ethereum_log_index": 422,
+      "ethereum_trace_index": 1
+    },
+    "0x31d5bf83f8e51c347bb85f1d6083e485b7803b96efe9953ec87233e7bb2f63ea": {
+      "polygon_tx": "0x4e8b0036b1a30b73d9446f52f0c5be188fc83ae8154203efd3545fe233692760",
+      "polygon_block": 52634898,
+      "polygon_block_hash": "0x8e12034021aea09750410555a8f8d0548e3e39156bd1f98c8d1ce543e7342e78",
+      "polygon_utc": "2024-01-22T22:05:52+00:00",
+      "polygon_contract": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+      "polygon_log_index": 182,
+      "gross_wei": "9682402287309866579",
+      "fee_wei": "6908640769091045",
+      "ethereum_tx": "0x9d388d88b33c22084c595d4ee08e3dab090623ae35ff901f4a38dce64e67c7b4",
+      "ethereum_block": 19065126,
+      "ethereum_utc": "2024-01-22T22:08:47.000000Z",
+      "ethereum_native_credit_wei": "9675493646540775534",
+      "ethereum_log_index": 278,
+      "ethereum_trace_index": 1
+    },
+    "0xf9221eada68e4db38b65ee67c97999062ca98a8c13107defee6a41a4328b6cf7": {
+      "polygon_tx": "0xb2c24178d4b8cef1ddba902036d80c3675ac201d8b252f767b16b062b4b80fc7",
+      "polygon_block": 52635241,
+      "polygon_block_hash": "0x15ea96f7f765932d03aeab5ce4933a03429cd1760bc87d232959eeba3df253cf",
+      "polygon_utc": "2024-01-22T22:18:34+00:00",
+      "polygon_contract": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+      "polygon_log_index": 770,
+      "gross_wei": "9686966031225781404",
+      "fee_wei": "6687098066552285",
+      "ethereum_tx": "0x29ad9899ac066c8faced5a4873ac4dab069cb1bd13b59e0bdc2be846dac7d1f4",
+      "ethereum_block": 19065191,
+      "ethereum_utc": "2024-01-22T22:21:47.000000Z",
+      "ethereum_native_credit_wei": "9680278933159229119",
+      "ethereum_log_index": 201,
+      "ethereum_trace_index": 1
+    },
+    "0x4f23d4f108bb876d7414f19f7ef3d07666172d9d4d430bd6e16beeb674ec1621": {
+      "polygon_tx": "0x5b562d9ceb89703be8ec1a8b4449b363572a63e9d36e3966d3a2fc6d33598967",
+      "polygon_block": 52635520,
+      "polygon_block_hash": "0xe93f15c07b9aa2d28402e9d987eaccfb20df346e77e10e27ca052c52db1e1a76",
+      "polygon_utc": "2024-01-22T22:29:00+00:00",
+      "polygon_contract": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+      "polygon_log_index": 687,
+      "gross_wei": "9675144027150642189",
+      "fee_wei": "6561682160593115",
+      "ethereum_tx": "0x3eb5c4e8e96daf4c21e08a48c157087df348b53a7c91d9b3067567c85a0de6cf",
+      "ethereum_block": 19065242,
+      "ethereum_utc": "2024-01-22T22:32:23.000000Z",
+      "ethereum_native_credit_wei": "9668582344990049074",
+      "ethereum_log_index": 478,
+      "ethereum_trace_index": 1
+    },
+    "0x589a499cd1dcb57e902c6b0a4636170a95261244c0932b081a12358fe6fc631f": {
+      "polygon_tx": "0xd68722cef293af30bbeb2bc80a9908e8b20243c2e466225ced292b1b9f839bbc",
+      "polygon_block": 52637187,
+      "polygon_block_hash": "0x3121b90765d1fcc04d398e8703cdb9201635ed1e0cd203342467617339f13691",
+      "polygon_utc": "2024-01-22T23:30:36+00:00",
+      "polygon_contract": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+      "polygon_log_index": 317,
+      "gross_wei": "8677777351616489000",
+      "fee_wei": "6193280490495714",
+      "ethereum_tx": "0xb50761b4bc9b923b1cc58c7f25ac9b269dcf81c1917333a8a362131421d3cd34",
+      "ethereum_block": 19065539,
+      "ethereum_utc": "2024-01-22T23:33:23.000000Z",
+      "ethereum_native_credit_wei": "8671584071125993286",
+      "ethereum_log_index": 362,
+      "ethereum_trace_index": 1
+    },
+    "0x4408ce1af552670acd0fad94395d558c974f5574c2ea805be47e68ce3899aef3": {
+      "polygon_tx": "0xd1efc358353c29ce803dd6b4cc0a9ff021a122a0f9eb7f9d449d9477c8b69d2a",
+      "polygon_block": 52638549,
+      "polygon_block_hash": "0x22a9e471d6ef90f1462073d6d6dd03ac73279ef454c36fe02b3de591f5e41511",
+      "polygon_utc": "2024-01-23T00:21:33+00:00",
+      "polygon_contract": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+      "polygon_log_index": 250,
+      "gross_wei": "5739690071450233733",
+      "fee_wei": "4619829898311155",
+      "ethereum_tx": "0x373b114238e9eec767506168fd57b1b011010a16b2ed56365fc8499e43697c86",
+      "ethereum_block": 19065793,
+      "ethereum_utc": "2024-01-23T00:24:47.000000Z",
+      "ethereum_native_credit_wei": "5735070241551922578",
+      "ethereum_log_index": 156,
+      "ethereum_trace_index": 1
+    }
+  },
+  "discovered_waiting_for_block_or_receipt": [],
+  "unmatched_l1_ids": [],
+  "additional_polygon_logs_without_l1_match": [],
+  "requests": {
+    "across_api_1144408": {
+      "source": "https://app.across.to/api/deposit/status?originChainId=137&depositId=1144408",
+      "rpc": null,
+      "request_sha256": "27c7acbb07dc2ddb7fbd2757673f173543d4aface8fb13deec4b20f736d13c3f",
+      "requested_at_utc": "2026-12-04T19:38:28.228678+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 404
+    },
+    "across_api_1144415": {
+      "source": "https://app.across.to/api/deposit/status?originChainId=137&depositId=1144415",
+      "rpc": null,
+      "request_sha256": "7710de346da6af618cc940529b99094da1a1107437a1951c837a9b88d092de25",
+      "requested_at_utc": "2026-12-04T19:38:28.229679+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 404
+    },
+    "across_api_1144418": {
+      "source": "https://app.across.to/api/deposit/status?originChainId=137&depositId=1144418",
+      "rpc": null,
+      "request_sha256": "46bb04f261fc6f750307631e69240c620ea2326b798dc1afb5b271e6f252958c",
+      "requested_at_utc": "2026-12-04T19:38:28.231362+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 404
+    },
+    "across_api_1144423": {
+      "source": "https://app.across.to/api/deposit/status?originChainId=137&depositId=1144423",
+      "rpc": null,
+      "request_sha256": "283ecf9d9ffc2f697fe35bf76e3e66f7589d85fcc862e7dd4bd5d72fda744749",
+      "requested_at_utc": "2026-12-04T19:38:28.232817+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 404
+    },
+    "across_src_block_0x3231d42": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x3231d42",
+          false
+        ]
+      },
+      "request_sha256": "3586375cd6bf87cb4fad99bdcb0278a1d75748ae52a0b4593527a7c4368cd94e",
+      "requested_at_utc": "2026-12-04T19:45:35.107382+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_src_block_0x3231e00": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x3231e00",
+          false
+        ]
+      },
+      "request_sha256": "ee59530c9b4d6b17224de845ed63ff38eaa31bd53bf94dabc178486cd6893c4b",
+      "requested_at_utc": "2026-12-04T19:45:35.110637+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_src_block_0x3231e50": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x3231e50",
+          false
+        ]
+      },
+      "request_sha256": "dfd29c52bdfc8bea9814512632c1b1487b020736f3f36a14676b0fe34bab844d",
+      "requested_at_utc": "2026-12-04T19:45:38.569821+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_src_receipt_0x556f7822703f5c503be5e0aba6058b8790c0b517ca764f4b4ebf511709d69a57": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x556f7822703f5c503be5e0aba6058b8790c0b517ca764f4b4ebf511709d69a57"
+        ]
+      },
+      "request_sha256": "a8150a4bf27e5ddb255eaa36364bf0e7e3bc4d4be5067a8ce039ab4a410df948",
+      "requested_at_utc": "2026-12-04T19:45:35.106208+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_src_receipt_0xcf18d17d2dab7e48fea0a35100bc9e6d5193dc0d3bca4a5b1ec63b3d6ec5b690": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xcf18d17d2dab7e48fea0a35100bc9e6d5193dc0d3bca4a5b1ec63b3d6ec5b690"
+        ]
+      },
+      "request_sha256": "8355fa56f8032137f568bfe3b056491d66873e318cf75fffc5c69f5e2149bc35",
+      "requested_at_utc": "2026-12-04T19:45:35.108150+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_verified_spoke_poly_52632400": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0x9295ee1d8c5b022be115a2ad3c30c72e34e7f096",
+            "fromBlock": "0x3231b50",
+            "toBlock": "0x3231bb3",
+            "topics": [
+              null,
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              [
+                "0x0000000000000000000000000000000000000000000000000000000000117658",
+                "0x000000000000000000000000000000000000000000000000000000000011765f",
+                "0x0000000000000000000000000000000000000000000000000000000000117662",
+                "0x0000000000000000000000000000000000000000000000000000000000117667"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_sha256": "05ddb6e1bd119ac3e8b0782552da54bfc97b48bb05f9e81ab3b3717ea70aa5e7",
+      "requested_at_utc": "2026-12-04T19:44:41.662463+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_verified_spoke_poly_52632500": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0x9295ee1d8c5b022be115a2ad3c30c72e34e7f096",
+            "fromBlock": "0x3231bb4",
+            "toBlock": "0x3231c17",
+            "topics": [
+              null,
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              [
+                "0x0000000000000000000000000000000000000000000000000000000000117658",
+                "0x000000000000000000000000000000000000000000000000000000000011765f",
+                "0x0000000000000000000000000000000000000000000000000000000000117662",
+                "0x0000000000000000000000000000000000000000000000000000000000117667"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_sha256": "552f27d1d21d95b97e1a1c024016ea1ec39bae38be5af4ee85701de8ae548214",
+      "requested_at_utc": "2026-12-04T19:44:41.664317+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_verified_spoke_poly_52632600": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0x9295ee1d8c5b022be115a2ad3c30c72e34e7f096",
+            "fromBlock": "0x3231c18",
+            "toBlock": "0x3231c7b",
+            "topics": [
+              null,
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              [
+                "0x0000000000000000000000000000000000000000000000000000000000117658",
+                "0x000000000000000000000000000000000000000000000000000000000011765f",
+                "0x0000000000000000000000000000000000000000000000000000000000117662",
+                "0x0000000000000000000000000000000000000000000000000000000000117667"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_sha256": "b608dfd1ecd82acea75fd2ebb8e4fac4f6d5dc699585b0bfd957436a1de53baa",
+      "requested_at_utc": "2026-12-04T19:44:41.665415+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_verified_spoke_poly_52632700": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0x9295ee1d8c5b022be115a2ad3c30c72e34e7f096",
+            "fromBlock": "0x3231c7c",
+            "toBlock": "0x3231cdf",
+            "topics": [
+              null,
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              [
+                "0x0000000000000000000000000000000000000000000000000000000000117658",
+                "0x000000000000000000000000000000000000000000000000000000000011765f",
+                "0x0000000000000000000000000000000000000000000000000000000000117662",
+                "0x0000000000000000000000000000000000000000000000000000000000117667"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_sha256": "b105913339bf99e4373fed8be5e7dff1f5e2c10d29139ffe848336737197277f",
+      "requested_at_utc": "2026-12-04T19:44:41.667486+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_verified_spoke_poly_52632800": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0x9295ee1d8c5b022be115a2ad3c30c72e34e7f096",
+            "fromBlock": "0x3231ce0",
+            "toBlock": "0x3231d43",
+            "topics": [
+              null,
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              [
+                "0x0000000000000000000000000000000000000000000000000000000000117658",
+                "0x000000000000000000000000000000000000000000000000000000000011765f",
+                "0x0000000000000000000000000000000000000000000000000000000000117662",
+                "0x0000000000000000000000000000000000000000000000000000000000117667"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_sha256": "7191e1597ba7c5b41d8bbed0d13485c504f17a91599897eb4644d7bea20f8455",
+      "requested_at_utc": "2026-12-04T19:44:48.362858+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_verified_spoke_poly_52632900": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0x9295ee1d8c5b022be115a2ad3c30c72e34e7f096",
+            "fromBlock": "0x3231d44",
+            "toBlock": "0x3231da7",
+            "topics": [
+              null,
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              [
+                "0x0000000000000000000000000000000000000000000000000000000000117658",
+                "0x000000000000000000000000000000000000000000000000000000000011765f",
+                "0x0000000000000000000000000000000000000000000000000000000000117662",
+                "0x0000000000000000000000000000000000000000000000000000000000117667"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_sha256": "9bf7e0964658d3adf86e95d396ff0b1eb7cb5080d3d1904de22a6557aed434f3",
+      "requested_at_utc": "2026-12-04T19:44:48.420631+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_verified_spoke_poly_52633000": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0x9295ee1d8c5b022be115a2ad3c30c72e34e7f096",
+            "fromBlock": "0x3231da8",
+            "toBlock": "0x3231e0b",
+            "topics": [
+              null,
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              [
+                "0x0000000000000000000000000000000000000000000000000000000000117658",
+                "0x000000000000000000000000000000000000000000000000000000000011765f",
+                "0x0000000000000000000000000000000000000000000000000000000000117662",
+                "0x0000000000000000000000000000000000000000000000000000000000117667"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_sha256": "0423c8e3a6edfb779cc55e88c0c96f193ed454905744f5a9af4140d71e381bfa",
+      "requested_at_utc": "2026-12-04T19:44:48.422295+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_verified_spoke_poly_52633100": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0x9295ee1d8c5b022be115a2ad3c30c72e34e7f096",
+            "fromBlock": "0x3231e0c",
+            "toBlock": "0x3231e6f",
+            "topics": [
+              null,
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              [
+                "0x0000000000000000000000000000000000000000000000000000000000117658",
+                "0x000000000000000000000000000000000000000000000000000000000011765f",
+                "0x0000000000000000000000000000000000000000000000000000000000117662",
+                "0x0000000000000000000000000000000000000000000000000000000000117667"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_sha256": "1aea5847a9ddd8daec1c6ebf683a170bcab7f65423a50881f82282f58f299f74",
+      "requested_at_utc": "2026-12-04T19:44:48.527114+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_verified_spoke_poly_52633200": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0x9295ee1d8c5b022be115a2ad3c30c72e34e7f096",
+            "fromBlock": "0x3231e70",
+            "toBlock": "0x3231ed3",
+            "topics": [
+              null,
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              [
+                "0x0000000000000000000000000000000000000000000000000000000000117658",
+                "0x000000000000000000000000000000000000000000000000000000000011765f",
+                "0x0000000000000000000000000000000000000000000000000000000000117662",
+                "0x0000000000000000000000000000000000000000000000000000000000117667"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_sha256": "2dad86c77bb664535eb46eaa539c94893cef4d24de13ca111538bb368de7fcb2",
+      "requested_at_utc": "2026-12-04T19:44:55.202462+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_verified_spoke_poly_52633300": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0x9295ee1d8c5b022be115a2ad3c30c72e34e7f096",
+            "fromBlock": "0x3231ed4",
+            "toBlock": "0x3231f37",
+            "topics": [
+              null,
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              [
+                "0x0000000000000000000000000000000000000000000000000000000000117658",
+                "0x000000000000000000000000000000000000000000000000000000000011765f",
+                "0x0000000000000000000000000000000000000000000000000000000000117662",
+                "0x0000000000000000000000000000000000000000000000000000000000117667"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_sha256": "d17f9acca4e81353269ab8bab3eb91b1c0c3d76e4d16dd274a4ad54f174a3065",
+      "requested_at_utc": "2026-12-04T19:44:55.203169+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_verified_spoke_poly_52633400": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0x9295ee1d8c5b022be115a2ad3c30c72e34e7f096",
+            "fromBlock": "0x3231f38",
+            "toBlock": "0x3231f9b",
+            "topics": [
+              null,
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              [
+                "0x0000000000000000000000000000000000000000000000000000000000117658",
+                "0x000000000000000000000000000000000000000000000000000000000011765f",
+                "0x0000000000000000000000000000000000000000000000000000000000117662",
+                "0x0000000000000000000000000000000000000000000000000000000000117667"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_sha256": "cf79d1175d1673df3d667c2611c1ef2bb41eb710cb24999a9ed518fde9ce3e85",
+      "requested_at_utc": "2026-12-04T19:44:55.212830+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_verified_spoke_poly_52633500": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0x9295ee1d8c5b022be115a2ad3c30c72e34e7f096",
+            "fromBlock": "0x3231f9c",
+            "toBlock": "0x3231fff",
+            "topics": [
+              null,
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              [
+                "0x0000000000000000000000000000000000000000000000000000000000117658",
+                "0x000000000000000000000000000000000000000000000000000000000011765f",
+                "0x0000000000000000000000000000000000000000000000000000000000117662",
+                "0x0000000000000000000000000000000000000000000000000000000000117667"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_sha256": "95fc6722924383ce973b28783a8cf64121e16a939bffdcf960d85f9b2812c43e",
+      "requested_at_utc": "2026-12-04T19:44:55.462510+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_verified_spoke_poly_52633600": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0x9295ee1d8c5b022be115a2ad3c30c72e34e7f096",
+            "fromBlock": "0x3232000",
+            "toBlock": "0x3232063",
+            "topics": [
+              null,
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              [
+                "0x0000000000000000000000000000000000000000000000000000000000117658",
+                "0x000000000000000000000000000000000000000000000000000000000011765f",
+                "0x0000000000000000000000000000000000000000000000000000000000117662",
+                "0x0000000000000000000000000000000000000000000000000000000000117667"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_sha256": "7f31a971b12f6ce1e92852f081f4d4ad085d42dd5e4325b07efdc72d65c9b049",
+      "requested_at_utc": "2026-12-04T19:45:02.069465+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "biconomy_source_block": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x323299b",
+          false
+        ]
+      },
+      "request_sha256": "5f886f0a0a3a864dcc055744ff4f744e31af2a801e9dfb6cbb56bb07aa223a75",
+      "requested_at_utc": "2026-12-04T19:44:46.843660+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "biconomy_source_receipt": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x564a3ed2dd87b66d6c2bcf9d77d5c884d6d02d3c885412b1831caa0b57bfe359"
+        ]
+      },
+      "request_sha256": "7664aae1f1005a16ec3ba512ec4fdbdfb438dc9e4ad52b8d329fa15ce70abc45",
+      "requested_at_utc": "2026-12-04T19:38:40.756644+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_graph_arbitrum": {
+      "source": "https://subgraph.hop.exchange/arbitrum?query=%7B+transferSents%28first%3A30%2C+where%3A%7BtransferId_in%3A%5B%220x4408ce1af552670acd0fad94395d558c974f5574c2ea805be47e68ce3899aef3%22%2C%220x589a499cd1dcb57e902c6b0a4636170a95261244c0932b081a12358fe6fc631f%22%2C%220x4f23d4f108bb876d7414f19f7ef3d07666172d9d4d430bd6e16beeb674ec1621%22%2C%220xf9221eada68e4db38b65ee67c97999062ca98a8c13107defee6a41a4328b6cf7%22%2C%220x31d5bf83f8e51c347bb85f1d6083e485b7803b96efe9953ec87233e7bb2f63ea%22%2C%220x04cc87a5b41c356061cac05ee608d64af818d8a06225096c4194fa3c8a33097e%22%2C%220x4b2aa65b5e5154471789d0b63c394a31367bfe3c387ebf114328ee145a6d3ee4%22%2C%220xbc1f9625edc30fd162eaeae3ef428b0bf68c1203333e163c7d7debc75fc5f015%22%2C%220x591bd1f856dbcc034339064143c96e4d437b060e6f059202bd70f0e4e9d0fecc%22%2C%220x50341a0107e4025785484ef920ebb6f1be97138620b0bebd33bf8d1d0806a384%22%2C%220xf863d9a4c0800a71fd430395f51ce8389bb0235f879c06f67f6a202ece73ba2b%22%5D%7D%29+%7B+transferId+transactionHash+amount+recipient+destinationChainId+timestamp+%7D+%7D",
+      "rpc": null,
+      "request_sha256": "c87dc58920cb401ebaf35809298fb911e06129ac57d3c2d9f255b2a52a5567d1",
+      "requested_at_utc": "2026-12-04T19:36:25.710950+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 503,
+      "response_sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+      "response_bytes": 98
+    },
+    "hop_graph_base": {
+      "source": "https://subgraph.hop.exchange/base?query=%7B+transferSents%28first%3A30%2C+where%3A%7BtransferId_in%3A%5B%220x4408ce1af552670acd0fad94395d558c974f5574c2ea805be47e68ce3899aef3%22%2C%220x589a499cd1dcb57e902c6b0a4636170a95261244c0932b081a12358fe6fc631f%22%2C%220x4f23d4f108bb876d7414f19f7ef3d07666172d9d4d430bd6e16beeb674ec1621%22%2C%220xf9221eada68e4db38b65ee67c97999062ca98a8c13107defee6a41a4328b6cf7%22%2C%220x31d5bf83f8e51c347bb85f1d6083e485b7803b96efe9953ec87233e7bb2f63ea%22%2C%220x04cc87a5b41c356061cac05ee608d64af818d8a06225096c4194fa3c8a33097e%22%2C%220x4b2aa65b5e5154471789d0b63c394a31367bfe3c387ebf114328ee145a6d3ee4%22%2C%220xbc1f9625edc30fd162eaeae3ef428b0bf68c1203333e163c7d7debc75fc5f015%22%2C%220x591bd1f856dbcc034339064143c96e4d437b060e6f059202bd70f0e4e9d0fecc%22%2C%220x50341a0107e4025785484ef920ebb6f1be97138620b0bebd33bf8d1d0806a384%22%2C%220xf863d9a4c0800a71fd430395f51ce8389bb0235f879c06f67f6a202ece73ba2b%22%5D%7D%29+%7B+transferId+transactionHash+amount+recipient+destinationChainId+timestamp+%7D+%7D",
+      "rpc": null,
+      "request_sha256": "7c76667b04f5b33c3cbbc77824ab0c8bdd13e60e96c03c4ab571fbf281fdf15b",
+      "requested_at_utc": "2026-12-04T19:36:25.713573+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 503,
+      "response_sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+      "response_bytes": 98
+    },
+    "hop_graph_gnosis": {
+      "source": "https://subgraph.hop.exchange/gnosis?query=%7B+transferSents%28first%3A30%2C+where%3A%7BtransferId_in%3A%5B%220x4408ce1af552670acd0fad94395d558c974f5574c2ea805be47e68ce3899aef3%22%2C%220x589a499cd1dcb57e902c6b0a4636170a95261244c0932b081a12358fe6fc631f%22%2C%220x4f23d4f108bb876d7414f19f7ef3d07666172d9d4d430bd6e16beeb674ec1621%22%2C%220xf9221eada68e4db38b65ee67c97999062ca98a8c13107defee6a41a4328b6cf7%22%2C%220x31d5bf83f8e51c347bb85f1d6083e485b7803b96efe9953ec87233e7bb2f63ea%22%2C%220x04cc87a5b41c356061cac05ee608d64af818d8a06225096c4194fa3c8a33097e%22%2C%220x4b2aa65b5e5154471789d0b63c394a31367bfe3c387ebf114328ee145a6d3ee4%22%2C%220xbc1f9625edc30fd162eaeae3ef428b0bf68c1203333e163c7d7debc75fc5f015%22%2C%220x591bd1f856dbcc034339064143c96e4d437b060e6f059202bd70f0e4e9d0fecc%22%2C%220x50341a0107e4025785484ef920ebb6f1be97138620b0bebd33bf8d1d0806a384%22%2C%220xf863d9a4c0800a71fd430395f51ce8389bb0235f879c06f67f6a202ece73ba2b%22%5D%7D%29+%7B+transferId+transactionHash+amount+recipient+destinationChainId+timestamp+%7D+%7D",
+      "rpc": null,
+      "request_sha256": "a918cd83fa1a63d07a077c2352b607e67323740cef2173d33edafe0192c51541",
+      "requested_at_utc": "2026-12-04T19:36:25.712396+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 503,
+      "response_sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+      "response_bytes": 98
+    },
+    "hop_graph_optimism": {
+      "source": "https://subgraph.hop.exchange/optimism?query=%7B+transferSents%28first%3A30%2C+where%3A%7BtransferId_in%3A%5B%220x4408ce1af552670acd0fad94395d558c974f5574c2ea805be47e68ce3899aef3%22%2C%220x589a499cd1dcb57e902c6b0a4636170a95261244c0932b081a12358fe6fc631f%22%2C%220x4f23d4f108bb876d7414f19f7ef3d07666172d9d4d430bd6e16beeb674ec1621%22%2C%220xf9221eada68e4db38b65ee67c97999062ca98a8c13107defee6a41a4328b6cf7%22%2C%220x31d5bf83f8e51c347bb85f1d6083e485b7803b96efe9953ec87233e7bb2f63ea%22%2C%220x04cc87a5b41c356061cac05ee608d64af818d8a06225096c4194fa3c8a33097e%22%2C%220x4b2aa65b5e5154471789d0b63c394a31367bfe3c387ebf114328ee145a6d3ee4%22%2C%220xbc1f9625edc30fd162eaeae3ef428b0bf68c1203333e163c7d7debc75fc5f015%22%2C%220x591bd1f856dbcc034339064143c96e4d437b060e6f059202bd70f0e4e9d0fecc%22%2C%220x50341a0107e4025785484ef920ebb6f1be97138620b0bebd33bf8d1d0806a384%22%2C%220xf863d9a4c0800a71fd430395f51ce8389bb0235f879c06f67f6a202ece73ba2b%22%5D%7D%29+%7B+transferId+transactionHash+amount+recipient+destinationChainId+timestamp+%7D+%7D",
+      "rpc": null,
+      "request_sha256": "03c8703db1e932ace28e16889bb860e4fff8640896411d98ab40eba7afcabcb4",
+      "requested_at_utc": "2026-12-04T19:36:25.711609+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 503,
+      "response_sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+      "response_bytes": 98
+    },
+    "hop_graph_polygon": {
+      "source": "https://subgraph.hop.exchange/polygon?query=%7B+transferSents%28first%3A30%2C+where%3A%7BtransferId_in%3A%5B%220x4408ce1af552670acd0fad94395d558c974f5574c2ea805be47e68ce3899aef3%22%2C%220x589a499cd1dcb57e902c6b0a4636170a95261244c0932b081a12358fe6fc631f%22%2C%220x4f23d4f108bb876d7414f19f7ef3d07666172d9d4d430bd6e16beeb674ec1621%22%2C%220xf9221eada68e4db38b65ee67c97999062ca98a8c13107defee6a41a4328b6cf7%22%2C%220x31d5bf83f8e51c347bb85f1d6083e485b7803b96efe9953ec87233e7bb2f63ea%22%2C%220x04cc87a5b41c356061cac05ee608d64af818d8a06225096c4194fa3c8a33097e%22%2C%220x4b2aa65b5e5154471789d0b63c394a31367bfe3c387ebf114328ee145a6d3ee4%22%2C%220xbc1f9625edc30fd162eaeae3ef428b0bf68c1203333e163c7d7debc75fc5f015%22%2C%220x591bd1f856dbcc034339064143c96e4d437b060e6f059202bd70f0e4e9d0fecc%22%2C%220x50341a0107e4025785484ef920ebb6f1be97138620b0bebd33bf8d1d0806a384%22%2C%220xf863d9a4c0800a71fd430395f51ce8389bb0235f879c06f67f6a202ece73ba2b%22%5D%7D%29+%7B+transferId+transactionHash+amount+recipient+destinationChainId+timestamp+%7D+%7D",
+      "rpc": null,
+      "request_sha256": "d26e7dd3070d8423ced4f84d161d18b2d90ba06b02f7a485d4a0e744f2e93aad",
+      "requested_at_utc": "2026-12-04T19:36:25.709963+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 503,
+      "response_sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+      "response_bytes": 98
+    },
+    "hop_index_0": {
+      "source": "https://api.hop.exchange/v1/transfer-status?transferId=0x4408ce1af552670acd0fad94395d558c974f5574c2ea805be47e68ce3899aef3",
+      "rpc": null,
+      "request_sha256": "3f438c96675acc04f96bbfeb262fce5e9f86943c1a97d74beda17e3037b60cae",
+      "requested_at_utc": "2026-12-04T19:35:30.934889+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 530,
+      "response_sha256": "71310e1f2fd12c6e8cf5d3ce9ff20e37774d35782b657f4c0c4be8beaa971ecc",
+      "response_bytes": 17
+    },
+    "hop_index_1": {
+      "source": "https://api.hop.exchange/v1/transfer-status?transferId=0x589a499cd1dcb57e902c6b0a4636170a95261244c0932b081a12358fe6fc631f",
+      "rpc": null,
+      "request_sha256": "cf24a6ce9d7a6511b2c9267d9b7a9e7809ed573507af326a67ac52ffb37d84c5",
+      "requested_at_utc": "2026-12-04T19:35:30.936233+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 530,
+      "response_sha256": "71310e1f2fd12c6e8cf5d3ce9ff20e37774d35782b657f4c0c4be8beaa971ecc",
+      "response_bytes": 17
+    },
+    "hop_index_10": {
+      "source": "https://api.hop.exchange/v1/transfer-status?transferId=0xf863d9a4c0800a71fd430395f51ce8389bb0235f879c06f67f6a202ece73ba2b",
+      "rpc": null,
+      "request_sha256": "5eb5e7cc804e6650299f11b963d2e2a4dea8f637f9e650a5c827026907d70679",
+      "requested_at_utc": "2026-12-04T19:35:41.414065+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 530,
+      "response_sha256": "71310e1f2fd12c6e8cf5d3ce9ff20e37774d35782b657f4c0c4be8beaa971ecc",
+      "response_bytes": 17
+    },
+    "hop_index_2": {
+      "source": "https://api.hop.exchange/v1/transfer-status?transferId=0x4f23d4f108bb876d7414f19f7ef3d07666172d9d4d430bd6e16beeb674ec1621",
+      "rpc": null,
+      "request_sha256": "2d4251b7884281b682978319bab3bd2b5161f289a90eaf4fb24ced596ec375f5",
+      "requested_at_utc": "2026-12-04T19:35:30.936955+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 530,
+      "response_sha256": "71310e1f2fd12c6e8cf5d3ce9ff20e37774d35782b657f4c0c4be8beaa971ecc",
+      "response_bytes": 17
+    },
+    "hop_index_3": {
+      "source": "https://api.hop.exchange/v1/transfer-status?transferId=0xf9221eada68e4db38b65ee67c97999062ca98a8c13107defee6a41a4328b6cf7",
+      "rpc": null,
+      "request_sha256": "dfe1da6bdcb4d994acac9c4eb8b32ade09f6c9748b46ea8fe6ddb03be524404b",
+      "requested_at_utc": "2026-12-04T19:35:30.937917+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 530,
+      "response_sha256": "71310e1f2fd12c6e8cf5d3ce9ff20e37774d35782b657f4c0c4be8beaa971ecc",
+      "response_bytes": 17
+    },
+    "hop_index_4": {
+      "source": "https://api.hop.exchange/v1/transfer-status?transferId=0x31d5bf83f8e51c347bb85f1d6083e485b7803b96efe9953ec87233e7bb2f63ea",
+      "rpc": null,
+      "request_sha256": "157561de262eefab5af6e1314b01693fc6df051519d812b5acc785e077c77533",
+      "requested_at_utc": "2026-12-04T19:35:34.300455+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 530,
+      "response_sha256": "71310e1f2fd12c6e8cf5d3ce9ff20e37774d35782b657f4c0c4be8beaa971ecc",
+      "response_bytes": 17
+    },
+    "hop_index_5": {
+      "source": "https://api.hop.exchange/v1/transfer-status?transferId=0x04cc87a5b41c356061cac05ee608d64af818d8a06225096c4194fa3c8a33097e",
+      "rpc": null,
+      "request_sha256": "e7daf96c5f794355feeb7e8b50801258549a018ab6ec63691b46318342fc42eb",
+      "requested_at_utc": "2026-12-04T19:35:34.300927+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 530,
+      "response_sha256": "71310e1f2fd12c6e8cf5d3ce9ff20e37774d35782b657f4c0c4be8beaa971ecc",
+      "response_bytes": 17
+    },
+    "hop_index_6": {
+      "source": "https://api.hop.exchange/v1/transfer-status?transferId=0x4b2aa65b5e5154471789d0b63c394a31367bfe3c387ebf114328ee145a6d3ee4",
+      "rpc": null,
+      "request_sha256": "386a9be4bcee3a73fdb0317141baeccb6331f88699030bddea5c5ca1f3e97e32",
+      "requested_at_utc": "2026-12-04T19:35:34.301993+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 530,
+      "response_sha256": "71310e1f2fd12c6e8cf5d3ce9ff20e37774d35782b657f4c0c4be8beaa971ecc",
+      "response_bytes": 17
+    },
+    "hop_index_7": {
+      "source": "https://api.hop.exchange/v1/transfer-status?transferId=0xbc1f9625edc30fd162eaeae3ef428b0bf68c1203333e163c7d7debc75fc5f015",
+      "rpc": null,
+      "request_sha256": "86434a43d924fee443e517d5c5060f5290ded3098de69b5e58a1edc3ab78ace6",
+      "requested_at_utc": "2026-12-04T19:35:34.302550+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 530,
+      "response_sha256": "71310e1f2fd12c6e8cf5d3ce9ff20e37774d35782b657f4c0c4be8beaa971ecc",
+      "response_bytes": 17
+    },
+    "hop_index_8": {
+      "source": "https://api.hop.exchange/v1/transfer-status?transferId=0x591bd1f856dbcc034339064143c96e4d437b060e6f059202bd70f0e4e9d0fecc",
+      "rpc": null,
+      "request_sha256": "c3de9b7c8832d5d18df046eda1b5c509fcd35c824d666a577f69939a0d91addb",
+      "requested_at_utc": "2026-12-04T19:35:41.393934+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 530,
+      "response_sha256": "71310e1f2fd12c6e8cf5d3ce9ff20e37774d35782b657f4c0c4be8beaa971ecc",
+      "response_bytes": 17
+    },
+    "hop_index_9": {
+      "source": "https://api.hop.exchange/v1/transfer-status?transferId=0x50341a0107e4025785484ef920ebb6f1be97138620b0bebd33bf8d1d0806a384",
+      "rpc": null,
+      "request_sha256": "0eab4c3619350db4efc72db417248e8d4367edb16acaabff961ad1db49289223",
+      "requested_at_utc": "2026-12-04T19:35:41.411124+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 530,
+      "response_sha256": "71310e1f2fd12c6e8cf5d3ce9ff20e37774d35782b657f4c0c4be8beaa971ecc",
+      "response_bytes": 17
+    },
+    "hop_log_blk_52633200": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x3231e70",
+          false
+        ]
+      },
+      "request_sha256": "c8639a7ba2df05220aacfc88b3f3d191a472b72d575f9d11fbf23f4eabc9965d",
+      "requested_at_utc": "2026-12-04T19:35:50.595492+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_log_blk_52639000": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x3233518",
+          false
+        ]
+      },
+      "request_sha256": "5f37d521e0a5e2d05d2814b3b8261d09e2fa6813034c04d488e13793b2b2ef14",
+      "requested_at_utc": "2026-12-04T19:35:55.232667+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_log_blk_52639500": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x323370c",
+          false
+        ]
+      },
+      "request_sha256": "e4db626ea68d442e6a3fd5d82dbe5aeb42ac72256a40e06844e0d706392c0490",
+      "requested_at_utc": "2026-12-04T19:35:55.233283+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_logs_wide_0": {
+      "source": "https://polygon-rpc.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3230e08",
+            "toBlock": "0x3233ce8",
+            "topics": [
+              "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+              [
+                "0x4408ce1af552670acd0fad94395d558c974f5574c2ea805be47e68ce3899aef3",
+                "0x589a499cd1dcb57e902c6b0a4636170a95261244c0932b081a12358fe6fc631f",
+                "0x4f23d4f108bb876d7414f19f7ef3d07666172d9d4d430bd6e16beeb674ec1621",
+                "0xf9221eada68e4db38b65ee67c97999062ca98a8c13107defee6a41a4328b6cf7",
+                "0x31d5bf83f8e51c347bb85f1d6083e485b7803b96efe9953ec87233e7bb2f63ea",
+                "0x04cc87a5b41c356061cac05ee608d64af818d8a06225096c4194fa3c8a33097e",
+                "0x4b2aa65b5e5154471789d0b63c394a31367bfe3c387ebf114328ee145a6d3ee4",
+                "0xbc1f9625edc30fd162eaeae3ef428b0bf68c1203333e163c7d7debc75fc5f015",
+                "0x591bd1f856dbcc034339064143c96e4d437b060e6f059202bd70f0e4e9d0fecc",
+                "0x50341a0107e4025785484ef920ebb6f1be97138620b0bebd33bf8d1d0806a384",
+                "0xf863d9a4c0800a71fd430395f51ce8389bb0235f879c06f67f6a202ece73ba2b"
+              ],
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "0da58becb339c27d791c917e87739fe2904f2cffdc57ae1d9341fbd659a804e7",
+      "requested_at_utc": "2026-12-04T19:35:50.589161+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 401
+    },
+    "hop_logs_wide_1": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3230e08",
+            "toBlock": "0x3233ce8",
+            "topics": [
+              "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+              [
+                "0x4408ce1af552670acd0fad94395d558c974f5574c2ea805be47e68ce3899aef3",
+                "0x589a499cd1dcb57e902c6b0a4636170a95261244c0932b081a12358fe6fc631f",
+                "0x4f23d4f108bb876d7414f19f7ef3d07666172d9d4d430bd6e16beeb674ec1621",
+                "0xf9221eada68e4db38b65ee67c97999062ca98a8c13107defee6a41a4328b6cf7",
+                "0x31d5bf83f8e51c347bb85f1d6083e485b7803b96efe9953ec87233e7bb2f63ea",
+                "0x04cc87a5b41c356061cac05ee608d64af818d8a06225096c4194fa3c8a33097e",
+                "0x4b2aa65b5e5154471789d0b63c394a31367bfe3c387ebf114328ee145a6d3ee4",
+                "0xbc1f9625edc30fd162eaeae3ef428b0bf68c1203333e163c7d7debc75fc5f015",
+                "0x591bd1f856dbcc034339064143c96e4d437b060e6f059202bd70f0e4e9d0fecc",
+                "0x50341a0107e4025785484ef920ebb6f1be97138620b0bebd33bf8d1d0806a384",
+                "0xf863d9a4c0800a71fd430395f51ce8389bb0235f879c06f67f6a202ece73ba2b"
+              ],
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "6d74b9089875cd5ae03026f427828e541e66aa1fe10b14cf6e026b64f4949daa",
+      "requested_at_utc": "2026-12-04T19:35:50.590422+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403
+    },
+    "hop_logs_wide_2": {
+      "source": "https://rpc.ankr.com/polygon",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3230e08",
+            "toBlock": "0x3233ce8",
+            "topics": [
+              "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+              [
+                "0x4408ce1af552670acd0fad94395d558c974f5574c2ea805be47e68ce3899aef3",
+                "0x589a499cd1dcb57e902c6b0a4636170a95261244c0932b081a12358fe6fc631f",
+                "0x4f23d4f108bb876d7414f19f7ef3d07666172d9d4d430bd6e16beeb674ec1621",
+                "0xf9221eada68e4db38b65ee67c97999062ca98a8c13107defee6a41a4328b6cf7",
+                "0x31d5bf83f8e51c347bb85f1d6083e485b7803b96efe9953ec87233e7bb2f63ea",
+                "0x04cc87a5b41c356061cac05ee608d64af818d8a06225096c4194fa3c8a33097e",
+                "0x4b2aa65b5e5154471789d0b63c394a31367bfe3c387ebf114328ee145a6d3ee4",
+                "0xbc1f9625edc30fd162eaeae3ef428b0bf68c1203333e163c7d7debc75fc5f015",
+                "0x591bd1f856dbcc034339064143c96e4d437b060e6f059202bd70f0e4e9d0fecc",
+                "0x50341a0107e4025785484ef920ebb6f1be97138620b0bebd33bf8d1d0806a384",
+                "0xf863d9a4c0800a71fd430395f51ce8389bb0235f879c06f67f6a202ece73ba2b"
+              ],
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "bad6983a3214e519e5c0c300aa637c3ef8118d4d08647d3cda30c05c3e6c01df",
+      "requested_at_utc": "2026-12-04T19:35:50.591267+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_logs_wide_3": {
+      "source": "https://polygon-mainnet.public.blastapi.io",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3230e08",
+            "toBlock": "0x3233ce8",
+            "topics": [
+              "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+              [
+                "0x4408ce1af552670acd0fad94395d558c974f5574c2ea805be47e68ce3899aef3",
+                "0x589a499cd1dcb57e902c6b0a4636170a95261244c0932b081a12358fe6fc631f",
+                "0x4f23d4f108bb876d7414f19f7ef3d07666172d9d4d430bd6e16beeb674ec1621",
+                "0xf9221eada68e4db38b65ee67c97999062ca98a8c13107defee6a41a4328b6cf7",
+                "0x31d5bf83f8e51c347bb85f1d6083e485b7803b96efe9953ec87233e7bb2f63ea",
+                "0x04cc87a5b41c356061cac05ee608d64af818d8a06225096c4194fa3c8a33097e",
+                "0x4b2aa65b5e5154471789d0b63c394a31367bfe3c387ebf114328ee145a6d3ee4",
+                "0xbc1f9625edc30fd162eaeae3ef428b0bf68c1203333e163c7d7debc75fc5f015",
+                "0x591bd1f856dbcc034339064143c96e4d437b060e6f059202bd70f0e4e9d0fecc",
+                "0x50341a0107e4025785484ef920ebb6f1be97138620b0bebd33bf8d1d0806a384",
+                "0xf863d9a4c0800a71fd430395f51ce8389bb0235f879c06f67f6a202ece73ba2b"
+              ],
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "ef3f0f4db7edc4f39921cfc5e33b5ffd70e0c5fb34ba0fc044e49f94a22b6997",
+      "requested_at_utc": "2026-12-04T19:35:50.592798+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403
+    },
+    "hop_logs_wide_4": {
+      "source": "https://1rpc.io/matic",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3230e08",
+            "toBlock": "0x3233ce8",
+            "topics": [
+              "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+              [
+                "0x4408ce1af552670acd0fad94395d558c974f5574c2ea805be47e68ce3899aef3",
+                "0x589a499cd1dcb57e902c6b0a4636170a95261244c0932b081a12358fe6fc631f",
+                "0x4f23d4f108bb876d7414f19f7ef3d07666172d9d4d430bd6e16beeb674ec1621",
+                "0xf9221eada68e4db38b65ee67c97999062ca98a8c13107defee6a41a4328b6cf7",
+                "0x31d5bf83f8e51c347bb85f1d6083e485b7803b96efe9953ec87233e7bb2f63ea",
+                "0x04cc87a5b41c356061cac05ee608d64af818d8a06225096c4194fa3c8a33097e",
+                "0x4b2aa65b5e5154471789d0b63c394a31367bfe3c387ebf114328ee145a6d3ee4",
+                "0xbc1f9625edc30fd162eaeae3ef428b0bf68c1203333e163c7d7debc75fc5f015",
+                "0x591bd1f856dbcc034339064143c96e4d437b060e6f059202bd70f0e4e9d0fecc",
+                "0x50341a0107e4025785484ef920ebb6f1be97138620b0bebd33bf8d1d0806a384",
+                "0xf863d9a4c0800a71fd430395f51ce8389bb0235f879c06f67f6a202ece73ba2b"
+              ],
+              "0x0000000000000000000000000000000000000000000000000000000000000001",
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "d8da088b287a113df3293f1b1332771e97bf7cd6f3e2549d7033f414ba1ca781",
+      "requested_at_utc": "2026-12-04T19:35:50.594222+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 403,
+      "response_sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+      "response_bytes": 195
+    },
+    "hop_poly_52629000": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3230e08",
+            "toBlock": "0x3230e6b",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "1b3ed199a3a4c19e168f0abd2799bd266c9725a3d02ab8d09d9b85b7a19f6b50",
+      "requested_at_utc": "2026-12-04T19:37:51.565051+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52629100": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3230e6c",
+            "toBlock": "0x3230ecf",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "6fcd0cddb17719f6f1757486e290308aa360357d3406564a3a70adfe73f1ca90",
+      "requested_at_utc": "2026-12-04T19:37:51.565567+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52629200": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3230ed0",
+            "toBlock": "0x3230f33",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "67b4b9606102ee1ac9ecc88209745de2a44bfe80de2577b441bb2a11ffef977e",
+      "requested_at_utc": "2026-12-04T19:37:58.017803+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52629300": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3230f34",
+            "toBlock": "0x3230f97",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "d17c18be57fb5d82556c2e1dfa57f332d262cf8d7f3a4862492eb4f9d5602b9f",
+      "requested_at_utc": "2026-12-04T19:37:58.018214+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52629400": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3230f98",
+            "toBlock": "0x3230ffb",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "b6df2a665718427eef6ecee74286556082279508dca067191413750ad0693ddb",
+      "requested_at_utc": "2026-12-04T19:37:58.019043+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52629500": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3230ffc",
+            "toBlock": "0x323105f",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "4f9697b1a1b9de893c2c331cce19995d5972c9008ede065da10a49298181622a",
+      "requested_at_utc": "2026-12-04T19:37:58.019578+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52629600": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231060",
+            "toBlock": "0x32310c3",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "79850dd0e620316e35da491020cd026abfc5c775bcb23577b657656beea27d1b",
+      "requested_at_utc": "2026-12-04T19:37:58.020026+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52629700": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32310c4",
+            "toBlock": "0x3231127",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "e02ae3fc878151a23d803e6c536f005dadcca48e0eaf307d916601a46b1aaf31",
+      "requested_at_utc": "2026-12-04T19:38:04.726985+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52629800": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231128",
+            "toBlock": "0x323118b",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "6548c84c2add10e8d6876344e4bd6a02ea595966721bb21fbfefe5135a226614",
+      "requested_at_utc": "2026-12-04T19:38:04.727431+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52629900": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x323118c",
+            "toBlock": "0x32311ef",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "8e1d9be0aeb3bd27da64fbd162c6a1205d9dba9cd9eed980cf0c168eef8a7c75",
+      "requested_at_utc": "2026-12-04T19:38:04.727935+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52630000": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32311f0",
+            "toBlock": "0x3231253",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "c02db68eebc33d9a971dd8ee6614db804742cd7e51ee916156fa6412e1040a67",
+      "requested_at_utc": "2026-12-04T19:38:04.728363+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52630100": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231254",
+            "toBlock": "0x32312b7",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "5b30af3e617e663e71c00c615ccb70e668aa7d7c7f678f7aa7d15ebc3349d648",
+      "requested_at_utc": "2026-12-04T19:38:04.729472+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52630200": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32312b8",
+            "toBlock": "0x323131b",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "20c1e14b0dbcec5d0ab16b5a8e848c1f9efb1994ee73a6104ade0a9c27fb16fc",
+      "requested_at_utc": "2026-12-04T19:38:11.658958+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52630300": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x323131c",
+            "toBlock": "0x323137f",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "064b8c376ca465ce18cc5185241ab9f4dc019f6e1a2b0b8739bfaad15b3a1298",
+      "requested_at_utc": "2026-12-04T19:38:11.659348+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52630400": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231380",
+            "toBlock": "0x32313e3",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "d46eb6c6839800793975c6334a16275cc6dd8541a20cfd1e3586f0c934649385",
+      "requested_at_utc": "2026-12-04T19:38:11.659765+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52630500": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32313e4",
+            "toBlock": "0x3231447",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "7b079b41390535247598c2c242f809c593663baff8cfa9949b62f36ff9929692",
+      "requested_at_utc": "2026-12-04T19:38:11.660183+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52630600": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231448",
+            "toBlock": "0x32314ab",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "b1abefcf27b11e1eeab5fd8372dda7f5abc0a49ac6ab2110f4c724203a87a462",
+      "requested_at_utc": "2026-12-04T19:38:11.660620+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52630700": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32314ac",
+            "toBlock": "0x323150f",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "fa43b4f4ea6804d5862da8eddb838d985afa21f718f54098c991ae03fa3e3c30",
+      "requested_at_utc": "2026-12-04T19:38:18.630797+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52630800": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231510",
+            "toBlock": "0x3231573",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "cf2ef66fbbebd6e70aa3b535742c9d4dfa2a8132a07ce94163855a2003006d3a",
+      "requested_at_utc": "2026-12-04T19:38:18.631879+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52630900": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231574",
+            "toBlock": "0x32315d7",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "50b9ce0802faf13faf093b7cf1fda4d11a583082eec25faac220c547620376ab",
+      "requested_at_utc": "2026-12-04T19:38:18.632498+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52631000": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32315d8",
+            "toBlock": "0x323163b",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "247c6fe5a5c3cbe1c8bffed2cd1eab4cecb284d910058f2f47fbe13a2c913854",
+      "requested_at_utc": "2026-12-04T19:38:18.632979+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52631100": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x323163c",
+            "toBlock": "0x323169f",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "866dce0d9c8dae3a5231525c8a67259d0132c94f3d3fa29388c3963c18a76902",
+      "requested_at_utc": "2026-12-04T19:38:18.633315+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52631200": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32316a0",
+            "toBlock": "0x3231703",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "e8762d29e3d5f0ce0b1b9cae5b3edcd2c3ce5abf31d86e8fa1807dcf074071ec",
+      "requested_at_utc": "2026-12-04T19:38:26.027582+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52631300": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231704",
+            "toBlock": "0x3231767",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "3c1ba4b99e5bae5af72d0a6fbe4ad5aca725748b72bbf1c405ea48c7b52f54c2",
+      "requested_at_utc": "2026-12-04T19:38:26.028144+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52631400": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231768",
+            "toBlock": "0x32317cb",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "4cae0855c6f3d3acbc62a459462fbc1ebca06239cec44c74236815cbfbc3788a",
+      "requested_at_utc": "2026-12-04T19:38:26.028516+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52631500": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32317cc",
+            "toBlock": "0x323182f",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "b6bf7a80c5773d7b96953c0f95b39f7e4b8255be2446bf35f5d25a77bd726c3c",
+      "requested_at_utc": "2026-12-04T19:38:26.029228+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52631600": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231830",
+            "toBlock": "0x3231893",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "d8c11ca8018ca27658af0bdb3f71ed3cc1eb887756301abcb4f97db3fde55206",
+      "requested_at_utc": "2026-12-04T19:38:26.029719+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52631700": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231894",
+            "toBlock": "0x32318f7",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "a578a25ceb1c0e73de96346297fc79cce5d33b58c0a76aa92e7885b846117fd7",
+      "requested_at_utc": "2026-12-04T19:38:33.066801+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52631800": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32318f8",
+            "toBlock": "0x323195b",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "49f493b270e4dbb02299dee683b03fafdd63bd155288ddd4ff842e8977ca106f",
+      "requested_at_utc": "2026-12-04T19:38:33.067303+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52631900": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x323195c",
+            "toBlock": "0x32319bf",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "1c69b4600fa1da5587e796be5c83cedb3799d3720456ef37315495daee8ed7a5",
+      "requested_at_utc": "2026-12-04T19:38:33.068409+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52632000": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32319c0",
+            "toBlock": "0x3231a23",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "d3f2b8cb4e8e2f4d4d7f4e79c1c1e40805a993d22cacc1cb8531432a32183bf5",
+      "requested_at_utc": "2026-12-04T19:38:33.068926+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52632100": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231a24",
+            "toBlock": "0x3231a87",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "417a885da27348c00d1151780761c6e66577f56dde352721d829feb9066ba73c",
+      "requested_at_utc": "2026-12-04T19:38:33.070091+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52632200": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231a88",
+            "toBlock": "0x3231aeb",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "fcb1e9373757865e0e3e610bfc962d7548ca5229f05afff3d6d999fc443870be",
+      "requested_at_utc": "2026-12-04T19:38:37.243669+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52632300": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231aec",
+            "toBlock": "0x3231b4f",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "452fee2d96e2339c7ea38d7bab47519e0a6f569b622c77984590ee181e4a1f48",
+      "requested_at_utc": "2026-12-04T19:38:37.244279+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52632400": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231b50",
+            "toBlock": "0x3231bb3",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "c63fe289a63d5afcbe96724cbfc68d1c15fc3924faad89368b2ce1e22baf8553",
+      "requested_at_utc": "2026-12-04T19:38:37.244749+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52632500": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231bb4",
+            "toBlock": "0x3231c17",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "023f858af400c6e99c2dd5ae11f27ac6f43418c3a8d12c7a78cd93d731eb0071",
+      "requested_at_utc": "2026-12-04T19:36:31.549317+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52632600": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231c18",
+            "toBlock": "0x3231c7b",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "24599a4d73ca07a39318662c1ccc8c5fdfdcd5f430be656772ff7adae7f76479",
+      "requested_at_utc": "2026-12-04T19:36:31.550112+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52632700": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231c7c",
+            "toBlock": "0x3231cdf",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "c159819208a09bba6417ed43aaf727727a13391a513ce5065a2c4a71bbcc1c4b",
+      "requested_at_utc": "2026-12-04T19:36:31.550503+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52632800": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231ce0",
+            "toBlock": "0x3231d43",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "15ab1f2d17404b072598bf0d0844cb2973cbf4824f209a1d8975c8429d140cd4",
+      "requested_at_utc": "2026-12-04T19:36:31.550880+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52632900": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231d44",
+            "toBlock": "0x3231da7",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "5a63b19373dd3bfa92800e0f75411b633aa9159e1a3267235b073c8aa6980926",
+      "requested_at_utc": "2026-12-04T19:36:31.551180+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52633000": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231da8",
+            "toBlock": "0x3231e0b",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "395bbc8f1e9d5fc3386a884cd079bab89b1382eeebfc9ae7136d47c184171583",
+      "requested_at_utc": "2026-12-04T19:36:37.231312+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52633100": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231e0c",
+            "toBlock": "0x3231e6f",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "f2cd2f81c86850b2a405cea70c940b41adc2fddcbc79cfb69c77126a58c6a80b",
+      "requested_at_utc": "2026-12-04T19:36:37.231869+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52633200": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231e70",
+            "toBlock": "0x3231ed3",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "90e90311b1f99df4e877ae6a6b70ed5e0ea0face25973df3299a16bd8fbfb180",
+      "requested_at_utc": "2026-12-04T19:36:37.232422+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52633300": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231ed4",
+            "toBlock": "0x3231f37",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "a3f1a39d7298151829ed9f45b9a2ceccfd93860b69fb8da16548f544036a0acf",
+      "requested_at_utc": "2026-12-04T19:36:37.233209+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52633400": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231f38",
+            "toBlock": "0x3231f9b",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "df679958adce6048ecb404d9f5bccfe4f55011ced8d3638b88f3f48f30d42345",
+      "requested_at_utc": "2026-12-04T19:36:37.233702+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52633500": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3231f9c",
+            "toBlock": "0x3231fff",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "2c78fc8d4dfcaf9b808f0c918163b8a5e96c8c4882a5f904d3cc441b8028aa5f",
+      "requested_at_utc": "2026-12-04T19:36:44.225555+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52633600": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232000",
+            "toBlock": "0x3232063",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "23c61f51fe295523f168e929c95733c3a179d666c1cc456570d0ba7f17f0e703",
+      "requested_at_utc": "2026-12-04T19:36:44.225993+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52633700": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232064",
+            "toBlock": "0x32320c7",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "a4e989f51aa2b0961d35776a48e39ca28fefd8dd7449ce340c25248a73f5941a",
+      "requested_at_utc": "2026-12-04T19:36:44.226378+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52633800": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32320c8",
+            "toBlock": "0x323212b",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "98552d5d78899c0504651afccb7ce205c611c639e330dd694497d6133c5254cf",
+      "requested_at_utc": "2026-12-04T19:36:44.226836+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52633900": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x323212c",
+            "toBlock": "0x323218f",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "5a1b0356a21cad26ba3fad88bea365628d1ae31161aaaa21864a56e88a5f43b7",
+      "requested_at_utc": "2026-12-04T19:36:44.227166+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52634000": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232190",
+            "toBlock": "0x32321f3",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "95886b2f4171d432cc20411ed7b971d44e9d5b4241bd37d4829dc385f0cd36c0",
+      "requested_at_utc": "2026-12-04T19:36:50.233996+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52634100": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32321f4",
+            "toBlock": "0x3232257",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "51268e3705045f70804dac5da9972c5268340ec4d27a0e5b49408b55346d9d1a",
+      "requested_at_utc": "2026-12-04T19:36:50.234829+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52634200": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232258",
+            "toBlock": "0x32322bb",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "dcc3fe3d3ecb0225f74cd09d0f8074235d20417430c4316c153a9d3f886876eb",
+      "requested_at_utc": "2026-12-04T19:36:50.237075+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52634300": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32322bc",
+            "toBlock": "0x323231f",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "2ca761ee29e4ec5555611c3abb5391748e473c558303ee977294022443bdf9b0",
+      "requested_at_utc": "2026-12-04T19:36:50.238496+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52634400": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232320",
+            "toBlock": "0x3232383",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "c43e3eae8885baf1eb2c81e044762e6f08bbea9a46fc8f6f9a7fc69196f8b620",
+      "requested_at_utc": "2026-12-04T19:36:50.238776+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52634500": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232384",
+            "toBlock": "0x32323e7",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "d0dc534a5df2c25d7ad8e528a4d1bc78ebc5ff7efcf4defec24a8068dc25458d",
+      "requested_at_utc": "2026-12-04T19:36:57.344227+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52634600": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32323e8",
+            "toBlock": "0x323244b",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "e07cd0e246d2e2404bb2b4bd6265112dd9a4a54cdaa79dd2e874565b57e35380",
+      "requested_at_utc": "2026-12-04T19:36:57.344891+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52634700": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x323244c",
+            "toBlock": "0x32324af",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "77d223c290c084ec9dd00f7a7f0b7761e077624a3726a0a85ba77632ca6f6dcf",
+      "requested_at_utc": "2026-12-04T19:36:57.345389+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52634800": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32324b0",
+            "toBlock": "0x3232513",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "b35470c42e93cf81ef2bbdc6e69fad14328d893b0d332bad602bb9444d9a7178",
+      "requested_at_utc": "2026-12-04T19:36:57.345672+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52634900": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232514",
+            "toBlock": "0x3232577",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "eaaf81b6d9c5d9fca604693a2927facb4ced2243919bf5b97287759b8a861eea",
+      "requested_at_utc": "2026-12-04T19:36:57.346006+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52635000": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232578",
+            "toBlock": "0x32325db",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "81a4d593d001599762a8577d666e0cd655d8b3ba9e4bd6b29b7174bcb848bdb6",
+      "requested_at_utc": "2026-12-04T19:37:04.035909+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52635100": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32325dc",
+            "toBlock": "0x323263f",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "dca002b01b263e2b74a502d7e7a222242e36b6635aadbfbde10b057fed12148f",
+      "requested_at_utc": "2026-12-04T19:37:04.036485+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52635200": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232640",
+            "toBlock": "0x32326a3",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "b25234e4e8ec601cf0f68e7120214e5d344014cff3ebd8eca2548fb712b3338e",
+      "requested_at_utc": "2026-12-04T19:37:04.036866+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52635300": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32326a4",
+            "toBlock": "0x3232707",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "2ed641c53cb61d6a165658ca85c985f3ec3ba712a14a0dceefd52d0a2b475294",
+      "requested_at_utc": "2026-12-04T19:37:04.037166+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52635400": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232708",
+            "toBlock": "0x323276b",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "73870d00a5ae1d153b18d4dd981197d6e7b4b210f03b725255de40b457bd84d4",
+      "requested_at_utc": "2026-12-04T19:37:04.037497+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52635500": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x323276c",
+            "toBlock": "0x32327cf",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "8e2845df8a5379cce75e65fbba1e427fbc9b872d7ba0f61a2b964d70131fb77e",
+      "requested_at_utc": "2026-12-04T19:37:10.891360+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52635600": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32327d0",
+            "toBlock": "0x3232833",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "e7b64a8b9c3024c002508e2088550db4c39a4452b1f52aec370bba3ad6db70cd",
+      "requested_at_utc": "2026-12-04T19:37:10.891745+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52635700": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232834",
+            "toBlock": "0x3232897",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "9db0f5a0100ca4b672d4168bf906b5af22e4becddbe3739d0f46f1d795d95ee8",
+      "requested_at_utc": "2026-12-04T19:37:10.892181+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52635800": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232898",
+            "toBlock": "0x32328fb",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "263f5d69438fb3d728d115978348b809f74958b74928f99ecb9413a24c2ef464",
+      "requested_at_utc": "2026-12-04T19:37:10.892658+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52635900": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32328fc",
+            "toBlock": "0x323295f",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "1b7843aff91961c3a3d01e20436e06b9101cd2d1c027670387413c0610d48737",
+      "requested_at_utc": "2026-12-04T19:37:10.892983+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52636000": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232960",
+            "toBlock": "0x32329c3",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "59d8bde5b45a87ed6fc87426aaba220eebbc2824700fcc1457886fcdf5e84871",
+      "requested_at_utc": "2026-12-04T19:37:17.584959+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52636100": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32329c4",
+            "toBlock": "0x3232a27",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "2637eb1ee73a79caac1c073c0e38f676d9513548a7a5e115c08530b115ee16af",
+      "requested_at_utc": "2026-12-04T19:37:17.585660+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52636200": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232a28",
+            "toBlock": "0x3232a8b",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "e2c3642658462b2bae605b2ffec44b685ae09b43aa90e9d52f22927f24ffe4cd",
+      "requested_at_utc": "2026-12-04T19:37:17.586096+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52636300": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232a8c",
+            "toBlock": "0x3232aef",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "083fa3f73397caad7331f3d128a96790e6944c63beba392c72444f00219878e7",
+      "requested_at_utc": "2026-12-04T19:37:17.586619+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52636400": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232af0",
+            "toBlock": "0x3232b53",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "3b406c3cf9b7fbaa68d5ce4fcdd50c3dddb9f2d6fb850511e80ad142faa43906",
+      "requested_at_utc": "2026-12-04T19:37:17.587342+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52636500": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232b54",
+            "toBlock": "0x3232bb7",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "c102c7fad6c240e9ad47ece370dff361319a04064f2b369410afe07a1065ff0b",
+      "requested_at_utc": "2026-12-04T19:37:24.710123+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52636600": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232bb8",
+            "toBlock": "0x3232c1b",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "bb4b5523567f016c11027d31b306df30b5a48c28c8132e3edc7dd8e1e12fe5b6",
+      "requested_at_utc": "2026-12-04T19:37:24.710601+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52636700": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232c1c",
+            "toBlock": "0x3232c7f",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "fe24f65a757673a8fc6150176016f25bdc5cb2d4530b6ea2e4da759af4c615ff",
+      "requested_at_utc": "2026-12-04T19:37:24.711163+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52636800": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232c80",
+            "toBlock": "0x3232ce3",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "77cdaa3003f884e62bbbde665a6446c321a16455be3d5f04dc7dc059adcc9495",
+      "requested_at_utc": "2026-12-04T19:37:24.711538+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52636900": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232ce4",
+            "toBlock": "0x3232d47",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "d65aaaf20cc749fee023b768576c9d3001fe0185c17a8337eec63937ed764d58",
+      "requested_at_utc": "2026-12-04T19:37:24.711837+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52637000": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232d48",
+            "toBlock": "0x3232dab",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "400754ad1ae8db21fa4f23d5d4bae5491c882678e7344c8388c04fecfc273be2",
+      "requested_at_utc": "2026-12-04T19:37:31.155320+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52637100": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232dac",
+            "toBlock": "0x3232e0f",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "c72a38fc64dd8b2b24af2866e866bc31cb464a570aa9ad1097100139985af3d2",
+      "requested_at_utc": "2026-12-04T19:37:31.155972+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52637200": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232e10",
+            "toBlock": "0x3232e73",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "28c69254fc9555b1346a919638bcf2d42af53703b4963274592d5d0477f220a5",
+      "requested_at_utc": "2026-12-04T19:37:31.156391+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52637300": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232e74",
+            "toBlock": "0x3232ed7",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "0d05403232c71313c16f8adb1b63cea43a02ccc40cd205622956baa22249ef5e",
+      "requested_at_utc": "2026-12-04T19:37:31.156699+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52637400": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232ed8",
+            "toBlock": "0x3232f3b",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "f616c77f49b7788f635269f784fabd14e987705605cacf47578fcc2da0e63ed9",
+      "requested_at_utc": "2026-12-04T19:37:31.157117+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52637500": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232f3c",
+            "toBlock": "0x3232f9f",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "7c238e6f6ed9eddb6dda11a6495d54153d76e75b1482fc0212642c32de2ca4dc",
+      "requested_at_utc": "2026-12-04T19:37:38.045916+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52637600": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3232fa0",
+            "toBlock": "0x3233003",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "cde1de8649e753318d798bae7579d019772aba17c51340fd692844571da1b830",
+      "requested_at_utc": "2026-12-04T19:37:38.046348+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52637700": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3233004",
+            "toBlock": "0x3233067",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "5e38c1ee3a653c4e4508a8a52dbfee9d2316e670002f19729175e0611c81b495",
+      "requested_at_utc": "2026-12-04T19:37:38.046919+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52637800": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3233068",
+            "toBlock": "0x32330cb",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "a7937b176a1de9f4da734039b058f383178e5c5b18e52f1bfcda59c0df3c04ee",
+      "requested_at_utc": "2026-12-04T19:37:38.047400+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52637900": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32330cc",
+            "toBlock": "0x323312f",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "109bba237c5d273a1c8694b9d36b02b1caaf1408f9c33d0dbacb3fd78022f8d9",
+      "requested_at_utc": "2026-12-04T19:37:38.047759+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52638000": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3233130",
+            "toBlock": "0x3233193",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "f073f6573350340d192dd6fa24d45af1abc7febcfcd500ff9728572d8351d4cd",
+      "requested_at_utc": "2026-12-04T19:37:44.894506+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52638100": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3233194",
+            "toBlock": "0x32331f7",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "7156e040329763314f403e8df7e242575c35e1ef8d6cc5e3fbaaa787968283f9",
+      "requested_at_utc": "2026-12-04T19:37:44.895366+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52638200": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32331f8",
+            "toBlock": "0x323325b",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "8053321531efca753af7981ea813e61fd84cb99572a41d09cd6033c21099afe7",
+      "requested_at_utc": "2026-12-04T19:37:44.895751+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52638300": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x323325c",
+            "toBlock": "0x32332bf",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "3a67937842ac2bbde3af2f0b3d49e56853d2bfc4a36cb74fe0a6ddff921b6a54",
+      "requested_at_utc": "2026-12-04T19:37:44.896204+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52638400": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32332c0",
+            "toBlock": "0x3233323",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "63700275f5df9e10b0ee92fd1d93ba1d012f5d9409c9ff832213cee51aefa416",
+      "requested_at_utc": "2026-12-04T19:37:44.896573+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52638500": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3233324",
+            "toBlock": "0x3233387",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "a08d33fa38681ec083cc0208428e9a102d10ec7d3dfa9c7939bd624214ef6c66",
+      "requested_at_utc": "2026-12-04T19:37:51.563870+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52638600": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x3233388",
+            "toBlock": "0x32333eb",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "9e7ead0886bfb0c3472ebba6b230841b33dbb1e06da910d811e35e3405fec591",
+      "requested_at_utc": "2026-12-04T19:37:51.564279+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_poly_52638700": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "address": "0xb98454270065a31d71bf635f6f7ee6a518dfb849",
+            "fromBlock": "0x32333ec",
+            "toBlock": "0x323344f",
+            "topics": [
+              [
+                "0xe35dddd4ea75d7e9b3fe93af4f4e40e778c3da4074c9d93e7c6536f1e803c1eb",
+                "0xf885f1ea8420f52c46e6557428bd95293e5907d49d34eeb4d4e9c47730caadff"
+              ],
+              null,
+              null,
+              "0x00000000000000000000000016afa519642c932b073cd21d82162bdc7a471b86"
+            ]
+          }
+        ]
+      },
+      "request_sha256": "c87df24111a78e012f08acf643ca8a05f93624483d13dfca66d6f50fa31ac76f",
+      "requested_at_utc": "2026-12-04T19:37:51.564730+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_block_0x3231ec2": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x3231ec2",
+          false
+        ]
+      },
+      "request_sha256": "3dad85f7ba33fa237ec32b00db74f5b80f63578e6f018af57e18ee8f1bc9bf50",
+      "requested_at_utc": "2026-12-04T19:37:02.263438+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_block_0x3232033": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x3232033",
+          false
+        ]
+      },
+      "request_sha256": "1021bff8b3c966e17b986dd77c75ff46eea93d3db1055ed4123330cfa535004f",
+      "requested_at_utc": "2026-12-04T19:37:02.265319+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_block_0x32320b6": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x32320b6",
+          false
+        ]
+      },
+      "request_sha256": "07d5904f690db55ee38fd1433791d76303fe354a7980ae838bc641ddd2c7b28b",
+      "requested_at_utc": "2026-12-04T19:37:05.229478+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_block_0x323213e": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x323213e",
+          false
+        ]
+      },
+      "request_sha256": "08ad2a593c339fb76ab9eeae8779baba24aae1d6e45ac74b5d40e39a7cdd1a08",
+      "requested_at_utc": "2026-12-04T19:37:05.634802+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_block_0x32321c7": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x32321c7",
+          false
+        ]
+      },
+      "request_sha256": "06100895312b306b20fd3a19de4826a5b033353b41689f474feecaed3f43c1a1",
+      "requested_at_utc": "2026-12-04T19:37:08.012053+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_block_0x3232236": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x3232236",
+          false
+        ]
+      },
+      "request_sha256": "f830dd4bbb69bc1c38b80a2ef494bb268ac9bcfa442f8bc407613c557a5b3b35",
+      "requested_at_utc": "2026-12-04T19:37:08.026933+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_block_0x3232512": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x3232512",
+          false
+        ]
+      },
+      "request_sha256": "9c1ddc9d01174a0156a7bcc92b1e8ea84fcf180419bb7007fbd315c8155444e4",
+      "requested_at_utc": "2026-12-04T19:37:50.063292+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_block_0x3232669": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x3232669",
+          false
+        ]
+      },
+      "request_sha256": "ef7a00702f95abb0e893d677827f31108d4563f368dca2d6431bccd15b84aebb",
+      "requested_at_utc": "2026-12-04T19:37:50.064920+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_block_0x3232780": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x3232780",
+          false
+        ]
+      },
+      "request_sha256": "7fb16ed9cd0b4065d88fdbef3bc9187455cbd2f7dd1b56d5c769d6c0b46c07b9",
+      "requested_at_utc": "2026-12-04T19:37:54.379558+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_block_0x3232e03": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x3232e03",
+          false
+        ]
+      },
+      "request_sha256": "e24e67dda5679b92553a066e1846359dde26e944a58d86051fd64a40ad9667f8",
+      "requested_at_utc": "2026-12-04T19:37:54.444714+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_block_0x3233355": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x3233355",
+          false
+        ]
+      },
+      "request_sha256": "0906c2b4b166cab3d5ba8714e04bdc8acf28f62d08479ed355350616e5e59139",
+      "requested_at_utc": "2026-12-04T19:38:09.289057+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_receipt_0x32d87d5ac199b47177f2d97da48e1ddfc3dc2d41cbf8dc8bae8ab72243771800": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x32d87d5ac199b47177f2d97da48e1ddfc3dc2d41cbf8dc8bae8ab72243771800"
+        ]
+      },
+      "request_sha256": "9a5d1a33d616637fd516f3c91245710e2804624a468aff430ba4e8e8e4cb476f",
+      "requested_at_utc": "2026-12-04T19:37:05.228829+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_receipt_0x3591c7a4719d54ecba017d33dd2f16dd23839f64e5735eb90d66820a9015c21a": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x3591c7a4719d54ecba017d33dd2f16dd23839f64e5735eb90d66820a9015c21a"
+        ]
+      },
+      "request_sha256": "4df5f55e6c58cbeca2fbab6d697396498caf4c0a0b4af20fcf3044951fe3e4ee",
+      "requested_at_utc": "2026-12-04T19:37:02.262383+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_receipt_0x39cf2310aab51b748de668a5185f62c4345916076189d37e6b8a715bc432fa7e": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x39cf2310aab51b748de668a5185f62c4345916076189d37e6b8a715bc432fa7e"
+        ]
+      },
+      "request_sha256": "42211ca32eab4f4ab65e2deaecd4960b57908a1d7fe75ccd48b6ec31a0212a43",
+      "requested_at_utc": "2026-12-04T19:37:08.015075+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_receipt_0x4e8b0036b1a30b73d9446f52f0c5be188fc83ae8154203efd3545fe233692760": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x4e8b0036b1a30b73d9446f52f0c5be188fc83ae8154203efd3545fe233692760"
+        ]
+      },
+      "request_sha256": "695fd74b1cefc07153a70adecde27d62c176d3fcbc3eb6067e34327a5716a28e",
+      "requested_at_utc": "2026-12-04T19:37:50.062272+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_receipt_0x5b562d9ceb89703be8ec1a8b4449b363572a63e9d36e3966d3a2fc6d33598967": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x5b562d9ceb89703be8ec1a8b4449b363572a63e9d36e3966d3a2fc6d33598967"
+        ]
+      },
+      "request_sha256": "7aa53d79b0328fe01cb1f8208ad875ed1206426d2131c0604711da618f323764",
+      "requested_at_utc": "2026-12-04T19:37:54.375408+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_receipt_0x6c0de00dca8e50a275e0c9aa86df6f40b555b6a0f395c113b019c8e495c9100f": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x6c0de00dca8e50a275e0c9aa86df6f40b555b6a0f395c113b019c8e495c9100f"
+        ]
+      },
+      "request_sha256": "935e1d5b6661ea7aac25bd4bea44b74a5a443fc24b635639f479e7ab66e04746",
+      "requested_at_utc": "2026-12-04T19:37:05.611679+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_receipt_0x857bf01df14c27533eed19f2c711c5a431d5d15bc1adef4e6b14239634b2a88e": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x857bf01df14c27533eed19f2c711c5a431d5d15bc1adef4e6b14239634b2a88e"
+        ]
+      },
+      "request_sha256": "68661606dcf55bd276b2a0e85c9ce4d6aeb3ca579e9f34440d4673c035ff3598",
+      "requested_at_utc": "2026-12-04T19:37:05.704836+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_receipt_0x8fc1d506e2678a914145516b3fab7532d9b6e222442a4a2655f7624924b4acd0": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x8fc1d506e2678a914145516b3fab7532d9b6e222442a4a2655f7624924b4acd0"
+        ]
+      },
+      "request_sha256": "cb6ef0612149d3f3d211c8f8d272f44151e1bae165b94b05e05e65cd971c00c3",
+      "requested_at_utc": "2026-12-04T19:37:02.264391+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_receipt_0xb2c24178d4b8cef1ddba902036d80c3675ac201d8b252f767b16b062b4b80fc7": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xb2c24178d4b8cef1ddba902036d80c3675ac201d8b252f767b16b062b4b80fc7"
+        ]
+      },
+      "request_sha256": "6c9bc239fd009c7b1f72d0e2a71a3c8034e839d55314f6b61a456a9cf80112c5",
+      "requested_at_utc": "2026-12-04T19:37:50.064075+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_receipt_0xd1efc358353c29ce803dd6b4cc0a9ff021a122a0f9eb7f9d449d9477c8b69d2a": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xd1efc358353c29ce803dd6b4cc0a9ff021a122a0f9eb7f9d449d9477c8b69d2a"
+        ]
+      },
+      "request_sha256": "9dd58f80421cc8faeff5831f09cde0e2907d9c1d79115f4f7954e0e47a56a332",
+      "requested_at_utc": "2026-12-04T19:38:09.287430+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "hop_src_receipt_0xd68722cef293af30bbeb2bc80a9908e8b20243c2e466225ced292b1b9f839bbc": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xd68722cef293af30bbeb2bc80a9908e8b20243c2e466225ced292b1b9f839bbc"
+        ]
+      },
+      "request_sha256": "94a57847aaee5a71c4ae1ccc61ac02d8bd4c7a8c89b641a28add77142b8859aa",
+      "requested_at_utc": "2026-12-04T19:37:54.419879+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_src_receipt_0xecc7bbf619e18717f8b804fddee5d2d0b5b0add253cb37465c395a3e1deaabc9": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xecc7bbf619e18717f8b804fddee5d2d0b5b0add253cb37465c395a3e1deaabc9"
+        ]
+      },
+      "request_sha256": "9b464f63ce5c21f4e62a7a52b47da7ef0128992116cddb99819f5e3e39ea329b",
+      "requested_at_utc": "2026-12-04T22:14:15.378733+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_src_block_0x3231f48": {
+      "source": "https://polygon-bor-rpc.publicnode.com",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x3231f48",
+          false
+        ]
+      },
+      "request_sha256": "73b1cb512b6246215cf27e1b0673f34a1c50489850bc37f404aa4fba006c85ae",
+      "requested_at_utc": "2026-12-04T22:14:15.380291+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    },
+    "across_src_receipt_0x78069d27d8da311e7a5501063d3bf7776630c2f25ca85cdabfea247a7e5976cb": {
+      "source": "https://polygon.drpc.org",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x78069d27d8da311e7a5501063d3bf7776630c2f25ca85cdabfea247a7e5976cb"
+        ]
+      },
+      "request_sha256": "5889d29ee0a641a1285eecd56da63e934e3931aad7b7cd8c480fd169919476d0",
+      "requested_at_utc": "2026-12-04T22:14:15.381440+00:00",
+      "retry_after": null,
+      "retry_allowed_at_utc": null,
+      "http": 200
+    }
+  },
+  "biconomy_pair": {
+    "polygon_tx": "0x564a3ed2dd87b66d6c2bcf9d77d5c884d6d02d3c885412b1831caa0b57bfe359",
+    "polygon_block": 52636059,
+    "polygon_utc": "2024-01-22T22:48:45+00:00",
+    "polygon_log_index": 548,
+    "ethereum_tx": "0xf80d63218d3ff8b01c2553998b9214d226dc95240491e63d2851d613b3b392db",
+    "ethereum_log_index": 132,
+    "ethereum_native_credit_wei": "9626869076685959849",
+    "polygon_deposit_wei": "9675436883629400223",
+    "evidence": "The Polygon transaction hash is encoded in the Ethereum payout event. The Biconomy contract, Polygon deposit amount, recipient and chain direction agree. The deposit is routed through Socket Gateway.",
+    "label_source": "https://etherscan.io/address/0x2a5c2568b10a0e826bfa892cf21ba7218310180b"
+  },
+  "across_destination_records": {
+    "1144423": {
+      "ethereum_tx": "0x6b50905c799ca2b4f6b1da6e67bc64c91ad3707defc2aebe01303b6bb14a2693",
+      "ethereum_log_index": 144,
+      "ethereum_native_credit_wei": "9663196434820639727",
+      "origin_chain_id": 137,
+      "deposit_id": 1144423,
+      "polygon_log_candidate": {
+        "address": "0x9295ee1d8c5b022be115a2ad3c30c72e34e7f096",
+        "topics": [
+          "0xafc4df6845a4ab948b492800d3d8a25d538a102a2bc07cd01f1cfa097fddcff6",
+          "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "0x0000000000000000000000000000000000000000000000000000000000117667",
+          "0x0000000000000000000000003a23f943181408eac424116af7b7790c94cb97a5"
+        ],
+        "data": "0x000000000000000000000000000000000000000000000000863a2bd91b91992300000000000000000000000000000000000000000000000000000000000000890000000000000000000000000000000000000000000000000001d8d9ba57526c0000000000000000000000000000000000000000000000000000000065aed87c0000000000000000000000007ceb23fd6bc0add59e62ac25578270cff1b9f61900000000000000000000000016afa519642c932b073cd21d82162bdc7a471b8600000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000000",
+        "blockNumber": "0x3231f48",
+        "transactionHash": "0xecc7bbf619e18717f8b804fddee5d2d0b5b0add253cb37465c395a3e1deaabc9",
+        "transactionIndex": "0x3a",
+        "blockHash": "0x4c6afae3433bf97f9a080983802554676b6a5a2602809011607d533ba74a3af1",
+        "blockTimestamp": "0x65aed9fe",
+        "logIndex": "0x207",
+        "removed": false
+      },
+      "polygon_receipt_match": true,
+      "polygon_utc": "2024-01-22T21:11:26+00:00",
+      "gross_wei": "9672091361201985827"
+    },
+    "1144418": {
+      "ethereum_tx": "0x396c0828217c4722c059c793a00193145c504de3aebb39acaa6493bfcc76738b",
+      "ethereum_log_index": 394,
+      "ethereum_native_credit_wei": "3226726227530574775",
+      "origin_chain_id": 137,
+      "deposit_id": 1144418,
+      "polygon_log_candidate": {
+        "address": "0x9295ee1d8c5b022be115a2ad3c30c72e34e7f096",
+        "topics": [
+          "0xafc4df6845a4ab948b492800d3d8a25d538a102a2bc07cd01f1cfa097fddcff6",
+          "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "0x0000000000000000000000000000000000000000000000000000000000117662",
+          "0x0000000000000000000000003a23f943181408eac424116af7b7790c94cb97a5"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000002cd71821c214e6b3000000000000000000000000000000000000000000000000000000000000008900000000000000000000000000000000000000000000000000035d53e0a46d730000000000000000000000000000000000000000000000000000000065aed6240000000000000000000000007ceb23fd6bc0add59e62ac25578270cff1b9f61900000000000000000000000016afa519642c932b073cd21d82162bdc7a471b8600000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000000",
+        "blockNumber": "0x3231e50",
+        "transactionHash": "0x78069d27d8da311e7a5501063d3bf7776630c2f25ca85cdabfea247a7e5976cb",
+        "transactionIndex": "0x91",
+        "blockHash": "0x411af742e39e3b68e6c1244400e5e282e3e9182777d48eeb40c6d6a6be32002d",
+        "blockTimestamp": "0x65aed7d0",
+        "logIndex": "0x20c",
+        "removed": false
+      },
+      "polygon_receipt_match": true,
+      "polygon_utc": "2024-01-22T21:02:08+00:00",
+      "gross_wei": "3231077790930757299"
+    },
+    "1144415": {
+      "ethereum_tx": "0xed39c8d7a561c90288cd9cc6ff365c2fda8ef4d352bc95a53e373da57c25e7da",
+      "ethereum_log_index": 41,
+      "ethereum_native_credit_wei": "320613928537813188",
+      "origin_chain_id": 137,
+      "deposit_id": 1144415,
+      "polygon_log_candidate": {
+        "address": "0x9295ee1d8c5b022be115a2ad3c30c72e34e7f096",
+        "topics": [
+          "0xafc4df6845a4ab948b492800d3d8a25d538a102a2bc07cd01f1cfa097fddcff6",
+          "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "0x000000000000000000000000000000000000000000000000000000000011765f",
+          "0x0000000000000000000000003a23f943181408eac424116af7b7790c94cb97a5"
+        ],
+        "data": "0x000000000000000000000000000000000000000000000000047de9fcfd85484000000000000000000000000000000000000000000000000000000000000000890000000000000000000000000000000000000000000000000020257379ceaf660000000000000000000000000000000000000000000000000000000065aed4f80000000000000000000000007ceb23fd6bc0add59e62ac25578270cff1b9f61900000000000000000000000016afa519642c932b073cd21d82162bdc7a471b8600000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000000",
+        "blockNumber": "0x3231e00",
+        "transactionHash": "0xcf18d17d2dab7e48fea0a35100bc9e6d5193dc0d3bca4a5b1ec63b3d6ec5b690",
+        "transactionIndex": "0x2d",
+        "blockHash": "0x8bfee7e354c46b81fa0dca7dd871795290c27ac718099c51240758a896cb20bf",
+        "blockTimestamp": "0x65aed726",
+        "logIndex": "0xcd",
+        "removed": false
+      },
+      "polygon_receipt_match": true,
+      "polygon_utc": "2024-01-22T20:59:18+00:00",
+      "gross_wei": "323672021034944576"
+    },
+    "1144408": {
+      "ethereum_tx": "0xd8f850d57ef21358315c16d8e788553b81dd02ba7d29366d003c121e56c8be7d",
+      "ethereum_log_index": 38,
+      "ethereum_native_credit_wei": "29357302700183982",
+      "origin_chain_id": 137,
+      "deposit_id": 1144408,
+      "polygon_log_candidate": {
+        "address": "0x9295ee1d8c5b022be115a2ad3c30c72e34e7f096",
+        "topics": [
+          "0xafc4df6845a4ab948b492800d3d8a25d538a102a2bc07cd01f1cfa097fddcff6",
+          "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "0x0000000000000000000000000000000000000000000000000000000000117658",
+          "0x0000000000000000000000003a23f943181408eac424116af7b7790c94cb97a5"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000000072f895c1cc2efe000000000000000000000000000000000000000000000000000000000000008900000000000000000000000000000000000000000000000001486246aab8409d0000000000000000000000000000000000000000000000000000000065aed3cc0000000000000000000000007ceb23fd6bc0add59e62ac25578270cff1b9f61900000000000000000000000016afa519642c932b073cd21d82162bdc7a471b8600000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000000",
+        "blockNumber": "0x3231d42",
+        "transactionHash": "0x556f7822703f5c503be5e0aba6058b8790c0b517ca764f4b4ebf511709d69a57",
+        "transactionIndex": "0x4b",
+        "blockHash": "0x320c827e1b83c524eec41d2dc76cd001cea9cc856de53b8da992c527f3c5b40b",
+        "blockTimestamp": "0x65aed592",
+        "logIndex": "0x113",
+        "removed": false
+      },
+      "polygon_receipt_match": true,
+      "polygon_utc": "2024-01-22T20:52:34+00:00",
+      "gross_wei": "32361469430214398"
+    }
+  },
+  "across_ethereum_credit_wei": "13239893893589211672",
+  "across_matched_count": 4,
+  "across_polygon_deployment": "https://github.com/across-protocol/contracts/blob/master/broadcast/deployed-addresses.json",
+  "across_evidence": "Matches use Polygon and Ethereum event logs, chain direction, deposit ID, depositor, recipient, gross amount, and Polygon receipt and block membership."
+}

@@ -1,0 +1,137 @@
+{
+  "qualification": "Manual incident-level review from retrieved public sources, compared with the retained unresolved ledger and archived exact-reference snippets. The report is not proof of each transaction role. No new addresses or transactions added.",
+  "reports": [
+    {
+      "row": "122",
+      "source": "https://www.theblock.co/news/business/2023-04-10-south-korean-crypto-exchange-gdac-reports-13-million-loss-in-hot-wallet-hack-225529",
+      "result": "Exchange's reported assets and loss corroborated; exact reference to initial attack is not reconciled to a native transfer amount by the receipt."
+    },
+    {
+      "row": "248",
+      "source": "https://blocksec.com/blog/monthly-security-review-june-2024-1",
+      "result": "Independent report distinguishes June 10 and June 13 attacks. Complex remaining receipts cannot be treated as post-theft movement solely from their token events."
+    },
+    {
+      "row": "252",
+      "source": "https://cointelegraph.com/news/lykke-crypto-exchange-acknowledges-hack-halting-withdrawals",
+      "result": "Operator disclosure reported June 4 theft; retained October 14 transaction is outside the study period for that event. Four recorded candidates remain; do not claim complete identifier search or absence of use."
+    },
+    {
+      "row": "264",
+      "source": "https://www.theblock.co/research/defi-protocols/what-we-know-about-the-100m-mango-markets-exploit-176711",
+      "result": "Independent report corroborates preparatory funding; exact archived references and canonical balance deltas are rechecked with issuer-verified mint identifier."
+    },
+    {
+      "row": "269",
+      "source": "https://medium.com/dforcenet/dforce-ecosystem-update-april-2020-f2f620cfe5ed",
+      "result": "Operator confirms April 19, 2020 loss; this incident-level report does not establish the role of the remaining complex transaction."
+    },
+    {
+      "row": "306",
+      "source": "https://bean.money/blog/beanstalk-governance-exploit",
+      "result": "Operator confirms April 17 governance incident at approximately 12:24 UTC; exact archived reference and matching successful receipt establish initial execution, not net amount."
+    },
+    {
+      "row": "426",
+      "source": "https://cointelegraph.com/news/alphapo-hot-wallets-hacked-for-over-31-million",
+      "result": "Contemporaneous security reporting corroborates affected chains, not exact attribution of the remaining TRON receipt. Retained independent secondary reference mentions a transfer; do not promote without verified role attribution."
+    },
+    {
+      "row": "466",
+      "source": "https://www.coindesk.com/business/2022/01/20/cryptocom-says-hackers-stole-nearly-34m-from-users",
+      "result": "Contemporaneous reporting corroborates January 17 unauthorized withdrawals across assets; the retained Bitcoin transaction does not establish which outputs are stolen funds."
+    },
+    {
+      "row": "532",
+      "source": "https://t.me/s/bilaxy_announcements?before=2630&q=Updates+for+Bilaxy+ERC20+hot+wallet+hacked+incident",
+      "result": "Operator confirms August 28 incident and affected token wallet. Retained secondary references include native-asset transactions; ERC20 receipts alone do not establish native value or proceeds provenance."
+    },
+    {
+      "row": "623",
+      "source": "https://medium.com/hedgey/hedgey-exploit-post-mortem-784e9860fd8d",
+      "result": "Operator explicitly links exact original Ethereum execution at 07:06:47 UTC April 19, 2024. Verify full identifier and canonical receipt; separate from post-theft movement."
+    },
+    {
+      "row": "687",
+      "source": "https://www.elliptic.co/insights/liquid-exchange-hacked-94-million-stolen/",
+      "result": "Independent report corroborates the exchange disclosure; retained reference identifies an initial movement but canonical record lacks native value evidence."
+    },
+    {
+      "row": "823",
+      "source": "https://www.coinbase.com/en-sg/blog/bsc-token-hub-compromise-investigation-and-analysis-8",
+      "result": "The retained cited identifier is an illustrative historical example from 2020, while the documented incident is October 6, 2022. Exclude the example from post-theft classification; preserve evidence record."
+    },
+    {
+      "row": "862",
+      "source": "https://support.bitrue.com/hc/en-001/articles/17538384324121-Update-on-Bitrue-s-Security-Breach",
+      "result": "Operator reports detection April 14, 2023. Retained secondary reference points to an April 10 transaction; earlier date and small transfer alone do not establish its role."
+    },
+    {
+      "row": "880",
+      "source": "https://medium.com/easify-network/easyfi-security-incident-66c02a277a91",
+      "result": "Operator confirms April 19 incident and loss of EASY tokens. Archived exact linked report identifies malicious transaction."
+    },
+    {
+      "row": "930",
+      "source": "https://www.certik.com/ko/blog/kronos-research-incident-analysis",
+      "result": "Independent security report confirms November 18 incident; the remaining native-related receipt does not establish a transfer value or provenance."
+    },
+    {
+      "row": "989",
+      "source": "https://www.theblock.co/news/defi/2026-11-20-wagyus-xmr1-wrapped-monero-plunges-99-after-13-million-hack-founder-promises-refunds-444747",
+      "result": "Contemporaneous reporting corroborates XMR1 incident and distinguishes it from native Monero. Prior downstream bridge label remains source-only without independently proven asset lineage."
+    },
+    {
+      "row": "992",
+      "source": "https://blog.kyberswap.com/post-mortem-kyberswap-elastic-exploit/",
+      "result": "Operator distinguishes principal exploiter and front-run bots. Remaining receipts are not individually reconciled to those roles; preserve known component windows."
+    },
+    {
+      "row": "1018",
+      "source": "https://www.chainalysis.com/blog/poly-network-hack-august-2021/",
+      "result": "Independent report establishes August 10 incident and subsequent recovery; the two remaining cached execution receipts contain no ERC20 transfers, and their native/internal economic effects are not established."
+    },
+    {
+      "row": "1043",
+      "source": "https://www.elliptic.co/insights/mixin-network-hacked-for-200-million/",
+      "result": "Incident corroborated, but one archived source communication date conflicts with block date, and initial native movement is not reconciled."
+    },
+    {
+      "row": "1059",
+      "source": "https://evbn.org/community-alert-ronin-validators-compromised-1678035622/",
+      "result": "Archived reproduction of operator alert confirms March 23 theft and two original withdrawals. Remaining receipt lacks independently established native movement role."
+    },
+    {
+      "row": "1122",
+      "source": "https://www.llamarisk.com/research/risk-prisma-finance-incident-march-28-2024-post-mortem",
+      "result": "Independent detailed incident report identifies the initial execution at 11:25 UTC March 28. Existing receipt time aligns but full role requires exact linked evidence; no gross-transfer-based loss estimate."
+    },
+    {
+      "row": "1136",
+      "source": "https://blocksec.com/blog/yieldblox-dao-incident-on-stellar-oracle-misconfiguration-enabled-a-10m-drain",
+      "result": "Independent report confirms the affected YieldBlox pool and February 22 date. Stellar operation types do not establish economic purpose and no complete balances are available; three candidates remain."
+    },
+    {
+      "row": "1198",
+      "source": "https://blog.uxlink.io/the-uxlink-security-incident-a-comprehensive-review-023eb2874aef",
+      "result": "Operator distinguishes stolen preexisting assets from unauthorized issuance. Remaining cached log shows mint; treat issuance separately, not proof of theft of existing balances."
+    },
+    {
+      "row": "1200",
+      "source": "https://www.sbigroup.co.jp/news/2025/1002_15808.html",
+      "result": "Official disclosure corroborates unauthorized outflow. Prior narrative downstream role cannot be confirmed solely by a native-related receipt."
+    },
+    {
+      "row": "1305",
+      "source": "https://insights.deribit.com/exchange-updates/1-november-incident-report-and-next-steps/",
+      "result": "Operator chronology and assets corroborated by independent incident reporting; retained native transaction receipt has no cached full transaction value/trace."
+    },
+    {
+      "row": "1346",
+      "source": "https://medium.com/lympo-official/community-update-2-85805b0555ce",
+      "result": "Operator confirms January 10 incident and distinguishes defensive actions from attacker sales. Complex cached receipt not enough to assign every transfer to either purpose."
+    }
+  ],
+  "issuer_registry": "https://help.circle.com/support/en/usdc-supported-blockchains-minting-redemption-faqs?id=kb_article_view&sysparm_article=KB0010590",
+  "hedgey_exact": "0x2606d459a50ca4920722a111745c2eeced1d8a01ff25ee762e22d5d4b1595739"
+}

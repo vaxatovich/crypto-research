@@ -1,0 +1,132 @@
+{
+  "window_start_block": 15259101,
+  "last_in_window_block": 15278278,
+  "window_end_unix": 1659648751,
+  "official_dataset_revision": "ba9adb9323517e8e677c774fbfc58364566df43b",
+  "matched_project_events": 1175,
+  "matched_transactions": 960,
+  "matched_recipients": 561,
+  "unclassified_escrow_events": 31,
+  "recovery_token_events": 112,
+  "recovery_native_transfers": 23,
+  "rpc_ranges": {
+    "escrow_out": [
+      {
+        "first": 15259101,
+        "last": 15259475,
+        "status": "complete",
+        "logs": 364
+      },
+      {
+        "first": 15259476,
+        "last": 15259850,
+        "status": "complete",
+        "logs": 842
+      },
+      {
+        "first": 15259851,
+        "last": 15260600,
+        "status": "complete",
+        "logs": 0
+      },
+      {
+        "first": 15260601,
+        "last": 15262100,
+        "status": "complete",
+        "logs": 0
+      },
+      {
+        "first": 15262101,
+        "last": 15265100,
+        "status": "complete",
+        "logs": 0
+      },
+      {
+        "first": 15265101,
+        "last": 15268100,
+        "status": "complete",
+        "logs": 0
+      },
+      {
+        "first": 15268101,
+        "last": 15271100,
+        "status": "complete",
+        "logs": 0
+      },
+      {
+        "first": 15271101,
+        "last": 15274100,
+        "status": "complete",
+        "logs": 0
+      },
+      {
+        "first": 15274101,
+        "last": 15277100,
+        "status": "complete",
+        "logs": 0
+      },
+      {
+        "first": 15277101,
+        "last": 15277700,
+        "status": "complete",
+        "logs": 0
+      },
+      {
+        "first": 15277701,
+        "last": 15278278,
+        "status": "complete",
+        "logs": 0
+      }
+    ],
+    "recovery_in": [
+      {
+        "first": 15259101,
+        "last": 15262100,
+        "status": "complete",
+        "logs": 0
+      },
+      {
+        "first": 15262101,
+        "last": 15265100,
+        "status": "complete",
+        "logs": 0
+      },
+      {
+        "first": 15265101,
+        "last": 15268100,
+        "status": "complete",
+        "logs": 39
+      },
+      {
+        "first": 15268101,
+        "last": 15271100,
+        "status": "complete",
+        "logs": 43
+      },
+      {
+        "first": 15271101,
+        "last": 15274100,
+        "status": "complete",
+        "logs": 15
+      },
+      {
+        "first": 15274101,
+        "last": 15277100,
+        "status": "complete",
+        "logs": 14
+      },
+      {
+        "first": 15277101,
+        "last": 15277700,
+        "status": "complete",
+        "logs": 0
+      },
+      {
+        "first": 15277701,
+        "last": 15278278,
+        "status": "complete",
+        "logs": 4
+      }
+    ]
+  }
+}

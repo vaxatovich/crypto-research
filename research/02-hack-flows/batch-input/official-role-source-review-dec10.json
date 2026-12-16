@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "qualification": "Manually checked exact links in public operator reports, only for matching existing research records. No additional transaction discovery. Roles refer to the reported purpose, not volume or subsequent tool use.",
+  "reports": [
+    {
+      "row": "436",
+      "name": "CREAM Lending",
+      "source": "https://medium.com/cream-finance/c-r-e-a-m-finance-post-mortem-amp-exploit-6ceb20a630c5",
+      "published": "2021-09-01",
+      "source_note": "The project distinguishes the main exploit and copycat. Its stated calendar date is inconsistent with contemporaneous Aug 30 reporting; use verified block timestamp rather than reported onset. The appendix explicitly groups successful exploit execution transactions. No net loss is inferred from gross transfers.",
+      "claims": [
+        {
+          "role": "initial_exploit_execution",
+          "chain": "ethereum",
+          "hashes": [
+            "0x0016745693d68d734faa408b94cdf2d6c95f511b50f47b03909dc599c1dd9ff6",
+            "0xba468e260588e659d308413bf14c5b466fb13ee6423a96587ad1eee4a81bb802",
+            "0x8b4ec34be08527e549b7fc4863f23ca8a9c65824ac62a4327bd803f8cbb83fc2",
+            "0xf5a3225fd62ed183af9df48dd9b725727f8975d251165b40972cf54b3198fd70",
+            "0x51fd83401f2be2e16fed9c02c7f7df683e1f0c4bcc7cdccf58a1d810824c4992",
+            "0x55692ccc8ccf81b155044ed4109155ec7714dfae541fe4c4be23da8b18240248",
+            "0x77e2d72bd9d94f20b051f0a629a79e9a316b3ee3c6bf7495236f43bc24d379d8",
+            "0xa9a1b8ea288eb9ad315088f17f7c7386b9989c95b4d13c81b69d5ddad7ffe61e",
+            "0x1d20ea6596943a38376bef5d3b68d67db275061257c7af5a05334212563c2028",
+            "0x1c3464135a0d7b0e770d53afe57b9ff0de70803bbf2e8f7714ea71022447f288",
+            "0x6afb3e8e318e221711715c3e2017661ad35ef92e083f7554372ce8ffcaf7da6d",
+            "0x5452e5ff92a628bbebe732441e2b10cf428d7e0170004665c6b689180642533f",
+            "0xf0f6a07e0d27b00b972ccdfa500cb53f87ff3e079a3746afb3af6ca84a186043",
+            "0x6f3bc128724bdae00f328e300d74103d0adcf988720b0b02f65b6f258af276fa",
+            "0x487364b6de9e00015c571017c00fd5078c795822a4387af4d95962e50112bc06",
+            "0xd7ec3046ec75efbd04b3eea8752a8a6373a92c0dd813d08b655661054d3239c5"
+          ]
+        },
+        {
+          "role": "copycat_exploit_execution",
+          "chain": "ethereum",
+          "hashes": [
+            "0xc90468d698700757f33543039c7cb10d4ca49d57b5417789e7656e73019de674"
+          ]
+        }
+      ]
+    },
+    {
+      "row": "1301",
+      "name": "Radiant V2",
+      "source": "https://medium.com/@RadiantCapital/radiant-post-mortem-fecd6cd38081",
+      "published": "2024-10-18",
+      "source_note": "Operator explicitly distinguishes unauthorized governance changes and defensive protocol pauses. No reported control change is interpreted as an asset debit.",
+      "claims": [
+        {
+          "role": "initial_control_change_execution",
+          "chain": "arbitrum",
+          "hashes": [
+            "0x7856552db409fe51e17339ab1e0e1ce9c85d68bf0f4de4c110fc4e372ea02fb1"
+          ]
+        },
+        {
+          "role": "initial_control_change_execution",
+          "chain": "bsc",
+          "hashes": [
+            "0xd97b93f633aee356d992b49193e60a571b8c466bf46aaf072368f975dc11841c"
+          ]
+        },
+        {
+          "role": "project_mitigation_execution",
+          "chain": "ethereum",
+          "hashes": [
+            "0xa5dc1b97d72d11940d186596cb7478dedc27c8812c9d3bdf78eba5e8cf4f1006"
+          ]
+        },
+        {
+          "role": "project_mitigation_execution",
+          "chain": "bsc",
+          "hashes": [
+            "0x873c2382689cad921427e30f16a814ffb2c1e2550e316e767e66759f7abf4a34"
+          ]
+        }
+      ]
+    }
+  ],
+  "incident_corroboration": [
+    {
+      "row": "977",
+      "name": "Drift Trade",
+      "source": "https://www.drift.trade/updates/incident-recovery-update-april-16-2026-now",
+      "published": "2026-04-16",
+      "finding": "Operator publishes asset-by-asset initial reported loss table. This is a source-reported denominator candidate, not an independently reconciled volume or evidence of individual economic roles."
+    },
+    {
+      "row": "1243",
+      "name": "Verus-Ethereum Bridge",
+      "source": "https://www.merklescience.com/blog/hack-track-the-11-58m-verus-bridge-hack",
+      "finding": "Independent incident report retrieved; exact transaction-role assignment not established by this review."
+    }
+  ]
+}

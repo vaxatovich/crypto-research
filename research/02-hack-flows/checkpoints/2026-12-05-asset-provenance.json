@@ -1,0 +1,514 @@
+{
+  "base_commit": "99b29fafe1388d17cc69219d59f96d6efa1357a1",
+  "completed_at_utc": "2026-12-05T02:16:42.567304+00:00",
+  "yearly_shares_status": "pending coverage and denominators",
+  "evidence": {
+    "gamee": {
+      "file": "2026-12-05-asset-provenance-gamee-evidence.json.gz",
+      "sha256": "ee70e874e5e43069d428445561dda573dfef7484ef07ac4c26acb34c6881a6a3",
+      "records": 98
+    },
+    "radiant": {
+      "file": "2026-12-05-asset-provenance-radiant-evidence.json.gz",
+      "sha256": "338f0f1f6fd45675d1fcc26ff10f1669352b0926ea8e3c42faf3cb2968342727",
+      "records": 219
+    },
+    "nfprompt": {
+      "file": "2026-12-05-asset-provenance-nfprompt-evidence.json.gz",
+      "sha256": "db2165a26cfdb789e88bbe5aa4d1ef732fc9aa9ec980dc70569168faaedd7d01",
+      "records": 175
+    },
+    "ronin": {
+      "file": "2026-12-05-asset-provenance-ronin-evidence.json.gz",
+      "sha256": "38c97b3cf640e8b12539be005cea3cf12b6ca7db30b79b811420c04b47ab8d9d",
+      "records": 91
+    }
+  },
+  "gamee": {
+    "chain_id": 137,
+    "address": "0x16afa519642c932b073cd21d82162bdc7a471b86",
+    "opening_block": 52629015,
+    "closing_block": 52638999,
+    "assets": {
+      "usdc": {
+        "contract": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+        "in": [
+          {
+            "hash": "0x2e95bf88584c49c1122742cdc09922f30752c115004a0fc1bca4e61f1d57ea3f",
+            "block": 52633534,
+            "log_index": 168,
+            "value_raw": 8672686560,
+            "gmee_debit_raw": 1000000000000000000000000
+          },
+          {
+            "hash": "0x00eb157fb58427782dcd39bb655737eb440d72cae1a672655e3d4297b3d6d940",
+            "block": 52633580,
+            "log_index": 100,
+            "value_raw": 8248203116,
+            "gmee_debit_raw": 1000000000000000000000000
+          },
+          {
+            "hash": "0xc020ed3ef28ccd08485f9c332acd40cb9fb8414f76edf2be34986a3629a39e03",
+            "block": 52633615,
+            "log_index": 87,
+            "value_raw": 4568819932,
+            "gmee_debit_raw": 500000000000000000000000
+          },
+          {
+            "hash": "0xc5212d45d933559d77ef2b1a2c4c7cf4a65d72a94ef56973eadbc32a5ddcf1cc",
+            "block": 52633686,
+            "log_index": 70,
+            "value_raw": 4473219040,
+            "gmee_debit_raw": 500000000000000000000000
+          },
+          {
+            "hash": "0x6ed915d5e5a9bde38282053ebee3c8b8a9f8d262541784c63f040ba93fb3c503",
+            "block": 52633816,
+            "log_index": 91,
+            "value_raw": 4962446762,
+            "gmee_debit_raw": 500000000000000000000000
+          },
+          {
+            "hash": "0x46cf91a19001aa6dc895576b6f62893b0bf1ad59f2a50914ca20504c41db24ea",
+            "block": 52633842,
+            "log_index": 132,
+            "value_raw": 8727307192,
+            "gmee_debit_raw": 1000000000000000000000000
+          },
+          {
+            "hash": "0x9fa39f2483c38829399aaf6cda69143ec07e9c011aec87ba075887a569067333",
+            "block": 52634036,
+            "log_index": 88,
+            "value_raw": 43994391991,
+            "gmee_debit_raw": 162605999999999994228637696
+          },
+          {
+            "hash": "0xec5f212a9eeda39e4fb075143dfd875ae5cbedea64df5a60b86f8b1eab6909ec",
+            "block": 52634404,
+            "log_index": 38,
+            "value_raw": 3495197312,
+            "gmee_debit_raw": 1000000000000000000000000
+          },
+          {
+            "hash": "0x79c96afd9bb1cb86f574e255869e1e37580611ba36a33c677d4c4b7cf84c6f65",
+            "block": 52634577,
+            "log_index": 20,
+            "value_raw": 194469581,
+            "gmee_debit_raw": 141717183568958306743159
+          },
+          {
+            "hash": "0x0e085d12579609181406a2770fd9f00fd5ec67419005c5566c1628fb0e9144c4",
+            "block": 52634581,
+            "log_index": 77,
+            "value_raw": 19836822191,
+            "gmee_debit_raw": 15000000000000000000000000
+          },
+          {
+            "hash": "0x53964677a6b9f9fc72cabcae86ff22c92b85a8e390d9696496368e050562fae2",
+            "block": 52634655,
+            "log_index": 123,
+            "value_raw": 20864356703,
+            "gmee_debit_raw": 30000000000000000000000000
+          },
+          {
+            "hash": "0x3feeb47a112b6204789859a0911323db9568ab0f0432df555d7e7e4ad11e8aa2",
+            "block": 52634693,
+            "log_index": 49,
+            "value_raw": 3402786962,
+            "gmee_debit_raw": 3000000000000000000000000
+          },
+          {
+            "hash": "0xed0382190eba8a4480b37a54ad927b55957c167b6e442bac2d08ed9a34e664bb",
+            "block": 52634956,
+            "log_index": 28,
+            "value_raw": 3720411289,
+            "gmee_debit_raw": 2000000000000000000000000
+          },
+          {
+            "hash": "0x210d05d210a904945898c2ff9a041ef06210e448ab19316db9a8a3a3be5b96ac",
+            "block": 52635122,
+            "log_index": 27,
+            "value_raw": 2537757786,
+            "gmee_debit_raw": 2000000000000000000000000
+          },
+          {
+            "hash": "0x33f5268aaecc079aae370aef567554fb31c5c8a7f9cefd4c23672356ed10c609",
+            "block": 52635633,
+            "log_index": 40,
+            "value_raw": 3431924184,
+            "gmee_debit_raw": 3319153453478793648508594
+          },
+          {
+            "hash": "0xfdb470ef1853047e16c89ab76141cb95c37e8791c706c07024bb8822f7e4f7b2",
+            "block": 52635651,
+            "log_index": 102,
+            "value_raw": 2474490574,
+            "gmee_debit_raw": 2987238108130914283657734
+          },
+          {
+            "hash": "0xe6eb88385a8bc2762456bf0b281e9fb727087ef300dd32f3afc12c22cc0bdaf6",
+            "block": 52636601,
+            "log_index": 87,
+            "value_raw": 2178797594,
+            "gmee_debit_raw": 1960696580827436512786488
+          },
+          {
+            "hash": "0x0e5d74cac811520233a41784757a849e277f66aa3623c549c15f678b8e51ddb2",
+            "block": 52636782,
+            "log_index": 43,
+            "value_raw": 2070064727,
+            "gmee_debit_raw": 1764626922744692861507840
+          }
+        ],
+        "out": [
+          {
+            "hash": "0x427aaa859aa529fe634fa929615e0794c878b2fab413e2995ea81aebb52fbea8",
+            "block": 52633785,
+            "log_index": 6,
+            "value_raw": 25962928648,
+            "matic_wei": 34362199766266082768811
+          },
+          {
+            "hash": "0xe0d1dd498a1c16f2f7b3973b51c3473efe5741f7833e664f3c2bf5dc47ec2e4e",
+            "block": 52634078,
+            "log_index": 7,
+            "value_raw": 57684145945,
+            "matic_wei": 76765083860454258296544
+          },
+          {
+            "hash": "0xb224f219b66d113d2888cb7a5b58be8c0577e3ea5fcd1f0a278ad9b9007f6e77",
+            "block": 52634747,
+            "log_index": 1,
+            "value_raw": 47793632749,
+            "matic_wei": 63398338380462007937303
+          },
+          {
+            "hash": "0xa10f39d57e37e99b94155ff54b2156687ba8e764799c392b67907643009e157b",
+            "block": 52635922,
+            "log_index": 1,
+            "value_raw": 12164583833,
+            "matic_wei": 16258147552159679837708
+          },
+          {
+            "hash": "0xad6c3eef2c5411b98284e9b435c0ae9347265343eba11744079875bbe8ee07e5",
+            "block": 52636835,
+            "log_index": 1,
+            "value_raw": 4248862321,
+            "matic_wei": 5677215845509757444256
+          }
+        ],
+        "in_windows": 10,
+        "out_windows": 10
+      },
+      "usdce": {
+        "contract": "0x2791bca1f2de4661ed88a30c99a7a9449aa84174",
+        "in": [],
+        "out": [],
+        "in_windows": 10,
+        "out_windows": 10
+      },
+      "usdt": {
+        "contract": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+        "in": [],
+        "out": [],
+        "in_windows": 10,
+        "out_windows": 10
+      },
+      "astrafer": {
+        "contract": "0xdfce1e99a31c4597a3f8a8945cbfa9037655e335",
+        "in": [
+          {
+            "hash": "0x7d8ed0cd90cfd99454833fc22efa8d21bd7f89786f104e14bdb1b8a940b57304",
+            "block": 52635190,
+            "log_index": 24,
+            "value_raw": 6525840575689007590491,
+            "gmee_debit_raw": 2000000000000000000000000
+          }
+        ],
+        "out": [
+          {
+            "hash": "0x8daa0a1f7989d9c10d731d90e0bfa21c2fa4f3f86f68487a671e20384a0c3cf0",
+            "block": 52635431,
+            "log_index": 2,
+            "value_raw": 6525840575689007590491,
+            "matic_wei": 2952829972338511821489
+          }
+        ],
+        "in_windows": 10,
+        "out_windows": 10
+      }
+    },
+    "six_credits_matic_wei": 199413815377190298106111
+  },
+  "nfprompt": {
+    "chain_id": 56,
+    "address": "0x0d27dcc4fbf785951078f82b8064c48f7d6567cf",
+    "from_block": 37051016,
+    "to_block": 37109015,
+    "to_utc": "2024-03-19T15:36:15+00:00",
+    "windows": {
+      "nfp": 58,
+      "usdt_in": 58,
+      "usdt_out": 58
+    }
+  },
+  "radiant": {
+    "chain_id": 42161,
+    "accounts": {
+      "0x52699b2bc5bc00415e594806170a279fd9d8bc5d": {
+        "closing_block": 167434943,
+        "nonce": [
+          0,
+          1
+        ],
+        "opening_block": 167301353,
+        "resolved_blocks": {
+          "167301441": 1
+        },
+        "unresolved": []
+      },
+      "0x7aecaab10c271e9bdb89e99483c4a425b8339b99": {
+        "closing_block": 167434943,
+        "nonce": [
+          0,
+          1
+        ],
+        "opening_block": 167277238,
+        "resolved_blocks": {
+          "167277413": 1
+        },
+        "unresolved": []
+      },
+      "0x8358df7403f0ab5ef73b5e62c7bb0a1042e51ccf": {
+        "closing_block": 167434943,
+        "nonce": [
+          0,
+          1
+        ],
+        "opening_block": 167323250,
+        "resolved_blocks": {
+          "167323336": 1
+        },
+        "unresolved": []
+      },
+      "0xb2f3a9dc114f5dbdbfeccf3325c61cc7bbea9510": {
+        "closing_block": 167434943,
+        "nonce": [
+          0,
+          1
+        ],
+        "opening_block": 167306352,
+        "resolved_blocks": {
+          "167306419": 1
+        },
+        "unresolved": []
+      },
+      "0xeb994ba7f85c51f3c4eebbd418da8b0ee26ee4a2": {
+        "closing_block": 167434943,
+        "nonce": [
+          0,
+          2
+        ],
+        "opening_block": 167382426,
+        "resolved_blocks": {
+          "167382489": 1,
+          "167382907": 1
+        },
+        "unresolved": []
+      }
+    },
+    "transactions": [
+      {
+        "hash": "0x73db254b0417382f347dda1fc970b1086e20fc288784960a617f467c89dbc891",
+        "block": 167277413,
+        "utc": "2024-01-05T07:52:47+00:00",
+        "from": "0x7aecaab10c271e9bdb89e99483c4a425b8339b99",
+        "to": "0x7327231fae94b4a9721fef316ddea6827928a8d9",
+        "value_wei": 1135527877600000000,
+        "weth_transfers": [],
+        "input_empty": true,
+        "event_topics": []
+      },
+      {
+        "hash": "0x5f451362bcf488d764d50503aad141169e455912cfd5bc4436b7ebf21d5d3210",
+        "block": 167301441,
+        "utc": "2024-01-05T09:32:55+00:00",
+        "from": "0x52699b2bc5bc00415e594806170a279fd9d8bc5d",
+        "to": "0x85766d58e52d01207494ae63061b571cd37e4b44",
+        "value_wei": 1324396349430000000,
+        "weth_transfers": [],
+        "input_empty": true,
+        "event_topics": []
+      },
+      {
+        "hash": "0x4b53ab247aed8ebdc13086a0136f939e2ab98e58875a31804fd94a51e852c89c",
+        "block": 167306419,
+        "utc": "2024-01-05T09:53:43+00:00",
+        "from": "0xb2f3a9dc114f5dbdbfeccf3325c61cc7bbea9510",
+        "to": "0x4ef2198e9b84997eab59b37101b56b904d346f44",
+        "value_wei": 2161103492010000000,
+        "weth_transfers": [],
+        "input_empty": true,
+        "event_topics": []
+      },
+      {
+        "hash": "0x6e9157c5d29248c1c6302f063c5d0dd7db223894b078bfd07b7612bed3a1710b",
+        "block": 167323336,
+        "utc": "2024-01-05T11:04:11+00:00",
+        "from": "0x8358df7403f0ab5ef73b5e62c7bb0a1042e51ccf",
+        "to": "0x8625fe7de5d8a9cb6939c911238a5f097354c99d",
+        "value_wei": 2586643255450000000,
+        "weth_transfers": [],
+        "input_empty": true,
+        "event_topics": []
+      },
+      {
+        "hash": "0xea706d38470da14f68f88703efb5790a568f1ebde31cd5f54d1e23740d4bef8e",
+        "block": 167382489,
+        "utc": "2024-01-05T15:11:31+00:00",
+        "from": "0xeb994ba7f85c51f3c4eebbd418da8b0ee26ee4a2",
+        "to": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+        "value_wei": 0,
+        "weth_transfers": [],
+        "input_empty": false,
+        "event_topics": [
+          "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925"
+        ]
+      },
+      {
+        "hash": "0xf692467accec66b9272081dd3ceba60c9cc29d93d078f3b02cf0ea35674187d1",
+        "block": 167382907,
+        "utc": "2024-01-05T15:13:17+00:00",
+        "from": "0xeb994ba7f85c51f3c4eebbd418da8b0ee26ee4a2",
+        "to": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+        "value_wei": 0,
+        "weth_transfers": [
+          {
+            "from": "0xeb994ba7f85c51f3c4eebbd418da8b0ee26ee4a2",
+            "to": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+            "wei": 9975000000000000
+          },
+          {
+            "from": "0xeb994ba7f85c51f3c4eebbd418da8b0ee26ee4a2",
+            "to": "0x3b374464a714525498e445ba050b91571937bfc8",
+            "wei": 25000000000000
+          }
+        ],
+        "input_empty": false,
+        "event_topics": [
+          "0x3a5b9dc26075a3801a6ddccf95fec485bb7500a91b44cec1add984c21ee6db3b",
+          "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925",
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+        ]
+      }
+    ],
+    "direct_native_wei": 7207670974490000000
+  },
+  "ronin": {
+    "end_block": 14462092,
+    "last_included_utc": "2022-03-26T13:29:04+00:00",
+    "nearby_sender_transactions": [
+      [
+        14442840,
+        "0xed2c72ef1a552ddaec6dd1f5cddf0b59a8f37f82bdda5257d9c7c37db7bb9b08"
+      ]
+    ],
+    "target_utc": "2022-03-26T13:29:09+00:00",
+    "chain_id": 1,
+    "address": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+    "expected_sender_transactions": 9,
+    "transactions": [
+      {
+        "hash": "0xc28fad5e8d5e0ce6a2eaf67b6687be5d58113e16be590824d6cfa1a94467d0b7",
+        "nonce": 0,
+        "block": 14442835,
+        "utc": "2022-03-23T13:29:09+00:00",
+        "from": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+        "to": "0x1a2a1c938ce3ec39b6d47113c7955baa9dd454f2",
+        "value_wei": 0,
+        "receipt_status": 1
+      },
+      {
+        "hash": "0xed2c72ef1a552ddaec6dd1f5cddf0b59a8f37f82bdda5257d9c7c37db7bb9b08",
+        "nonce": 1,
+        "block": 14442840,
+        "utc": "2022-03-23T13:31:04+00:00",
+        "from": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+        "to": "0x1a2a1c938ce3ec39b6d47113c7955baa9dd454f2",
+        "value_wei": 0,
+        "receipt_status": 1
+      },
+      {
+        "hash": "0x431136dd361557abe34fe4685a278654e9e1bc7547a40719b348c096c5092d2b",
+        "nonce": 2,
+        "block": 14442911,
+        "utc": "2022-03-23T13:46:46+00:00",
+        "from": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+        "to": "0xe708f17240732bbfa1baa8513f66b665fbc7ce10",
+        "value_wei": 1000000000000000000,
+        "receipt_status": 1
+      },
+      {
+        "hash": "0x655dd40d5919d01d7d6a84c8d0fb125552bd3be23eee0750f440d98783908344",
+        "nonce": 3,
+        "block": 14442927,
+        "utc": "2022-03-23T13:49:41+00:00",
+        "from": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+        "to": "0x665660f65e94454a64b96693a67a41d440155617",
+        "value_wei": 1000000000000000000,
+        "receipt_status": 1
+      },
+      {
+        "hash": "0x55ae6a400fb41abe493f5f70bba0d6aa4386e2b082ad3ffc851bf22a3dfa7e9b",
+        "nonce": 4,
+        "block": 14442948,
+        "utc": "2022-03-23T13:54:53+00:00",
+        "from": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+        "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "value_wei": 0,
+        "receipt_status": 1
+      },
+      {
+        "hash": "0x685e095d1f79f1f1af83cf2549a63857b25df28d5b316d514780a4a1c0ad4823",
+        "nonce": 5,
+        "block": 14442954,
+        "utc": "2022-03-23T13:56:44+00:00",
+        "from": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+        "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "value_wei": 0,
+        "receipt_status": 1
+      },
+      {
+        "hash": "0x4e6d5f19c5237caa30b947e2b6137fec1bb0cb89d11d97bbfeb625909b407680",
+        "nonce": 6,
+        "block": 14442976,
+        "utc": "2022-03-23T14:00:43+00:00",
+        "from": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+        "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "value_wei": 0,
+        "receipt_status": 1
+      },
+      {
+        "hash": "0xbb0c1380942c22799dea1df70cca4b4640f1f38760cb9dac9900d0d8099af7c1",
+        "nonce": 7,
+        "block": 14442981,
+        "utc": "2022-03-23T14:02:51+00:00",
+        "from": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+        "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "value_wei": 0,
+        "receipt_status": 1
+      },
+      {
+        "hash": "0x287dad48bfea44fcd5e180a9109e51e56bda64504d3242879c2575d83265c538",
+        "nonce": 8,
+        "block": 14442995,
+        "utc": "2022-03-23T14:05:33+00:00",
+        "from": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+        "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "value_wei": 0,
+        "receipt_status": 1
+      }
+    ]
+  },
+  "rate_limit_pending": []
+}

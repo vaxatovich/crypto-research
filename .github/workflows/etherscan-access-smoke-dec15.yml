@@ -1,0 +1,76 @@
+name: Etherscan generic archive access smoke test
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/etherscan-access-smoke-dec15.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check documented public endpoints and generic block metadata
+        env:
+          ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, socket, urllib.request, urllib.parse, urllib.error, time
+          from pathlib import Path
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          key=os.environ.get("ETHERSCAN_API_KEY","").strip()
+          result={"secret_configured":bool(key),"tests":{},"scope":"Generic historical block metadata only; no incident addresses, transfers or paths."}
+          def fetch(url, payload=None):
+              req=urllib.request.Request(url,data=json.dumps(payload).encode() if payload else None,headers={"User-Agent":"research-availability-check/1.0","Accept":"application/json","Content-Type":"application/json"})
+              with opener.open(req,timeout=12) as r:
+                  return json.loads(r.read(2_000_001))
+          def attempt(name, fn):
+              try: result["tests"][name]=fn()
+              except urllib.error.HTTPError as e: result["tests"][name]={"status":"http_error","code":e.code}
+              except Exception as e: result["tests"][name]={"status":"failed","error_type":type(e).__name__}
+          def chainlist():
+              v=fetch("https://api.etherscan.io/v2/chainlist")
+              return {"status":"ok","entries":len(v.get("result",[]))} if isinstance(v.get("result"),list) else {"status":"unexpected_schema"}
+          def eth(action,**kwargs):
+              return fetch("https://api.etherscan.io/v2/api?"+urllib.parse.urlencode(dict(chainid=1,module="proxy",action=action,apikey=key or "YourApiKeyToken",**kwargs)))
+          def classify(v):
+              s=str(v.get("result","")).lower()
+              return "auth_required_or_invalid" if "api key" in s or "apikey" in s else "rate_limited" if "rate limit" in s else "api_error"
+          def head():
+              v=eth("eth_blockNumber")
+              r=v.get("result")
+              return {"status":"ok"} if isinstance(r,str) and re.fullmatch(r"0x[0-9a-fA-F]+",r) else {"status":classify(v)}
+          def meta(v):
+              r=v.get("result")
+              if not isinstance(r,dict):return {"status":classify(v)}
+              return {"status":"ok","number":int(r["number"],16),"timestamp":int(r["timestamp"],16),"hash":r["hash"],"transaction_count":len(r["transactions"])}
+          attempt("public_chainlist",chainlist)
+          attempt("etherscan_head",head)
+          time.sleep(.5)
+          for block in (1000000,15000000):
+              tag=hex(block)
+              if result["tests"]["etherscan_head"]["status"]=="ok":
+                  attempt("etherscan_"+str(block),lambda:meta(eth("eth_getBlockByNumber",tag=tag,boolean="false")))
+                  time.sleep(.5)
+              attempt("public_rpc_"+str(block),lambda:meta(fetch("https://ethereum-rpc.publicnode.com",{"jsonrpc":"2.0","id":1,"method":"eth_getBlockByNumber","params":[tag,False]})))
+              a=result["tests"].get("etherscan_"+str(block),{})
+              b=result["tests"].get("public_rpc_"+str(block),{})
+              result["tests"]["comparison_"+str(block)]={"status":"match" if a==b else "mismatch"} if a.get("status")==b.get("status")=="ok" else {"status":"not_comparable"}
+          def flow():
+              req=urllib.request.Request("https://etherscan.io/flow",headers={"User-Agent":"Mozilla/5.0","Accept":"text/html"})
+              with opener.open(req,timeout=12) as r:
+                  return {"status":"http_ok","code":r.status,"content_type":r.headers.get_content_type()}
+          attempt("flow_page",flow)
+          # Omit block hashes from published test summary.
+          for v in result["tests"].values():v.pop("hash",None)
+          Path("result.json").write_text(json.dumps(result,indent=2))
+          print("ACCESS_TEST "+json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: etherscan-access-smoke-dec15
+          path: result.json
+          if-no-files-found: error

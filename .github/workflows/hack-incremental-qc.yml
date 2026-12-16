@@ -1,0 +1,40 @@
+name: Incremental hack evidence QC
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths:
+      - 'collectors/hack_incremental_qc.py'
+      - '.github/workflows/hack-incremental-qc.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-residual-verify
+          run-id: 48233286336
+          github-token: ${{ github.token }}
+          path: input/residual
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-direct-source-verify
+          run-id: 48233738993
+          github-token: ${{ github.token }}
+          path: input/direct
+      - run: python -m collectors.hack_incremental_qc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-incremental-qc
+          path: output/hack-qc/
+          if-no-files-found: warn

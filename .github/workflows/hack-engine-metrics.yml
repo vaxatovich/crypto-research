@@ -1,0 +1,44 @@
+name: Historical hack metric regression
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-metrics.yml','collectors/hack_engine_metrics.py']
+  workflow_dispatch:
+    inputs:
+      checkpoint_run_id:
+        type: string
+        default: '48327356308'
+      checkpoint_artifact:
+        type: string
+        default: hack-engine-non-evm-store
+permissions:
+  contents: read
+  actions: read
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.checkpoint_artifact || 'hack-engine-non-evm-store' }}
+          run-id: ${{ inputs.checkpoint_run_id || '48327356308' }}
+          github-token: ${{ github.token }}
+          path: output
+      - uses: actions/download-artifact@v4
+        with:
+          name: ostium-72h-audit
+          run-id: 48316967283
+          github-token: ${{ github.token }}
+          path: input/ostium
+      - run: python -m collectors.hack_engine_metrics --db output/store.sqlite --out output --ostium-events input/ostium/events.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hack-engine-metric-store
+          path: output/
+          if-no-files-found: error

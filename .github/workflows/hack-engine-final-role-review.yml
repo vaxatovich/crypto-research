@@ -1,0 +1,35 @@
+name: Complete bounded remaining economic role review
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-final-role-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-batch-acceptance-store
+          run-id: 48556512666
+          github-token: ${{ github.token }}
+          path: output
+      - run: python -m collectors.hack_engine_final_role_review --db output/store.sqlite --out output
+      - run: python -m collectors.hack_engine_time_scope --db output/store.sqlite --out output
+      - run: python -m collectors.hack_engine_closeout --db output/store.sqlite --out output --decisions output/final-role-review-decisions.json
+      - run: python -m collectors.hack_engine_unified_report --db output/store.sqlite --out output
+      - run: python -m collectors.hack_engine_progress --db output/store.sqlite --out output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hack-engine-final-role-review-store
+          path: output/
+          if-no-files-found: error

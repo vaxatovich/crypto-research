@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-16",
+  "source": {
+    "url": "https://github.com/siksum/defi-onchain-exploit-dataset",
+    "file": "data/defi_onchain_exploit_incidents_v1.0.json",
+    "git_blob_sha": "9b68e96f4b7ba1c3e2e2565c7ddaebba15743c2e",
+    "rows": 735,
+    "recorded_initial_transaction": 665,
+    "original_inclusion_transaction_not_yet_relinked": 70
+  },
+  "pilot": {
+    "selection_run": 49729947737,
+    "total": 15,
+    "within_source_years": 13,
+    "unique_identity_date_candidates": 4,
+    "exact_date": 2,
+    "within_one_day": 2,
+    "unmatched_within_source_years": 9,
+    "outside_source_years": 2,
+    "candidates": [
+      {
+        "case": "Harvest Finance",
+        "date_difference_days": 0
+      },
+      {
+        "case": "Cork V1",
+        "date_difference_days": 0
+      },
+      {
+        "case": "Sonne Finance",
+        "date_difference_days": 1
+      },
+      {
+        "case": "Qubit",
+        "date_difference_days": 1
+      }
+    ],
+    "rejected_same_name_different_event": 1
+  },
+  "findings": [
+    "All four matched records declare DeFiHackLabs reproduction and transaction evidence as their basis; do not treat this repackaged material as an independent upstream source.",
+    "This corpus records initial incident provenance rather than post-incident measurements.",
+    "No new original-hypothesis measurements or independently validated source novelty."
+  ],
+  "summary": {
+    "new_strict_measurements": 0,
+    "coverage_before": 35,
+    "coverage_after": 35,
+    "denominator": 139
+  },
+  "limitation": "Public metadata comparison only. No transaction identifiers, operation sequences or individual post-incident timing exported. Source novelty has not been reconciled against every retained artifact."
+}

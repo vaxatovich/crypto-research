@@ -1,0 +1,57 @@
+{
+  "chain_id": 1,
+  "providers": [
+    "https://gateway.tenderly.co/public/mainnet",
+    "https://ethereum-rpc.publicnode.com"
+  ],
+  "transactions": [
+    {
+      "label": "balancer_ethereum",
+      "tx": "0xd155207261712c35fa3d472ed1e51bfcd816e616dd4f517fa5959836f5b48569",
+      "status": 1,
+      "timestamp": "2025-11-03T07:48:11+00:00",
+      "block": 23717404,
+      "block_hash": "0x7101b7dab13d50d7de9a0fad0750d177248a7eac52ec7167775815709678e91a",
+      "sender": "0x506d1f9efe24f0d47853adca907eb8d89ae03207",
+      "recipient": "0x54b53503c0e2173df29f8da735fbd45ee8aba30d",
+      "native_wei": "0",
+      "transfers": [
+        {
+          "index": 627,
+          "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "from": "0xba12222222228d8ba445958a75a0704d566bf2c8",
+          "to": "0xaa760d53541d8390074c61defeaba314675b8e3f",
+          "raw": "6587440315017497938362"
+        },
+        {
+          "index": 629,
+          "token": "0xdacf5fa19b1f720111609043ac67a9818262850c",
+          "from": "0xba12222222228d8ba445958a75a0704d566bf2c8",
+          "to": "0xaa760d53541d8390074c61defeaba314675b8e3f",
+          "raw": "44154666355785411629"
+        },
+        {
+          "index": 631,
+          "token": "0xf1c9acdc66974dfb6decb12aa385b9cd01190e38",
+          "from": "0xba12222222228d8ba445958a75a0704d566bf2c8",
+          "to": "0xaa760d53541d8390074c61defeaba314675b8e3f",
+          "raw": "6851122954235076557965"
+        },
+        {
+          "index": 641,
+          "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+          "from": "0xba12222222228d8ba445958a75a0704d566bf2c8",
+          "to": "0xaa760d53541d8390074c61defeaba314675b8e3f",
+          "raw": "4259843451780587743322"
+        },
+        {
+          "index": 643,
+          "token": "0x93d199263632a4ef4bb438f1feb99e57b4b5f0bd",
+          "from": "0xba12222222228d8ba445958a75a0704d566bf2c8",
+          "to": "0xaa760d53541d8390074c61defeaba314675b8e3f",
+          "raw": "20413668455251157822"
+        }
+      ]
+    }
+  ]
+}

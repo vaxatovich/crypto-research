@@ -1,0 +1,36 @@
+{
+  "chain_id": 1,
+  "providers": [
+    "https://gateway.tenderly.co/public/mainnet",
+    "https://ethereum-rpc.publicnode.com"
+  ],
+  "transactions": [
+    {
+      "label": "chainflip",
+      "tx": "0xc928950f79b4e4697af674310d1f3a08c2659adc4d60e719f3af90ab023ff20f",
+      "status": 1,
+      "timestamp": "2026-11-21T07:10:59+00:00",
+      "block": 26461896,
+      "block_hash": "0xdf64330b457b0f2181d3858b5012ddfdf4011ff231f4370cdb399aee12ea8bd6",
+      "sender": "0x78fa4ac270db14886033e95b9b9e93f887aa2db0",
+      "recipient": "0xf5e10380213880111522dd0efd3dbb45b9f62bcc",
+      "native_wei": "0",
+      "transfers": [
+        {
+          "index": 483,
+          "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "from": "0xf5e10380213880111522dd0efd3dbb45b9f62bcc",
+          "to": "0x7d14a719072da80076b4edcec3e3401209d21eaf",
+          "raw": "3249631410561"
+        },
+        {
+          "index": 484,
+          "token": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "from": "0xf5e10380213880111522dd0efd3dbb45b9f62bcc",
+          "to": "0x7d14a719072da80076b4edcec3e3401209d21eaf",
+          "raw": "758141332716"
+        }
+      ]
+    }
+  ]
+}

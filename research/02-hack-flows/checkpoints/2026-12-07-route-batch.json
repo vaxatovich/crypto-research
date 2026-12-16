@@ -1,0 +1,1217 @@
+{
+  "H-003": {
+    "seed": {
+      "incident_id": "H-003",
+      "name": "Poly Network",
+      "chain_id": 1,
+      "start_timestamp": 1628589061,
+      "horizon_hours": 72,
+      "seed_addresses": [],
+      "seed_transactions": [
+        "0xad7a2c70c958fcd3effbf374d0acf3774a9257577625ae4c838e24b0de17602a"
+      ],
+      "source_ids": [
+        "https://etherscan.io/tx/0xad7a2c70c958fcd3effbf374d0acf3774a9257577625ae4c838e24b0de17602a",
+        "https://etherscan.io/tx/0xad7a2c70c958fcd3effbf374d0acf3774a9257577625ae4c838e24b0de17602a"
+      ]
+    },
+    "manifest": {
+      "incident_id": "H-003",
+      "chain_id": 1,
+      "seed_transaction_count": 1,
+      "verified_actor_address_count": 0,
+      "discovered_transaction_count": 1,
+      "processed_transaction_count": 1,
+      "workers": 3,
+      "observation_count": 0,
+      "edge_count": 1,
+      "failures": [],
+      "status": "complete_for_supplied_transactions",
+      "limitations": [
+        "Only verified seed transactions are processed in this stage.",
+        "Recipient ownership is not inferred from transfers.",
+        "Address labels require explicit provenance outside direct event rules.",
+        "Internal calls are included only when debug tracing is explicitly enabled."
+      ]
+    },
+    "edges": [
+      {
+        "incident_id": "H-003",
+        "chain_id": 1,
+        "transaction_hash": "0xad7a2c70c958fcd3effbf374d0acf3774a9257577625ae4c838e24b0de17602a",
+        "block_number": 12996671,
+        "timestamp": 1628589062,
+        "from": "0xc8a65fadf0e0ddaf421f28feab69bf6e2e589963",
+        "to": "0x838bf9e95cb12dd76a54c9f9d2e3082eaf928270",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      }
+    ],
+    "classifications": []
+  },
+  "H-004": {
+    "seed": {
+      "incident_id": "H-004",
+      "name": "CREAM Finance V1",
+      "chain_id": 1,
+      "start_timestamp": 1635342850,
+      "horizon_hours": 72,
+      "seed_addresses": [],
+      "seed_transactions": [
+        "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92"
+      ],
+      "source_ids": [
+        "S-024",
+        "S-025"
+      ]
+    },
+    "manifest": {
+      "incident_id": "H-004",
+      "chain_id": 1,
+      "seed_transaction_count": 1,
+      "verified_actor_address_count": 0,
+      "discovered_transaction_count": 1,
+      "processed_transaction_count": 1,
+      "workers": 3,
+      "observation_count": 18,
+      "edge_count": 1,
+      "failures": [],
+      "status": "complete_for_supplied_transactions",
+      "limitations": [
+        "Only verified seed transactions are processed in this stage.",
+        "Recipient ownership is not inferred from transfers.",
+        "Address labels require explicit provenance outside direct event rules.",
+        "Internal calls are included only when debug tracing is explicitly enabled."
+      ]
+    },
+    "edges": [
+      {
+        "incident_id": "H-004",
+        "chain_id": 1,
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": 13499798,
+        "timestamp": 1635342850,
+        "from": "0x24354d31bc9d90f62fe5f2454709c32049cf866b",
+        "to": "0x961d2b694d9097f35cfffa363ef98823928a330d",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      }
+    ],
+    "classifications": [
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "Кредитные протоколы",
+        "service": "Compound-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x4baa77013ccd6705ab0522853cb0e9d453579dd4",
+        "selector_or_topic": "0x13ed6866d4e1ee6da46f845c46d7e54120883d75c5ea9a2dacc1c4ca8984ab80",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "DEX и swap-протоколы",
+        "service": "Uniswap V3-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+        "selector_or_topic": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "Кредитные протоколы",
+        "service": "Compound-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0xd06527d5e56a3495252a528c4987003b712860ee",
+        "selector_or_topic": "0x13ed6866d4e1ee6da46f845c46d7e54120883d75c5ea9a2dacc1c4ca8984ab80",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "Кредитные протоколы",
+        "service": "Compound-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0xfd609a03b393f1a1cfcacedabf068cad09a924e2",
+        "selector_or_topic": "0x13ed6866d4e1ee6da46f845c46d7e54120883d75c5ea9a2dacc1c4ca8984ab80",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "Кредитные протоколы",
+        "service": "Compound-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x228619cca194fbe3ebeb2f835ec1ea5080dafbb2",
+        "selector_or_topic": "0x13ed6866d4e1ee6da46f845c46d7e54120883d75c5ea9a2dacc1c4ca8984ab80",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "Кредитные протоколы",
+        "service": "Compound-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0xeff039c3c1d668f408d09dd7b63008622a77532c",
+        "selector_or_topic": "0x13ed6866d4e1ee6da46f845c46d7e54120883d75c5ea9a2dacc1c4ca8984ab80",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "Кредитные протоколы",
+        "service": "Compound-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x299e254a8a165bbeb76d9d69305013329eea3a3b",
+        "selector_or_topic": "0x13ed6866d4e1ee6da46f845c46d7e54120883d75c5ea9a2dacc1c4ca8984ab80",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "Кредитные протоколы",
+        "service": "Compound-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x8379baa817c5c5ab929b03ee8e3c48e45018ae41",
+        "selector_or_topic": "0x13ed6866d4e1ee6da46f845c46d7e54120883d75c5ea9a2dacc1c4ca8984ab80",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "Кредитные протоколы",
+        "service": "Compound-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x2a537fa9ffaea8c1a41d3c2b68a9cb791529366d",
+        "selector_or_topic": "0x13ed6866d4e1ee6da46f845c46d7e54120883d75c5ea9a2dacc1c4ca8984ab80",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "Кредитные протоколы",
+        "service": "Compound-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0xe89a6d0509faf730bd707bf868d9a2a744a363c7",
+        "selector_or_topic": "0x13ed6866d4e1ee6da46f845c46d7e54120883d75c5ea9a2dacc1c4ca8984ab80",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "Кредитные протоколы",
+        "service": "Compound-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x44fbebd2f576670a6c33f6fc0b00aa8c5753b322",
+        "selector_or_topic": "0x13ed6866d4e1ee6da46f845c46d7e54120883d75c5ea9a2dacc1c4ca8984ab80",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "Кредитные протоколы",
+        "service": "Compound-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x8c3b7a4320ba70f8239f83770c4015b5bc4e6f91",
+        "selector_or_topic": "0x13ed6866d4e1ee6da46f845c46d7e54120883d75c5ea9a2dacc1c4ca8984ab80",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "Кредитные протоколы",
+        "service": "Compound-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x797aab1ce7c01eb727ab980762ba88e7133d2157",
+        "selector_or_topic": "0x13ed6866d4e1ee6da46f845c46d7e54120883d75c5ea9a2dacc1c4ca8984ab80",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "Кредитные протоколы",
+        "service": "Compound-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x1f9b4756b008106c806c7e64322d7ed3b72cb284",
+        "selector_or_topic": "0x13ed6866d4e1ee6da46f845c46d7e54120883d75c5ea9a2dacc1c4ca8984ab80",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "Кредитные протоколы",
+        "service": "Compound-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x523effc8bfefc2948211a05a905f761cba5e8e9e",
+        "selector_or_topic": "0x13ed6866d4e1ee6da46f845c46d7e54120883d75c5ea9a2dacc1c4ca8984ab80",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "Кредитные протоколы",
+        "service": "Compound-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x10fdbd1e48ee2fd9336a482d746138ae19e649db",
+        "selector_or_topic": "0x13ed6866d4e1ee6da46f845c46d7e54120883d75c5ea9a2dacc1c4ca8984ab80",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "Кредитные протоколы",
+        "service": "Compound-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x4112a717edd051f77d834a6703a1ef5e3d73387f",
+        "selector_or_topic": "0x13ed6866d4e1ee6da46f845c46d7e54120883d75c5ea9a2dacc1c4ca8984ab80",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-004",
+        "chain_id": "1",
+        "transaction_hash": "0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92",
+        "block_number": "13499798",
+        "timestamp": "1635342850",
+        "category": "DEX и swap-протоколы",
+        "service": "Uniswap V3-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x6c6bc977e13df9b0de53b251522280bb72383700",
+        "selector_or_topic": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      }
+    ]
+  },
+  "H-006": {
+    "seed": {
+      "incident_id": "H-006",
+      "name": "Beanstalk",
+      "chain_id": 1,
+      "start_timestamp": 1650198256,
+      "horizon_hours": 72,
+      "seed_addresses": [],
+      "seed_transactions": [
+        "0xcd314668aaa9bbfebaf1a0bd2b6553d01dd58899c508d4729fa7311dc5d33ad7"
+      ],
+      "source_ids": [
+        "https://bean.money/blog/beanstalk-governance-exploit",
+        "https://etherscan.io/tx/0xcd314668aaa9bbfebaf1a0bd2b6553d01dd58899c508d4729fa7311dc5d33ad7"
+      ]
+    },
+    "manifest": {
+      "incident_id": "H-006",
+      "chain_id": 1,
+      "seed_transaction_count": 1,
+      "verified_actor_address_count": 0,
+      "discovered_transaction_count": 1,
+      "processed_transaction_count": 1,
+      "workers": 3,
+      "observation_count": 6,
+      "edge_count": 1,
+      "failures": [],
+      "status": "complete_for_supplied_transactions",
+      "limitations": [
+        "Only verified seed transactions are processed in this stage.",
+        "Recipient ownership is not inferred from transfers.",
+        "Address labels require explicit provenance outside direct event rules.",
+        "Internal calls are included only when debug tracing is explicitly enabled."
+      ]
+    },
+    "edges": [
+      {
+        "incident_id": "H-006",
+        "chain_id": 1,
+        "transaction_hash": "0xcd314668aaa9bbfebaf1a0bd2b6553d01dd58899c508d4729fa7311dc5d33ad7",
+        "block_number": 14602790,
+        "timestamp": 1650198256,
+        "from": "0x1c5dcdd006ea78a7e4783f9e6021c32935a10fb4",
+        "to": null,
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      }
+    ],
+    "classifications": [
+      {
+        "incident_id": "H-006",
+        "chain_id": "1",
+        "transaction_hash": "0xcd314668aaa9bbfebaf1a0bd2b6553d01dd58899c508d4729fa7311dc5d33ad7",
+        "block_number": "14602790",
+        "timestamp": "1650198256",
+        "category": "DEX и swap-протоколы",
+        "service": "Curve-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0xed279fdd11ca84beef15af5d39bb4d4bee23f0ca",
+        "selector_or_topic": "0x8b3e96f2b889fa771c53c981b40daf005f63f637f1869f707052d15a3dd97140",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-006",
+        "chain_id": "1",
+        "transaction_hash": "0xcd314668aaa9bbfebaf1a0bd2b6553d01dd58899c508d4729fa7311dc5d33ad7",
+        "block_number": "14602790",
+        "timestamp": "1650198256",
+        "category": "DEX и swap-протоколы",
+        "service": "Uniswap V2-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x46e4d8a1322b9448905225e52f914094dbd6dddf",
+        "selector_or_topic": "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-006",
+        "chain_id": "1",
+        "transaction_hash": "0xcd314668aaa9bbfebaf1a0bd2b6553d01dd58899c508d4729fa7311dc5d33ad7",
+        "block_number": "14602790",
+        "timestamp": "1650198256",
+        "category": "DEX и swap-протоколы",
+        "service": "Uniswap V2-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x87898263b6c5babe34b4ec53f22d98430b91e371",
+        "selector_or_topic": "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-006",
+        "chain_id": "1",
+        "transaction_hash": "0xcd314668aaa9bbfebaf1a0bd2b6553d01dd58899c508d4729fa7311dc5d33ad7",
+        "block_number": "14602790",
+        "timestamp": "1650198256",
+        "category": "DEX и swap-протоколы",
+        "service": "Uniswap V3-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x5777d92f208679db4b9778590fa3cab3ac9e2168",
+        "selector_or_topic": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-006",
+        "chain_id": "1",
+        "transaction_hash": "0xcd314668aaa9bbfebaf1a0bd2b6553d01dd58899c508d4729fa7311dc5d33ad7",
+        "block_number": "14602790",
+        "timestamp": "1650198256",
+        "category": "DEX и swap-протоколы",
+        "service": "Uniswap V3-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+        "selector_or_topic": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-006",
+        "chain_id": "1",
+        "transaction_hash": "0xcd314668aaa9bbfebaf1a0bd2b6553d01dd58899c508d4729fa7311dc5d33ad7",
+        "block_number": "14602790",
+        "timestamp": "1650198256",
+        "category": "DEX и swap-протоколы",
+        "service": "Uniswap V3-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x4e68ccd3e89f51c3074ca5072bbac773960dfa36",
+        "selector_or_topic": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      }
+    ]
+  },
+  "H-013": {
+    "seed": {
+      "incident_id": "H-013",
+      "name": "Bybit",
+      "chain_id": 1,
+      "start_timestamp": 1740147215,
+      "horizon_hours": 72,
+      "seed_addresses": [],
+      "seed_transactions": [
+        "0x46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882"
+      ],
+      "source_ids": [
+        "https://www.bybit.com/en/learn/this-week-in-bybit/bybit-security-incident-timeline",
+        "https://etherscan.io/tx/0x46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882"
+      ]
+    },
+    "manifest": {
+      "incident_id": "H-013",
+      "chain_id": 1,
+      "seed_transaction_count": 1,
+      "verified_actor_address_count": 0,
+      "discovered_transaction_count": 1,
+      "processed_transaction_count": 1,
+      "workers": 3,
+      "observation_count": 0,
+      "edge_count": 1,
+      "failures": [],
+      "status": "complete_for_supplied_transactions",
+      "limitations": [
+        "Only verified seed transactions are processed in this stage.",
+        "Recipient ownership is not inferred from transfers.",
+        "Address labels require explicit provenance outside direct event rules.",
+        "Internal calls are included only when debug tracing is explicitly enabled."
+      ]
+    },
+    "edges": [
+      {
+        "incident_id": "H-013",
+        "chain_id": 1,
+        "transaction_hash": "0x46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882",
+        "block_number": 21895238,
+        "timestamp": 1740147215,
+        "from": "0x0fa09c3a328792253f8dee7116848723b72a6d2e",
+        "to": "0x1db92e2eebc8e0c075a02bea49a2935bcd2dfcf4",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      }
+    ],
+    "classifications": []
+  },
+  "H-018": {
+    "seed": {
+      "incident_id": "H-018",
+      "name": "Kelp DAO",
+      "chain_id": 1,
+      "start_timestamp": 1776533735,
+      "horizon_hours": 72,
+      "seed_addresses": [],
+      "seed_transactions": [
+        "0x1ae232da212c45f35c1525f851e4c41d529bf18af862d9ce9fd40bf709db4222",
+        "0x9a7df4837aa8ca1e22f3f40ffee2fa583e9f0e1e31c970c4d34070e01038057d",
+        "0xc73c9e7e41c41f9bc7d8b42456490af723b761ef22c6a196c7a674a3f4bb7e0e"
+      ],
+      "source_ids": [
+        "https://etherscan.io/tx/0x1ae232da212c45f35c1525f851e4c41d529bf18af862d9ce9fd40bf709db4222",
+        "https://etherscan.io/tx/0x9a7df4837aa8ca1e22f3f40ffee2fa583e9f0e1e31c970c4d34070e01038057d",
+        "https://etherscan.io/tx/0xc73c9e7e41c41f9bc7d8b42456490af723b761ef22c6a196c7a674a3f4bb7e0e"
+      ]
+    },
+    "manifest": {
+      "incident_id": "H-018",
+      "chain_id": 1,
+      "seed_transaction_count": 3,
+      "verified_actor_address_count": 0,
+      "discovered_transaction_count": 3,
+      "processed_transaction_count": 3,
+      "workers": 3,
+      "observation_count": 2,
+      "edge_count": 3,
+      "failures": [],
+      "status": "complete_for_supplied_transactions",
+      "limitations": [
+        "Only verified seed transactions are processed in this stage.",
+        "Recipient ownership is not inferred from transfers.",
+        "Address labels require explicit provenance outside direct event rules.",
+        "Internal calls are included only when debug tracing is explicitly enabled."
+      ]
+    },
+    "edges": [
+      {
+        "incident_id": "H-018",
+        "chain_id": 1,
+        "transaction_hash": "0x1ae232da212c45f35c1525f851e4c41d529bf18af862d9ce9fd40bf709db4222",
+        "block_number": 24908285,
+        "timestamp": 1776533735,
+        "from": "0x4966260619701a80637cdbdac6a6ce0131f8575e",
+        "to": "0x1a44076050125825900e736c501f859c50fe728c",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-018",
+        "chain_id": 1,
+        "transaction_hash": "0x9a7df4837aa8ca1e22f3f40ffee2fa583e9f0e1e31c970c4d34070e01038057d",
+        "block_number": 24908301,
+        "timestamp": 1776533927,
+        "from": "0x1f4c1c2e610f089d6914c4448e6f21cb0db3adef",
+        "to": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-018",
+        "chain_id": 1,
+        "transaction_hash": "0xc73c9e7e41c41f9bc7d8b42456490af723b761ef22c6a196c7a674a3f4bb7e0e",
+        "block_number": 24908316,
+        "timestamp": 1776534119,
+        "from": "0x1f4c1c2e610f089d6914c4448e6f21cb0db3adef",
+        "to": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      }
+    ],
+    "classifications": [
+      {
+        "incident_id": "H-018",
+        "chain_id": "1",
+        "transaction_hash": "0x9a7df4837aa8ca1e22f3f40ffee2fa583e9f0e1e31c970c4d34070e01038057d",
+        "block_number": "24908301",
+        "timestamp": "1776533927",
+        "category": "Кредитные протоколы",
+        "service": "Aave-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+        "selector_or_topic": "0x2b627736bca15cd5381dcf80b0bf11fd197d01a037c52b927a881a10fb73ba61",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      },
+      {
+        "incident_id": "H-018",
+        "chain_id": "1",
+        "transaction_hash": "0xc73c9e7e41c41f9bc7d8b42456490af723b761ef22c6a196c7a674a3f4bb7e0e",
+        "block_number": "24908316",
+        "timestamp": "1776534119",
+        "category": "Кредитные протоколы",
+        "service": "Aave-compatible",
+        "evidence_type": "event_topic",
+        "contract": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+        "selector_or_topic": "0x2b627736bca15cd5381dcf80b0bf11fd197d01a037c52b927a881a10fb73ba61",
+        "confidence": "direct_onchain",
+        "metadata": "{}"
+      }
+    ]
+  },
+  "dec07-bybit": {
+    "seed": {
+      "incident_id": "dec07-bybit",
+      "name": "Bybit",
+      "chain_id": 1,
+      "start_timestamp": 1740147371,
+      "horizon_hours": 72,
+      "seed_addresses": [],
+      "seed_transactions": [
+        "0xb61413c495fdad6114a7aa863a00b2e3c28945979a10885b12b30316ea9f072c"
+      ],
+      "source_ids": [
+        "https://www.ic3.gov/PSA/2025/PSA250226",
+        "https://etherscan.io/tx/0xb61413c495fdad6114a7aa863a00b2e3c28945979a10885b12b30316ea9f072c"
+      ]
+    },
+    "manifest": {
+      "incident_id": "dec07-bybit",
+      "chain_id": 1,
+      "seed_transaction_count": 1,
+      "verified_actor_address_count": 0,
+      "discovered_transaction_count": 1,
+      "processed_transaction_count": 1,
+      "workers": 3,
+      "observation_count": 0,
+      "edge_count": 1,
+      "failures": [],
+      "status": "complete_for_supplied_transactions",
+      "limitations": [
+        "Only verified seed transactions are processed in this stage.",
+        "Recipient ownership is not inferred from transfers.",
+        "Address labels require explicit provenance outside direct event rules.",
+        "Internal calls are included only when debug tracing is explicitly enabled."
+      ]
+    },
+    "edges": [
+      {
+        "incident_id": "dec07-bybit",
+        "chain_id": 1,
+        "transaction_hash": "0xb61413c495fdad6114a7aa863a00b2e3c28945979a10885b12b30316ea9f072c",
+        "block_number": 21895251,
+        "timestamp": 1740147371,
+        "from": "0x0fa09c3a328792253f8dee7116848723b72a6d2e",
+        "to": "0x1db92e2eebc8e0c075a02bea49a2935bcd2dfcf4",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      }
+    ],
+    "classifications": []
+  },
+  "dec07-euler": {
+    "seed": {
+      "incident_id": "dec07-euler",
+      "name": "Euler",
+      "chain_id": 1,
+      "start_timestamp": 1678697459,
+      "horizon_hours": 72,
+      "seed_addresses": [
+        "0x5f259d0b76665c337c6104145894f4d1d2758b8c"
+      ],
+      "seed_transactions": [
+        "0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
+      ],
+      "source_ids": [
+        "https://euler.finance/blog/war-peace-behind-the-scenes-of-eulers-240m-exploit-recovery",
+        "https://etherscan.io/tx/0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
+      ]
+    },
+    "manifest": {
+      "incident_id": "dec07-euler",
+      "chain_id": 1,
+      "seed_transaction_count": 1,
+      "verified_actor_address_count": 1,
+      "discovered_transaction_count": 1,
+      "processed_transaction_count": 1,
+      "workers": 3,
+      "observation_count": 0,
+      "edge_count": 1,
+      "failures": [],
+      "status": "complete_for_supplied_transactions",
+      "limitations": [
+        "Only verified seed transactions are processed in this stage.",
+        "Recipient ownership is not inferred from transfers.",
+        "Address labels require explicit provenance outside direct event rules.",
+        "Internal calls are included only when debug tracing is explicitly enabled."
+      ]
+    },
+    "edges": [
+      {
+        "incident_id": "dec07-euler",
+        "chain_id": 1,
+        "transaction_hash": "0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d",
+        "block_number": 16817996,
+        "timestamp": 1678697459,
+        "from": "0x5f259d0b76665c337c6104145894f4d1d2758b8c",
+        "to": "0xebc29199c817dc47ba12e3f86102564d640cbf99",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      }
+    ],
+    "classifications": []
+  },
+  "dec07-poly-network": {
+    "seed": {
+      "incident_id": "dec07-poly-network",
+      "name": "Poly Network",
+      "chain_id": 1,
+      "start_timestamp": 1628589344,
+      "horizon_hours": 72,
+      "seed_addresses": [
+        "0xc8a65fadf0e0ddaf421f28feab69bf6e2e589963"
+      ],
+      "seed_transactions": [
+        "0x5a8b2152ec7d5538030b53347ac82e263c58fe7455695543055a2356f3ad4998"
+      ],
+      "source_ids": [
+        "https://www.chainalysis.com/blog/poly-network-hack-august-2021/",
+        "https://etherscan.io/tx/0x5a8b2152ec7d5538030b53347ac82e263c58fe7455695543055a2356f3ad4998"
+      ]
+    },
+    "manifest": {
+      "incident_id": "dec07-poly-network",
+      "chain_id": 1,
+      "seed_transaction_count": 1,
+      "verified_actor_address_count": 1,
+      "discovered_transaction_count": 1,
+      "processed_transaction_count": 1,
+      "workers": 3,
+      "observation_count": 0,
+      "edge_count": 1,
+      "failures": [],
+      "status": "complete_for_supplied_transactions",
+      "limitations": [
+        "Only verified seed transactions are processed in this stage.",
+        "Recipient ownership is not inferred from transfers.",
+        "Address labels require explicit provenance outside direct event rules.",
+        "Internal calls are included only when debug tracing is explicitly enabled."
+      ]
+    },
+    "edges": [
+      {
+        "incident_id": "dec07-poly-network",
+        "chain_id": 1,
+        "transaction_hash": "0x5a8b2152ec7d5538030b53347ac82e263c58fe7455695543055a2356f3ad4998",
+        "block_number": 12996694,
+        "timestamp": 1628589344,
+        "from": "0xc8a65fadf0e0ddaf421f28feab69bf6e2e589963",
+        "to": "0x838bf9e95cb12dd76a54c9f9d2e3082eaf928270",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      }
+    ],
+    "classifications": []
+  },
+  "H-001": {
+    "seed": {
+      "incident_id": "H-001",
+      "name": "KuCoin",
+      "chain_id": 1,
+      "start_timestamp": 1601060737,
+      "horizon_hours": 72,
+      "seed_addresses": [
+        "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23"
+      ],
+      "seed_transactions": [],
+      "source_ids": [
+        "https://www.kucoin.com/blog/kucoin-security-incident-update"
+      ]
+    },
+    "manifest": {
+      "incident_id": "H-001",
+      "chain_id": 1,
+      "seed_transaction_count": 0,
+      "verified_actor_address_count": 1,
+      "discovered_transaction_count": 31,
+      "processed_transaction_count": 31,
+      "workers": 8,
+      "observation_count": 0,
+      "edge_count": 31,
+      "failures": [],
+      "status": "complete_for_supplied_transactions",
+      "limitations": [
+        "Only verified seed transactions are processed in this stage.",
+        "Recipient ownership is not inferred from transfers.",
+        "Address labels require explicit provenance outside direct event rules.",
+        "Internal calls are included only when debug tracing is explicitly enabled."
+      ]
+    },
+    "edges": [
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xed4fbf571edbd1e51066148b29220e14163c69e20be72a1b26cd8bd51685b784",
+        "block_number": 10934818,
+        "timestamp": 1601077652,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xc6eb6440d4f2c8b649ee7e647e90ea3a354e0bb300540c95d2464553f6b6cff8",
+        "block_number": 10934868,
+        "timestamp": 1601078177,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xd24ba0e4f9ee4cc3379c975e76405832872874aa7c197e3693abece862aa13d3",
+        "block_number": 10934901,
+        "timestamp": 1601078689,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0xc6f928cf9431b82c8c9a10fe954df44e66cbed1c",
+        "asset": "native",
+        "amount_raw": 5000000000000000000,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0x9f8aab73768737882476cf75c665320cb0b73274196fc1d337d91ef28a282846",
+        "block_number": 10938460,
+        "timestamp": 1601126315,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xda686ebf913621f272cc2495a983be902261deaf51419c34a4f6e6504f5d0e08",
+        "block_number": 10942532,
+        "timestamp": 1601181656,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xe100e6e8b7da66f5ce4f166856805a58631d568ecbc7fdd933553affab334162",
+        "block_number": 10942591,
+        "timestamp": 1601182223,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0x5e2986db18d8319e0d5b9cb784d8821956ff695e777041c0b19e7105fb026627",
+        "block_number": 10942621,
+        "timestamp": 1601182629,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0xbd6467a31899590474ce1e84f70594c53d628e46",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0x8b287ca8a197d75073aa2ea4e5a6c2dfe4e8218a39f77b199b70161eeca0311f",
+        "block_number": 10942689,
+        "timestamp": 1601183547,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0x8fb00fdebb4e83f2c58b3bcd6732ac1b6a7b7221",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0x78806a7f622964d9d9df301c715fb23417d17c728523c6c663221412889d07a2",
+        "block_number": 10943039,
+        "timestamp": 1601188512,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0x7afebbb46fdb47ed17b22ed075cde2447694fb9e",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0x49b0d0a2ddc659c60ddaa364a4aba46ceae60bb696f12a730633a8d0ba4f5def",
+        "block_number": 10943087,
+        "timestamp": 1601189232,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0x1c3f856719a91735ccb78506bd504b17907ac814",
+        "asset": "native",
+        "amount_raw": 8000000000000000000,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xed8a43f944786215b1a906daea9e06de9f9f57f142898dd7c294d988d02d3936",
+        "block_number": 10943087,
+        "timestamp": 1601189232,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0x7afebbb46fdb47ed17b22ed075cde2447694fb9e",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xfd68f5c4ea61b0fb9e6e43c7d0900591cb3e3313b8ac13e59def1deaf29f9c37",
+        "block_number": 10943123,
+        "timestamp": 1601189695,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0x7afebbb46fdb47ed17b22ed075cde2447694fb9e",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xc5aa8d0ce6c7ff426de2b5c8a3c300b0a846b90292ea229bb529b1330d6c8273",
+        "block_number": 10943168,
+        "timestamp": 1601190398,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0x7afebbb46fdb47ed17b22ed075cde2447694fb9e",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xf091c5ec966403544af3b27a36a93afa43ba7bf951d6202721a11bf10c08fabe",
+        "block_number": 10943215,
+        "timestamp": 1601191070,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0x7afebbb46fdb47ed17b22ed075cde2447694fb9e",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0x6af6b08ada0f3fc5334bb67ec347e7a020c95859ad9970dde1da22818b88693a",
+        "block_number": 10944744,
+        "timestamp": 1601211145,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xb07ece7d9c9dddf8f5955d19f005c2ed83af9f23d990df8641a36a2e57c798be",
+        "block_number": 10944795,
+        "timestamp": 1601211937,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xb2fdd14961be6d71a96c6c830f47b2e9c125d60f61a00817f53a95563b509921",
+        "block_number": 10944956,
+        "timestamp": 1601214315,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0x21c69780f9fe3eed5a7785ee070647cf319de9b01ee65def4e4431b32cb9f138",
+        "block_number": 10949399,
+        "timestamp": 1601274548,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xf32ccb233d6f52a9b39bf74834089588884df3f1883057bb39465b1b5b82d255",
+        "block_number": 10949433,
+        "timestamp": 1601275024,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xd3c1a1ef1cf395a3fcedfad39a2e8cb8463dfd6cccdb76c2b2880fe311b5c24c",
+        "block_number": 10949510,
+        "timestamp": 1601276062,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xfbd01ab2ad75281e770a567af51d850de6fd8802cdb6b13a979cc30457737621",
+        "block_number": 10949590,
+        "timestamp": 1601277064,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xd86f3fd20b6582d1acc481a392b12475e5bb8c3375a48281b48453ed1a83fae5",
+        "block_number": 10949630,
+        "timestamp": 1601277563,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xa062c85825f9fa8dd443c1620a6948dc266989666c047e8cbbeaf9e0779f1892",
+        "block_number": 10949699,
+        "timestamp": 1601278697,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xe639ddc591172b1250fbc7e89cd78c637743579be4a865f926bb5fc12036c620",
+        "block_number": 10949940,
+        "timestamp": 1601281637,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0x514910771af9ca656af840dff83e8264ecf986ca",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0x9ce8d8dc0fdf848085f56f1995a00806efad2f3aa2cdc964287888561c2c9cf7",
+        "block_number": 10949988,
+        "timestamp": 1601282280,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0x514910771af9ca656af840dff83e8264ecf986ca",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xe4c9b51d1b5b18834bddfadb5130c47cd56be0fe611cf7aad0faa275d9c95d9a",
+        "block_number": 10950033,
+        "timestamp": 1601283069,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0x514910771af9ca656af840dff83e8264ecf986ca",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0x18f123813ecc59de93dbe7ea6358002beca64f806593510077182b570886abed",
+        "block_number": 10950156,
+        "timestamp": 1601284612,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0x514910771af9ca656af840dff83e8264ecf986ca",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xe6f869ce84baab369e7144f2817151b1606c42412df6cd5ac63fe522b10e23f5",
+        "block_number": 10950177,
+        "timestamp": 1601284839,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0x514910771af9ca656af840dff83e8264ecf986ca",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xf528fcacfa62a4ab4b35af74e56c4d8e6b00711d66e50dc8faf59ea01c4fb44e",
+        "block_number": 10950462,
+        "timestamp": 1601288757,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0x84ca8bc7997272c7cfb4d0cd3d55cd942b3c9419",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0xfacf4d484cd5a7a04fc4a143884a20de599a530c4796de4d062f7dcad76cc61d",
+        "block_number": 10950510,
+        "timestamp": 1601289521,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0x84ca8bc7997272c7cfb4d0cd3d55cd942b3c9419",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      },
+      {
+        "incident_id": "H-001",
+        "chain_id": 1,
+        "transaction_hash": "0x53e489229a329d5bce638a3b3eaa9afe4a86c19effd4350aa1a5602519360adc",
+        "block_number": 10950610,
+        "timestamp": 1601290859,
+        "from": "0xeb31973e0febf3e3d7058234a5ebbae1ab4b8c23",
+        "to": "0x84ca8bc7997272c7cfb4d0cd3d55cd942b3c9419",
+        "asset": "native",
+        "amount_raw": 0,
+        "edge_type": "transaction"
+      }
+    ]
+  }
+}

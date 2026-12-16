@@ -1,0 +1,135 @@
+name: Independent role evidence reconciliation batch
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-independent-role-reconcile-dec11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-independent-pilot-diagnostic-dec11-store
+          run-id: 48795836218
+          github-token: ${{ github.token }}
+          path: output
+      - name: Reconcile 116 retained records without changing baseline
+        run: |
+          python - <<'PY'
+          import json, hashlib, csv
+          from collections import Counter,defaultdict
+          from pathlib import Path
+          from datetime import datetime,timezone
+          from collectors.hack_engine import connect,encode,dump,evm_receipt,decode_evm,cached,digest
+          from collectors.hack_priority_queue import EVM
+          from collectors.hack_engine_source_role_reconciliation import urls,hostkind
+          o=Path("output")
+          def read(n):return json.loads((o/n).read_text())
+          inv={v["row"]:v for v in read("unified-case-inventory.json")}
+          targets={k for k,v in inv.items() if v["scope"]=="include_final" and v["identifier_closeout"]=="closed_supported" and not v["metric_observed"]}
+          assert len(targets)==66
+          c=connect(o/"store.sqlite",True)
+          tx={(r["row"],r["chain"],r["hash"]):(r["status"],json.loads(r["payload"])) for r in c.execute("SELECT row,chain,hash,status,payload FROM tx")}
+          obs={(r["row"],r["chain"],r["hash"]):json.loads(r["payload"]) for r in c.execute("SELECT q.row,q.chain,q.hash,o.payload FROM task q JOIN observation o ON q.id=o.task_id WHERE q.stage='decode_receipt' AND q.state='verified' AND o.status='verified'")}
+          assert len(tx)==len(obs)==537 and set(tx)==set(obs)
+          unresolved={k for k,(st,p) in tx.items() if k[0] in targets and st in {"role_unresolved","source_role_only","conflicting_review"}}
+          assert len(unresolved)==116
+          # Reuse source results, including the most recent operator-domain pass.
+          source_index=defaultdict(list)
+          files=("source-role-reconciliation.json","remaining-role-source-audit.json","remaining-role-operator-source-audit.json")
+          for fn in files:
+              rows=read(fn)
+              for v in rows:
+                  k=(v["row"],v["chain"],v["hash"])
+                  if k not in unresolved:continue
+                  for field in ("source_results","prior_source_results","new_source_results","operator_domain_review"):
+                      for q in v.get(field,[]):
+                          if not isinstance(q,dict):continue
+                          if q not in source_index[k]:source_index[k].append(q)
+          # Exact operator references independently retrieved in the current review:
+          # Harvest Finance, Oct 26 2020. Only classify initial execution purpose,
+          # never infer subsequent movements or economic quantities.
+          official_url="https://medium.com/harvest-finance/harvest-flashloan-economic-attack-post-mortem-3cf900d65217"
+          claims={
+           ("319","ethereum","0x35f8d2f572fceaac9288e5d462117850ef2694786992a8c3f6d02612277b0877"):"initial_exploit_execution",
+           ("319","ethereum","0x0fc6d2ca064fc841bc9b1c1fad1fbb97bcea5c9a1b2b66ef837f1227e06519a6"):"additional_exploit_execution"}
+          APPROVAL="0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925"
+          decisions=[]; result=[]
+          for k in sorted(unresolved):
+              st,p=tx[k]; z=obs[k]
+              exact=[q for q in source_index[k] if q.get("exact_identifier_match") and q.get("body_sha256")]
+              available=[q for q in source_index[k] if q.get("status")=="retrieved"]
+              recorded=urls({"receipt":p.get("receipt"),"evidence":p.get("evidence"),"additional_review":p.get("additional_review"),"source":p.get("source")})
+              refs=z.get("evidence_sha256") or []
+              assert refs
+              for h in set(refs):
+                  v=c.execute("SELECT payload FROM raw_blob WHERE sha=?",(h,)).fetchone()
+                  assert v and digest(v[0])==h
+              out={"row":k[0],"chain":k[1],"hash":k[2],"prior_status":st,"operation":z.get("operation"),"exact_public_source_count":len({q["url"] for q in exact if q.get("url")}),"retrieved_source_count":len({q["url"] for q in available if q.get("url")}),"recorded_public_report_count":sum(hostkind(u)=="public_report" for u in recorded),"new_role":None,"decision":"unresolved"}
+              # Failed execution is separated from economic movement (fees may exist).
+              if z.get("operation")=="failed_transaction" or z.get("execution_success") is False:
+                  out.update(new_role="failed_execution_separate",decision="separate_execution_status_only",qualification="Failed execution; fees or chain-specific residual effects are not assessed.")
+              if k in claims:
+                  data,state,rr=evm_receipt(c,k[1],k[2])
+                  if state=="verified":
+                      receipt,ts=data
+                      ok=int(receipt["status"],16)==1 and bool(decode_evm(k[1],receipt)["transfers"]) and ts==z.get("timestamp") and datetime.fromtimestamp(ts,timezone.utc).date().isoformat()=="2020-10-26"
+                      if ok and not p.get("reviewed_roles"):
+                          out.update(new_role=claims[k],decision="operator_confirmed_initial_execution_separate",qualification="Exact operator reference and successful canonical receipt with asset events on incident day. Not a net extraction or post-theft tool observation. Prior time mismatch is retained; source timestamp not used.")
+                          out["source"]=official_url
+                      else:out["hold_reason"]="source/execution/day/role consistency gate not met"
+              # Conservative ERC20 approval-only classification; no internal trace
+              # or native movement claim; only classify documented observable action.
+              if out["new_role"] is None and k[1] in EVM and not p.get("reviewed_roles"):
+                  try:
+                      data,state,rr=evm_receipt(c,k[1],k[2])
+                      if state=="verified":
+                          receipt,ts=data
+                          logs=receipt.get("logs",[])
+                          tt=cached(c,k[1],"eth_getTransactionByHash",k[2])
+                          if int(receipt["status"],16)==1 and len(logs)==1 and tt:
+                              l=logs[0];tops=l.get("topics",[])
+                              matches=[]
+                              for sh,t in tt:
+                                  inp=t.get("input","").lower()
+                                  valid=(t.get("hash","").lower()==k[2] and t.get("blockHash","").lower()==receipt["blockHash"].lower() and int(t["value"],16)==0 and t.get("to","").lower()==l["address"].lower() and len(inp)==138 and inp.startswith("0x095ea7b3") and len(tops)==3 and tops[0].lower()==APPROVAL and tops[1][-40:].lower()==t["from"][-40:].lower() and tops[2][-64:].lower()==inp[10:74] and l["data"][2:].lower()==inp[74:138])
+                                  matches.append(valid)
+                              if all(matches) and not l.get("removed"):
+                                  out.update(new_role="approval_observed_separate",decision="canonical_approval_observation",qualification="Exact approval calldata and event, zero top-level native value; internal effects not assessed.")
+                  except (KeyError,TypeError,ValueError,AttributeError):pass
+              if out["new_role"]:
+                  decisions.append(out.copy())
+              elif exact:out["decision"]="exact_reference_needs_manual_semantic_review"
+              elif available:out["decision"]="retrieved_report_no_exact_reference"
+              elif source_index[k]:out["decision"]="prior_source_unavailable_or_incomplete"
+              else:out["decision"]="no_retained_record_specific_source_check"
+              result.append(out)
+          assert len(result)==116
+          # Sidecar revisions only. Preserve frozen baseline and all prior assessments.
+          # No changes to tx, role ledger, or published coverage.
+          cases=defaultdict(Counter)
+          for v in result:cases[v["row"]][v["decision"]]+=1
+          summary={"target_records":len(result),"target_cases":len(cases),"records_with_retained_exact_reference":sum(v["exact_public_source_count"]>0 for v in result),"records_with_retrieved_report":sum(v["retrieved_source_count"]>0 for v in result),"new_separate_purpose_observations":len(decisions),"remaining_without_new_role":len(result)-len(decisions),"decision_counts":dict(Counter(v["decision"] for v in result)),"new_post_theft_attributions":0,"new_strict_metrics":0,"new_chain_records":0}
+          assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok" and not list(c.execute("PRAGMA foreign_key_check"));c.close()
+          report={"summary":summary,"records":result,"separate_role_overlay":decisions,"cases":[{"row":k,"name":inv[k]["name"],"year":inv[k]["year"],"counts":dict(v)} for k,v in sorted(cases.items())],"qualification":"Retained-source exact reference screening, plus independent current operator report adjudication and canonical observable-purpose checks. Separate role overlay only; no new original-proceeds attribution. Source reference and operation not equivalent to economic role."}
+          dump(o/"independent-role-reconciliation-dec11.json",report)
+          print("ROLE_RECONCILIATION "+encode(summary))
+          print("ROLE_CASES "+encode(report["cases"]))
+          print("SEPARATE_OBSERVATIONS "+encode([{"row":v["row"],"role":v["new_role"],"decision":v["decision"]} for v in decisions]))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-engine-independent-role-reconcile-dec11-store
+          path: output/
+          if-no-files-found: error

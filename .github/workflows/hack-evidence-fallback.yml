@@ -1,0 +1,134 @@
+name: Historical evidence fallback and scope audit
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-evidence-fallback.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-priority-diagnostics
+          run-id: 48283103378
+          github-token: ${{ github.token }}
+          path: input/prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-priority-evidence-v2
+          run-id: 48273768064
+          github-token: ${{ github.token }}
+          path: input/cached
+      - name: Bounded historical evidence audit
+        run: |
+          python - <<'PY'
+          import json,shutil
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime
+          from collectors.hack_seed_inventory import R,COHORT,read_csv
+          from collectors.hack_priority_queue import key,make_queue,csv_write,MOVEMENT,CLOSED
+          from onchain.rpc import CachedRPC
+          out=Path('output/evidence-fallback');out.mkdir(parents=True,exist_ok=True)
+          read=lambda p:json.loads(Path(p).read_text())
+          d=read('input/prior/result.json')
+          cohort={r['snapshot_row']:r for r in read_csv(COHORT)}
+          rows={key(t):t for t in d['transactions']}
+          assert len(rows)==499 and len(cohort)==145
+          before=make_queue(rows,cohort)
+          targets={'823','799','343','1243','992','977'}
+          cache=out/'raw'/'ethereum'
+          if Path('input/cached/raw/ethereum').exists():
+              shutil.copytree('input/cached/raw/ethereum',cache,dirs_exist_ok=True)
+          # Historical, fixed source-linked events only. No downstream discovery.
+          g=read(R/'final-audit/final-evidence/garden-ethereum-branches.json')
+          seeds=[t for t in g['mayan_credits'] if rows.get(('343','ethereum',t['hash'].lower()),{}).get('status') not in CLOSED]
+          endpoints=['https://gateway.tenderly.co/public/mainnet','https://eth.drpc.org','https://ethereum-rpc.publicnode.com']
+          def walk(node,t):
+              if not isinstance(node,dict) or node.get('error'):return []
+              try:
+                  yes=node.get('type','CALL').upper()=='CALL' and node.get('from','').lower()==t['sender'].lower() and node.get('to','').lower()==t['receiver'].lower() and int(node.get('value','0x0'),16)==int(t['value_wei'])
+              except (ValueError,TypeError):yes=False
+              return ([node] if yes else [])+[m for c in node.get('calls',[]) for m in walk(c,t)]
+          def check(t):
+              try:
+                  rpc=CachedRPC(endpoints,1,cache,timeout=5)
+                  h=t['hash'].lower();r=rpc.receipt(h);b=rpc.block(t['block'])
+                  assert r['transactionHash'].lower()==h and int(r['status'],16)==1 and int(r['blockNumber'],16)==t['block'] and b['hash'].lower()==r['blockHash'].lower()
+                  assert int(b['timestamp'],16)==int(datetime.fromisoformat(t['utc'].replace('Z','+00:00')).timestamp())
+                  # Direct call trace, independent of unavailable indexer.
+                  trace=rpc.call('debug_traceTransaction',[h,{'tracer':'callTracer','timeout':'5s'}])
+                  matches=walk(trace,t)
+                  if len(matches)!=1:return {'status':'unresolved','error':'exact call match not unique','matches':len(matches)}
+                  return {'status':'verified','block':t['block'],'block_hash':b['hash'],'amount_wei':t['value_wei'],'scope':'source-linked historical component, not independent complete route','source':g['project_report'],'evidence_type':'rpc_call_trace'}
+              except Exception as e:return {'status':'unresolved','error':type(e).__name__+': '+str(e)[:220]}
+          sample=seeds[:2]
+          with ThreadPoolExecutor(max_workers=2) as pool:checks=list(pool.map(check,sample))
+          print('FALLBACK_SAMPLE '+json.dumps([{'status':c['status'],'error':c.get('error')} for c in checks]))
+          attempted=sample
+          # Circuit breaker: only expand a successful sample.
+          if checks and all(c['status']=='verified' for c in checks):
+              rest=seeds[2:]
+              with ThreadPoolExecutor(max_workers=3) as pool:checks+=list(pool.map(check,rest))
+              attempted=seeds
+          changes=Counter();held=[]
+          for t,c in zip(attempted,checks):
+              if c['status']!='verified':continue
+              k=('343','ethereum',t['hash'].lower())
+              if any(x[1:]==k[1:] and x[0]!=k[0] for x in rows):
+                  held.append({'row':k[0],'chain':k[1],'transaction_id':k[2]});continue
+              if k not in rows:
+                  r=cohort[k[0]];rows[k]={'row':k[0],'year':int(r['year']),'name':r['name'],'chain':k[1],'transaction_id':k[2],'status':'role_unresolved','reviewed_roles':[],'receipt':c};changes['new_records']+=1
+              else:changes['existing_queue_resolved']+=1
+              t=rows[k];t.setdefault('additional_review',[]).append({'role':'source_linked_historical_component','proof':c});t['status']='reviewed_movement';t['reviewed_roles']=['post_event_bridge_credit'];changes['new_movement_roles']+=1
+          # Scope audit: flag discrepancies, never silently exclude hard cases.
+          scope=[]
+          explicit={str(x['row']):x for x in d.get('scope_review',[])}
+          for row,r in cohort.items():
+              flags=[]
+              if r.get('threshold_status','').endswith('lt_10m') or r.get('catalog_threshold','')=='catalog_lt_10m':flags.append('catalog_below_threshold')
+              if 'rugpull' in json.dumps([r.get('technique'),r.get('attack_type'),r.get('classification'),r.get('type')]).lower():flags.append('possible_insider_scope')
+              if row in explicit:flags.append('previous_scope_review')
+              if row=='343':flags.append('independent_solver_not_protocol_or_user_funds')
+              if row=='1289':flags.append('reported_rugpull_scope_disputed')
+              if row=='305':flags.append('reported_loss_scope_disputed')
+              if row=='590':flags.append('catalog_amount_and_chain_conflict')
+              scope.append({'row':row,'year':int(r['year']),'name':r['name'],'flags':'|'.join(sorted(set(flags))),'cohort_decision':'retain_working_cohort','source':r.get('source_url','')})
+          queue=make_queue(rows,cohort);states=Counter(t['status'] for t in rows.values())
+          byrow=defaultdict(list)
+          for t in rows.values():byrow[str(t['row'])].append(t)
+          cov=[]
+          for row,r in cohort.items():
+              ts=byrow[row];cov.append({'row':row,'year':int(r['year']),'name':r['name'],'records':len(ts),'movement_records':sum(t['status'] in MOVEMENT for t in ts),'role_unresolved':sum(t['status']=='role_unresolved' for t in ts),'source_role_only':sum(t['status']=='source_role_only' for t in ts),'candidate_present':row not in d['remaining_without_any_candidate'],'prior_missing_identifier':row in d['remaining_rows']})
+          annual=[]
+          for year in sorted({r['year'] for r in cov}):
+              a=[r for r in cov if r['year']==year]
+              annual.append({'year':year,'cohort':len(a),'candidate_coverage':sum(r['candidate_present'] for r in a),'receipt_coverage':sum(r['records']>0 for r in a),'movement_incidents':sum(r['movement_records']>0 for r in a),'unresolved_records':sum(r['role_unresolved'] for r in a)})
+          summary={'cohort':145,'transactions':len(rows),'statuses':dict(states),'changes':dict(changes),'movement_records':sum(states[x] for x in MOVEMENT),'movement_incidents':len({k[0] for k,t in rows.items() if t['status'] in MOVEMENT}),'queue_before':len(before),'queue_after':len(queue),'priority_before':sum(q['row'] in targets for q in before),'priority_after':sum(q['row'] in targets for q in queue),'fallback_checks':dict(Counter(c['status'] for c in checks)),'fallback_skipped_after_sample':len(seeds)-len(attempted),'scope_screened':len(scope),'scope_flagged':sum(bool(r['flags']) for r in scope),'missing_candidates':len(d['remaining_without_any_candidate']),'missing_identifiers':len(d['remaining_rows']),'collisions_held':len(held),'complete_tool_classified_routes':0}
+          report={**d,'summary':summary,'transactions':list(rows.values()),'queue':queue,'annual_coverage':annual,'checks':[{'row':'343','chain':'ethereum','transaction_id':t['hash'],**c} for t,c in zip(attempted,checks)],'scope_screen':scope,'held':held,'note':'Bounded historical fixed-source trace verification. Candidate scope flags do not alter cohort; no incident-wide timing or completeness inference.'}
+          (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          csv_write(out/'priority-queue.csv',queue,['priority','reason','row','year','name','chain','transaction_id','status'])
+          csv_write(out/'incident-coverage.csv',cov,['row','year','name','records','movement_records','role_unresolved','source_role_only','candidate_present','prior_missing_identifier'])
+          csv_write(out/'annual-coverage.csv',annual,['year','cohort','candidate_coverage','receipt_coverage','movement_incidents','unresolved_records'])
+          csv_write(out/'scope-screen.csv',scope,['row','year','name','flags','cohort_decision','source'])
+          csv_write(out/'transactions.csv',[{**t,'reviewed_roles':'|'.join(t.get('reviewed_roles',[]))} for t in rows.values()],['row','year','name','chain','transaction_id','status','reviewed_roles'])
+          print(json.dumps(summary,indent=2))
+          print('SCOPE_FLAGS '+json.dumps([r for r in scope if r['flags']],ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-evidence-fallback
+          path: output/evidence-fallback/
+          if-no-files-found: warn

@@ -1,0 +1,159 @@
+name: Crosswalk external incident catalogs and screen potential omissions
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-external-crosswalk-dec11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconcile aliases and screen reported threshold candidates
+        run: |
+          python - <<'PY'
+          import csv,json,re,io,hashlib
+          from pathlib import Path
+          from datetime import date,datetime
+          from collections import Counter,defaultdict
+          from decimal import Decimal,InvalidOperation
+          from difflib import SequenceMatcher
+          from urllib.request import urlopen,Request
+          from concurrent.futures import ThreadPoolExecutor
+          o=Path("output");o.mkdir(exist_ok=True)
+          p=Path("research/02-hack-flows/final-audit")
+          def csvread(n):return list(csv.DictReader((p/n).open(encoding="utf-8-sig",newline="")))
+          full=csvread("crypto-hacks-2020-2026.csv"); work=csvread("crypto-hacks-strict-subset.csv")
+          assert len(full)==1307 and len(work)==145
+          assert len({r["snapshot_row"] for r in full})==1307
+          working={r["snapshot_row"] for r in work};assert working<={r["snapshot_row"] for r in full}
+          def norm(s):return re.sub(r"[^a-z0-9]","",str(s).casefold())
+          # Explicit alias dictionary based on known project naming. Not proof of event identity.
+          groups=[
+          ["dForce Lending","dForce","Lendf.Me","Lendfme"],
+          ["Pickle","Pickle Finance"],["Eminence","Eminence Finance"],
+          ["Exmo","EXMO Exchange"],["KuCoin","KuCoin Exchange"],
+          ["Uranium Finance","Uranium"],["MonoX","MonoX Finance","MonoX Protocol"],
+          ["Ooki","bZx","bZx Protocol","bZx Finance","Ooki Protocol"],
+          ["ValueDefi","Value DeFi","Value DeFi Protocol"],
+          ["Badger DAO","BadgerDAO","Badger"],["Mirror","Mirror Protocol"],
+          ["CREAM Lending","CREAM","CREAM Finance"],["Spartan","Spartan Protocol"],
+          ["Liquid Global","Liquid Exchange","Liquid.com"],["Rari Capital","Rari","Fei Rari","Fei/Rari","Rari Capital Fuse"],
+          ["Alpha Finance","Alpha Homora","Alpha Finance Lab"],["xToken","xToken Protocol"],
+          ["BearnFi","bEarn Fi","bEarn Finance"],["BXH","BXH Exchange","BXH Protocol"],
+          ["Bunny","PancakeBunny","Pancake Bunny","Bunny Finance"],
+          ["Mango Markets V3","Mango Markets","Mango"],["Beanstalk","Beanstalk Farms"],
+          ["Qubit","Qubit Finance"],["Harmony Bridge","Harmony Horizon Bridge","Horizon Bridge","Harmony"],
+          ["Portal","Wormhole","Wormhole Bridge","Portal Token Bridge"],
+          ["Inverse Finance Frontier","Inverse Finance"],["Elrond","Elrond Network"],
+          ["Binance Bridge","BNB Chain Bridge","BNB Token Hub","BSC Token Hub","Binance Smart Chain Bridge"],
+          ["Cashio","Cashio App"],["Ronin Bridge","Ronin Network","Ronin","Axie Infinity Ronin"],
+          ["IRA Financial / Gemini","IRA Financial","IRA Financial Trust"],
+          ["Pando Rings","PandoRings"],["Nomad","Nomad Bridge"],
+          ["Rhea Lend","Rhea Finance"],["Resolv USR","Resolv","Resolv Labs"],
+          ["BonkDAO","BONK DAO"],["Chainflip AMM","Chainflip"],
+          ["THORChain DEX","THORChain"],["Drift Trade","Drift Protocol","Drift"],
+          ["Humanity","Humanity Protocol"],["Blend Pools V2","YieldBlox","YieldBlox DAO","Blend Protocol","Blend"],
+          ["Binance CEX","Binance","Binance Exchange"],["Kelp","Kelp DAO","KelpDAO"],
+          ["Verus-Ethereum Bridge","Verus Bridge","Verus"],["Wanchain","WanChain Bridge"]
+          ]
+          alias={}
+          for g in groups:
+              for n in g:
+                  k=norm(n);v=norm(g[0]);assert k not in alias or alias[k]==v
+                  alias[k]=v
+          def canon(s):return alias.get(norm(s),norm(s))
+          corrections={"215":"2021-09-19","1058":"2021-05-16"}
+          def dbase(r,correct=True):return date.fromisoformat(corrections.get(r["snapshot_row"],r["date_utc"]) if correct else r["date_utc"])
+          def day(s):
+              s=str(s).strip()
+              for fmt in ("%Y-%m-%d","%Y-%m-%d %H:%M:%S","%d/%m/%Y","%m/%d/%Y","%d.%m.%Y","%d-%m-%Y","%d %B %Y","%B %d, %Y","%d-%b-%y","%d-%b-%Y","%m/%d/%y","%d/%m/%y"):
+                  try:return datetime.strptime(s,fmt).date()
+                  except ValueError:pass
+              try:return date.fromisoformat(s[:10])
+              except ValueError:return None
+          def money(s):
+              s=str(s).strip().replace("$","").replace(",","")
+              if not re.fullmatch(r"\d+(?:\.\d+)?",s):return None
+              return Decimal(s)
+          specs=[
+          ("zenodo-v2","https://zenodo.org/records/14706760/files/Dataset_OpenAccess_JofCyberSec_v2.csv?download=1","268d72d08d43e872d96d5175dd13bd9d94f8fee186e98cca5c1de04e8f3d7750","latin1","DeFi actor involved","Event date","Stolen amount USD",date(2020,1,1),date(2022,12,31),1141),
+          ("ack3-current","https://ack3.ai/research/defi-hacks-h1-2026/incidents.csv","16596b8e9677b95c31cbfc48cd651e25339b2f2513ee42106f3cf79a6b1306b5","utf-8-sig","protocol","hack_date","amount_usd",date(2026,1,1),date(2026,9,30),296)]
+          def audit(spec):
+              sid,url,sha,enc,nm,dt,loss,lo,hi,expected=spec
+              with urlopen(Request(url,headers={"User-Agent":"Mozilla/5.0 research-data-catalog/1.0","Accept":"text/csv,*/*"}),timeout=20) as r:b=r.read(8_000_001)
+              assert len(b)<=8_000_000
+              assert hashlib.sha256(b).hexdigest()==sha,"external version changed; do not mix snapshots"
+              txt=b.decode(enc)
+              try:dialect=csv.Sniffer().sniff(txt[:50000],delimiters=",;\t")
+              except csv.Error:dialect=csv.excel
+              rr=list(csv.DictReader(io.StringIO(txt),dialect=dialect));assert len(rr)==expected
+              ext=[]
+              for i,r in enumerate(rr,1):
+                  t=day(r.get(dt,""));n=r.get(nm,"").strip()
+                  if not t or not n or not lo<=t<=hi:continue
+                  m=money(r.get(loss,""))
+                  ext.append({"external_row":i,"name":n,"date":t.isoformat(),"loss_usd":str(m) if m is not None else None})
+              def matches(r,others,reverse=False):
+                  name=r["name"];t=date.fromisoformat(r["date"]) if reverse else dbase(r)
+                  exact=[];ali=[];near=[];fuzzy=[]
+                  for q in others:
+                      d=dbase(q) if reverse else date.fromisoformat(q["date"])
+                      delta=abs((d-t).days)
+                      if norm(name)==norm(q["name"]):
+                          (exact if delta<=1 else near).append((delta,q))
+                      elif canon(name)==canon(q["name"]):
+                          (ali if delta<=1 else near).append((delta,q))
+                      elif delta<=3 and min(len(norm(name)),len(norm(q["name"])))>=4:
+                          score=SequenceMatcher(None,norm(name),norm(q["name"])).ratio()
+                          if score>=.82:fuzzy.append((round(score,3),delta,q))
+                  best=exact+ali
+                  if len(best)==1:
+                      state="unique_exact_name_date" if exact and best[0][0]==0 else "unique_exact_name_near_day" if exact else "unique_alias_near_day"
+                  elif len(best)>1:state="ambiguous_name_date"
+                  elif near:state="same_name_date_conflict"
+                  elif fuzzy:state="fuzzy_candidate_only"
+                  else:state="no_name_candidate"
+                  return state,best,near,fuzzy
+              matched=[]
+              for r in work:
+                  if not lo<=dbase(r)<=hi:continue
+                  state,best,near,fuzzy=matches(r,ext)
+                  def compact(x):return x[1]
+                  z={"row":r["snapshot_row"],"name":r["name"],"catalog_date":r["date_utc"],"comparison_date":dbase(r).isoformat(),"status":state,"strong_candidates":[compact(x) for x in best],"date_conflict_candidates":[compact(x) for x in sorted(near,key=lambda x:x[0])[:4]],"fuzzy_candidates":[{"score":x[0],"day_difference":x[1],**x[2]} for x in sorted(fuzzy,key=lambda x:(-x[0],x[1]))[:3]]}
+                  matched.append(z)
+              # Reverse screen against entire 1307-row catalog, not just working subset.
+              # Only externally reported numeric >=10m amounts; not adjudicated losses.
+              high=[x for x in ext if x["loss_usd"] is not None and Decimal(x["loss_usd"])>=10_000_000]
+              rev=[]
+              for x in high:
+                  st,best,near,fuzzy=matches(x,full,True)
+                  def mini(q):return {"row":q["snapshot_row"],"name":q["name"],"catalog_date":q["date_utc"],"working":q["snapshot_row"] in working,"threshold_status":q["catalog_threshold_status"]}
+                  cs=[mini(q) for _,q in best]
+                  if len(cs)==1:disp="already_working" if cs[0]["working"] else "already_catalogued_outside_working"
+                  elif cs:disp="ambiguous_catalog_match"
+                  elif near or fuzzy:disp="possible_catalog_match_requires_review"
+                  else:disp="unmatched_candidate_requires_review"
+                  rev.append({**x,"status":disp,"catalog_matches":cs,"other_candidates":[mini(q) for _,q in sorted(near,key=lambda y:y[0])[:4]]+[mini(q) for _,_,q in sorted(fuzzy,key=lambda y:(-y[0],y[1]))[:3]]})
+              summary={"source":sid,"pinned_rows":len(rr),"rows_in_window":len(ext),"working_rows_in_window":len(matched),"working_crosswalk":dict(Counter(x["status"] for x in matched)),"external_reported_at_least_10m_rows":len(high),"reverse_screen":dict(Counter(x["status"] for x in rev)),"added_cases":0}
+              return {"summary":summary,"working_crosswalk":matched,"reverse_threshold_screen":rev}
+          with ThreadPoolExecutor(max_workers=2) as ex:reports=list(ex.map(audit,specs))
+          result={"working_inventory":145,"full_catalog":1307,"aliases":groups,"date_corrections":corrections,"reports":reports,"qualification":"Pinned metadata-only crosswalk. Alias/date candidates are not independently confirmed incident identity. Threshold candidates may be duplicated, nominal issuance, fraud, or different loss definitions. No cohort changes or new chain measurements."}
+          (o/"external-catalog-crosswalk-dec11.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          for r in reports:
+              print("CROSSWALK_SUMMARY "+json.dumps(r["summary"],ensure_ascii=False))
+              print("ALIAS_MATCHES "+json.dumps([{"name":x["name"],"candidate_names":[q["name"] for q in x["strong_candidates"]]} for x in r["working_crosswalk"] if x["status"]=="unique_alias_near_day"],ensure_ascii=False))
+              print("UNMATCHED_SCREEN "+json.dumps([{"name":x["name"],"date":x["date"],"status":x["status"]} for x in r["reverse_threshold_screen"] if x["status"] in ("unmatched_candidate_requires_review","possible_catalog_match_requires_review")],ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-engine-external-crosswalk-dec11
+          path: output/external-catalog-crosswalk-dec11.json
+          if-no-files-found: error

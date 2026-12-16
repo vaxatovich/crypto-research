@@ -1,0 +1,115 @@
+name: Final external evidence fitness and cohort missingness assessment
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-independent-final-assessment-dec12.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-independent-reference-adjudication-dec11-store
+          run-id: 48801064185
+          github-token: ${{ github.token }}
+          path: output
+      - uses: actions/download-artifact@v4
+        with:
+          name: external-catalog-crosswalk-dec11
+          run-id: 48814188696
+          github-token: ${{ github.token }}
+          path: external
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-external-zenodo-review-dec11
+          run-id: 48815505041
+          github-token: ${{ github.token }}
+          path: zenodo
+      - name: Assess fitness of external data and test coverage robustness
+        run: |
+          python - <<'PY'
+          import csv,json,statistics,math
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from decimal import Decimal,InvalidOperation
+          o=Path("output")
+          def read(n):return json.loads((o/n).read_text())
+          annual=read("final-annual-results-dec11.json")
+          inv=read("unified-case-inventory.json")
+          assert annual["totals"]["included_incidents"]==139
+          primary=[v for v in inv if v["scope"]=="include_final"]
+          assert len(primary)==139 and sum(v["metric_observed"] for v in primary)==35
+          assert sum(v["numeric_metric_cases"] for v in annual["annual"])==31
+          p=Path("research/02-hack-flows/final-audit")
+          with (p/"crypto-hacks-2020-2026.csv").open(encoding="utf-8-sig",newline="") as f:cat={v["snapshot_row"]:v for v in csv.DictReader(f)}
+          assert len(cat)==1307 and all(str(v["row"]) in cat for v in primary)
+          def number(s):
+              try:
+                  n=Decimal(s)
+                  return float(n) if n.is_finite() and n>=0 else None
+              except (InvalidOperation,ValueError,TypeError):return None
+          records=[]
+          for v in primary:
+              c=cat[str(v["row"])]
+              assert int(c["year"])==v["year"]
+              loss=number(c["catalog_loss_usd"])
+              chains=[s.strip() for s in c["chains"].split("|") if s.strip()]
+              size="unknown" if loss is None else "<10m catalog estimate" if loss<1e7 else "10m to <25m" if loss<25e6 else "25m to <100m" if loss<1e8 else "100m+"
+              chain="unknown" if not chains else "multiple listed chains" if len(set(chains))>1 or chains[0].lower()=="multiple" else "one listed chain"
+              records.append({"row":str(v["row"]),"year":v["year"],"observed":bool(v["metric_observed"]),"identifier_supported":v["identifier_closeout"]=="closed_supported","catalog_loss":loss,"size_group":size,"chain_group":chain})
+          assert sum(r["identifier_supported"] for r in records)==101
+          def summary(rr):
+              n=len(rr);m=sum(r["observed"] for r in rr);ident=sum(r["identifier_supported"] for r in rr)
+              losses=[r["catalog_loss"] for r in rr if r["catalog_loss"] is not None]
+              return {"N":n,"metric_cases":m,"supported_identifier_cases":ident,"coverage_pct":round(100*m/n,2) if n else None,"identifier_coverage_pct":round(100*ident/n,2) if n else None,"catalog_loss_known":len(losses),"catalog_loss_median_usd":statistics.median(losses) if losses else None}
+          def groups(k):
+              d=defaultdict(list)
+              for r in records:d[r[k]].append(r)
+              return [{"group":k,**summary(v)} for k,v in sorted(d.items())]
+          size=groups("size_group");chain=groups("chain_group")
+          observed=summary([r for r in records if r["observed"]]);missing=summary([r for r in records if not r["observed"]])
+          # Compare evidence coverage only, not behavior, after leaving out one year.
+          def difference(rr):
+              a=summary([r for r in rr if r["year"]<=2023]);b=summary([r for r in rr if r["year"]>=2024])
+              return {"older":a,"recent":b,"recent_minus_older_pp":round(b["coverage_pct"]-a["coverage_pct"],2)}
+          leave=[{"omitted_year":y,**difference([r for r in records if r["year"]!=y])} for y in range(2020,2027)]
+          assert len(leave)==7
+          threshold= json.loads((p/"external-threshold-adjudication-dec11.json").read_text())
+          assert threshold["summary"]["cohort_additions"]==0
+          # Schema-based assessment: source coverage is metadata, not proof of a post-incident observation.
+          cross=json.loads(Path("external/external-catalog-crosswalk-dec11.json").read_text())
+          z=json.loads(Path("zenodo/external-catalog-zenodo-manual-review-dec11.json").read_text())
+          ack=json.loads((p/"external-catalog-ack3-manual-review-dec11.json").read_text())
+          assert z["summary"]["reviewed_sporadic_rows"]==51 and ack["summary"]["reviewed_unmatched_ack3_threshold_rows"]==17
+          ext=[r["summary"] for r in cross["reports"]]
+          assert sum(r["pinned_rows"] for r in ext)==1437
+          assert sum(r["external_reported_at_least_10m_rows"] for r in ext)==138
+          role=read("independent-reference-adjudication-dec11.json")["summary"]
+          assert role["resolved_union"]==19 and role["unresolved_of_116"]==97 and role["new_strict_metrics"]==0
+          hypotheses=[
+           {"question":"Change in prevalence of post-incident tools across years","status":"not_identifiable","reason":"No verified positive/negative incident-wide tool-frequency denominator; external files are incident catalogs."},
+           {"question":"Change in incident-wide speed and first-tool latency","status":"not_identifiable","reason":"No consistent incident-wide onset and attributed movement pairs; additional source reviews yielded no approved new measurements."},
+           {"question":"Generalization of measured subset to frozen cohort or market","status":"not_established","reason":"Only 35 of 139 measured; unequal and potentially nonrandom missingness. Coverage comparisons are descriptive only."},
+           {"question":"Reproducibility and quality of retained evidence","status":"supported_within_archive","reason":"Baseline raw-evidence QA and denominator reconciliation; new source and chronology classifications retained separately."}
+          ]
+          report={"cutoff":annual["cutoff"],"primary_incidents":139,"metric_cases":35,"numeric_cases":31,"source_evaluation":{"external_catalog_rows":1437,"external_threshold_rows":138,"zenodo_disputed_rows_reviewed":51,"ack3_disputed_rows_reviewed":17,"external_catalog_additions":0,"new_verified_chain_records":0,"new_strict_metrics":0,"qualification":"Crosswalk and editorial review only; source independence and completeness not established."},"coverage":{"overall":summary(records),"observed_group":observed,"missing_group":missing,"by_catalog_loss":size,"by_listed_chain_count":chain,"period_comparison":difference(records),"leave_one_year_out":leave},"hypotheses":hypotheses,"qualification":"Frozen cohort and catalog loss estimates, not independently reconciled economic losses. This is a descriptive missingness assessment, not a model of attacker behavior or causal analysis. No population inference or missing-at-random assumption. No new chain retrieval. No changes to original data.","closure":{"external_sources_evaluated":True,"hypotheses_assessed":True,"original_empirical_goals_achieved":False,"historical_evidence_index":55.28}}
+          (o/"independent-final-evidence-assessment-dec12.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          with (o/"independent-final-coverage-strata-dec12.csv").open("w",encoding="utf-8-sig",newline="") as f:
+              rr=[{"stratum":"catalog_loss",**v} for v in size]+[{"stratum":"listed_chain_count",**v} for v in chain]
+              w=csv.DictWriter(f,fieldnames=list(rr[0]));w.writeheader();w.writerows(rr)
+          print("ASSESSMENT "+json.dumps(report,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hack-engine-independent-final-assessment-dec12
+          path: |
+            output/independent-final-evidence-assessment-dec12.json
+            output/independent-final-coverage-strata-dec12.csv
+          if-no-files-found: error

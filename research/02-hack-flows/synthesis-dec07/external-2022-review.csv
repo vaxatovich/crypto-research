@@ -1,0 +1,77 @@
+external_id,decision,catalog_row,basis,source
+DEFI-0121,matched,1075,Candidate associated by episode date and project alias or deployment,https://thecryptoguardian.com/crypto-incidents/crypto-burger-2022-01-17/
+DEFI-0125,matched,338,Candidate associated by episode date and project alias or deployment,https://therecord.media/qubit-finance-platform-hacked-for-80-million-worth-of-cryptocurrency
+DEFI-0126,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0127,matched,1282,Candidate associated by episode date and project alias or deployment,https://blog.chainsafe.io/breaking-down-the-meter-io-hack-a46a389e7ae4
+DEFI-0128,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0130,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0134,matched,1260,Candidate associated by episode date and project alias or deployment,https://www.coindesk.com/tech/2022/03/03/stolen-smol-brains-nfts-returned-to-users-hours-after-treasure-exploit/
+DEFI-0136,matched,443,Candidate associated by episode date and project alias or deployment,https://www.beosin.com/resources/attacked-40-times-lost-around-17-million-paralini-exploit
+DEFI-0139,matched,794,Candidate associated by episode date and project alias or deployment,https://cointelegraph.com/news/li-finance-protocol-loses-600-000-in-latest-defi-exploit
+DEFI-0140,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0142,matched,728,Candidate associated by episode date and project alias or deployment,https://revestfinance.medium.com/revest-protocol-exploit-recovery-plan-b06ca33fbdf5
+DEFI-0143,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0146,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0150,matched,190,Candidate associated by episode date and project alias or deployment,https://www.csidb.net/csidb/incidents/667c68b5-2556-4b2c-82f0-b24acdace135/
+DEFI-0151,excluded,,Funds locked by contract issue per public incident report,https://www.theblock.co/news/ecosystems/2022-04-23-smart-contract-mistake-locks-up-34-million-of-eth-for-nft-project-143198
+DEFI-0154,matched,373,Candidate associated by episode date and project alias or deployment,https://www.coindesk.com/business/2022/04/30/defi-lender-rari-capitalfei-loses-80m-in-hack/
+DEFI-0155,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0162,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0163,matched,1275,Candidate associated by episode date and project alias or deployment,https://bitminer.io/ledger/failures/method/access-control/
+DEFI-0164,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0165,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0166,matched,168,Candidate associated by episode date and project alias or deployment,https://defillama.com/protocol/equalizer-exchange
+DEFI-0170,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0171,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0172,matched,952,Candidate associated by episode date and project alias or deployment,https://www.coindesk.com/tech/2022/06/16/defi-protocol-inverse-finance-exploited-for-12m/
+DEFI-0173,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0174,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0176,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0177,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0179,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0182,matched,331,Candidate associated by episode date and project alias or deployment,https://smartcontractshacking.com/hacks/lpc-token-hack-2022
+DEFI-0184,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0185,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0186,confirmed_outside_snapshot,,Staking contract withdrawals reported by SlowMist,https://hacked.slowmist.io/?c=Polygon&page=2
+DEFI-0188,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0191,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0192,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0193,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0196,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0197,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0198,matched,868,Candidate associated by episode date and project alias or deployment,https://cointelegraph.com/news/avalanche-flash-loan-exploit-sees-371k-in-usdc-stolen
+DEFI-0202,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0203,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0204,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0206,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0207,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0208,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0209,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0211,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0212,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0213,matched,823,Candidate associated by episode date and project alias or deployment,https://cointelegraph.com/news/bnb-chain-confirms-bsc-halt-due-to-potential-exploit
+DEFI-0216,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0218,confirmed_outside_snapshot,,Reported wallet approval related asset outflows,https://www.theblock.co/news/regulation/2022-10-11-rabby-wallet-exploit-prompts-users-to-revoke-access-176284
+DEFI-0219,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0221,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0222,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0223,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0225,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0226,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0227,matched,493,Candidate associated by episode date and project alias or deployment,https://www.theblock.co/news/markets/2022-10-21-hacker-drains-olympus-dao-178927
+DEFI-0228,matched,551,Candidate associated by episode date and project alias or deployment,https://www.theblock.co/news/defi/2022-10-24-decentralized-exchange-quickswap-exploited-for-220k-plans-to-close-lending-markets-179333
+DEFI-0230,matched,393,Candidate associated by episode date and project alias or deployment,https://defillama.com/hacks?chain=BSC
+DEFI-0232,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0233,insufficient,,External lead needs victim-side transfer evidence and a checked alias match,https://github.com/siksum/defi-onchain-exploit-dataset/tree/33e606b5c2d1297084f6fcdccd195a9f4790efa0
+DEFI-0235,insufficient,,Project response identifies affected contracts but distinct third-party debit is open,https://paragraph.com/%40abracadabra-money/J9OY82c8PLNEvgx2DMYY
+DEFI-0237,matched,10,Candidate associated by episode date and project alias or deployment,https://www.theblock.co/post/185796/polychain-dfx-finance-hacked
+DEFI-0240,matched,821,Candidate associated by episode date and project alias or deployment,https://revoke.cash/exploits/polynomial
+DEFI-0245,matched,195,Candidate associated by episode date and project alias or deployment,https://storage.googleapis.com/lacuna-pdfs-lunar-airport-385023/pdfs/8f/82/8f821f50fdfeed3bf4551bcb8ceaccb1632d3c2897154935039ef9067d9ff35a.pdf#page=9
+DEFI-0246,matched,666,Candidate associated by episode date and project alias or deployment,https://enterprise.defillama.com/protocol/overnight-finance
+DEFI-0248,matched,783,Candidate associated by episode date and project alias or deployment,https://blog.solidityscan.com/roast-football-hack-analysis-e9316170c443/
+DEFI-0250,matched,158,Candidate associated by episode date and project alias or deployment,https://cointelegraph.com/news/lodestar-finance-exploited-in-flash-loan-attack
+DEFI-0251,matched,1166,Candidate associated by episode date and project alias or deployment,https://0xzx.com/en/hacks/tifi-2022-12
+DEFI-0253,matched,622,Candidate associated by episode date and project alias or deployment,https://digitalassetdatabase.com/incidents?year=2022
+DEFI-0255,matched,1354,Candidate associated by episode date and project alias or deployment,https://digitalassetdatabase.com/incidents?year=2022
+DEFI-0257,matched,530,Candidate associated by episode date and project alias or deployment,https://www.coindesk.com/business/2022/12/26/defrost-finance-says-hacked-funds-have-been-returned/
+DEFI-0259,matched,163,Candidate associated by episode date and project alias or deployment,https://digitalassetdatabase.com/incidents?year=2022

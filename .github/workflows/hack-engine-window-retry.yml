@@ -1,0 +1,32 @@
+name: Historical hack scoped window retries
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-engine-window-retry.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-downstream-store
+          run-id: 48332453916
+          github-token: ${{ github.token }}
+          path: output
+      - run: python -m collectors.hack_engine_windows --db output/store.sqlite --out output --rows 580 --workers 1
+      - run: python -m collectors.hack_engine_downstream --db output/store.sqlite --out output --workers 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hack-engine-window-retry-store
+          path: output/
+          if-no-files-found: error

@@ -1,0 +1,154 @@
+{
+  "review_date": "2026-12-11",
+  "scope": "Five externally flagged threshold disagreements from Zenodo and ack3; incident-level documentary review",
+  "threshold_usd": 10000000,
+  "records": [
+    {
+      "row": "1130",
+      "name": "SashimiSwap",
+      "year": 2021,
+      "catalog_loss_usd": 210000,
+      "external_reported_usd": 10000000,
+      "decision": "retain_below_threshold",
+      "sources": [
+        {
+          "url": "https://www.certik.com/blog/sashimi-swap-exploit",
+          "finding": "Technical review estimates extracted assets at approximately USD 210,000."
+        },
+        {
+          "url": "https://enterprise.defillama.com/protocol/sashimiswap",
+          "finding": "Catalog corroborates USD 210,000; source independence not established."
+        }
+      ],
+      "qualification": "External USD 10m estimate unsupported by reviewed incident-specific technical source."
+    },
+    {
+      "row": "1362",
+      "name": "Acala",
+      "year": 2022,
+      "catalog_loss_usd": 0,
+      "external_reported_usd": 52000000,
+      "decision": "hold_loss_definition_unresolved",
+      "sources": [
+        {
+          "url": "https://medium.com/acalanetwork/acala-incident-report-14-08-2022-392089588642",
+          "finding": "Operator reports 52.068m remaining error-minted aUSD and exchanged assets identified in trace, not a verified USD theft amount."
+        },
+        {
+          "url": "https://www.theblock.co/news/defi/2022-10-05-acala-restores-full-operations-after-users-error-minted-3-billion-ausd-174981",
+          "finding": "Later recovery shortfall is not initial gross theft."
+        }
+      ],
+      "qualification": "Neither zero nor the alternative estimate is independently reconciled to the cohort loss definition."
+    },
+    {
+      "row": "1254",
+      "name": "Starstream Finance",
+      "year": 2022,
+      "catalog_loss_usd": 4000000,
+      "external_reported_usd": 15000000,
+      "decision": "hold_cascading_loss_definition_unresolved",
+      "sources": [
+        {
+          "url": "https://www.certik.com/blog/starstream-agora-incident",
+          "finding": "CertiK reports about USD 15m total protocol loss for linked Starstream and Agora episode."
+        },
+        {
+          "url": "https://www.halborn.com/blog/post/explained-the-starstream-and-agora-hack-april-2022",
+          "finding": "Halborn reports approximately USD 8.2m of borrowing from Agora."
+        },
+        {
+          "url": "https://coincodecap.com/starstream-finance-hacked-around-4m-stolen",
+          "finding": "Contemporaneous USD 4m headline and distinct USD 8.2m debt figure."
+        }
+      ],
+      "qualification": "Combined loss cannot be substituted for separately reconciled original asset debit. Operator Notion report was not accessible in this review."
+    },
+    {
+      "row": "534",
+      "name": "Superfluid",
+      "year": 2022,
+      "catalog_loss_usd": 8700000,
+      "external_reported_usd": 13000000,
+      "decision": "hold_valuation_unresolved",
+      "sources": [
+        {
+          "url": "https://medium.com/superfluid-blog/08-02-22-exploit-post-mortem-15ff9c97cdd",
+          "finding": "Operator lists stolen token quantities without a unified USD total in reviewed text."
+        },
+        {
+          "url": "https://defillama.com/protocol/superfluid",
+          "finding": "Reported USD 8.7m estimate."
+        },
+        {
+          "url": "https://cointelegraph.com/news/polygon-stablecoin-qidao-exploited-for-13m-on-superfluid-vested-contract",
+          "finding": "Reports USD 13m third-party estimate."
+        },
+        {
+          "url": "https://itokenly.com/hacks/superfluid",
+          "finding": "Secondary retrospective proposes differing valuation conventions as explanation; not independently validated."
+        }
+      ],
+      "qualification": "Price basis and original debit valuation not reconciled. Do not promote to primary cohort."
+    },
+    {
+      "row": "557",
+      "name": "Triple-A",
+      "year": 2026,
+      "catalog_loss_usd": 9700000,
+      "external_reported_usd": 11800000,
+      "decision": "priority_threshold_candidate",
+      "sources": [
+        {
+          "url": "https://www.triple-a.io/newsroom/official-statement-regarding-recent-wallet-activity",
+          "finding": "Operator confirms treasury asset theft, identified July 25."
+        },
+        {
+          "url": "https://www.theblock.co/news/defi/2026-07-26-triple-a-hot-wallet-losses-climb-to-11-8-million-as-new-deposits-keep-being-swept-report-409678",
+          "finding": "Reports updated external estimate USD 11.8m."
+        },
+        {
+          "url": "https://www.triple-a.io/newsroom/incident-post-mortem",
+          "finding": "Search-visible postmortem corroborates treasury scope; full page inaccessible."
+        }
+      ],
+      "qualification": "Updated amount is plausible and report-supported but not independently reconciled; multiple articles repeat the same investigator. No addition to frozen cohort."
+    }
+  ],
+  "summary": {
+    "reviewed": 5,
+    "retain_below_threshold": 1,
+    "hold": 3,
+    "priority_candidate": 1,
+    "cohort_additions": 0,
+    "new_chain_records": 0,
+    "new_metrics": 0
+  },
+  "sensitivity": [
+    {
+      "additional_unmeasured_cases": 0,
+      "denominator": 139,
+      "scoped_metric_cases": 35,
+      "scoped_coverage_pct": 25.18,
+      "numeric_cases": 31,
+      "numeric_coverage_pct": 22.3
+    },
+    {
+      "additional_unmeasured_cases": 1,
+      "denominator": 140,
+      "scoped_metric_cases": 35,
+      "scoped_coverage_pct": 25,
+      "numeric_cases": 31,
+      "numeric_coverage_pct": 22.14
+    },
+    {
+      "additional_unmeasured_cases": 4,
+      "denominator": 143,
+      "scoped_metric_cases": 35,
+      "scoped_coverage_pct": 24.48,
+      "numeric_cases": 31,
+      "numeric_coverage_pct": 21.68
+    }
+  ],
+  "qualification": "Sensitivity is conditional only, not a population estimate or evidence that all four held/priority candidates qualify. Original frozen primary denominator 139 and metric count 35 remain unchanged. Existing 84 unresolved catalog rows may overlap the reviewed candidates; no additive combination with previous stress test."
+}

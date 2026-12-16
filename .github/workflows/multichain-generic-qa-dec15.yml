@@ -1,0 +1,107 @@
+name: Generic multichain ledger integrity and neutral state proof check
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/multichain-generic-qa-dec15.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'trie==3.1.0' 'rlp==4.1.0' 'eth-hash[pycryptodome]==0.7.1'
+      - name: Check generic control blocks and account proof
+        run: |
+          python - <<'PY'
+          import json, urllib.request, urllib.error, concurrent.futures, time
+          from pathlib import Path
+          from datetime import datetime, timezone
+          from trie import HexaryTrie
+          from eth_hash.auto import keccak
+          import rlp
+          ZERO="0x"+"00"*20
+          SPECS={"bsc":("https://bsc.drpc.org",56,[5000000,20000000,40000000]),"polygon":("https://polygon.drpc.org",137,[10000000,30000000,50000000]),"arbitrum":("https://arbitrum.drpc.org",42161,[50000000,100000000,200000000])}
+          def call(url,m,p):
+              req=urllib.request.Request(url,data=json.dumps({"jsonrpc":"2.0","id":1,"method":m,"params":p}).encode(),headers={"Content-Type":"application/json","Accept":"application/json","User-Agent":"generic-ledger-integrity-qa/1.0"})
+              try:
+                  with urllib.request.urlopen(req,timeout=9) as r:raw=r.read(16000001)
+                  if len(raw)>16000000:return None,"response_limit"
+                  x=json.loads(raw)
+                  if "error" in x:return None,"rpc_error_"+str(x["error"].get("code"))
+                  return (x["result"],"ok") if x.get("result") is not None else (None,"null_result")
+              except urllib.error.HTTPError as e:return None,"http_"+str(e.code)
+              except Exception as e:return None,type(e).__name__
+          def h(s):return bytes.fromhex(s.removeprefix("0x"))
+          def n(s):return int(s,16)
+          def scalar(i):return i.to_bytes((i.bit_length()+7)//8,"big")
+          def receipt(r):
+              first=h(r["root"]) if r.get("root") else scalar(n(r["status"]))
+              assert len(h(r["logsBloom"]))==256
+              logs=[[h(l["address"]),[h(t) for t in l["topics"]],h(l["data"])] for l in r["logs"]]
+              body=rlp.encode([first,scalar(n(r["cumulativeGasUsed"])),h(r["logsBloom"]),logs])
+              typ=n(r.get("type") or "0x0")
+              assert 0<=typ<128
+              return bytes([typ])+body if typ else body
+          def network(item):
+              name,(url,cid,blocks)=item
+              chain,s=call(url,"eth_chainId",[])
+              out={"chain_status":s,"chain_matches":chain==hex(cid),"controls":[]}
+              if not out["chain_matches"]:return name,out
+              for block in blocks:
+                  tag=hex(block);z={"block":block}
+                  b,s=call(url,"eth_getBlockByNumber",[tag,False]);z["header"]=s
+                  if s=="ok":
+                      try:
+                          assert n(b["number"])==block
+                          z["date"]=datetime.fromtimestamp(n(b["timestamp"]),timezone.utc).date().isoformat()
+                          z["tx_count"]=len(b["transactions"])
+                          rr,s=call(url,"eth_getBlockReceipts",[tag]);z["receipts"]=s
+                          if s=="ok":
+                              seq=sorted(rr,key=lambda x:n(x["transactionIndex"]))
+                              z["receipt_count"]=len(seq)
+                              z["consistent"]=([n(x["transactionIndex"]) for x in seq]==list(range(len(b["transactions"]))) and [x["transactionHash"].lower() for x in seq]==[x.lower() for x in b["transactions"]] and all(x["blockHash"].lower()==b["hash"].lower() for x in seq))
+                              if z["consistent"]:
+                                  tr=HexaryTrie({})
+                                  for i,x in enumerate(seq):tr[rlp.encode(i)]=receipt(x)
+                                  z["receipt_root_match"]=tr.root_hash==h(b["receiptsRoot"])
+                      except Exception as e:z["validation_error"]=type(e).__name__
+                  out["controls"].append(z)
+                  if s=="http_429":break
+                  time.sleep(.5)
+              return name,out
+          def proof_check(item):
+              name,url=item
+              out=[]
+              for tag in ["0xe4e1c0","0x17d7840","finalized"]:
+                  z={"control":tag}
+                  b,s=call(url,"eth_getBlockByNumber",[tag,False]);z["header"]=s
+                  if s=="ok":
+                      p,s=call(url,"eth_getProof",[ZERO,[],b["number"]]);z["proof"]=s
+                      if s=="ok":
+                          try:
+                              nodes=tuple(rlp.decode(h(x)) for x in p["accountProof"])
+                              v=HexaryTrie.get_from_proof(h(b["stateRoot"]),keccak(h(ZERO)),nodes)
+                              z["valid"]=rlp.decode(v)==[scalar(n(p["nonce"])),scalar(n(p["balance"])),h(p["storageHash"]),h(p["codeHash"])] if v else n(p["balance"])==0 and n(p["nonce"])==0
+                          except Exception as e:z["validation_error"]=type(e).__name__
+                  out.append(z)
+                  if s=="http_429":break
+                  time.sleep(.5)
+              return name,out
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+              networks=dict(pool.map(network,SPECS.items()))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              proofs=dict(pool.map(proof_check,{"drpc":"https://eth.drpc.org","publicnode":"https://ethereum-rpc.publicnode.com"}.items()))
+          report={"scope":"Generic fixed historical block integrity checks and neutral account proof only. No incident data or transfer paths retained. Chain-specific receipt formats may invalidate Ethereum-style encoding; a mismatch is not proof of provider corruption.","networks":networks,"ethereum_proof_controls":proofs}
+          Path("multichain-generic-qa.json").write_text(json.dumps(report,indent=2))
+          print("MULTICHAIN_QA "+json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: multichain-generic-qa-dec15
+          path: multichain-generic-qa.json
+          if-no-files-found: error

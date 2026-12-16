@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "cutoff": "2026-12-06 UTC (existing study cutoff)",
+  "baseline_run": 48770381635,
+  "baseline_commit": "d0a3180bbf5470936ab43b64e86e2af06f945d78",
+  "catalog_source_blob": "062e1cb8a96a11668410c4836e09bb64b01cad59",
+  "study_closeout_percent": 75,
+  "catalog_classification": {
+    "catalog_below_threshold_screen_only": 1069,
+    "missing_amount_not_adjudicated": 43,
+    "pending_scope_decision": 36,
+    "documented_exclusion": 10,
+    "working_cohort": 145,
+    "documented_below_threshold": 4
+  },
+  "summary": {
+    "primary_n": 139,
+    "metric_cases": 35,
+    "unmeasured_primary": 104,
+    "pending_inside": 5,
+    "unadjudicated_outside": 79,
+    "stress_denominator": 223,
+    "current_coverage_pct": 25.179856115107913,
+    "stress_coverage_pct": 15.695067264573991
+  },
+  "annual": [
+    {
+      "year": 2020,
+      "primary_n": 6,
+      "metric_cases": 3,
+      "unmeasured_primary": 3,
+      "pending_inside": 0,
+      "unadjudicated_outside": 2,
+      "stress_denominator": 8,
+      "current_coverage_pct": 50,
+      "coverage_if_all_pending_are_distinct_eligible_and_unmeasured_pct": 37.5,
+      "percentage_point_change": -12.5
+    },
+    {
+      "year": 2021,
+      "primary_n": 28,
+      "metric_cases": 7,
+      "unmeasured_primary": 21,
+      "pending_inside": 0,
+      "unadjudicated_outside": 9,
+      "stress_denominator": 37,
+      "current_coverage_pct": 25,
+      "coverage_if_all_pending_are_distinct_eligible_and_unmeasured_pct": 18.91891891891892,
+      "percentage_point_change": -6.081081081081081
+    },
+    {
+      "year": 2022,
+      "primary_n": 25,
+      "metric_cases": 5,
+      "unmeasured_primary": 20,
+      "pending_inside": 0,
+      "unadjudicated_outside": 14,
+      "stress_denominator": 39,
+      "current_coverage_pct": 20,
+      "coverage_if_all_pending_are_distinct_eligible_and_unmeasured_pct": 12.820512820512821,
+      "percentage_point_change": -7.179487179487179
+    },
+    {
+      "year": 2023,
+      "primary_n": 18,
+      "metric_cases": 7,
+      "unmeasured_primary": 11,
+      "pending_inside": 0,
+      "unadjudicated_outside": 4,
+      "stress_denominator": 22,
+      "current_coverage_pct": 38.888888888888886,
+      "coverage_if_all_pending_are_distinct_eligible_and_unmeasured_pct": 31.818181818181817,
+      "percentage_point_change": -7.070707070707069
+    },
+    {
+      "year": 2024,
+      "primary_n": 20,
+      "metric_cases": 4,
+      "unmeasured_primary": 16,
+      "pending_inside": 2,
+      "unadjudicated_outside": 12,
+      "stress_denominator": 34,
+      "current_coverage_pct": 20,
+      "coverage_if_all_pending_are_distinct_eligible_and_unmeasured_pct": 11.764705882352942,
+      "percentage_point_change": -8.235294117647058
+    },
+    {
+      "year": 2025,
+      "primary_n": 18,
+      "metric_cases": 3,
+      "unmeasured_primary": 15,
+      "pending_inside": 1,
+      "unadjudicated_outside": 4,
+      "stress_denominator": 23,
+      "current_coverage_pct": 16.666666666666668,
+      "coverage_if_all_pending_are_distinct_eligible_and_unmeasured_pct": 13.043478260869565,
+      "percentage_point_change": -3.6231884057971033
+    },
+    {
+      "year": 2026,
+      "primary_n": 24,
+      "metric_cases": 6,
+      "unmeasured_primary": 18,
+      "pending_inside": 2,
+      "unadjudicated_outside": 34,
+      "stress_denominator": 60,
+      "current_coverage_pct": 25,
+      "coverage_if_all_pending_are_distinct_eligible_and_unmeasured_pct": 10,
+      "percentage_point_change": -15
+    }
+  ],
+  "checks": {
+    "annual_primary_sum_matches_unified": true,
+    "annual_metric_sum_matches_unified": true,
+    "working_scope_partition": true,
+    "unresolved_catalog_partition": true,
+    "catalog_classification_sums_to_1307": true,
+    "structural_qa_from_baseline": {
+      "catalog_completeness": "not_checked_by_this_pass",
+      "coverage_checks": {
+        "branch_time_bounds_checked": 420
+      },
+      "cross_incident_transaction_collisions": 0,
+      "final_qa_approved": false,
+      "foreign_key_violations": 0,
+      "integrity": "ok",
+      "issues": [],
+      "manual_source_claims": "not independently reverified by this pass"
+    }
+  },
+  "qualification": "Denominator stress scenario only. All five pending working rows and 79 unresolved outside rows are hypothetically distinct, eligible and unmeasured. This is not an estimated total, confidence interval, or universal lower bound; the 1069 screen-only below-threshold rows and 14 documented exclusion/below-threshold rows are held fixed. No missing values are imputed. Coverage of scoped metrics is not incident-wide timing or tool prevalence. No final QA approval or annual release decision; 2026 is partial through cutoff. No new chain records."
+}

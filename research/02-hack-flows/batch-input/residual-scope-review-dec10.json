@@ -1,0 +1,90 @@
+{
+  "checkpoint_run": 48372287611,
+  "scope": "Residual source adjudication; all remaining 15 rows screened over two passes. Do not promote source leads to economic roles.",
+  "new_rows": [
+    {
+      "row": "1184",
+      "name": "IRA Financial / Gemini",
+      "status": "no_exact_identifier",
+      "source": "https://docketnexus.com/document/202642957/",
+      "qualification": "Complaint describes internal account consolidation and external withdrawals; no exact public transaction identifier retrieved. Allegations not judicial finding."
+    },
+    {
+      "row": "1306",
+      "name": "Floating Point Group",
+      "status": "no_exact_identifier",
+      "source": "https://www.theblock.co/news/business/2023-06-14-crypto-fpg-halts-withdrawals-cyber-attack-234587",
+      "qualification": "Operator incident confirmation; no exact identifier retrieved."
+    },
+    {
+      "row": "107",
+      "name": "Somesing",
+      "status": "no_exact_identifier",
+      "source": "https://www.theblock.co/news/regulation/2024-01-28-south-koreas-crypto-karaoke-platform-hacked-for-over-11-5-million-274766",
+      "qualification": "Reported reserve debit; no exact identifier retrieved."
+    },
+    {
+      "row": "200",
+      "name": "COLDCARD",
+      "status": "source_analysis_only",
+      "source": "https://bitquery.io/investigations/coldcard-wallet-hack",
+      "qualification": "Source reports multiple waves; rendered evidence tables omit full IDs. No single incident anchor; external aggregate not own reconstruction."
+    },
+    {
+      "row": "809",
+      "name": "SUPERFORTUNE AI",
+      "status": "address_candidates",
+      "source": "https://www.halborn.com/blog/post/explained-the-superfortune-ai-hack-may-2026",
+      "qualification": "Full intended and reported wrong destination addresses in report; chain not established from report, no transaction verified. Reported extraction vs realized proceeds must remain separate.",
+      "identifiers": [
+        {
+          "chain": "evm_unspecified",
+          "type": "address",
+          "value": "0x70AE678b457C5E1b3fD7AD9537F234dFc1795C15",
+          "reported_role": "reported wrong destination"
+        },
+        {
+          "chain": "evm_unspecified",
+          "type": "address",
+          "value": "0x70ae7D3DECfB4C3aE996fb1c07092566F73D5c15",
+          "reported_role": "intended destination"
+        }
+      ]
+    }
+  ],
+  "scope_conflict": {
+    "row": "305",
+    "name": "UPCX",
+    "source": "https://hacked.slowmist.io/?c=Other&page=6",
+    "corroboration": "https://www.quadrigainitiative.com/hackfraudscam/upcxsuspendstradingaftersignificantunauthorizedactivity.php",
+    "operator_statement": "https://twitter.com/Upcxofficial/status/1908081862742065574",
+    "operator_followup": "https://twitter.com/Upcxofficial/status/1908096004941037913",
+    "qualification": "Initial suspicious transfer estimate $70m conflicts with Apr 4 operator claim of continued control of 18,473,290 UPC and later secure transfer. Operator posts not directly retrieved; archived quotations corroborated by two secondary sources. Reopen scope decision; not proof of zero gross theft, nor final exclusion. Distinguish unauthorized debit, temporary loss of control, recovery and mitigation.",
+    "identifiers": [
+      {
+        "chain": "ethereum",
+        "type": "tx",
+        "value": "0xdf860be36aed2d4aa27561e999efe7171d4dca7480e688cd3c85f4e66b5acfdf",
+        "reported_role": "unresolved source-linked transaction"
+      },
+      {
+        "chain": "ethereum",
+        "type": "tx",
+        "value": "0xca9321892a7c9948b5f46caa68eebd0f451236be4747586a84e9560cd3d5ab14",
+        "reported_role": "unresolved source-linked transaction"
+      },
+      {
+        "chain": "ethereum",
+        "type": "tx",
+        "value": "0xe300dc256f5972953a64430cd093117c562737c0c62fb86b3caad7c3a701a6e8",
+        "reported_role": "unresolved source-linked transaction"
+      },
+      {
+        "chain": "ethereum",
+        "type": "tx",
+        "value": "0x947f6a113070f633d19123a5690326a7123a8a610420381baacb5b20fe2a6a1b",
+        "reported_role": "reported secure transfer"
+      }
+    ]
+  }
+}

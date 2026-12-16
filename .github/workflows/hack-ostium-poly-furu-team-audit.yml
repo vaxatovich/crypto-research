@@ -1,0 +1,157 @@
+name: Ostium Poly Furucombo Team evidence audit
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/hack-ostium-poly-furu-team-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: cream-verus-kucoin-audit
+          run-id: 48314230242
+          github-token: ${{ github.token }}
+          path: input/prior
+      - run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime,timezone
+          from collectors.hack_seed_inventory import COHORT,read_csv
+          from collectors.hack_priority_queue import key,MOVEMENT,make_queue,csv_write
+          from onchain.rpc import CachedRPC
+          out=Path("output/ostium-poly-furu-team");out.mkdir(parents=True,exist_ok=True)
+          p=Path("input/prior/result.json");d=json.loads(p.read_text())
+          cohort={r["snapshot_row"]:r for r in read_csv(COHORT)}
+          rows={key(t):t for t in d["transactions"]}
+          assert len(rows)==523 and len(cohort)==145
+          assert sum(t["status"]=="role_unresolved" for t in rows.values())==182
+          sources={"1077":"https://teapaw.org/Ostium/article/2082540358219747422","1018":"https://www.chainalysis.com/blog/poly-network-hack-august-2021/","188":"https://peckshield.medium.com/the-furucombo-incident-analysis-cascading-trust-c90d22c7dda7","889":"https://slowmist.medium.com/analysis-review-of-team-finance-exploit-f439c2f63e2"}
+          ost=[
+          "4b7ff5de823dd7af29cf1a6602a84d7b6eee354edcbaf0427fd5e691d3d80951",
+          "359f8c05b86a4409d60cfba02084334313fd94b19f74a294fb7fc4ea7d4870e0",
+          "56e4139a2f51e99933479becee21812dd2ec656128f6f3593a7fa225e2f24adc",
+          "397daa6c23c87670f949a970961b1014e966cc40301a99b55c3c1908dd61418e",
+          "d9f91cc3eaec695f45bffad3a068fa52e1625ed44bfcc47d6ac3938f78d9061d",
+          "3b04639ab9b40760b2138e7bfa7eccc9657f3a767a5c414dbb1b3632ed71f3bf",
+          "6c254483fa47a14622662e792bc3728ab3c408a33d3cbb5712434ba96f5ecdc2",
+          "faf6d3d4d7f1a75bfc11fb4d36d0525791546267fda1cdd371703ce03ae8ba8c"]
+          beneficiary="0x321df194646029e7a6193ea05573d4b9c398bfd9"
+          operator="0xd1794196f0fc99c7f27970e661597d77d9a85869"
+          forwarder="0xfe12f6360000de49d5506d52ee5ac4bc9dd5bd2e"
+          usdc="0xaf88d065e77c8cc2239327c5edb3a432268e5831"
+          poly="0xc8a65fadf0e0ddaf421f28feab69bf6e2e589963"
+          returns={"0x71fb9db587f6d47ac8192cd76110e05b8fd2142f","0xeebb0c4a5017bed8079b88f35528ef2c722b31fc","0xa4b291ed1220310d3120f515b5b7accaec d66f17".replace(" ","")}
+          pool="0xbebc44782c7db0a1a60cb6fe97d0b483032ff1c7"
+          threecrv="0x6c3f90f043a72fa612cbac8115ee7e52bde6e490"
+          furu="0xb624e2b10b84a41687caec94bdd484e48d76b212"
+          furu_initial="0x6a14869266a1dcf3f51b102f44b7af7d0a56f1766e5b1908ac80a6a23dbaf449"
+          team="0x161cebb807ac181d5303a4ccec2fc580cc5899fd"
+          team_prep="0xe8f17ee00906cd0cfb61671937f11bd3d26cdc47c1534fedc43163a7e89edc6f"
+          zero="0x"+"0"*40
+          topic="0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+          cfg={"ethereum":(1,["https://gateway.tenderly.co/public/mainnet","https://ethereum-rpc.publicnode.com","https://eth.drpc.org"]),"arbitrum":(42161,["https://arbitrum-one-rpc.publicnode.com","https://arb1.arbitrum.io/rpc","https://arbitrum.drpc.org"])}
+          jobs=[("1077","arbitrum","0x"+h) for h in ost]
+          jobs += [k for k,t in rows.items() if k[0] in {"1018","188","889"} and k[1]=="ethereum" and t["status"]=="role_unresolved"]
+          assert len(set(jobs))==len(jobs)
+          def check(k):
+              row,chain,h=k;a={"row":row,"chain":chain,"hash":h,"source":sources[row],"classification":"role_unresolved"}
+              try:
+                  cid,urls=cfg[chain];rpc=CachedRPC(urls,cid,out/"raw"/chain,timeout=8)
+                  tx=rpc.transaction(h);r=rpc.receipt(h);b=rpc.block(int(r["blockNumber"],16))
+                  if tx["hash"].lower()!=h or r["transactionHash"].lower()!=h or tx["blockHash"].lower()!=r["blockHash"].lower() or b["hash"].lower()!=r["blockHash"].lower():raise ValueError("canonical identity mismatch")
+                  ts=datetime.fromtimestamp(int(b["timestamp"],16),timezone.utc).isoformat()
+                  old=rows.get(k,{})
+                  expected=old.get("receipt",{}).get("timestamp_utc")
+                  if expected and ts!=expected:raise ValueError("timestamp mismatch")
+                  logs=[]
+                  for v in r["logs"]:
+                      if len(v.get("topics",[]))!=3 or v["topics"][0].lower()!=topic or v.get("removed"):continue
+                      f="0x"+v["topics"][1][-40:].lower();t="0x"+v["topics"][2][-40:].lower();q=int(v["data"],16)
+                      if q>0 and f!=t:logs.append({"token":v["address"].lower(),"from":f,"to":t,"amount_raw":str(q),"log_index":int(v["logIndex"],16)})
+                  f=tx["from"].lower();t=(tx.get("to") or "").lower();q=int(tx["value"],16)
+                  a.update(status="verified",success=int(r["status"],16)==1,timestamp_utc=ts,from_address=f,to_address=t,native_raw=str(q),transfer_logs=logs)
+                  def promote(status,role):
+                      a.update(classification=status,role=role)
+                  if not a["success"]:
+                      promote("reviewed_nonmovement","failed_transaction")
+                  elif row=="1077":
+                      if not "2026-07-15T14:18:23+00:00"<=ts<="2026-07-15T14:23:52+00:00" or f!=operator or t!=forwarder:raise ValueError("official actor/time mismatch")
+                      received=sum(int(v["amount_raw"]) for v in logs if v["token"]==usdc and v["to"]==beneficiary)
+                      sent=sum(int(v["amount_raw"]) for v in logs if v["token"]==usdc and v["from"]==beneficiary)
+                      a.update(beneficiary_usdc_in_raw=str(received),beneficiary_usdc_out_raw=str(sent),beneficiary_usdc_net_raw=str(received-sent))
+                      if received>0:promote("reviewed_movement","initial_exploit_cycle_net_loss_not_yet_reconciled")
+                      else:promote("source_role_only","official_exploit_cycle_no_direct_beneficiary_credit")
+                  elif row=="1018":
+                      if ts[:10] not in {"2021-08-10","2021-08-11","2021-08-12","2021-08-13"}:raise ValueError("date outside documented period")
+                      if any(v["from"]==poly and v["to"] in returns for v in logs) or (f==poly and t in returns and q>0):promote("reviewed_movement","return_to_documented_project_address")
+                      elif any(v["token"]==threecrv and v["from"]==zero and v["to"]==poly for v in logs) and any(v["from"]==poly and v["to"]==pool for v in logs):promote("reviewed_movement","curve_liquidity_deposit")
+                      elif any(v["token"]==threecrv and v["from"]==poly and v["to"]==zero for v in logs) and any(v["from"]==pool and v["to"]==poly for v in logs):promote("reviewed_movement","curve_liquidity_withdrawal")
+                      elif any(poly in (v["from"],v["to"]) for v in logs) or (q>0 and poly in (f,t)):promote("source_role_only","documented_actor_transfer_provenance_open")
+                  elif row=="188":
+                      if h==furu_initial and ts=="2021-02-27T16:47:53+00:00" and any(v["to"]==furu for v in logs):promote("reviewed_movement","documented_initial_exploit")
+                      elif any(furu in (v["from"],v["to"]) for v in logs) or (q>0 and furu in (f,t)):promote("source_role_only","documented_actor_transfer_provenance_open")
+                  elif row=="889":
+                      if h==team_prep and f==team:promote("reviewed_separate_role","documented_preparation")
+                      elif any(team in (v["from"],v["to"]) for v in logs) or (q>0 and team in (f,t)):promote("source_role_only","documented_actor_transfer_provenance_open")
+              except Exception as e:a.update(status="unresolved",classification="role_unresolved",error=type(e).__name__+": "+str(e)[:200])
+              return a
+          with ThreadPoolExecutor(max_workers=4) as pool_exec:checks=list(pool_exec.map(check,jobs))
+          changes=[]
+          for a in checks:
+              if a["status"]!="verified" or a["classification"]=="role_unresolved":continue
+              k=key({"row":a["row"],"chain":a["chain"],"transaction_id":a["hash"]});old=rows.get(k)
+              if old and old["status"] not in {"role_unresolved","source_role_only"}:continue
+              if not old:
+                  assert not any(v[1:]==k[1:] for v in rows)
+                  old={"row":k[0],"year":int(cohort[k[0]]["year"]),"name":cohort[k[0]]["name"],"chain":k[1],"transaction_id":k[2],"receipt":a};rows[k]=old
+              old["status"]=a["classification"];old["reviewed_roles"]=[a["role"]]
+              old.setdefault("additional_review",[]).append({"role":a["role"],"source":a["source"],"canonical_check":a,"scope":"transaction evidence only"})
+              changes.append({"row":k[0],"hash":k[2],"status":old["status"],"role":a["role"]})
+          ost_checks=[a for a in checks if a["row"]=="1077"]
+          complete=len(ost_checks)==8 and all(a["status"]=="verified" and "beneficiary_usdc_net_raw" in a for a in ost_checks)
+          reconciliation={"scope":"net beneficiary USDC change across official eight exploit transactions only; excludes subsequent transfers and any changes outside these receipts","complete":complete,"reported_loss_usdc_raw":str(23752746*10**6)}
+          if complete:
+              net=sum(int(a["beneficiary_usdc_net_raw"]) for a in ost_checks)
+              reconciliation.update(net_beneficiary_raw=str(net),difference_from_reported_raw=str(net-23752746*10**6))
+          missing=set(d["remaining_rows"]);candidates=set(d["remaining_without_any_candidate"])
+          byrow=defaultdict(list)
+          for k,t in rows.items():byrow[k[0]].append(t)
+          coverage=[]
+          for row,r in cohort.items():
+              tx=byrow[row];coverage.append({"row":row,"year":int(r["year"]),"name":r["name"],"records":len(tx),"movement_records":sum(t["status"] in MOVEMENT for t in tx),"role_unresolved":sum(t["status"]=="role_unresolved" for t in tx),"source_role_only":sum(t["status"]=="source_role_only" for t in tx),"candidate_present":row not in candidates,"prior_missing_identifier":row in missing})
+          annual=[]
+          for y in sorted({r["year"] for r in coverage}):
+              a=[r for r in coverage if r["year"]==y];annual.append({"year":y,"cohort":len(a),"candidate_coverage":sum(r["candidate_present"] for r in a),"receipt_coverage":sum(r["records"]>0 for r in a),"movement_incidents":sum(r["movement_records"]>0 for r in a),"unresolved_records":sum(r["role_unresolved"] for r in a)})
+          counts=Counter(t["status"] for t in rows.values());queue=make_queue(rows,cohort)
+          summary={"cohort":len(cohort),"transactions":len(rows),"statuses":dict(counts),"movement_records":sum(counts[x] for x in MOVEMENT),"movement_incidents":sum(r["movement_records"]>0 for r in coverage),"missing_candidates":len(candidates),"missing_identifiers":len(missing),"checks":dict(Counter(a["status"] for a in checks)),"changes_by_row":dict(Counter(a["row"] for a in changes)),"changes_by_status":dict(Counter(a["status"] for a in changes)),"new_records":len(rows)-523,"branch_metric_windows":15,"branch_metric_incidents":9,"complete_tool_classified_routes":0}
+          report={**d,"summary":summary,"transactions":list(rows.values()),"ostium_poly_furu_team_checks":checks,"ostium_poly_furu_team_changes":changes,"ostium_initial_reconciliation":reconciliation,"annual_coverage":annual,"queue":queue,"input_sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+          (out/"result.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          csv_write(out/"incident-coverage.csv",coverage,list(coverage[0]))
+          csv_write(out/"annual-coverage.csv",annual,list(annual[0]))
+          csv_write(out/"priority-queue.csv",queue,["priority","reason","row","year","name","chain","transaction_id","status"])
+          print("BATCH_SUMMARY "+json.dumps(summary))
+          print("OSTIUM_RECONCILIATION "+json.dumps(reconciliation))
+          print("CASE_RESULTS "+json.dumps({row:dict(Counter(a["classification"] for a in checks if a["row"]==row)) for row in sources}))
+          print("FAILURES "+json.dumps([{"hash":a["hash"],"row":a["row"],"error":a.get("error")} for a in checks if a["status"]!="verified"]))
+          print("REMAINING_TOP "+json.dumps(Counter(t["name"] for t in rows.values() if t["status"]=="role_unresolved").most_common(10)))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ostium-poly-furu-team-audit
+          path: output/ostium-poly-furu-team/
+          if-no-files-found: warn

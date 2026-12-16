@@ -1,0 +1,16 @@
+source_name,case,snapshot_rows,match_status,caveat,source
+Immunefi,Ronin Network,1390,matched,protective withdrawal excluded in the study,https://immunefi.com/blog/research/immunefi-crypto-losses-2024-report/
+Immunefi,ShezmuTech,472|958,unresolved_alias,rows named OcelotDex cannot independently map to ShezmuTech,https://immunefi.com/blog/research/immunefi-crypto-losses-2024-report/
+Immunefi,Bloom,642,matched,project-reported debit and recovery remain separate,https://immunefi.com/blog/research/immunefi-crypto-losses-2024-report/
+Immunefi,ALEX Lab,1367,matched,source categories differ between BNB rescue and Stacks debit,https://immunefi.com/blog/research/immunefi-crypto-losses-2024-report/
+Immunefi,Gala Games,1016,matched,issued tokens and realized withdrawals require distinct values,https://immunefi.com/blog/research/immunefi-crypto-losses-2024-report/
+Immunefi,YOLO Games,1152,matched,recovery not re-queried in this batch,https://immunefi.com/blog/research/immunefi-crypto-losses-2024-report/
+Immunefi,Munchables,185,matched,withdrawal and recovery separate,https://immunefi.com/blog/research/immunefi-crypto-losses-2024-report/
+Immunefi,Seneca,1143,matched,withdrawal and recovery separate,https://immunefi.com/blog/research/immunefi-crypto-losses-2024-report/
+Immunefi,Blueberry Protocol,789,matched,withdrawal and recovery separate,https://immunefi.com/blog/research/immunefi-crypto-losses-2024-report/
+Immunefi,Socket Bungee Bridge,734,matched,network-level outflow and recovery separate,https://immunefi.com/blog/research/immunefi-crypto-losses-2024-report/
+Immunefi,Mozaic,644,matched,net loss cannot substitute for outflow,https://immunefi.com/blog/research/immunefi-crypto-losses-2024-report/
+Immunefi,Unizen,213,matched,reimbursement separate from recovery,https://immunefi.com/blog/research/immunefi-crypto-losses-2024-report/
+Immunefi,Saga DAO,405,matched,Solana treasury incident distinct from the Saga chain,https://immunefi.com/blog/research/immunefi-crypto-losses-2024-report/
+Immunefi,MAAT,1107,matched,project and annual report give different estimates,https://immunefi.com/blog/research/immunefi-crypto-losses-2024-report/
+MSMT,Wall Street Memes,,external_confirmed,reported WSM withdrawal and sale absent from this snapshot; starting transaction and full 72-hour route open,https://www.globalsecurity.org.globalsecurity.org/military/library/report/2025/multilateral-sanctions-monitoring-team-report_msmt_20251022.pdf#page=29

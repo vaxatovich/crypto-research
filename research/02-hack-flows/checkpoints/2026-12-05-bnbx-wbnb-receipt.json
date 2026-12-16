@@ -1,0 +1,83 @@
+{
+  "http": 200,
+  "request": {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "method": "eth_getTransactionReceipt",
+    "params": [
+      "0xea88dc6dbd81d09c572b5849e0d4508598edcf8f11c9a995cd8fe7e6c194f39e"
+    ]
+  },
+  "request_sha256": "40c32765056025f80c1b86662a3c4be9c84df03a5fad235fa3115f72aecb706f",
+  "requested_utc": "2026-12-05T17:46:31.528567+00:00",
+  "response": {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+      "blockHash": "0x47edd6e43a438b0d8e9001ba0e0886a2a3dcf5e5fc91d52ae14dd79d66576ee3",
+      "blockNumber": "0x24759ed",
+      "contractAddress": "0xe6e06030b33593d140f224fc1cdd1b8ffe99e50a",
+      "cumulativeGasUsed": "0x8269f9",
+      "effectiveGasPrice": "0xb2d05e00",
+      "from": "0x123fa25c574bb3158ecf6515595932a92a1da510",
+      "gasUsed": "0x328478",
+      "logs": [
+        {
+          "address": "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+          "blockHash": "0x47edd6e43a438b0d8e9001ba0e0886a2a3dcf5e5fc91d52ae14dd79d66576ee3",
+          "blockNumber": "0x24759ed",
+          "blockTimestamp": "0x662d2111",
+          "data": "0x000000000000000000000000000000000000000000000000345d55bed507a811",
+          "logIndex": "0x155",
+          "removed": false,
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x000000000000000000000000aa3f145f854e12f1566548c01e74c1b9d98c634d",
+            "0x00000000000000000000000010ed43c718714eb63d5aa57b78b54704e256024e"
+          ],
+          "transactionHash": "0xea88dc6dbd81d09c572b5849e0d4508598edcf8f11c9a995cd8fe7e6c194f39e",
+          "transactionIndex": "0x4a"
+        },
+        {
+          "address": "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+          "blockHash": "0x47edd6e43a438b0d8e9001ba0e0886a2a3dcf5e5fc91d52ae14dd79d66576ee3",
+          "blockNumber": "0x24759ed",
+          "blockTimestamp": "0x662d2111",
+          "data": "0x000000000000000000000000000000000000000000000000345d55bed507a811",
+          "logIndex": "0x158",
+          "removed": false,
+          "topics": [
+            "0x7fcf532c15f0a6db0bd6d0e038bea71d30d808c7d98cb3bf7268a95bf5081b65",
+            "0x00000000000000000000000010ed43c718714eb63d5aa57b78b54704e256024e"
+          ],
+          "transactionHash": "0xea88dc6dbd81d09c572b5849e0d4508598edcf8f11c9a995cd8fe7e6c194f39e",
+          "transactionIndex": "0x4a"
+        },
+        {
+          "address": "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+          "blockHash": "0x47edd6e43a438b0d8e9001ba0e0886a2a3dcf5e5fc91d52ae14dd79d66576ee3",
+          "blockNumber": "0x24759ed",
+          "blockTimestamp": "0x662d2111",
+          "data": "0x00000000000000000000000000000000000000000000000417513b0544a6c0ff",
+          "logIndex": "0x15a",
+          "removed": false,
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x000000000000000000000000aa3f145f854e12f1566548c01e74c1b9d98c634d",
+            "0x000000000000000000000000123fa25c574bb3158ecf6515595932a92a1da510"
+          ],
+          "transactionHash": "0xea88dc6dbd81d09c572b5849e0d4508598edcf8f11c9a995cd8fe7e6c194f39e",
+          "transactionIndex": "0x4a"
+        }
+      ],
+      "logsBloom": "0xa262221f03042801930b30008c208a0100683a04c528583100938c2281c0242b15a606204021442000cca316ec31847faaee432c5014d000406c60214023804e5b8907028d4324a2404a0a9840204522984141d412410120a20d0005e0022729260934030040230c62329a02080122c80829c2942114e418599d0c9200840942d080c6838405504c2060200268042803022c004d842ab64a506084c2824c01c02640b8786c404280815018430210e64424034042048332201128860c172219aab0831023b3800830001222425011004208144000828584912006000ac01e848b85d344125a525200125168405e222842014008471c0b6b1000c41480228b0441",
+      "status": "0x1",
+      "to": null,
+      "transactionHash": "0xea88dc6dbd81d09c572b5849e0d4508598edcf8f11c9a995cd8fe7e6c194f39e",
+      "transactionIndex": "0x4a",
+      "type": "0x0"
+    }
+  },
+  "source": "https://bsc-dataseed.bnbchain.org",
+  "evidence_scope": "Receipt with logs restricted to the WBNB contract"
+}

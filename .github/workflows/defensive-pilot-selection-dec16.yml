@@ -1,0 +1,51 @@
+name: Freeze defensive incident evidence pilot selection
+on:
+  push:
+    branches: [feat/hack-flow-tracer]
+    paths: ['.github/workflows/defensive-pilot-selection-dec16.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: hack-engine-independent-reference-adjudication-dec11-store
+          run-id: 48801064185
+          github-token: ${{ github.token }}
+          path: baseline
+      - name: Select fixed cohort for independent documentary checks
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,csv
+          from pathlib import Path
+          base=Path("baseline")
+          inv=json.loads((base/"unified-case-inventory.json").read_text())
+          primary=[r for r in inv if r["scope"]=="include_final"]
+          missing=[r for r in primary if not r["metric_observed"]]
+          assert len(primary)==139 and len(missing)==104
+          with open("research/02-hack-flows/final-audit/crypto-hacks-strict-subset.csv",encoding="utf-8-sig",newline="") as f:
+              catalog={int(r["snapshot_row"]):r for r in csv.DictReader(f)}
+          def ranked(rows):
+              return sorted(rows,key=lambda r:hashlib.sha256(("defensive-pilot-dec16:"+str(r["row"])).encode()).hexdigest())
+          selected=[]
+          for y in range(2020,2027):
+              pool=ranked([r for r in missing if r["year"]==y])
+              selected.extend(pool[:2])
+          selected+=ranked([r for r in missing if r["row"] not in {x["row"] for x in selected}])[:1]
+          assert len(selected)==15
+          out=[]
+          for r in selected:
+              c=catalog[int(r["row"])]
+              out.append({"year":r["year"],"name":c["name"],"date":c["date_utc"],"catalog_loss_usd":c["catalog_loss_usd"]})
+          print("PILOT_SAMPLE "+json.dumps(out,ensure_ascii=False))
+          Path("pilot-selection-dec16.json").write_text(json.dumps({"scope":"Defensive incident evidence pilot; selection fixed before source review; two per year plus one deterministic extra; not a representative sample","cases":out},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: defensive-pilot-selection-dec16
+          path: pilot-selection-dec16.json
