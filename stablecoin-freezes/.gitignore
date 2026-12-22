@@ -1,0 +1,12 @@
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/README.en.md
+!/METHODS.md
+!/SOURCES.md
+!/prepare.py
+!/reproduce.py
+!/test_release.py
+!/SHA256SUMS
+!/article.py

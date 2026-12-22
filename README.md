@@ -6,7 +6,9 @@ Reproducible on-chain research tools initiated by [Vadim Budkov (Вадим Бу
 
 ## Status
 
-Prototype: offline decoding and checkpoint tests passed. Live RPC calls, chain coverage, ABI history, archival balances and supply schemas have **not** yet been validated. No research dataset or conclusion is claimed. The pilot uses October 2026 UTC, with end date exclusive.
+The January 2020 – October 2026 study is complete. The frozen v1.0 snapshot covers 17,397 events across Ethereum (USDT and USDC) and Tron (USDT). The [replication module](stablecoin-freezes/README.en.md) includes offline checks, calculations and chart generation. The input snapshot is distributed separately for authorized review. The instructions below describe the earlier pilot only.
+
+Исследование за январь 2020 — октябрь 2026 года завершено. В снимке 17 397 событий, из них 13 287 блокировок. Для 12 398 блокировок восстановлены балансы. Оставшиеся 889 пропусков в Tron не приравниваются к нулю. [Расчеты и графики](stablecoin-freezes/README.md) · [Методика](stablecoin-freezes/METHODS.md). Снимок данных предоставляется отдельно для проверки. Ниже описан ранний пилот.
 
 ## Run on GitHub Actions
 
