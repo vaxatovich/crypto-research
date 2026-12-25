@@ -1,6 +1,6 @@
 # Crypto Research Toolkit
 
-Reproducible on-chain research tools initiated by [Vadim Budkov (Вадим Будьков)](AUTHOR.md), a crypto, Web3 and FinTech content marketer and strategist. The first research project studies USDT and USDC freeze events and stablecoin supply. Intended for independent research and articles for Altcoinlog.
+Reproducible on-chain research tools initiated by [Vadim Budkov (Вадим Будьков)](AUTHOR.md), a crypto, Web3 and FinTech content marketer and strategist. The first research project studies USDT and USDC freeze events and stablecoin supply. 
 
 Инструменты для воспроизводимых исследований криптовалютного рынка. Первый проект посвящён динамике заморозок USDT и USDC. [Об авторе / About the author](AUTHOR.md) · [Website](https://vadimbudkov.vercel.app/) · [Telegram](https://t.me/borisaguero).
 
